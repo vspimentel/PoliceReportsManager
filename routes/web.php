@@ -1,17 +1,12 @@
 <?php
 
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
-
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    return redirect()->route('reports.index');
 });
 
-require __DIR__.'/settings.php';
-require __DIR__.'/auth.php';
+Route::controller(ReportController::class)->group(function () {
+    Route::get('/reports', 'index')->name('reports.index');
+});
