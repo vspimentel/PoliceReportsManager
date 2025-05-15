@@ -1,22 +1,36 @@
 import { Head } from '@inertiajs/react';
+import { Provider } from 'jotai';
 import { ReactNode } from 'react';
 import Navbar from './app/navbar';
-import Sidebar from './app/sidebar';
 
-interface AppLayoutProps {
-    children: ReactNode;
-    title: string;
-}
-
-export default function AppLayout({ children, title }: AppLayoutProps) {
+const AppLayout = ({ children, title }: { children: ReactNode; title: string }) => {
     return (
         <>
-            <Head title={title} />
-            <Navbar />
-            <div className="flex w-full">
-                <Sidebar />
-                <div className="w-8/10 bg-gray-100 p-8 pt-24">{children}</div>
-            </div>
+            <Provider>
+                <Head title={title} />
+                <Navbar />
+                <div className="flex w-full items-start pt-16">
+                    <div className="w-2/9"></div>
+                    {children}
+                </div>
+            </Provider>
         </>
     );
-}
+};
+
+const Sidebar = ({ children }: { children: ReactNode }) => {
+    return (
+        <div className="bg-primary-500 border-primary-900 scrollbar-none fixed top-16 left-0 flex h-[calc(100vh-4rem)] w-2/9 flex-col gap-2 overflow-y-auto border-r p-4">
+            {children}
+        </div>
+    );
+};
+
+const Content = ({ children }: { children: ReactNode }) => {
+    return <div className="min-h-screen w-7/9 bg-gray-100 p-8">{children}</div>;
+};
+
+AppLayout.Content = Content;
+AppLayout.Sidebar = Sidebar;
+
+export default AppLayout;

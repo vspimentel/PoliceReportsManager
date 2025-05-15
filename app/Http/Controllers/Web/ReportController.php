@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Web;
 
+use App\Http\Controllers\Controller;
+use App\Http\Services\ReportService;
 use App\Models\Report;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -11,9 +13,22 @@ class ReportController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return Inertia::render('reports/index');
+        $reports = ReportService::getIndexReports($request);
+        $coords = ReportService::getMapReports($request);
+
+        return Inertia::render('reports/index', [
+            'reports' => $reports,
+            'coords' => $coords,
+            'filters' => $request->only([
+                'prompt',
+                'since',
+                'until',
+                'types',
+                'bounds',
+            ]),
+        ]);
     }
 
     /**

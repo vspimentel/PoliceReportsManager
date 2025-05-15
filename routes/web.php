@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\ReportController;
+use App\Http\Controllers\Web\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {

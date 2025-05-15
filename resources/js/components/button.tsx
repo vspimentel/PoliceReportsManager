@@ -1,9 +1,9 @@
-import { Icon } from '@/components-old/icon';
+import { Icon } from '@/components/icon';
 import { LucideProps } from 'lucide-react';
 import { ComponentType } from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-    icon: ComponentType<LucideProps>;
+    icon?: ComponentType<LucideProps>;
 }
 
 export default function Button({ children, className = '', icon, ...props }: ButtonProps) {
@@ -12,7 +12,7 @@ export default function Button({ children, className = '', icon, ...props }: But
             className={`flex cursor-pointer items-center justify-center gap-1 rounded-xs text-center text-sm drop-shadow-md hover:drop-shadow-none ${className}`}
             {...props}
         >
-            <Icon iconNode={icon} />
+            {icon && <Icon iconNode={icon} />}
             <div>{children}</div>
         </button>
     );
