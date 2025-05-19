@@ -3,12 +3,12 @@ import { Provider } from 'jotai';
 import { ReactNode } from 'react';
 import Navbar from './app/navbar';
 
-const AppLayout = ({ children, title }: { children: ReactNode; title: string }) => {
+const AppLayout = ({ children, title, page }: { children: ReactNode; title: string; page: string }) => {
     return (
         <>
             <Provider>
                 <Head title={title} />
-                <Navbar />
+                <Navbar page={page} />
                 <div className="flex w-full items-start pt-16">
                     <div className="w-2/9"></div>
                     {children}

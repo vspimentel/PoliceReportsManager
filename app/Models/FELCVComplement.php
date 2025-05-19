@@ -18,6 +18,20 @@ class FELCVComplement extends Model
         'teenage_pregnancy',
     ];
 
+    public function people()
+    {
+        return $this->belongsToMany(Person::class, 'felcv_complement_person', 'felcv_complement_id', 'person_id')->withPivot([
+            "role",
+            "temperance",
+            "victim_relation",
+            "days_off",
+            "legal_status",
+            "protection_given",
+            "cause",
+            "instrument",
+        ]);
+    }
+
     public function report()
     {
         return $this->belongsTo(Report::class);

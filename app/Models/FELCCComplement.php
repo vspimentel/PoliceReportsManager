@@ -23,4 +23,16 @@ class FELCCComplement extends Model
     {
         return $this->belongsTo(Report::class);
     }
+
+    public function people()
+    {
+        return $this->belongsToMany(Person::class, 'felcc_complement_person', 'felcc_complement_id', 'person_id')->withPivot([
+            "role",
+            "temperance",
+            "victim_relation",
+            "legal_status",
+            "alias",
+            "modus_operandi",
+        ]);
+    }
 }

@@ -1,0 +1,30 @@
+import { cn } from "@/lib/utils";
+
+const Field = ({children} : {children: React.ReactNode}) => {
+    return (
+        <div className="flex gap-1 w-full">
+            {children}
+        </div>
+    )
+}
+
+const Label = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+    return (
+        <div className={cn('px-3 py-2 bg-primary-500 font-inria text-sm', className)}>
+            {children}
+        </div>
+    );
+}
+
+const Value = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+    return (
+        <div className={cn('px-2 py-2 bg-gray-200 text-xs truncate', className)}>
+            {children}
+        </div>
+    );
+}
+
+Field.Label = Label;
+Field.Value = Value;
+
+export default Field;

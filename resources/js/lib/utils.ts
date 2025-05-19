@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
 
-export function formatDate(dateString: string) {
+export function formatDateTime(dateString: string) {
     const date = new Date(dateString);
     return new Intl.DateTimeFormat('es-BO', {
         year: 'numeric',
@@ -14,4 +14,24 @@ export function formatDate(dateString: string) {
         hour: '2-digit',
         minute: '2-digit',
     }).format(date);
+}
+
+export function formatDate(dateString: string) {
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat('es-BO', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).format(date);
+}
+
+export function calculateAge(birthDate: string) {
+    const birth = new Date(birthDate);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const monthDiff = today.getMonth() - birth.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+        age--;
+    }
+    return age;
 }

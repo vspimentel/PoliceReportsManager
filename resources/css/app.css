@@ -15,6 +15,21 @@
     --font-inria: "Inria Serif", serif;
 }
 
+
+/* Map Info Window classes to remove padding */
+.gm-style-iw-c {
+    padding: 0 !important;
+}
+
+.gm-style-iw-d {
+    overflow: auto !important;
+    max-height: auto !important;
+}
+
+.gm-style-iw-tc {
+    display: none !important;
+}
+
 /* @theme {
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';

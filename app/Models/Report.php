@@ -32,10 +32,42 @@ class Report extends Model
         "user_id",
     ];
 
-    public const  REPORT_CLASSES = [
+    public const REPORT_CLASSES = [
         FELCCComplement::class,
         FELCVComplement::class,
     ];
+
+    public function images()
+    {
+        return $this->hasMany(Image::class);
+    }
+
+    public function childReports()
+    {
+        return $this->belongsToMany(
+            Report::class,
+            "report_report",
+            "report1_id",
+            "report2_id",
+        );
+    }
+
+    public function parentReports()
+    {
+        return $this->belongsToMany(
+            Report::class,
+            "report_report",
+            "report2_id",
+            "report1_id",
+        );
+    }
+
+    public function relatedReports()
+    {
+        $childReports = $this->childReports()->get();
+        $parentReports = $this->parentReports()->get();
+        return $parentReports->merge($childReports);
+    }
 
     public function felcvComplement()
     {
@@ -49,11 +81,10 @@ class Report extends Model
 
     public function complement()
     {
-        switch ($this->attributes['report_class']) {
-            case 'felcv_report':
-                return $this->felcvComplement();
-            case 'felcc_report':
-                return $this->felccComplement();
-        }
+        return match ($this->report_class) {
+            'felcc_report' => $this->felccComplement(),
+            'felcv_report' => $this->felcvComplement(),
+            default => null,
+        };
     }
 }

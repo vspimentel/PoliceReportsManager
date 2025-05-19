@@ -9,4 +9,5 @@ Route::get('/', function () {
 
 Route::controller(ReportController::class)->group(function () {
     Route::get('/reports', 'index')->name('reports.index');
+    Route::get('/report/{report}', 'show')->name('reports.show');
 });

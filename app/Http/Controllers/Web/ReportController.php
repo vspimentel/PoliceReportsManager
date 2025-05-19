@@ -21,13 +21,7 @@ class ReportController extends Controller
         return Inertia::render('reports/index', [
             'reports' => $reports,
             'coords' => $coords,
-            'filters' => $request->only([
-                'prompt',
-                'since',
-                'until',
-                'types',
-                'bounds',
-            ]),
+            'filters' => $request->all(),
         ]);
     }
 
@@ -52,7 +46,17 @@ class ReportController extends Controller
      */
     public function show(Report $report)
     {
-        //
+        $report['complement'] = $report->complement;
+        $report['complement']['people'] = $report->complement->people;
+        $report['images'] = $report->images;
+        $report['related_reports'] = $report->relatedReports();
+        foreach ($report['related_reports'] as $relatedReport) {
+            $relatedReport['complement'] = $relatedReport->complement;
+        }
+
+        return Inertia::render('reports/show', [
+            'report' => $report,
+        ]);
     }
 
     /**

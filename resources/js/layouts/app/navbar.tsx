@@ -1,22 +1,49 @@
-import { APP_IMAGE_PATH } from '@/lib/constants';
+import Logo from '@/components/ui/logo';
+import { Link } from '@inertiajs/react';
 
-export default function Navbar() {
+export default function Navbar({ page }: { page: string }) {
     return (
         <div className="bg-primary-500 border-primary-900 fixed top-0 left-0 z-50 flex w-full border-b">
             <div className="border-primary-900 flex w-2/9 cursor-pointer items-center justify-center border-r">
-                <div className="flex gap-2">
-                    <img src={`${APP_IMAGE_PATH}/logo.png`} alt="Logo" className="h-12" />
-                    <div className="flex flex-col">
-                        <div className="font-inria">POLICÍA</div>
-                        <div className="font-inria">BOLIVIANA</div>
-                    </div>
-                </div>
+                <Logo />
             </div>
             <div className="flex w-4/9">
-                <div className="border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:underline">Denuncias</div>
-                <div className="border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:underline">Perfiles</div>
-                <div className="border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:underline">Estadísticas</div>
-                <div className="border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:underline">Usuarios</div>
+                <Link
+                    href={route('reports.index')}
+                    className={
+                        'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
+                        (page == 'reports' ? 'underline' : 'text-gray-500')
+                    }
+                >
+                    Denuncias
+                </Link>
+                <Link
+                    href={''}
+                    className={
+                        'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
+                        (page == 'people' ? 'underline' : 'text-gray-500')
+                    }
+                >
+                    Perfiles
+                </Link>
+                <Link
+                    href={''}
+                    className={
+                        'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
+                        (page == 'statistics' ? 'underline' : 'text-gray-500')
+                    }
+                >
+                    Estadísticas
+                </Link>
+                <Link
+                    href={''}
+                    className={
+                        'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
+                        (page == 'users' ? 'underline' : 'text-gray-500')
+                    }
+                >
+                    Usuarios
+                </Link>
             </div>
             <div className="w-2/9"></div>
         </div>

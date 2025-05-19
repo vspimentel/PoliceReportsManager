@@ -1,73 +1,26 @@
-import { usePage } from '@inertiajs/react';
-import { APIProvider, Map, useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
+import { Bounds } from '@/types/components/map';
+import { useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
 import { useEffect, useMemo, useState } from 'react';
-import Button from './button';
-
-export type HeatmapData = {
-    lng: number;
-    lat: number;
-};
-
-export type Bounds = {
-    ne: { lat: number; lng: number };
-    sw: { lat: number; lng: number };
-};
-
-type GoogleMapProps = {
-    heatmapData?: HeatmapData[];
-    drawable: boolean;
-    defaultBounds?: Bounds;
-    onBoundsChange: (bounds: Bounds) => void;
-};
-
-export default function GoogleMap({ heatmapData, drawable, defaultBounds, onBoundsChange }: GoogleMapProps) {
-    const apiKey = usePage().props.maps_api_key as string;
-
-    return (
-        <APIProvider apiKey={apiKey}>
-            <Map
-                defaultCenter={{ lat: -19.047910073039457, lng: -65.25956031207465 }}
-                defaultZoom={15}
-                mapTypeControl={false}
-                streetViewControl={false}
-                zoomControl={false}
-                cameraControl={false}
-                controlSize={22}
-            />
-
-            {heatmapData && <HeatmapLayer data={heatmapData} />}
-
-            {drawable && <DrawBounds onBoundsChange={onBoundsChange} defaultBounds={defaultBounds} />}
-        </APIProvider>
-    );
-}
-
-const HeatmapLayer = ({ data }: { data: HeatmapData[] }) => {
-    const map = useMap();
-    const visualization = useMapsLibrary('visualization');
-
-    const heatmap = useMemo(() => {
-        if (!visualization) return null;
-        return new google.maps.visualization.HeatmapLayer();
-    }, [visualization]);
-
-    useEffect(() => {
-        if (!heatmap || !map) return;
-
-        heatmap.setMap(map);
-        heatmap.setData(data.map((report) => ({ location: new google.maps.LatLng(report.lat, report.lng), weight: 1 })));
-        heatmap.setOptions({
-            maxIntensity: 1,
-        });
-    }, [heatmap, data, map]);
-
-    return null;
-};
+import Button from '../ui/button';
 
 const DrawBounds = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds; onBoundsChange: (bounds: Bounds) => void }) => {
     const map = useMap();
     const drawing = useMapsLibrary('drawing');
     const [filter, setFilter] = useState<google.maps.Rectangle | null>(null);
+
+    const addEditEvent = (rectangle: google.maps.Rectangle) => {
+        rectangle.addListener('bounds_changed', () => {
+            const bounds = rectangle.getBounds();
+            if (bounds) {
+                const ne = bounds.getNorthEast();
+                const sw = bounds.getSouthWest();
+                onBoundsChange({
+                    ne: { lat: ne.lat(), lng: ne.lng() },
+                    sw: { lat: sw.lat(), lng: sw.lng() },
+                });
+            }
+        });
+    };
 
     const drawingManager = useMemo(() => {
         if (!drawing) return null;
@@ -96,6 +49,7 @@ const DrawBounds = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds;
                 editable: true,
             });
             rectangle.setMap(map);
+            addEditEvent(rectangle);
             map.fitBounds(rectangle.getBounds() as google.maps.LatLngBounds);
             setFilter(rectangle);
         }
@@ -118,11 +72,13 @@ const DrawBounds = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds;
                     sw: { lat: sw.lat(), lng: sw.lng() },
                 });
             }
+            drawingManager.setDrawingMode(null);
+            addEditEvent(rectangle);
             setFilter(rectangle);
         });
 
         drawingManager.setMap(map);
-    }, [drawingManager, map, onBoundsChange, filter]);
+    }, [drawingManager, map, filter]);
 
     const handleDeleteFilter = () => {
         if (filter) {
@@ -142,3 +98,5 @@ const DrawBounds = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds;
         return null;
     }
 };
+
+export default DrawBounds;

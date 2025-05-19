@@ -24,22 +24,32 @@ const HeaderCell = ({ children, className }: { children: string; className?: str
     );
 };
 
-const BodyCell = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+const BodyCell = ({ children, className, ...props }: { children: React.ReactNode; className?: string } & React.TdHTMLAttributes<HTMLTableCellElement>) => {
     return (
         <td
             className={cn(
-                'overflow-hidden border-r border-gray-400 bg-gray-200 px-2 py-1.5 text-sm text-ellipsis whitespace-nowrap last:border-0',
+                'overflow-hidden border-r border-gray-400 bg-gray-200 px-2 py-1.5 text-sm truncate last:border-0',
                 className,
             )}
+            {...props}
         >
             {children}
         </td>
     );
 };
 
+const TableRow = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+    return (
+        <tr className={className}>
+            {children}
+        </tr>
+    );
+}
+
 Table.Header = TableHeader;
 Table.Body = TableBody;
 Table.HeaderCell = HeaderCell;
 Table.BodyCell = BodyCell;
+Table.Row = TableRow;
 
 export default Table;

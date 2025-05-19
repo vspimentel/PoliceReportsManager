@@ -1,43 +1,18 @@
-import Button from '@/components/button';
-import CheckboxLabel from '@/components/checkbox-label';
-import GoogleMap, { Bounds, HeatmapData } from '@/components/google-map';
-import { Icon } from '@/components/icon';
-import { Input } from '@/components/input';
-import InputLabel from '@/components/input-label';
-import Pagination, { Link } from '@/components/pagination';
-import Table from '@/components/table';
+import GoogleMap from '@/components/maps/google-map';
+import Button from '@/components/ui/button';
+import CheckboxLabel from '@/components/ui/checkbox-label';
+import { Icon } from '@/components/ui/icon';
+import { Input } from '@/components/ui/input';
+import InputLabel from '@/components/ui/input-label';
+import Pagination from '@/components/ui/pagination';
+import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
-import { formatDate } from '@/lib/utils';
-import { router, useForm } from '@inertiajs/react';
+import { formatDateTime } from '@/lib/utils';
+import { Bounds, HeatmapData } from '@/types/components/map';
+import { ReportFilters, ReportResponse } from '@/types/modules/reports/reports';
+import { Link, router, useForm } from '@inertiajs/react';
 import { File, Search } from 'lucide-react';
-import { useEffect } from 'react';
-
-type ReportRow = {
-    id: number;
-    report_code: string;
-    event_datetime: string;
-    department: string;
-    municipality: string;
-    street: string;
-    nature: string;
-};
-
-type ReportResponse = {
-    data: ReportRow[];
-    current_page: number;
-    from: number;
-    to: number;
-    total: number;
-    links: Link[];
-};
-
-type ReportFilters = {
-    prompt: string;
-    since: string;
-    until: string;
-    types: string[];
-    bounds: Bounds;
-};
+import { useEffect, useState } from 'react';
 
 export default function Index({ reports, coords, filters }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters }) {
     const { data, setData } = useForm({
@@ -46,17 +21,18 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
         until: filters.until || '',
         types: filters.types || [],
         bounds: filters.bounds || { sw: null, ne: null },
+        page: filters.page || 1,
     });
 
+    const [boundsChanged, setBoundsChanged] = useState(false);
+
     useEffect(() => {
-        router.get(
-            route('reports.index'),
-            { ...data },
-            {
-                preserveState: true,
-                preserveScroll: true,
-            },
-        );
+        router.get(route('reports.index'), data, {
+            except: boundsChanged ? ['coords'] : [],
+            preserveState: true,
+            preserveScroll: true,
+        });
+        setBoundsChanged(false);
     }, [data]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -64,6 +40,7 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
         setData((data) => ({
             ...data,
             [name]: value,
+            page: 1,
         }));
     };
 
@@ -74,14 +51,17 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
             setData((data) => ({
                 ...data,
                 [name]: value,
+                page: 1,
             }));
         }
     };
 
     const handleBoundsChange = (bounds: Bounds) => {
+        setBoundsChanged(true);
         setData((data) => ({
             ...data,
             bounds: bounds,
+            page: 1,
         }));
     };
 
@@ -93,7 +73,7 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
     };
 
     return (
-        <AppLayout title="Denuncias">
+        <AppLayout title="Denuncias" page="reports">
             <AppLayout.Sidebar>
                 <div className="text text-lg">Búsqueda</div>
                 <Input
@@ -167,7 +147,7 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                 <div className="flex flex-col gap-4">
                     <div className="flex justify-between">
                         <div className="font-inria text-3xl">Lista de denuncias</div>
-                        <Button className="border-primary-800 text-primary-800 border bg-white px-2" icon={File}>
+                        <Button className="border-primary-800 border bg-white px-2" icon={File}>
                             Formulario de denuncias
                         </Button>
                     </div>
@@ -180,19 +160,19 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                         </Table.Header>
                         <Table.Body>
                             {reports.data.map((report, index) => (
-                                <tr key={index}>
+                                <Table.Row key={index}>
                                     <Table.BodyCell>
-                                        <div className="flex items-center gap-1.5">
+                                        <Link className="flex items-center gap-1.5 hover:underline" href={route('reports.show', report.id)}>
                                             <Icon iconNode={File} />
-                                            {report.report_code}
-                                        </div>
+                                            <div className="flex flex-1 truncate">{report.report_code}</div>
+                                        </Link>
                                     </Table.BodyCell>
-                                    <Table.BodyCell>{formatDate(report.event_datetime)}</Table.BodyCell>
-                                    <Table.BodyCell>
+                                    <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
+                                    <Table.BodyCell className={'uppercase'}>
                                         {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
                                     </Table.BodyCell>
-                                    <Table.BodyCell>{report.nature}</Table.BodyCell>
-                                </tr>
+                                    <Table.BodyCell className={'uppercase'}>{report.nature}</Table.BodyCell>
+                                </Table.Row>
                             ))}
                         </Table.Body>
                     </Table>
