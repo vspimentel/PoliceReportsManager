@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils/common";
 
 const Table = ({ children }: { children: React.ReactNode }) => {
     return <table className={cn('w-full table-fixed border-separate border-spacing-y-1.5')}>{children}</table>;

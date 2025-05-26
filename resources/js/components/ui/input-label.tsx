@@ -1,10 +1,10 @@
-import { cn } from '@/lib/utils';
 import { type LucideProps } from 'lucide-react';
 import React, { ComponentType } from 'react';
 import { Input } from './input';
+import { cn } from '@/lib/utils/common';
 
-const InputLabel = ({ children }: { children: React.ReactNode }) => {
-    return <div className="flex flex-col gap-1">{children}</div>;
+const InputLabel = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+    return <div className={cn("flex flex-col gap-1", className)}>{children}</div>;
 };
 
 const Label = ({ htmlFor, children, className }: { htmlFor: string; children: React.ReactNode; className?: string }) => {

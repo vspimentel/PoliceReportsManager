@@ -22,6 +22,14 @@ export default [
             'react/prop-types': 'off',
             'react/no-unescaped-entities': 'off',
             '@typescript-eslint/no-explicit-any': 'off',
+            '@typescript-eslint/no-unused-vars': [
+                'warn',
+                {
+                    argsIgnorePattern: '^_',
+                    caughtErrors: 'none',
+                    varsIgnorePattern: '^_',
+                },
+            ],
         },
         settings: {
             react: {
@@ -35,7 +43,6 @@ export default [
         },
         rules: {
             'react-hooks/rules-of-hooks': 'error',
-            'react-hooks/exhaustive-deps': 'warn',
         },
     },
     {

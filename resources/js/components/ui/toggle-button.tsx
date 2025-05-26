@@ -1,0 +1,50 @@
+import { cn } from "@/lib/utils/common"
+import { createContext, useContext, useState } from "react"
+
+type ToggleButtonContextType = {
+    selected: string
+    setSelectedHandler: (value: string) => void
+}
+
+const ToggleButtonContext = createContext<ToggleButtonContextType | undefined>(undefined)
+
+
+const ToggleButton = ({children, className, name = "", defaultSelected = "", onChange}: {children: React.ReactNode, className?: string, name?: string, defaultSelected?: string, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
+    const [selected, setSelected] = useState(defaultSelected)
+    const setSelectedHandler = (value: string) => {
+        setSelected(value)
+        const event = {
+            target: { name, value }
+        } as React.ChangeEvent<HTMLInputElement>
+        if(onChange) onChange(event)
+    }
+    return (
+        <ToggleButtonContext.Provider value={{ selected, setSelectedHandler }}>
+            <div className={cn('h-7 w-full grid grid-cols-2 gap-1 min-w-0 rounded-xs border bg-white p-1 shadow-xs', className)}>
+                {children}
+            </div>
+        </ToggleButtonContext.Provider>
+    )
+}
+
+const Option = ({text, value}: {text: string, value: string}) => {
+    const context = useContext(ToggleButtonContext)
+    if (!context) throw new Error("Option must be used within ToggleButton")
+    const { selected, setSelectedHandler } = context
+
+    return (
+        <div 
+        className={cn(
+            'text-xs rounded-xs text-center select-none transition-colors duration-200', 
+            selected === value  ? 'bg-primary-500' : 'text-gray-500 bg-gray-200 hover:bg-primary-100  cursor-pointer'
+        )}
+        onClick={() => setSelectedHandler(value)}
+        >
+            {text}
+        </div>
+    )
+}
+
+ToggleButton.Option = Option;
+
+export default ToggleButton;

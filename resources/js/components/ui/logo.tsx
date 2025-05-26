@@ -1,5 +1,5 @@
 import { APP_IMAGE_PATH } from "@/lib/constants"
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils/common"
 
  export default function Logo({ className }: { className?: string }) {
     return (

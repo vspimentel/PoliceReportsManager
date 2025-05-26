@@ -2,7 +2,7 @@ import { AdvancedMarker, AdvancedMarkerProps, useAdvancedMarkerRef } from '@vis.
 
 export const Marker = (
     props: AdvancedMarkerProps & {
-        onMarkerClick: (marker: google.maps.marker.AdvancedMarkerElement) => void;
+        onMarkerClick?: (marker: google.maps.marker.AdvancedMarkerElement) => void;
     },
 ) => {
     const { children, onMarkerClick, ...advancedMarkerProps } = props;
@@ -11,7 +11,7 @@ export const Marker = (
     return (
         <AdvancedMarker
             onClick={() => {
-                if (marker) {
+                if (marker && onMarkerClick) {
                     onMarkerClick(marker);
                 }
             }}

@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/react';
 
 export default function Navbar({ page }: { page: string }) {
     return (
-        <div className="bg-primary-500 border-primary-900 fixed top-0 left-0 z-50 flex w-full border-b">
+        <div className="bg-primary-500 border-primary-900 fixed top-0 left-0 z-20 flex w-[calc(100vw-15px)] border-b">
             <div className="border-primary-900 flex w-2/9 cursor-pointer items-center justify-center border-r">
                 <Logo />
             </div>

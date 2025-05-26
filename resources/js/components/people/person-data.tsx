@@ -1,4 +1,4 @@
-import { calculateAge, formatDate } from '@/lib/utils';
+import { calculateAge, formatDate } from '@/lib/utils/common';
 import { AnyPivot, Person } from '@/types/modules/people/people';
 import Field from '../ui/field';
 import Picture from './picture';

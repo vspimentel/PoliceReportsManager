@@ -1,6 +1,6 @@
-import { cn } from '@/lib/utils';
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { Checkbox } from './checkbox';
+import { cn } from '@/lib/utils/common';
 
 const CheckboxLabel = ({ children }: { children: React.ReactNode }) => {
     return <div className="flex items-center gap-2">{children}</div>;

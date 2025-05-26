@@ -1,26 +1,45 @@
+import { cn } from '@/lib/utils/common';
 import { Head } from '@inertiajs/react';
-import { Provider } from 'jotai';
-import { ReactNode } from 'react';
+import { createContext, ReactNode, useContext, useState } from 'react';
 import Navbar from './app/navbar';
 
+type PageContextType = {
+    scrollbarHidden: boolean;
+    setScrollbarHidden?: (value: boolean) => void;
+};
+
+export const PageContext = createContext<PageContextType | undefined>(undefined);
+
 const AppLayout = ({ children, title, page }: { children: ReactNode; title: string; page: string }) => {
+    const [scrollbarHidden, setScrollbarHidden] = useState(false);
+
     return (
         <>
-            <Provider>
+            <PageContext.Provider value={{ scrollbarHidden, setScrollbarHidden }}>
                 <Head title={title} />
                 <Navbar page={page} />
                 <div className="flex w-full items-start pt-16">
                     <div className="w-2/9"></div>
                     {children}
                 </div>
-            </Provider>
+            </PageContext.Provider>
         </>
     );
 };
 
 const Sidebar = ({ children }: { children: ReactNode }) => {
+    const context = useContext(PageContext);
+    if (!context) {
+        throw new Error('Sidebar must be used within AppLayout');
+    }
+    const { scrollbarHidden } = context;
     return (
-        <div className="bg-primary-500 border-primary-900 scrollbar-none fixed top-16 left-0 flex h-[calc(100vh-4rem)] w-2/9 flex-col gap-2 overflow-y-auto border-r p-4">
+        <div
+            className={cn(
+                'bg-primary-500 border-primary-900 scrollbar-none fixed top-16 left-0 flex h-[calc(100vh-4rem)] flex-col gap-2 overflow-y-auto border-r p-4',
+                scrollbarHidden ? 'w-[calc(100vw*2/9-15px*2/9)]' : 'w-2/9',
+            )}
+        >
             {children}
         </div>
     );

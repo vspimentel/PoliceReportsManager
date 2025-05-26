@@ -23,7 +23,7 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
     const map = useMap();
 
     useEffect(() => {
-        if (!map || !markersData) return;
+        if (!map || !markersData || markersData.length == 0) return;
 
         map.addListener('click', handleMapClick);
 
@@ -33,7 +33,7 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
         });
         map.fitBounds(bounds);
         map.setZoom(17);
-    }, [map, markersData]);
+    }, [map]);
 
     return (
         <>

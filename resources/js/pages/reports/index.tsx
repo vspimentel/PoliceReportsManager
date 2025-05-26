@@ -7,12 +7,12 @@ import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
-import { formatDateTime } from '@/lib/utils';
+import { formatDateTime } from '@/lib/utils/common';
 import { Bounds, HeatmapData } from '@/types/components/map';
 import { ReportFilters, ReportResponse } from '@/types/modules/reports/reports';
 import { Link, router, useForm } from '@inertiajs/react';
 import { File, Search } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 export default function Index({ reports, coords, filters }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters }) {
     const { data, setData } = useForm({
@@ -35,16 +35,16 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
         setBoundsChanged(false);
     }, [data]);
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setData((data) => ({
             ...data,
             [name]: value,
             page: 1,
         }));
-    };
+    }, []);
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Enter') {
             const { name, value } = e.currentTarget;
             e.currentTarget.blur();
@@ -54,16 +54,16 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                 page: 1,
             }));
         }
-    };
+    }, []);
 
-    const handleBoundsChange = (bounds: Bounds) => {
+    const handleBoundsChange = useCallback((bounds: Bounds) => {
         setBoundsChanged(true);
         setData((data) => ({
             ...data,
             bounds: bounds,
             page: 1,
         }));
-    };
+    }, []);
 
     const handleCheckbox = ({ checked, value }: { checked: string | boolean; value: string }) => {
         setData((data) => ({
@@ -97,7 +97,18 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                 </div>
                 <div className="text text-lg">Zona del hecho</div>
                 <div className="border-primary-900 relative aspect-square w-full border">
-                    <GoogleMap heatmapData={coords} drawable={true} defaultBounds={data.bounds} onBoundsChange={handleBoundsChange} />
+                    <GoogleMap
+                        heatmapData={coords}
+                        drawable={true}
+                        defaultBounds={data.bounds}
+                        onBoundsChange={handleBoundsChange}
+                        mapTypeControl={false}
+                        streetViewControl={false}
+                        zoomControl={false}
+                        cameraControl={false}
+                        controlSize={22}
+                        clickableIcons={false}
+                    />
                 </div>
                 <div className="text text-lg">Tipos de denuncia</div>
                 <div className="flex flex-col gap-1">
@@ -147,9 +158,11 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                 <div className="flex flex-col gap-4">
                     <div className="flex justify-between">
                         <div className="font-inria text-3xl">Lista de denuncias</div>
-                        <Button className="border-primary-800 border bg-white px-2" icon={File}>
-                            Formulario de denuncias
-                        </Button>
+                        <Link href={route('reports.create')}>
+                            <Button className="border-primary-700 text-primary-700 border bg-white px-2" icon={File}>
+                                Formulario de denuncias
+                            </Button>
+                        </Link>
                     </div>
                     <Table>
                         <Table.Header>
