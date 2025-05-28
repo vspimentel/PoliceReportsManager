@@ -1,11 +1,9 @@
 import Field from '@/components/ui/field';
 import { FELCCPivot, Person } from '@/types/modules/people/people';
-import PersonData from '../person-data';
 
-export default function PersonFELCCData({ person }: { person: Person<FELCCPivot> }) {
+export default function PivotFELCCData({ person }: { person: Person<FELCCPivot> }) {
     return (
-        <div className="flex w-full flex-col gap-1">
-            <PersonData person={person} />
+        <>
             {person.pivot.role == 'Víctima' && (
                 <>
                     <div className="grid grid-cols-2 gap-1">
@@ -54,6 +52,6 @@ export default function PersonFELCCData({ person }: { person: Person<FELCCPivot>
                     </div>
                 </>
             )}
-        </div>
+        </>
     );
 }

@@ -1,12 +1,12 @@
 import { FELCCComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
-import Field from '../ui/field';
-import Section from '../ui/section';
+import Field from '../../../ui/field';
+import Section from '../../../ui/section';
 
 const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) => {
     return (
         <>
-            <Section title={'Datos del caso'}>
+            <Section title={'Datos del caso de la FELCC'}>
                 <Field>
                     <Field.Label className="w-1/4">Naturaleza del delito</Field.Label>
                     <Field.Value className="w-3/4 uppercase">{report.complement.nature}</Field.Value>

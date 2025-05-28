@@ -32,6 +32,33 @@ export type Report<T> = {
     complement: T;
 };
 
+export type ReportForm<T> = {
+    register_date: string;
+    register_time: string;
+    report_date: string;
+    report_time: string;
+    event_date: string;
+    event_time: string;
+    lng: string;
+    lat: string;
+    department: string;
+    province: string;
+    municipality: string;
+    area: string;
+    zone: string;
+    district: string;
+    street: string;
+    place: string;
+    complainant: string;
+    report_type: string;
+    unit: string;
+    investigator: string;
+    referral: string;
+    prosecutor: string;
+    related_reports: number[];
+    complement: T;
+};
+
 export type ReportRow = {
     id: number;
     report_code: string;

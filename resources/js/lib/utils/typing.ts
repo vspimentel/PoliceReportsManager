@@ -1,3 +1,6 @@
+import { FELCCPivot, PersonDataForm } from '@/types/modules/people/people';
+import { FELCCComplementForm, FELCVComplementForm } from '@/types/modules/reports/complements';
+
 export function getComplementForm(reportType: string) {
     switch (reportType) {
         case 'FELCC':
@@ -10,14 +13,44 @@ export function getComplementForm(reportType: string) {
                 means: '',
                 nature: '',
                 trafficking_purpose: '',
-                people: [],
-            };
+                people: [getPeopleForm(reportType, 'Víctima'), getPeopleForm(reportType, 'Sindicado')] as PersonDataForm<FELCCPivot>[],
+            } as FELCCComplementForm;
         case 'FELCV':
             return {
                 nature: '',
                 people: [],
-            };
-        default:
-            return {};
+            } as FELCVComplementForm;
+    }
+}
+
+export function getPeopleForm(reportType: string, role: string) {
+    switch (reportType) {
+        case 'FELCC':
+            return {
+                birthday: '',
+                ci: '',
+                civil_status: '',
+                disability: '',
+                education: '',
+                grade: '',
+                is_anonymous: false,
+                is_disabled: false,
+                is_military: false,
+                military_branch: '',
+                military_unit: '',
+                name: '',
+                nationality: '',
+                occupation: '',
+                photo: null,
+                sex: 'Hombre',
+                pivot: {
+                    alias: '',
+                    legal_status: '',
+                    modus_operandi: '',
+                    role: role,
+                    temperance: 'Sobrio',
+                    victim_relation: '',
+                } as FELCCPivot,
+            } as PersonDataForm<FELCCPivot>;
     }
 }

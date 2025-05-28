@@ -1,6 +1,7 @@
-import { FELCCPivot, FELCVPivot, Person } from '../people/people';
+import { FELCCPivot, FELCVPivot, Person, PersonDataForm } from '../people/people';
 
 export type AnyComplement = FELCCComplement | FELCVComplement;
+export type AnyComplementForm = FELCCComplementForm | FELCVComplementForm;
 
 export type FELCCComplement = {
     id: number;
@@ -18,8 +19,25 @@ export type FELCCComplement = {
     people: Person<FELCCPivot>[];
 };
 
+export type FELCCComplementForm = {
+    cause: string;
+    death_cause: string;
+    division: string;
+    felcc_unit: string;
+    instrument: string;
+    means: string;
+    nature: string;
+    trafficking_purpose: string;
+    people: PersonDataForm<FELCCPivot>[];
+};
+
 export type FELCVComplement = {
     id: number;
     nature: string;
     people: Person<FELCVPivot>[];
+};
+
+export type FELCVComplementForm = {
+    nature: string;
+    people: PersonDataForm<FELCVPivot>[];
 };

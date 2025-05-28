@@ -1,7 +1,6 @@
 import { Gallery } from '@/components/gallery';
 import GoogleMap from '@/components/maps/google-map';
-import FELCCData from '@/components/reports/felcc-complement-data';
-import FELCCPeopleData from '@/components/reports/felcc-people-data';
+import PeopleComplementData from '@/components/reports/show/subjects-complement-data';
 import Button from '@/components/ui/button';
 import CustomSlider from '@/components/ui/custom-slider';
 import DownloadButton from '@/components/ui/donwload-button';
@@ -14,8 +13,7 @@ import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
 import { DB_IMAGE_PATH, reportTypes } from '@/lib/constants';
 import { formatDateLiteral, formatDateTime } from '@/lib/utils/common';
-import { FELCCPivot, Person } from '@/types/modules/people/people';
-import { AnyComplement, FELCCComplement } from '@/types/modules/reports/complements';
+import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
 import { ControlPosition } from '@vis.gl/react-google-maps';
 import { ArrowLeft, Delete, Edit } from 'lucide-react';
@@ -128,7 +126,6 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                                 </Field>
                             </div>
                         </Section>
-                        {report.report_class === 'felcc_report' && <FELCCData report={report as Report<FELCCComplement>} />}
                         <Section title={'Delitos conexos'}>
                             <Table>
                                 <Table.Header>
@@ -187,7 +184,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                                 <Field.Value className="w-3/4 uppercase">{report.prosecutor}</Field.Value>
                             </Field>
                         </Section>
-                        {report.report_class === 'felcc_report' && <FELCCPeopleData people={report.complement.people as Person<FELCCPivot>[]} />}
+                        <PeopleComplementData report={report} />
                         <Section title={'Misceláneo'}>
                             <FieldCol>
                                 <FieldCol.Label>Imágenes</FieldCol.Label>

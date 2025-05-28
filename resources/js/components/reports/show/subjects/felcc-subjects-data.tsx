@@ -1,8 +1,8 @@
 import { FELCCPivot, Person } from '@/types/modules/people/people';
-import PersonFELCCData from '../people/complements/person-felcc-data';
-import Section from '../ui/section';
+import Section from '../../../ui/section';
+import PersonData from '@/components/people/show/person-data';
 
-export default function FELCCPeopleData({ people }: { people: Person<FELCCPivot>[] }) {
+export default function FELCCSubjectsData({ people, reportClass }: { people: Person<FELCCPivot>[], reportClass: string }) {
     return (
         <>
             {people.some((person) => person.pivot.role === 'Sindicado') && (
@@ -10,7 +10,7 @@ export default function FELCCPeopleData({ people }: { people: Person<FELCCPivot>
                     {people
                         .filter((person) => person.pivot.role === 'Sindicado')
                         .map((person, i) => (
-                            <PersonFELCCData key={i} person={person as Person<FELCCPivot>} />
+                            <PersonData key={i} person={person as Person<FELCCPivot>} reportClass={reportClass} />
                         ))}
                 </Section>
             )}
@@ -19,7 +19,7 @@ export default function FELCCPeopleData({ people }: { people: Person<FELCCPivot>
                     {people
                         .filter((person) => person.pivot.role === 'Víctima')
                         .map((person, i) => (
-                            <PersonFELCCData key={i} person={person as Person<FELCCPivot>} />
+                            <PersonData key={i} person={person as Person<FELCCPivot>} reportClass={reportClass} />
                         ))}
                 </Section>
             )}

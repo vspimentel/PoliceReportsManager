@@ -22,6 +22,26 @@ export type Person<T> = {
     updated_at: string;
 };
 
+export type PersonDataForm<T> = {
+    birthday: string;
+    ci: string;
+    civil_status: string;
+    disability: string;
+    education: string;
+    grade: string;
+    is_anonymous: boolean;
+    is_disabled: boolean;
+    is_military: boolean;
+    military_branch: string;
+    military_unit: string;
+    name: string;
+    nationality: string;
+    occupation: string;
+    photo: File?;
+    sex: string;
+    pivot: T;
+};
+
 export type AnyPivot = FELCCPivot | FELCVPivot;
 
 export type FELCCPivot = {

@@ -2,21 +2,21 @@ import { cn } from "@/lib/utils/common"
 import { createContext, useContext, useState } from "react"
 
 type ToggleButtonContextType = {
-    selected: string
-    setSelectedHandler: (value: string) => void
+    selected: string | boolean
+    setSelectedHandler: (value: string | boolean) => void
 }
 
 const ToggleButtonContext = createContext<ToggleButtonContextType | undefined>(undefined)
 
 
-const ToggleButton = ({children, className, name = "", defaultSelected = "", onChange}: {children: React.ReactNode, className?: string, name?: string, defaultSelected?: string, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
-    const [selected, setSelected] = useState(defaultSelected)
-    const setSelectedHandler = (value: string) => {
+const ToggleButton = ({ children, className, name = "", defaultSelected = "", onChange }: { children: React.ReactNode, className?: string, name?: string, defaultSelected?: string | boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
+    const [selected, setSelected] = useState<string | boolean>(defaultSelected)
+    const setSelectedHandler = (value: string | boolean) => {
         setSelected(value)
         const event = {
             target: { name, value }
         } as React.ChangeEvent<HTMLInputElement>
-        if(onChange) onChange(event)
+        if (onChange) onChange(event)
     }
     return (
         <ToggleButtonContext.Provider value={{ selected, setSelectedHandler }}>
@@ -27,18 +27,18 @@ const ToggleButton = ({children, className, name = "", defaultSelected = "", onC
     )
 }
 
-const Option = ({text, value}: {text: string, value: string}) => {
+const Option = ({ text, value }: { text: string, value: string | boolean }) => {
     const context = useContext(ToggleButtonContext)
     if (!context) throw new Error("Option must be used within ToggleButton")
     const { selected, setSelectedHandler } = context
 
     return (
-        <div 
-        className={cn(
-            'text-xs rounded-xs text-center select-none transition-colors duration-200', 
-            selected === value  ? 'bg-primary-500' : 'text-gray-500 bg-gray-200 hover:bg-primary-100  cursor-pointer'
-        )}
-        onClick={() => setSelectedHandler(value)}
+        <div
+            className={cn(
+                'text-xs rounded-xs text-center select-none transition-colors duration-200',
+                selected === value ? 'bg-primary-500' : 'text-gray-500 bg-gray-200 hover:bg-primary-100  cursor-pointer'
+            )}
+            onClick={() => setSelectedHandler(value)}
         >
             {text}
         </div>
