@@ -1,4 +1,4 @@
-import { FELCCPivot, PersonDataForm } from '@/types/modules/people/people';
+import { FELCCPivot, FELCVPivot, PersonDataForm } from '@/types/modules/people/people';
 import { FELCCComplementForm, FELCVComplementForm } from '@/types/modules/reports/complements';
 
 export function getComplementForm(reportType: string) {
@@ -18,12 +18,12 @@ export function getComplementForm(reportType: string) {
         case 'FELCV':
             return {
                 nature: '',
-                people: [],
+                people: [getPeopleForm(reportType, 'Víctima'), getPeopleForm(reportType, 'Sindicado')] as PersonDataForm<FELCVPivot>[],
             } as FELCVComplementForm;
     }
 }
 
-export function getPeopleForm(reportType: string, role: string) {
+export function getPeopleForm(reportType: string, role: string): PersonDataForm<FELCCPivot | FELCVPivot> {
     switch (reportType) {
         case 'FELCC':
             return {
@@ -52,5 +52,30 @@ export function getPeopleForm(reportType: string, role: string) {
                     victim_relation: '',
                 } as FELCCPivot,
             } as PersonDataForm<FELCCPivot>;
+        case 'FELCV':
+            return {
+                birthday: '',
+                ci: '',
+                civil_status: '',
+                disability: '',
+                education: '',
+                grade: '',
+                is_anonymous: false,
+                is_disabled: false,
+                is_military: false,
+                military_branch: '',
+                military_unit: '',
+                name: '',
+                nationality: '',
+                occupation: '',
+                photo: null,
+                sex: 'Hombre',
+                pivot: {
+                    legal_status: '',
+                    role: role,
+                } as FELCVPivot,
+            } as PersonDataForm<FELCVPivot>;
+        default:
+            throw new Error(`Unknown reportType: ${reportType}`);
     }
 }

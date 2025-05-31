@@ -1,6 +1,7 @@
 import InputAutocomplete from "@/components/ui/input-autocomplete";
 import InputLabel from "@/components/ui/input-label";
 import Section from "@/components/ui/section";
+import { extractValueFromEvent } from "@/lib/utils/common";
 import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
 import { useCallback } from "react";
@@ -8,14 +9,8 @@ import { useCallback } from "react";
 export default function ComplementFELCCForm({ complement, setData }: { complement: FELCCComplementForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>> }) {
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-        let name: string, value: string | File | undefined;
-        if (e.target.type === 'file') {
-            name = e.target.name;
-            value = e.target.files?.[0];
-        } else {
-            value = e.target.value;
-            name = e.target.name;
-        }
+        const name = e.target.name;
+        const value = extractValueFromEvent(e);
         setData((data: ReportForm<FELCCComplementForm>) => ({
             ...data,
             complement: {

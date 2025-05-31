@@ -1,5 +1,6 @@
 import InputLabel from "@/components/ui/input-label";
 import ToggleButton from "@/components/ui/toggle-button";
+import { extractValueFromEvent } from "@/lib/utils/common";
 import { FELCCPivot, PersonDataForm } from "@/types/modules/people/people";
 import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
@@ -8,14 +9,8 @@ import { useCallback } from "react";
 export default function PivotFELCCForm({ setData, index, person }: { setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>, index: number, person: PersonDataForm<FELCCPivot> }) {
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>, index: number) => {
-        let name: string, value: string | File | undefined;
-        if (e.target.type === 'file') {
-            name = e.target.name;
-            value = e.target.files?.[0];
-        } else {
-            value = e.target.value;
-            name = e.target.name;
-        }
+        const name = e.target.name;
+        const value = extractValueFromEvent(e);
         setData((data: any) => ({
             ...data,
             complement: {

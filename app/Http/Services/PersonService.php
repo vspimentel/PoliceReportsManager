@@ -37,4 +37,13 @@ class PersonService
 
         return $reports->get();
     }
+
+    static function getPersonByCI($ci)
+    {
+        $person = Person::where('ci', $ci)->first();
+        if ($person) {
+            return $person;
+        }
+        return null;
+    }
 }

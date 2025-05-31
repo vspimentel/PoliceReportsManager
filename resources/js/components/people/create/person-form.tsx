@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import FileButton from "../../ui/file-button";
 import InputAutocomplete from "../../ui/input-autocomplete";
 import InputLabel from "../../ui/input-label";
@@ -7,20 +7,45 @@ import PivotForm from "./pivots/pivot-form";
 import { ReportForm } from "@/types/modules/reports/reports";
 import { AnyComplementForm } from "@/types/modules/reports/complements";
 import { AnyPivot, PersonDataForm } from "@/types/modules/people/people";
+import { extractValueFromEvent } from "@/lib/utils/common";
+import { IdCard } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { getPersonByCI } from "@/lib/utils/api";
+import { DB_IMAGE_PATH } from "@/lib/constants";
 
-export default function PersonForm({ setData, reportClass, index, person }: { setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>, reportClass: string, index: number, person: PersonDataForm<AnyPivot> }) {
+export default function PersonForm({ children, setData, reportClass, index, person }: { children?: React.ReactNode, setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>, reportClass: string, index: number, person: PersonDataForm<AnyPivot> }) {
     const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+    const [query, setQuery] = useState('');
+
+    const { data: result } = useQuery({
+        queryKey: ['search_person', query],
+        queryFn: async () => getPersonByCI(query),
+        enabled: !!query,
+    })
+
+    useEffect(() => {
+        if (result && result.person) {
+            setData((data: ReportForm<AnyComplementForm>) => ({
+                ...data,
+                complement: {
+                    ...data.complement,
+                    people: data.complement.people.map((person: any, i: number) =>
+                        i === index ? { pivot: person.pivot, ...result.person } : person
+                    ),
+                },
+            }));
+            if (result.photo) {
+                setPhotoPreview(`${DB_IMAGE_PATH}/${result.photo}`);
+            } else {
+                setPhotoPreview(null);
+            }
+        }
+    }, [result]);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>, index: number) => {
-        let name: string, value: string | File | undefined;
-        if (e.target.type === 'file') {
-            name = e.target.name;
-            value = e.target.files?.[0];
-        } else {
-            value = e.target.value;
-            name = e.target.name;
-        }
-        setData((data: any) => ({
+        const name = e.target.name;
+        const value = extractValueFromEvent(e);
+        setData((data: ReportForm<AnyComplementForm>) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -77,7 +102,14 @@ export default function PersonForm({ setData, reportClass, index, person }: { se
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        e.currentTarget.blur();
+                                        setQuery(e.currentTarget.value);
+                                    }
+                                }}
                                 defaultValue={person.ci}
+                                icon={IdCard}
                             />
                         </InputLabel>
                         <InputLabel>
@@ -164,6 +196,9 @@ export default function PersonForm({ setData, reportClass, index, person }: { se
                     </div>
                     <PivotForm setData={setData} reportClass={reportClass} index={index} person={person} />
                 </div>
+            </div>
+            <div className="flex w-full flex-col gap-3 mt-3">
+                {children}
             </div>
         </div>
     )

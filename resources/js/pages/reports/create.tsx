@@ -6,7 +6,7 @@ import InputLabel from '@/components/ui/input-label';
 import Section from '@/components/ui/section';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { formatDateIO, formatTimeIO } from '@/lib/utils/common';
+import { extractValueFromEvent, formatDateIO, formatTimeIO } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing';
 import { AnyComplementForm } from '@/types/modules/reports/complements';
@@ -85,14 +85,8 @@ export default function Create() {
     }, [data]);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-        let name: string, value: string | File | undefined;
-        if (e.target.type === 'file') {
-            name = e.target.name;
-            value = e.target.files?.[0];
-        } else {
-            value = e.target.value;
-            name = e.target.name;
-        }
+        const name = e.target.name;
+        const value = extractValueFromEvent(e);
         setData((data) => ({
             ...data,
             [name]: value,

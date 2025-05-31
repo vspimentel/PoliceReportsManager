@@ -48,6 +48,21 @@ export function calculateAge(birthDate: string) {
 export function formatDateIO(date: Date) {
     return date.toISOString().split('T')[0];
 }
+
 export function formatTimeIO(date: Date) {
     return date.toTimeString().split(' ')[0].slice(0, 5);
+}
+
+export function extractValueFromEvent(
+    event: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement> | React.ChangeEvent<HTMLTextAreaElement>,
+) {
+    if (event.target.type === 'file') {
+        const e = event as React.ChangeEvent<HTMLInputElement>;
+        return e.target.files ? e.target.files[0] : null;
+    }
+    if (event.target.type === 'checkbox') {
+        const e = event as React.ChangeEvent<HTMLInputElement>;
+        return e.target.checked;
+    }
+    return event.target.value;
 }

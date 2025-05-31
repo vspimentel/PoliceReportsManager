@@ -115,8 +115,8 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                     <CheckboxLabel>
                         <CheckboxLabel.Box
                             id="felcc"
-                            onCheckedChange={(checked) => {
-                                handleCheckbox({ checked, value: 'felcc_report' });
+                            onChange={(event) => {
+                                handleCheckbox({ checked: event.target.checked, value: 'felcc_report' });
                             }}
                             defaultChecked={data.types.includes('felcc_report')}
                         />
@@ -125,32 +125,12 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                     <CheckboxLabel>
                         <CheckboxLabel.Box
                             id="felcv"
-                            onCheckedChange={(checked) => {
-                                handleCheckbox({ checked, value: 'felcv_report' });
+                            onChange={(event) => {
+                                handleCheckbox({ checked: event.target.checked, value: 'felcv_report' });
                             }}
                             defaultChecked={data.types.includes('felcv_report')}
                         />
                         <CheckboxLabel.Label htmlFor="felcv">Casos de la FELCV</CheckboxLabel.Label>
-                    </CheckboxLabel>
-                    <CheckboxLabel>
-                        <CheckboxLabel.Box
-                            id="dirpove"
-                            onCheckedChange={(checked) => {
-                                handleCheckbox({ checked, value: 'dirpove_report' });
-                            }}
-                            defaultChecked={data.types.includes('dirpove_report')}
-                        />
-                        <CheckboxLabel.Label htmlFor="dirpove">Casos de la DIRPOVE</CheckboxLabel.Label>
-                    </CheckboxLabel>
-                    <CheckboxLabel>
-                        <CheckboxLabel.Box
-                            id="pofoma"
-                            onCheckedChange={(checked) => {
-                                handleCheckbox({ checked, value: 'pofoma_report' });
-                            }}
-                            defaultChecked={data.types.includes('pofoma_report')}
-                        />
-                        <CheckboxLabel.Label htmlFor="pofoma">Casos de la POFOMA</CheckboxLabel.Label>
                     </CheckboxLabel>
                 </div>
             </AppLayout.Sidebar>

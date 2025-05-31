@@ -16,4 +16,14 @@ class PeopleAPIController extends Controller
         $results = PersonService::searchPeople($request);
         return response()->json($results);
     }
+
+    public function show(string $ci)
+    {
+        $person = PersonService::getPersonByCI($ci);
+        if ($person) {
+            return response()->json($person);
+        } else {
+            return response()->json([]);
+        }
+    }
 }

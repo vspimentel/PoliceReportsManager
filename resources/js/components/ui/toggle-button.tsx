@@ -8,7 +8,6 @@ type ToggleButtonContextType = {
 
 const ToggleButtonContext = createContext<ToggleButtonContextType | undefined>(undefined)
 
-
 const ToggleButton = ({ children, className, name = "", defaultSelected = "", onChange }: { children: React.ReactNode, className?: string, name?: string, defaultSelected?: string | boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
     const [selected, setSelected] = useState<string | boolean>(defaultSelected)
     const setSelectedHandler = (value: string | boolean) => {
