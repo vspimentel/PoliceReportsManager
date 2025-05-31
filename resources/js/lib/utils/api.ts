@@ -16,6 +16,7 @@ export async function searchRecordsField(prompt: string, fields: string[], searc
 export async function getPersonByCI(ci: string) {
     if (!ci) return { photo: null, person: null };
     const res = await axios.get(`${API_URL}/people/${ci}`);
+    if (!res.data.ci) return { photo: null, person: null };
     const person = {
         birthday: res.data.birthday,
         ci: res.data.ci,

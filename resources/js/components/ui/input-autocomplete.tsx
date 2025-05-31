@@ -9,7 +9,6 @@ import { Icon } from './icon'
 import { WholeWord } from 'lucide-react'
 
 export default function InputAutocomplete({ route, name, defaultValue, onChange }: { route: string, name: string, defaultValue?: string, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
-  console.log(defaultValue)
   const [query, setQuery] = useState(defaultValue ?? '')
   const [isFocused, setIsFocused] = useState(false)
   const [highlighted, setHighlighted] = useState(0)

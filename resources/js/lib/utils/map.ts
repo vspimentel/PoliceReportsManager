@@ -18,21 +18,21 @@ function getMapResultType(placeResults: any, type: string) {
         case 'street_address': {
             const streetName = getMapResultComponent(placeResult, 'route');
             const streetNo = getMapResultComponent(placeResult, 'street_number');
-            return streetNo ? `${streetName} ${streetNo}` : streetName;
+            return streetNo ? `${streetName} N° ${streetNo}`.toUpperCase() : streetName.toUpperCase();
         }
         case 'neighborhood': {
-            return getMapResultComponent(placeResult, 'neighborhood');
+            return getMapResultComponent(placeResult, 'neighborhood').toUpperCase();
         }
         case 'administrative_area_level_3': {
-            return getMapResultComponent(placeResult, 'administrative_area_level_3');
+            return getMapResultComponent(placeResult, 'administrative_area_level_3').toUpperCase();
         }
         case 'administrative_area_level_2': {
             const province = getMapResultComponent(placeResult, 'administrative_area_level_2');
-            return province.replace('Provincia de ', '');
+            return province.replace('Provincia de ', '').toUpperCase();
         }
         case 'administrative_area_level_1': {
             const department = getMapResultComponent(placeResult, 'administrative_area_level_1');
-            return department.replace('Departamento de ', '');
+            return department.replace('Departamento de ', '').toUpperCase();
         }
     }
 }

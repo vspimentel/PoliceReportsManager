@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils/common"
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 
 type ToggleButtonContextType = {
     selected: string | boolean
@@ -8,8 +8,13 @@ type ToggleButtonContextType = {
 
 const ToggleButtonContext = createContext<ToggleButtonContextType | undefined>(undefined)
 
-const ToggleButton = ({ children, className, name = "", defaultSelected = "", onChange }: { children: React.ReactNode, className?: string, name?: string, defaultSelected?: string | boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
-    const [selected, setSelected] = useState<string | boolean>(defaultSelected)
+const ToggleButton = ({ children, className, name = "", defaultSelected, onChange }: { children: React.ReactNode, className?: string, name?: string, defaultSelected?: string | boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
+    const [selected, setSelected] = useState<string | boolean>(defaultSelected ?? '')
+
+    useEffect(() => {
+        setSelected(defaultSelected ?? '')
+    }, [defaultSelected])
+
     const setSelectedHandler = (value: string | boolean) => {
         setSelected(value)
         const event = {
@@ -30,11 +35,10 @@ const Option = ({ text, value }: { text: string, value: string | boolean }) => {
     const context = useContext(ToggleButtonContext)
     if (!context) throw new Error("Option must be used within ToggleButton")
     const { selected, setSelectedHandler } = context
-
     return (
         <div
             className={cn(
-                'text-xs rounded-xs text-center select-none transition-colors duration-200',
+                'text-xs rounded-xs flex justify-center items-center select-none transition-colors duration-200',
                 selected === value ? 'bg-primary-500' : 'text-gray-500 bg-gray-200 hover:bg-primary-100  cursor-pointer'
             )}
             onClick={() => setSelectedHandler(value)}

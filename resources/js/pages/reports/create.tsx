@@ -1,9 +1,11 @@
 import GoogleMap from '@/components/maps/google-map';
 import RelatedReportsForm from '@/components/reports/create/related-reports-form';
+import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import { Input } from '@/components/ui/input';
 import InputAutocomplete from '@/components/ui/input-autocomplete';
 import InputLabel from '@/components/ui/input-label';
 import Section from '@/components/ui/section';
+import Select from '@/components/ui/select';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
 import { extractValueFromEvent, formatDateIO, formatTimeIO } from '@/lib/utils/common';
@@ -16,7 +18,6 @@ import { MapMouseEvent } from '@vis.gl/react-google-maps';
 import { Map, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { fromLatLng, OutputFormat, setDefaults } from 'react-geocode';
-import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 
 export default function Create() {
     const [markerPosition, setMarkerPosition] = useState<google.maps.LatLngLiteral | null>(null);
@@ -34,7 +35,7 @@ export default function Create() {
         department: '',
         province: '',
         municipality: '',
-        area: '',
+        area: 'Urbano',
         zone: '',
         district: '',
         street: '',
@@ -46,7 +47,7 @@ export default function Create() {
         referral: '',
         prosecutor: '',
         related_reports: [],
-        complement: getComplementForm('FELCC')
+        complement: getComplementForm('FELCC'),
     } as ReportForm<AnyComplementForm>);
 
     useEffect(() => {
@@ -54,9 +55,9 @@ export default function Create() {
         setData((data) => ({
             ...data,
             register_date: formatDateIO(currentDate),
-            register_time: formatTimeIO(currentDate)
+            register_time: formatTimeIO(currentDate),
         }));
-    }, [])
+    }, []);
 
     setDefaults({
         key: apiKey,
@@ -111,22 +112,58 @@ export default function Create() {
                                 <InputLabel>
                                     <InputLabel.Label htmlFor="register_datetime">Fecha de registro</InputLabel.Label>
                                     <div className="grid w-full grid-cols-5 gap-1">
-                                        <InputLabel.Field type="date" className="col-span-3" name="register_date" defaultValue={data.register_date} onChange={handleChange} />
-                                        <InputLabel.Field type="time" className="col-span-2" name="register_time" defaultValue={data.register_time} onChange={handleChange} />
+                                        <InputLabel.Field
+                                            type="date"
+                                            className="col-span-3"
+                                            name="register_date"
+                                            defaultValue={data.register_date}
+                                            onChange={handleChange}
+                                        />
+                                        <InputLabel.Field
+                                            type="time"
+                                            className="col-span-2"
+                                            name="register_time"
+                                            defaultValue={data.register_time}
+                                            onChange={handleChange}
+                                        />
                                     </div>
                                 </InputLabel>
                                 <InputLabel>
                                     <InputLabel.Label htmlFor="report_datetime">Fecha y hora de la denuncia</InputLabel.Label>
                                     <div className="grid w-full grid-cols-5 gap-1">
-                                        <InputLabel.Field type="date" className="col-span-3" name="report_date" defaultValue={data.report_date} onChange={handleChange} />
-                                        <InputLabel.Field type="time" className="col-span-2" name="report_time" defaultValue={data.report_time} onChange={handleChange} />
+                                        <InputLabel.Field
+                                            type="date"
+                                            className="col-span-3"
+                                            name="report_date"
+                                            defaultValue={data.report_date}
+                                            onChange={handleChange}
+                                        />
+                                        <InputLabel.Field
+                                            type="time"
+                                            className="col-span-2"
+                                            name="report_time"
+                                            defaultValue={data.report_time}
+                                            onChange={handleChange}
+                                        />
                                     </div>
                                 </InputLabel>
                                 <InputLabel>
                                     <InputLabel.Label htmlFor="event_date">Fecha y hora del hecho</InputLabel.Label>
                                     <div className="grid w-full grid-cols-5 gap-1">
-                                        <InputLabel.Field type="date" className="col-span-3" name="event_date" defaultValue={data.event_date} onChange={handleChange} />
-                                        <InputLabel.Field type="time" className="col-span-2" name="event_time" defaultValue={data.event_time} onChange={handleChange} />
+                                        <InputLabel.Field
+                                            type="date"
+                                            className="col-span-3"
+                                            name="event_date"
+                                            defaultValue={data.event_date}
+                                            onChange={handleChange}
+                                        />
+                                        <InputLabel.Field
+                                            type="time"
+                                            className="col-span-2"
+                                            name="event_time"
+                                            defaultValue={data.event_time}
+                                            onChange={handleChange}
+                                        />
                                     </div>
                                 </InputLabel>
                             </div>
@@ -149,21 +186,47 @@ export default function Create() {
                                     <div className="grid w-full grid-cols-2 gap-2">
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="lng">Longitud</InputLabel.Label>
-                                            <InputLabel.Field type="text" name="lng" value={data.lng} icon={MapPin} readOnly={true} onChange={handleChange} />
+                                            <InputLabel.Field
+                                                type="text"
+                                                name="lng"
+                                                value={data.lng}
+                                                icon={MapPin}
+                                                readOnly={true}
+                                                onChange={handleChange}
+                                            />
                                         </InputLabel>
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="lat">Latitud</InputLabel.Label>
-                                            <InputLabel.Field type="text" name="lat" value={data.lat} icon={MapPin} readOnly={true} onChange={handleChange} />
+                                            <InputLabel.Field
+                                                type="text"
+                                                name="lat"
+                                                value={data.lat}
+                                                icon={MapPin}
+                                                readOnly={true}
+                                                onChange={handleChange}
+                                            />
                                         </InputLabel>
                                     </div>
                                     <div className="grid w-full grid-cols-3 gap-2">
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="department">Departamento</InputLabel.Label>
-                                            <InputLabel.Field type="text" name="department" icon={Map} defaultValue={data.department} onChange={handleChange} />
+                                            <InputLabel.Field
+                                                type="text"
+                                                name="department"
+                                                icon={Map}
+                                                defaultValue={data.department}
+                                                onChange={handleChange}
+                                            />
                                         </InputLabel>
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="province">Provincia</InputLabel.Label>
-                                            <InputLabel.Field type="text" name="province" icon={Map} defaultValue={data.province} onChange={handleChange} />
+                                            <InputLabel.Field
+                                                type="text"
+                                                name="province"
+                                                icon={Map}
+                                                defaultValue={data.province}
+                                                onChange={handleChange}
+                                            />
                                         </InputLabel>
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="municipality">Municipio</InputLabel.Label>
@@ -179,9 +242,9 @@ export default function Create() {
                                     <div className="grid w-full grid-cols-3 gap-2">
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="area">Área</InputLabel.Label>
-                                            <ToggleButton defaultSelected="Urbano" name="area" onChange={handleChange}>
-                                                <ToggleButton.Option text="Urbano" value="Urbano" />
-                                                <ToggleButton.Option text="Rural" value="Rural" />
+                                            <ToggleButton defaultSelected={data.area?.toUpperCase()} name="area" onChange={handleChange}>
+                                                <ToggleButton.Option text="URBANO" value="URBANO" />
+                                                <ToggleButton.Option text="RURAL" value="RURAL" />
                                             </ToggleButton>
                                         </InputLabel>
                                         <InputLabel className="col-span-2">
@@ -196,7 +259,13 @@ export default function Create() {
                                         </InputLabel>
                                         <InputLabel className="col-span-2">
                                             <InputLabel.Label htmlFor="street">Calle/Avenida</InputLabel.Label>
-                                            <InputLabel.Field type="text" name="street" icon={Map} defaultValue={data.street} onChange={handleChange} />
+                                            <InputLabel.Field
+                                                type="text"
+                                                name="street"
+                                                icon={Map}
+                                                defaultValue={data.street}
+                                                onChange={handleChange}
+                                            />
                                         </InputLabel>
                                     </div>
                                     <InputLabel>
@@ -214,11 +283,21 @@ export default function Create() {
                                 </InputLabel>
                                 <InputLabel className="col-span-2">
                                     <InputLabel.Label htmlFor="report_type">Tipo de denuncia</InputLabel.Label>
-                                    <InputAutocomplete route='reports' name="report_type" defaultValue={data.report_type} onChange={handleChange} />
+                                    <Select
+                                        onChangeSelected={(e) => {
+                                            handleChange(e);
+                                        }}
+                                        name="civil_status"
+                                        defaultValue={data.report_type}
+                                    >
+                                        <Select.Option value="QUERELLA">QUERELLA</Select.Option>
+                                        <Select.Option value="ACCIÓN DIRECTA">ACCIÓN DIRECTA</Select.Option>
+                                        <Select.Option value="DENUNCIA VERBAL O ESCRITA">DENUNCIA VERBAL O ESCRITA</Select.Option>
+                                    </Select>
                                 </InputLabel>
                                 <InputLabel className="col-span-3">
                                     <InputLabel.Label htmlFor="unit">Unidad operativa</InputLabel.Label>
-                                    <InputAutocomplete route='reports' name="unit" defaultValue={data.unit} onChange={handleChange} />
+                                    <InputAutocomplete route="reports" name="unit" defaultValue={data.unit} onChange={handleChange} />
                                 </InputLabel>
                             </div>
                             <div className="grid grid-cols-8 gap-2">
@@ -228,7 +307,7 @@ export default function Create() {
                                 </InputLabel>
                                 <InputLabel className="col-span-2">
                                     <InputLabel.Label htmlFor="referral">Remisión al caso</InputLabel.Label>
-                                    <InputAutocomplete route='reports' name="referral" defaultValue={data.referral} onChange={handleChange} />
+                                    <InputAutocomplete route="reports" name="referral" defaultValue={data.referral} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel className="col-span-3">
                                     <InputLabel.Label htmlFor="prosecutor">Fiscal asignado</InputLabel.Label>
@@ -240,8 +319,11 @@ export default function Create() {
                         <SubjectsComplementForm
                             complement={data.complement}
                             setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>}
-                            reportClass='felcc_report'
+                            reportClass="felcc_report"
                         />
+                        <Section title="Imágenes relacionadas al caso">
+                            <div className="border-primary-900 w-full rounded-sm border bg-white px-4 py-2"></div>
+                        </Section>
                     </div>
                 </AppLayout.Content>
             </AppLayout>

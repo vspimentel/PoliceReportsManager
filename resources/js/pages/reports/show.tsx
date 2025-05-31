@@ -3,7 +3,7 @@ import GoogleMap from '@/components/maps/google-map';
 import PeopleComplementData from '@/components/reports/show/subjects-complement-data';
 import Button from '@/components/ui/button';
 import CustomSlider from '@/components/ui/custom-slider';
-import DownloadButton from '@/components/ui/donwload-button';
+import DownloadButton from '@/components/ui/download-button';
 import Field from '@/components/ui/field';
 import FieldCol from '@/components/ui/field-col';
 import { Icon } from '@/components/ui/icon';
