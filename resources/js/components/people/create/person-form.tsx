@@ -40,7 +40,6 @@ export default function PersonForm({
     });
 
     useEffect(() => {
-        console.log('Result:', result);
         if (result && result.person) {
             setData((data: ReportForm<AnyComplementForm>) => ({
                 ...data,
@@ -59,7 +58,7 @@ export default function PersonForm({
         }
     }, [result]);
 
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setData((data: ReportForm<AnyComplementForm>) => ({
@@ -75,12 +74,8 @@ export default function PersonForm({
         (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
             const file = e.target.files?.[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onloadend = () => {
-                    setPhotoPreview(reader.result as string);
-                    handleChange(e, index);
-                };
-                reader.readAsDataURL(file);
+                setPhotoPreview(URL.createObjectURL(file));
+                handleChange(e, index);
             } else {
                 setPhotoPreview(null);
             }
@@ -216,7 +211,7 @@ export default function PersonForm({
                         <InputLabel>
                             <InputLabel.Label htmlFor="civil_status">Estado civil</InputLabel.Label>
                             <Select
-                                onChangeSelected={(e) => {
+                                onChange={(e) => {
                                     handleChange(e, index);
                                 }}
                                 name="civil_status"

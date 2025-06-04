@@ -11,4 +11,5 @@ Route::controller(ReportController::class)->group(function () {
     Route::get('/reports', 'index')->name('reports.index');
     Route::get('/report/create', 'create')->name('reports.create');
     Route::get('/report/{report}', 'show')->name('reports.show');
+    Route::post('/report', 'store')->name('reports.store');
 });

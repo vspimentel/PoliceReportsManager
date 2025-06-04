@@ -18,8 +18,6 @@ import { Report } from '@/types/modules/reports/reports';
 import { ControlPosition } from '@vis.gl/react-google-maps';
 import { ArrowLeft, Delete, Edit } from 'lucide-react';
 import { useState } from 'react';
-import 'slick-carousel/slick/slick-theme.css';
-import 'slick-carousel/slick/slick.css';
 
 export default function Show({ report }: { report: Report<AnyComplement> }) {
     const marker = {

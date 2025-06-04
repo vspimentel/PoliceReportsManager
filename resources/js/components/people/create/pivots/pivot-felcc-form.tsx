@@ -16,7 +16,7 @@ export default function PivotFELCCForm({
     index: number;
     person: PersonDataForm<FELCCPivot>;
 }) {
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setData((data: any) => ({
@@ -26,12 +26,12 @@ export default function PivotFELCCForm({
                 people: data.complement.people.map((person: any, i: number) =>
                     i === index
                         ? {
-                              ...person,
-                              pivot: {
-                                  ...person.pivot,
-                                  [name]: value,
-                              },
-                          }
+                            ...person,
+                            pivot: {
+                                ...person.pivot,
+                                [name]: value,
+                            },
+                        }
                         : person,
                 ),
             },
@@ -112,7 +112,7 @@ export default function PivotFELCCForm({
                         <Select
                             defaultValue={person.pivot.legal_status}
                             name="legal_status"
-                            onChangeSelected={(e) => {
+                            onChange={(e) => {
                                 handleChange(e, index);
                             }}
                         >

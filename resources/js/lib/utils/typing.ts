@@ -29,7 +29,7 @@ export function getPeopleForm(reportType: string, role: string): PersonDataForm<
             return {
                 birthday: '',
                 ci: '',
-                civil_status: '',
+                civil_status: 'SOLTERO',
                 disability: '',
                 education: '',
                 grade: '',
@@ -42,13 +42,13 @@ export function getPeopleForm(reportType: string, role: string): PersonDataForm<
                 nationality: '',
                 occupation: '',
                 photo: null,
-                sex: 'Hombre',
+                sex: 'HOMBRE',
                 pivot: {
                     alias: '',
-                    legal_status: '',
+                    legal_status: 'LIBRE',
                     modus_operandi: '',
                     role: role,
-                    temperance: 'Sobrio',
+                    temperance: 'SOBRIO',
                     victim_relation: '',
                 } as FELCCPivot,
             } as PersonDataForm<FELCCPivot>;

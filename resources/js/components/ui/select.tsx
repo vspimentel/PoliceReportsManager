@@ -1,15 +1,14 @@
 import { cn } from "@/lib/utils/common";
-import { ChevronDown, LucideProps } from "lucide-react";
-import { ComponentType, ReactNode, SelectHTMLAttributes } from "react";
+import { ChevronDown } from "lucide-react";
+import { ReactNode, SelectHTMLAttributes } from "react";
 import { Icon } from "./icon";
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
     children: ReactNode;
     className?: string;
-    onChangeSelected?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-const Select = ({ children, className, onChangeSelected, ...props }: SelectProps) => {
+const Select = ({ children, className, ...props }: SelectProps) => {
     return (
         <div className="relative w-full">
             <select
@@ -17,12 +16,7 @@ const Select = ({ children, className, onChangeSelected, ...props }: SelectProps
                     'focus-visible:ring-[1px]',
                     className,
                 )}
-                onChange={(e) => {
-                    const event = {
-                        target: { name: e.target.name, value: e.target.value }
-                    } as React.ChangeEvent<HTMLInputElement>;
-                    if (onChangeSelected) onChangeSelected(event);
-                }}
+
                 {...props}
             >
                 {children}

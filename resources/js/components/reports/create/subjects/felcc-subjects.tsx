@@ -35,7 +35,7 @@ export default function FELCCSubjectsForm({
         }));
     }, [showMilitaryData]);
 
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setData((data: ReportForm<AnyComplementForm>) => ({
@@ -99,7 +99,7 @@ export default function FELCCSubjectsForm({
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="military_branch">Fuerza militar</InputLabel.Label>
                                             <Select
-                                                onChangeSelected={(e) => {
+                                                onChange={(e) => {
                                                     handleChange(e, index);
                                                 }}
                                                 name="military_branch"

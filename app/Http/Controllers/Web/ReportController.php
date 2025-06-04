@@ -38,7 +38,26 @@ class ReportController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $report = new Report();
+        $report->fill($request->all());
+
+        $report->user_id = auth()->id();
+
+        $report->save();
+
+        if ($request->has('complement')) {
+            $report->complement()->create($request->input('complement'));
+        }
+
+        if ($request->has('images')) {
+            $report->images()->createMany($request->input('images'));
+        }
+
+        if ($request->has('related_reports')) {
+            $report->relatedReports()->sync($request->input('related_reports'));
+        }
+
+        return redirect()->route('reports.index')->with('success', 'Report created successfully.');
     }
 
     /**

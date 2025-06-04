@@ -55,7 +55,9 @@ export type ReportForm<T> = {
     investigator: string;
     referral: string;
     prosecutor: string;
+    observations: string;
     related_reports: number[];
+    images: File[];
     complement: T;
 };
 

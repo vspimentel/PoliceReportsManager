@@ -6,8 +6,10 @@ import { searchRecordsField } from "@/lib/utils/api";
 import { Icon } from "../../ui/icon";
 import { CircleXIcon } from "lucide-react";
 import { formatDateTime } from "@/lib/utils/common";
+import { ReportForm } from "@/types/modules/reports/reports";
+import { AnyComplementForm } from "@/types/modules/reports/complements";
 
-export default function RelatedReportsForm({ setData }: { setData: (data: any) => any }) {
+export default function RelatedReportsForm({ setData }: { setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>> }) {
     const [relatedReports, setRelatedReports] = useState<any[]>([]);
 
     const searchFunction = useCallback((prompt: string) => {
@@ -26,7 +28,7 @@ export default function RelatedReportsForm({ setData }: { setData: (data: any) =
             }
             return [...prev, result];
         });
-        setData((prev: { related_reports: string[]; }) => {
+        setData((prev: ReportForm<AnyComplementForm>) => {
             if (prev.related_reports.includes(result.id)) {
                 return prev;
             }
@@ -42,7 +44,7 @@ export default function RelatedReportsForm({ setData }: { setData: (data: any) =
     }, []);
 
     const handleRemoveReport = (report: any) => {
-        setData((prev: { related_reports: any[]; }) => ({
+        setData((prev: ReportForm<AnyComplementForm>) => ({
             ...prev,
             related_reports: prev.related_reports.filter((r) => r !== report.id),
         }));
