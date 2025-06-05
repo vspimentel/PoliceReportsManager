@@ -57,7 +57,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
-                            <div className="text-sm">{formatDateLiteral(report.register_date)}</div>
+                            <div className="text-sm">{formatDateLiteral(report.register_datetime)}</div>
                         </div>
                         <Button className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
                             Editar denuncia

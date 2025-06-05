@@ -18,7 +18,7 @@ export type Report<T> = {
     prosecutor: string;
     province: string;
     referral: string;
-    register_date: string;
+    register_datetime: string;
     related_reports: Report<T>[];
     report_class: string;
     report_code: string;
@@ -33,12 +33,10 @@ export type Report<T> = {
 };
 
 export type ReportForm<T> = {
-    register_date: string;
-    register_time: string;
-    report_date: string;
-    report_time: string;
-    event_date: string;
-    event_time: string;
+    report_code: string;
+    register_datetime: string;
+    report_datetime: string;
+    event_datetime: string;
     lng: string;
     lat: string;
     department: string;

@@ -3,58 +3,14 @@
 namespace App\Http\Services;
 
 use App\Models\Report;
+use Exception;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class ReportService
 {
-    static function joinWithComplements($reports, $cols)
-    {
-        $complements = null;
-        foreach (Report::REPORT_CLASSES as $complementClass) {
-            $complement = $complementClass::query()->select('report_id', ...$cols);
-            if ($complements) {
-                $complements->union($complement);
-            } else {
-                $complements = $complement;
-            }
-        }
-
-        $reports->joinSub($complements, 'complements', function (JoinClause $join) {
-            $join->on('reports.id', '=', 'complements.report_id');
-        });
-
-        return $reports;
-    }
-
-    static function filterReports($reports, Request $request)
-    {
-
-        if ($request->filled('prompt')) {
-            $reports->where('report_code', 'like', '%' . $request->prompt . '%')
-                ->orWhere('department', 'like', '%' . $request->prompt . '%')
-                ->orWhere('municipality', 'like', '%' . $request->prompt . '%')
-                ->orWhere('street', 'like', '%' . $request->prompt . '%')
-                ->orWhere('nature', 'like', '%' . $request->prompt . '%');
-        }
-
-        if ($request->filled('since')) {
-            $reports->where('event_datetime', '>=', $request->since);
-        }
-
-        if ($request->filled('until')) {
-            $reports->where('event_datetime', '<=', $request->until);
-        }
-
-        if ($request->filled('types')) {
-            $reports->whereIn('report_class', $request->types);
-        }
-
-        return $reports;
-    }
-
-    static function getIndexReports(Request $request)
+    public static function getIndexReports(Request $request)
     {
         $reports = Report::query()
             ->select(
@@ -81,7 +37,7 @@ class ReportService
         return $reports->paginate(20)->withQueryString()->onEachSide(1);
     }
 
-    static function getMapReports()
+    public static function getMapReports()
     {
         $reports = Report::query()
             ->select(
@@ -94,7 +50,54 @@ class ReportService
         return $reports->get();
     }
 
-    static function searchReports(Request $request)
+    private static function joinWithComplements($reports, $cols)
+    {
+        $complements = null;
+        foreach (Report::REPORT_CLASSES as $complementClass) {
+            $complement = $complementClass::query()->select('report_id', ...$cols);
+            if ($complements) {
+                $complements->union($complement);
+            } else {
+                $complements = $complement;
+            }
+        }
+
+        $reports->joinSub($complements, 'complements', function (JoinClause $join) {
+            $join->on('reports.id', '=', 'complements.report_id');
+        });
+
+        return $reports;
+    }
+
+    private static function filterReports($reports, Request $request)
+    {
+
+        if ($request->filled('prompt')) {
+            $reports->where('report_code', 'like', '%' . $request->prompt . '%')
+                ->orWhere('department', 'like', '%' . $request->prompt . '%')
+                ->orWhere('municipality', 'like', '%' . $request->prompt . '%')
+                ->orWhere('street', 'like', '%' . $request->prompt . '%')
+                ->orWhere('nature', 'like', '%' . $request->prompt . '%');
+        }
+
+        if ($request->filled('since')) {
+            $reports->where('event_datetime', '>=', $request->since);
+        }
+
+        if ($request->filled('until')) {
+            $reports->where('event_datetime', '<=', $request->until);
+        }
+
+        if ($request->filled('types')) {
+            $reports->whereIn('report_class', $request->types);
+        }
+
+        return $reports;
+    }
+
+
+
+    public static function searchReports(Request $request)
     {
         $prompt = $request->prompt;
         $fields = $request->fields;
@@ -124,5 +127,63 @@ class ReportService
         $reports->distinct()->limit(5);
 
         return $reports->get();
+    }
+
+    public static function createReport(Request $request)
+    {
+        try {
+            $request = Report::validate($request->all());
+            $report = new Report();
+            $report->fill($request);
+            $report->user_id = 1;
+            $report->save();
+            self::createImages($report, $request['images']);
+            self::createRelatedReports($report, $request['related_reports']);
+            self::createComplement($report, $request['complement']);
+            return $report;
+        } catch (Exception $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    private static function createImages(Report $report, array $images)
+    {
+        try {
+            foreach ($images as $image) {
+                $report->images()->attach($image);
+            }
+        } catch (Exception $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    private static function createRelatedReports(Report $report, array $relatedReports)
+    {
+        try {
+            foreach ($relatedReports as $relatedReport) {
+                if ($report->id > $relatedReport) {
+                    $report->childReports()->attach($relatedReport);
+                } else {
+                    $report->parentReports()->attach($relatedReport);
+                }
+            }
+        } catch (Exception $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    private static function createComplement(Report $report, array $complement)
+    {
+        try {
+            switch ($report->report_class) {
+                case 'felcc_report':
+                    $complement = FELCCComplementService::createFELCCComplement($report, $complement);
+                    break;
+                case 'felcv_report':
+                    break;
+            }
+        } catch (Exception $e) {
+            throw new Exception($e->getMessage());
+        }
     }
 }

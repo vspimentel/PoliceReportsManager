@@ -25,6 +25,29 @@ class Person extends Model
         "military_unit",
     ];
 
+    public static function validate(array $data)
+    {
+        $rules = [
+            'ci' => 'nullable|string|max:20|unique:people,ci',
+            'photo' => 'nullable|string|max:200',
+            'name' => 'nullable|string|max:150',
+            'sex' => 'required|in:HOMBRE,MUJER',
+            'birthday' => 'nullable|date',
+            'nationality' => 'nullable|string|max:50',
+            'civil_status' => 'required|in:SOLTERO,CASADO,VIUDO,DIVORCIADO',
+            'education' => 'nullable|string|max:50',
+            'occupation' => 'nullable|string|max:50',
+            'is_disabled' => 'boolean',
+            'disability' => 'required|string|max:50',
+            'is_anonymous' => 'boolean',
+            'is_military' => 'boolean',
+            'grade' => 'nullable|string|max:100',
+            'military_branch' => 'nullable|in:EJÉRCITO,FUERZA AÉREA,ARMADA BOLIVIANA,POLICÍA BOLIVIANA',
+            'military_unit' => 'nullable|string|max:100',
+        ];
+        return validator($data, $rules)->validate();
+    }
+
     public function felcvComplements()
     {
         return $this->belongsToMany(FELCVComplement::class, 'felcv_complement_person', 'person_id', 'felcv_complement_id')->withPivot([

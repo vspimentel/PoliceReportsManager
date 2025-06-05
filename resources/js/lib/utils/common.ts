@@ -45,6 +45,10 @@ export function calculateAge(birthDate: string) {
     return age;
 }
 
+export function formatDateTimeIO(date: Date) {
+    return date.toISOString().split('T').join(' ').slice(0, 19);
+}
+
 export function formatDateIO(date: Date) {
     return date.toISOString().split('T')[0];
 }

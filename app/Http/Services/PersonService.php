@@ -2,14 +2,14 @@
 
 namespace App\Http\Services;
 
-use App\Models\FELCCComplement;
 use App\Models\Person;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PersonService
 {
-    static function searchPeople(Request $request)
+    public static function searchPeople(Request $request)
     {
         $prompt = $request->prompt;
         $fields = $request->fields;
@@ -29,7 +29,7 @@ class PersonService
 
         $reports->where(function ($reports) use ($search, $prompt) {
             foreach ($search as $s) {
-                $reports->orWhere($s, 'like', '%' . $prompt . '%');
+                $reports->orWhere($s, 'like', "%{$prompt}%");
             }
         });
 
@@ -38,12 +38,37 @@ class PersonService
         return $reports->get();
     }
 
-    static function getPersonByCI($ci)
+    public static function getPersonByCI($ci)
     {
         $person = Person::where('ci', $ci)->first();
         if ($person) {
             return $person;
         }
         return null;
+    }
+
+    public static function createPerson(array $request)
+    {
+        try {
+            $request = Person::validate($request);
+            $person = new Person();
+            $person->fill($request);
+            $person->save();
+            return $person;
+        } catch (Exception $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    public static function updatePerson(Person $person, array $request)
+    {
+        try {
+            $request = Person::validate($request);
+            $person->fill($request);
+            $person->save();
+            return $person;
+        } catch (Exception $e) {
+            throw new Exception($e->getMessage());
+        }
     }
 }

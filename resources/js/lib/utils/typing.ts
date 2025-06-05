@@ -30,7 +30,7 @@ export function getPeopleForm(reportType: string, role: string): PersonDataForm<
                 birthday: '',
                 ci: '',
                 civil_status: 'SOLTERO',
-                disability: '',
+                disability: 'NINGUNA',
                 education: '',
                 grade: '',
                 is_anonymous: false,
@@ -69,7 +69,7 @@ export function getPeopleForm(reportType: string, role: string): PersonDataForm<
                 nationality: '',
                 occupation: '',
                 photo: null,
-                sex: 'Hombre',
+                sex: 'HOMBRE',
                 pivot: {
                     legal_status: '',
                     role: role,

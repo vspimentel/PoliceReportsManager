@@ -2,6 +2,7 @@ import GoogleMap from '@/components/maps/google-map';
 import RelatedReportsForm from '@/components/reports/create/related-reports-form';
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
+import DateTimeInput from '@/components/ui/datetime_input';
 import ImagesInput from '@/components/ui/images-input';
 import { Input } from '@/components/ui/input';
 import InputAutocomplete from '@/components/ui/input-autocomplete';
@@ -11,7 +12,7 @@ import Select from '@/components/ui/select';
 import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { extractValueFromEvent, formatDateIO, formatTimeIO } from '@/lib/utils/common';
+import { extractValueFromEvent, formatDateTimeIO } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing';
 import { AnyComplementForm } from '@/types/modules/reports/complements';
@@ -29,18 +30,17 @@ export default function Create() {
     const apiKey = usePage().props.maps_api_key as string;
 
     const { data: report, setData, post } = useForm({
-        register_date: '',
-        register_time: '',
-        report_date: '',
-        report_time: '',
-        event_date: '',
-        event_time: '',
+        report_code: '',
+        report_class: 'felcc_report',
+        register_datetime: '',
+        report_datetime: '',
+        event_datetime: '',
         lng: '',
         lat: '',
         department: '',
         province: '',
         municipality: '',
-        area: 'Urbano',
+        area: 'URBANO',
         zone: '',
         district: '',
         street: '',
@@ -61,8 +61,7 @@ export default function Create() {
         const currentDate = new Date();
         setData((data) => ({
             ...data,
-            register_date: formatDateIO(currentDate),
-            register_time: formatTimeIO(currentDate),
+            register_datetime: formatDateTimeIO(currentDate),
         }));
     }, []);
 
@@ -116,67 +115,22 @@ export default function Create() {
                             <div className="font-inria text-2xl">Denuncia: Caso de la FELCC</div>
                             <div className="flex gap-4">
                                 <div className="font-inria text-xl whitespace-nowrap">N° del caso:</div>
-                                <Input className="w-45" />
+                                <Input className="w-45" name='report_code' defaultValue={report.report_code} onChange={handleChange} />
                             </div>
                         </div>
                         <Section title="Datos temporales">
                             <div className="grid w-full grid-cols-3 gap-2">
                                 <InputLabel>
                                     <InputLabel.Label htmlFor="register_datetime">Fecha de registro</InputLabel.Label>
-                                    <div className="grid w-full grid-cols-5 gap-1">
-                                        <InputLabel.Field
-                                            type="date"
-                                            className="col-span-3"
-                                            name="register_date"
-                                            defaultValue={report.register_date}
-                                            onChange={handleChange}
-                                        />
-                                        <InputLabel.Field
-                                            type="time"
-                                            className="col-span-2"
-                                            name="register_time"
-                                            defaultValue={report.register_time}
-                                            onChange={handleChange}
-                                        />
-                                    </div>
+                                    <DateTimeInput name="register_datetime" defaultValue={report.register_datetime} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel>
                                     <InputLabel.Label htmlFor="report_datetime">Fecha y hora de la denuncia</InputLabel.Label>
-                                    <div className="grid w-full grid-cols-5 gap-1">
-                                        <InputLabel.Field
-                                            type="date"
-                                            className="col-span-3"
-                                            name="report_date"
-                                            defaultValue={report.report_date}
-                                            onChange={handleChange}
-                                        />
-                                        <InputLabel.Field
-                                            type="time"
-                                            className="col-span-2"
-                                            name="report_time"
-                                            defaultValue={report.report_time}
-                                            onChange={handleChange}
-                                        />
-                                    </div>
+                                    <DateTimeInput name="report_datetime" defaultValue={report.report_datetime} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel>
-                                    <InputLabel.Label htmlFor="event_date">Fecha y hora del hecho</InputLabel.Label>
-                                    <div className="grid w-full grid-cols-5 gap-1">
-                                        <InputLabel.Field
-                                            type="date"
-                                            className="col-span-3"
-                                            name="event_date"
-                                            defaultValue={report.event_date}
-                                            onChange={handleChange}
-                                        />
-                                        <InputLabel.Field
-                                            type="time"
-                                            className="col-span-2"
-                                            name="event_time"
-                                            defaultValue={report.event_time}
-                                            onChange={handleChange}
-                                        />
-                                    </div>
+                                    <InputLabel.Label htmlFor="event_datetime">Fecha y hora del hecho</InputLabel.Label>
+                                    <DateTimeInput name="event_datetime" defaultValue={report.event_datetime} onChange={handleChange} />
                                 </InputLabel>
                             </div>
                         </Section>

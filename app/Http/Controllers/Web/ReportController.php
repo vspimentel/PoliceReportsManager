@@ -7,6 +7,9 @@ use App\Http\Services\ReportService;
 use App\Models\Report;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\DB;
+use App\Http\Requests\Web\ReportRequest;
+use Exception;
 
 class ReportController extends Controller
 {
@@ -16,7 +19,7 @@ class ReportController extends Controller
     public function index(Request $request)
     {
         $reports = ReportService::getIndexReports($request);
-        $coords = ReportService::getMapReports($request);
+        $coords = ReportService::getMapReports();
 
         return Inertia::render('reports/index', [
             'reports' => $reports,
@@ -38,26 +41,15 @@ class ReportController extends Controller
      */
     public function store(Request $request)
     {
-        $report = new Report();
-        $report->fill($request->all());
-
-        $report->user_id = auth()->id();
-
-        $report->save();
-
-        if ($request->has('complement')) {
-            $report->complement()->create($request->input('complement'));
-        }
-
-        if ($request->has('images')) {
-            $report->images()->createMany($request->input('images'));
-        }
-
-        if ($request->has('related_reports')) {
-            $report->relatedReports()->sync($request->input('related_reports'));
-        }
-
-        return redirect()->route('reports.index')->with('success', 'Report created successfully.');
+        //DB::beginTransaction();
+        //try {
+        $report = ReportService::createReport($request);
+        //DB::commit();
+        // } catch (Exception $e) {
+        //     DB::rollback();
+        //     return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        // }
+        return redirect()->route('reports.show', $report->id)->with('success', 'Report created successfully.');
     }
 
     /**

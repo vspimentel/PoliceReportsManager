@@ -9,7 +9,7 @@ class Report extends Model
     protected $fillable = [
         "report_code",
         "report_class",
-        "register_date",
+        "register_datetime",
         "report_datetime",
         "event_datetime",
         "lng",
@@ -36,6 +36,38 @@ class Report extends Model
         FELCCComplement::class,
         FELCVComplement::class,
     ];
+
+    public static function validate(array $data)
+    {
+        $rules = [
+            'report_code' => 'required|string|max:50|unique:reports,report_code',
+            'report_class' => 'required|string|max:50',
+            'register_datetime' => 'required|date',
+            'report_datetime' => 'required|date',
+            'event_datetime' => 'required|date',
+            'lng' => 'required|numeric|between:-180,180',
+            'lat' => 'required|numeric|between:-90,90',
+            'department' => 'required|string|max:70',
+            'province' => 'required|string|max:70',
+            'municipality' => 'required|string|max:70',
+            'zone' => 'nullable|string|max:70',
+            'street' => 'nullable|string|max:70',
+            'area' => 'required|in:URBANO,RURAL',
+            'place' => 'nullable|string|max:70',
+            'complainant_name' => 'nullable|string|max:150',
+            'unit' => 'nullable|string|max:100',
+            'report_type' => 'required|in:QUERELLA,ACCIÓN DIRECTA,DENUNCIA VERBAL O ESCRITA',
+            'investigator' => 'nullable|string|max:150',
+            'referral' => 'nullable|string|max:50',
+            'prosecutor' => 'nullable|string|max:150',
+            'observation' => 'nullable|string',
+            'images' => 'nullable|array',
+            'related_reports' => 'nullable|array',
+            'related_reports.*' => 'exists:reports,id',
+            'complement' => 'nullable|array',
+        ];
+        return validator($data, $rules)->validate();
+    }
 
     public function images()
     {

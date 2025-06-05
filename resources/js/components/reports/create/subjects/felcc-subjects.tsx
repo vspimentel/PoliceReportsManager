@@ -29,7 +29,7 @@ export default function FELCCSubjectsForm({
             complement: {
                 ...data.complement,
                 people: data.complement.people.map((person: any, i: number) =>
-                    !showMilitaryData[i] ? { ...person, grade: '', military_branch: '', military_unit: '' } : person,
+                    !showMilitaryData[i] ? { ...person, grade: '', military_branch: '', military_unit: '' } : { ...person, military_branch: 'EJÉRCITO' },
                 ),
             },
         }));
