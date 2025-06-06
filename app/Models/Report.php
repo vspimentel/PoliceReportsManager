@@ -62,9 +62,10 @@ class Report extends Model
             'prosecutor' => 'nullable|string|max:150',
             'observation' => 'nullable|string',
             'images' => 'nullable|array',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg',
             'related_reports' => 'nullable|array',
             'related_reports.*' => 'exists:reports,id',
-            'complement' => 'nullable|array',
+            'complement' => 'required|array',
         ];
         return validator($data, $rules)->validate();
     }

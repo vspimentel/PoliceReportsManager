@@ -29,7 +29,7 @@ class Person extends Model
     {
         $rules = [
             'ci' => 'nullable|string|max:20|unique:people,ci',
-            'photo' => 'nullable|string|max:200',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
             'name' => 'nullable|string|max:150',
             'sex' => 'required|in:HOMBRE,MUJER',
             'birthday' => 'nullable|date',

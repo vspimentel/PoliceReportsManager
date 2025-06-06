@@ -2,6 +2,8 @@
 
 namespace App\Http\Services;
 
+use App\Http\Utils\CommonUtils;
+use App\Http\Utils\PersonUtils;
 use App\Models\Person;
 use Exception;
 use Illuminate\Http\Request;
@@ -53,6 +55,7 @@ class PersonService
             $request = Person::validate($request);
             $person = new Person();
             $person->fill($request);
+            $person = isset($request['photo']) ? PersonUtils::savePhoto($person, $request['photo']) : $person;
             $person->save();
             return $person;
         } catch (Exception $e) {

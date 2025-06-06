@@ -83,23 +83,21 @@ const ImagesInput = ({ report, setData }: { report: ReportForm<AnyComplementForm
             )}
           </div>
         </div>
-        {report.images.map((image, index) => {
-          console.log(`Rendering image ${index + 1} of ${report.images.length}`);
-          return (
-            <div key={index} className="relative" >
-              <img
-                src={URL.createObjectURL(image)}
-                className="h-30 w-full rounded-xs border"
-              />
-              <div
-                className="absolute top-1 right-1"
-                onClick={() => onRemoveImage(index)}
-              >
-                <Icon iconNode={X} className="h-5 w-5 text-red-500 cursor-pointer p-0.5 bg-white rounded-full transition-all duration-200 hover:bg-red-500 hover:text-white" />
-              </div>
+        {report.images.map((image, index) => (
+          <div key={index} className="relative" >
+            <img
+              src={URL.createObjectURL(image)}
+              className="h-30 w-full rounded-xs border"
+            />
+            <div
+              className="absolute top-1 right-1"
+              onClick={() => onRemoveImage(index)}
+            >
+              <Icon iconNode={X} className="h-5 w-5 text-red-500 cursor-pointer p-0.5 bg-white rounded-full transition-all duration-200 hover:bg-red-500 hover:text-white" />
             </div>
-          )
-        })}
+          </div>
+        )
+        )}
       </Slider>
     </div>
   );

@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Http\Services\ReportService;
+use App\Http\Utils\FileTracker;
 use App\Models\Report;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\DB;
-use App\Http\Requests\Web\ReportRequest;
 use Exception;
 
 class ReportController extends Controller
@@ -41,14 +41,16 @@ class ReportController extends Controller
      */
     public function store(Request $request)
     {
-        //DB::beginTransaction();
-        //try {
-        $report = ReportService::createReport($request);
-        //DB::commit();
-        // } catch (Exception $e) {
-        //     DB::rollback();
-        //     return redirect()->back()->withErrors(['error' => $e->getMessage()]);
-        // }
+        DB::beginTransaction();
+        try {
+            $report = ReportService::createReport($request);
+            DB::commit();
+            FileTracker::clear();
+        } catch (Exception $e) {
+            DB::rollback();
+            FileTracker::rollback();
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
         return redirect()->route('reports.show', $report->id)->with('success', 'Report created successfully.');
     }
 
