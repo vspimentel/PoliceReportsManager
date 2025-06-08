@@ -15,8 +15,8 @@ const Label = ({ htmlFor, children, className }: { htmlFor: string; children: Re
     );
 };
 
-const Field = ({ className, type, icon, ...props }: React.ComponentProps<'input'> & { icon?: ComponentType<LucideProps> }) => {
-    return <Input type={type} className={className} icon={icon} {...props} />;
+const Field = ({ className, type, icon, error = false, ...props }: React.ComponentProps<'input'> & { icon?: ComponentType<LucideProps>, error?: boolean }) => {
+    return <Input type={type} className={className} error={error} icon={icon} {...props} />;
 };
 
 InputLabel.Label = Label;

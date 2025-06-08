@@ -8,7 +8,7 @@ import { searchRecordsField } from '@/lib/utils/api'
 import { Icon } from './icon'
 import { WholeWord } from 'lucide-react'
 
-export default function InputAutocomplete({ route, name, defaultValue, onChange }: { route: string, name: string, defaultValue?: string, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
+export default function InputAutocomplete({ route, name, defaultValue, error = false, onChange }: { route: string, name: string, defaultValue?: string, error?: boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
   const [query, setQuery] = useState(defaultValue ?? '')
   const [isFocused, setIsFocused] = useState(false)
   const [highlighted, setHighlighted] = useState(0)
@@ -62,11 +62,12 @@ export default function InputAutocomplete({ route, name, defaultValue, onChange 
         onChange={handleOnChange}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
+        error={error}
         onKeyDown={handleKeyDown}
         inputClassname='pr-8'
         ref={inputRef}
       />
-      <div className='absolute right-2 top-1.5 '>{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={WholeWord} />}</div>
+      <div className={cn('absolute right-2 top-1.5', error && 'text-red-500')}>{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={WholeWord} />}</div>
       {isFocused && (<div className='w-full absolute left-0 top-7.5 z-10'>
         {results.map((result: { [name]: string }, i: number) => {
           return (

@@ -31,6 +31,7 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
         markersData.forEach((marker) => {
             bounds.extend(new google.maps.LatLng(marker.lat, marker.lng));
         });
+
         map.fitBounds(bounds);
         map.setZoom(17);
     }, [map]);

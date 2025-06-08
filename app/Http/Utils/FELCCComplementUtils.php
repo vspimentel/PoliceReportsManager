@@ -6,6 +6,7 @@ use App\Http\Services\PersonService;
 use App\Models\FELCCComplement;
 use App\Models\Person;
 use Exception;
+use Illuminate\Validation\ValidationException;
 
 class FELCCComplementUtils
 {
@@ -21,8 +22,22 @@ class FELCCComplementUtils
                 }
                 $complement->people()->attach($person->id, $pivot);
             }
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception('Error creating report: ' . $e->getMessage());
+        }
+    }
+
+    public static function updatePeople(FELCCComplement $complement, array $people)
+    {
+        try {
+            $complement->people()->detach();
+            self::createPeople($complement, $people);
+        } catch (ValidationException $e) {
+            throw $e;
+        } catch (Exception $e) {
+            throw new Exception('Error updating report: ' . $e->getMessage());
         }
     }
 }

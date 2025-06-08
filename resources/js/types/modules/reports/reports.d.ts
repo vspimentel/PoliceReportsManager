@@ -1,4 +1,4 @@
-import { Image } from '@/types/components/images';
+import { Image, InputImage } from '@/types/components/images';
 
 export type Report<T> = {
     area: string;
@@ -6,6 +6,7 @@ export type Report<T> = {
     created_at: string;
     deleted: boolean;
     department: string;
+    district: string;
     event_datetime: string;
     id: number;
     images: Image[];
@@ -47,15 +48,15 @@ export type ReportForm<T> = {
     district: string;
     street: string;
     place: string;
-    complainant: string;
+    complainant_name: string;
     report_type: string;
     unit: string;
     investigator: string;
     referral: string;
     prosecutor: string;
-    observations: string;
+    observation: string;
     related_reports: number[];
-    images: File[];
+    images: InputImage[];
     complement: T;
 };
 

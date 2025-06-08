@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\UploadedFile;
 
 class Report extends Model
 {
@@ -37,10 +38,10 @@ class Report extends Model
         FELCVComplement::class,
     ];
 
-    public static function validate(array $data)
+    public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'report_code' => 'required|string|max:50|unique:reports,report_code',
+            'report_code' => 'required|string|max:50' . (!$update ? '|unique:reports,report_code' : ''),
             'report_class' => 'required|string|max:50',
             'register_datetime' => 'required|date',
             'report_datetime' => 'required|date',
@@ -62,12 +63,46 @@ class Report extends Model
             'prosecutor' => 'nullable|string|max:150',
             'observation' => 'nullable|string',
             'images' => 'nullable|array',
-            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg',
+            'images.*' => $update
+                ? function ($attribute, $value, $fail) {
+                    if (!is_array($value) && !($value instanceof UploadedFile)) {
+                        $fail("El campo $attribute debe ser una imagen");
+                    }
+                }
+                : 'image|mimes:jpeg,png,jpg,gif,svg',
             'related_reports' => 'nullable|array',
             'related_reports.*' => 'exists:reports,id',
             'complement' => 'required|array',
         ];
-        return validator($data, $rules)->validate();
+
+        $attributes = [
+            'report_code' => 'N° de reporte',
+            'report_class' => 'Clase de reporte',
+            'register_datetime' => 'Fecha y hora de registro',
+            'report_datetime' => 'Fecha y hora de la denuncia',
+            'event_datetime' => 'Fecha y hora del evento',
+            'lng' => 'Longitud',
+            'lat' => 'Latitud',
+            'department' => 'Departamento',
+            'province' => 'Provincia',
+            'municipality' => 'Municipio',
+            'zone' => 'Zona',
+            'street' => 'Calle',
+            'area' => 'Área',
+            'place' => 'Lugar',
+            'complainant_name' => 'Denunciante',
+            'unit' => 'Unidad operativa',
+            'report_type' => 'Tipo de denuncia',
+            'investigator' => 'Investigador',
+            'referral' => 'Remisión al caso',
+            'prosecutor' => 'Fiscal asignado',
+            'observation' => 'Observaciones',
+            'images' => 'Imágenes',
+            'related_reports' => 'Delitos conexos',
+            'complement' => 'Complemento',
+        ];
+
+        return validator($data, $rules, [], $attributes)->validate();
     }
 
     public function images()

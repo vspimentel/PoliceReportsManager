@@ -57,6 +57,7 @@ export default function Searchbar({ classname, placeholder, searchFunction, resu
                 onChange={handleOnChange}
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
+                error={false}
                 onKeyDown={handleKeyDown}
                 inputClassname='pr-8'
                 ref={inputRef}

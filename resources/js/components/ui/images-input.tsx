@@ -6,6 +6,7 @@ import Slider from "react-slick";
 import { Icon } from "./icon";
 import { AnyComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
+import { DB_IMAGE_PATH } from "@/lib/constants";
 
 const ImagesInput = ({ report, setData }: { report: ReportForm<AnyComplementForm>, setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>> }) => {
   const sliderRef = useRef<Slider | null>(null);
@@ -22,7 +23,13 @@ const ImagesInput = ({ report, setData }: { report: ReportForm<AnyComplementForm
   const onDrop = useCallback((acceptedFiles: File[]) => {
     const dataTransfer = new DataTransfer();
     acceptedFiles.forEach((file) => dataTransfer.items.add(file));
-    const files = dataTransfer.files;
+    const files = Array.from(dataTransfer.files).map((file) => {
+      return {
+        type: "new" as const,
+        file: file,
+      }
+    });
+
     setData((prev: ReportForm<AnyComplementForm>) => {
       return {
         ...prev,
@@ -86,7 +93,9 @@ const ImagesInput = ({ report, setData }: { report: ReportForm<AnyComplementForm
         {report.images.map((image, index) => (
           <div key={index} className="relative" >
             <img
-              src={URL.createObjectURL(image)}
+              src={image.type == 'existing' ?
+                `${DB_IMAGE_PATH}/${image.filename}` :
+                URL.createObjectURL(image.file)}
               className="h-30 w-full rounded-xs border"
             />
             <div

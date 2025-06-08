@@ -15,6 +15,7 @@ import { DB_IMAGE_PATH, reportTypes } from '@/lib/constants';
 import { formatDateLiteral, formatDateTime } from '@/lib/utils/common';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
+import { Link } from '@inertiajs/react';
 import { ControlPosition } from '@vis.gl/react-google-maps';
 import { ArrowLeft, Delete, Edit } from 'lucide-react';
 import { useState } from 'react';
@@ -59,9 +60,11 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
                             <div className="text-sm">{formatDateLiteral(report.register_datetime)}</div>
                         </div>
-                        <Button className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
-                            Editar denuncia
-                        </Button>
+                        <Link href={route('reports.edit', report.id)}>
+                            <Button className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
+                                Editar denuncia
+                            </Button>
+                        </Link>
                         <Button className="w-full border border-red-500 bg-white text-red-500" icon={Delete}>
                             Eliminar denuncia
                         </Button>

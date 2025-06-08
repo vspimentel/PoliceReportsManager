@@ -5,7 +5,7 @@ import { ComponentType } from 'react';
 import { Icon } from './icon';
 import { cn } from '@/lib/utils/common';
 
-function Input({ className, inputClassname, type, icon, ...props }: React.ComponentProps<'input'> & { icon?: ComponentType<LucideProps>, inputClassname?: string }) {
+function Input({ className, inputClassname, type, icon, error = false, ...props }: React.ComponentProps<'input'> & { icon?: ComponentType<LucideProps>, inputClassname?: string, error?: boolean }) {
     return (
         <div className={cn("relative w-full", className)}>
             <input
@@ -17,10 +17,15 @@ function Input({ className, inputClassname, type, icon, ...props }: React.Compon
                     'focus-visible:ring-[1px]',
                     inputClassname,
                     icon && 'pr-8',
+                    error && 'border-red-500 focus-visible:ring-red-500 input-error'
                 )}
                 {...props}
             />
-            {icon && <Icon className="absolute top-1.5 right-2" iconNode={icon} />}
+            {icon &&
+                <Icon
+                    className={cn("absolute top-1.5 right-2", error && 'text-red-500')}
+                    iconNode={icon}
+                />}
         </div>
     );
 }

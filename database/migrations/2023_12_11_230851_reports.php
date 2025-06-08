@@ -19,6 +19,7 @@ return new class extends Migration
             $table->decimal("lng", 12, 8);
             $table->decimal("lat", 12, 8);
             $table->string("department", 70);
+            $table->string("district", 20);
             $table->string("province", 70);
             $table->string("municipality", 70);
             $table->string("zone", 70)->nullable();

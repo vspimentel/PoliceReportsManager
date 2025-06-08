@@ -60,6 +60,7 @@
         "react-geocode": "^2.0.1",
         "react-slick": "^0.30.3",
         "react-spinners": "^0.17.0",
+        "react-toastify": "^11.0.5",
         "slick-carousel": "^1.8.1",
         "styled-components": "^6.1.18",
         "tailwind-merge": "^3.0.1",

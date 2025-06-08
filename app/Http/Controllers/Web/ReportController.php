@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\DB;
 use Exception;
+use Illuminate\Validation\ValidationException;
 
 class ReportController extends Controller
 {
@@ -46,12 +47,16 @@ class ReportController extends Controller
             $report = ReportService::createReport($request);
             DB::commit();
             FileTracker::clear();
+        } catch (ValidationException $e) {
+            DB::rollback();
+            FileTracker::rollback();
+            return redirect()->back()->withErrors($e->errors());
         } catch (Exception $e) {
             DB::rollback();
             FileTracker::rollback();
-            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+            return redirect()->back()->withErrors(['error' => 'Ha ocurrido un error al crear el reporte: ' . $e->getMessage()]);
         }
-        return redirect()->route('reports.show', $report->id)->with('success', 'Report created successfully.');
+        return redirect()->route('reports.show', $report->id)->with('success', 'Denuncia creada correctamente.');
     }
 
     /**
@@ -77,7 +82,17 @@ class ReportController extends Controller
      */
     public function edit(Report $report)
     {
-        //
+        $report['complement'] = $report->complement;
+        $report['complement']['people'] = $report->complement->people;
+        $report['images'] = $report->images;
+        $report['related_reports'] = $report->relatedReports();
+        foreach ($report['related_reports'] as $relatedReport) {
+            $relatedReport['complement'] = $relatedReport->complement;
+        }
+
+        return Inertia::render('reports/edit', [
+            '_report' => $report,
+        ]);
     }
 
     /**
@@ -85,7 +100,21 @@ class ReportController extends Controller
      */
     public function update(Request $request, Report $report)
     {
-        //
+        DB::beginTransaction();
+        try {
+            $report = ReportService::updateReport($request, $report);
+            DB::commit();
+            FileTracker::clear();
+        } catch (ValidationException $e) {
+            DB::rollback();
+            FileTracker::rollback();
+            return redirect()->back()->withErrors($e->errors());
+        } catch (Exception $e) {
+            DB::rollback();
+            FileTracker::rollback();
+            return redirect()->back()->withErrors(['error' => 'Ha ocurrido un error al editar el reporte: ' . $e->getMessage()]);
+        }
+        return redirect()->route('reports.show', $report->id)->with('success', 'Denuncia editada correctamente.');
     }
 
     /**

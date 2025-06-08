@@ -32,7 +32,20 @@ class FELCCComplement extends Model
             'trafficking_purpose' => ['nullable', 'string', 'max:200'],
             'people' => ['nullable', 'array'],
         ];
-        return validator($data, $rules)->validate();
+
+        $attributes = [
+            'nature' => 'Naturaleza del caso',
+            'division' => 'División',
+            'felcc_unit' => 'Unidad Policial FELCC',
+            'cause' => 'Causas',
+            'means' => 'Medios utilizados',
+            'instrument' => 'Instrumentos utilizados',
+            'death_cause' => 'Causa de la muerte',
+            'trafficking_purpose' => 'Fines de trata y tráfico',
+            'people' => 'Personas',
+        ];
+
+        return validator($data, $rules, [], $attributes)->validate();
     }
 
     public static function validatePivot(array $data)
@@ -45,7 +58,17 @@ class FELCCComplement extends Model
             'alias' => 'nullable|string|max:100',
             'modus_operandi' => 'nullable|string|max:100',
         ];
-        return validator($data, $rules)->validate();
+
+        $attributes = [
+            'role' => 'Rol',
+            'temperance' => 'Temperancia',
+            'victim_relation' => 'Relación con la víctima',
+            'legal_status' => 'Situación jurídica',
+            'alias' => 'Alias',
+            'modus_operandi' => 'Modus operandi',
+        ];
+
+        return validator($data, $rules, [], $attributes)->validate();
     }
 
     public function report()

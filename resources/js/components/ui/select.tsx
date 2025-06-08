@@ -6,22 +6,24 @@ import { Icon } from "./icon";
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
     children: ReactNode;
     className?: string;
+    error: boolean;
 }
 
-const Select = ({ children, className, ...props }: SelectProps) => {
+const Select = ({ children, className, error = false, ...props }: SelectProps) => {
     return (
         <div className="relative w-full">
             <select
                 className={cn('appearance-none h-7 w-full pr-8 min-w-0 rounded-xs border bg-white px-2 py-1 select-none  text-xs shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:opacity-50',
                     'focus-visible:ring-[1px]',
                     className,
+                    error && 'border-red-500 focus-visible:ring-red-500'
                 )}
 
                 {...props}
             >
                 {children}
             </select>
-            <Icon className="absolute top-1.5 right-2" iconNode={ChevronDown} />
+            <Icon className={cn("absolute top-1.5 right-2", error && 'text-red-500')} iconNode={ChevronDown} />
         </div>
     );
 }

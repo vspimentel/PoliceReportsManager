@@ -8,6 +8,7 @@ use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class FELCCComplementService
 {
@@ -50,8 +51,26 @@ class FELCCComplementService
             $complement->save();
             isset($request['people']) && FELCCComplementUtils::createPeople($complement, $request['people']);
             return $complement;
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception('Error creating report: ' . $e->getMessage());
+        }
+    }
+
+    public static function updateFELCCComplement(Report $report, array $request): FELCCComplement
+    {
+        try {
+            $request = FELCCComplement::validate($request);
+            $complement = $report->complement;
+            $complement->fill($request);
+            $complement->save();
+            isset($request['people']) && FELCCComplementUtils::updatePeople($complement, $request['people']);
+            return $complement;
+        } catch (ValidationException $e) {
+            throw $e;
+        } catch (Exception $e) {
+            throw new Exception('Error updating report: ' . $e->getMessage());
         }
     }
 }

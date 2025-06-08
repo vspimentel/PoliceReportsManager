@@ -5,6 +5,7 @@ import { extractValueFromEvent } from '@/lib/utils/common';
 import { FELCCPivot, PersonDataForm } from '@/types/modules/people/people';
 import { FELCCComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
+import { usePage } from '@inertiajs/react';
 import { useCallback } from 'react';
 
 export default function PivotFELCCForm({
@@ -16,6 +17,7 @@ export default function PivotFELCCForm({
     index: number;
     person: PersonDataForm<FELCCPivot>;
 }) {
+    const errors = usePage().props.errors as Record<string, string>;
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
@@ -60,10 +62,11 @@ export default function PivotFELCCForm({
                         <InputLabel.Field
                             type="text"
                             name="victim_relation"
+                            error={!!errors.victim_relation}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            value={person.pivot.victim_relation}
+                            defaultValue={person.pivot.victim_relation}
                         />
                     </InputLabel>
                     <InputLabel>
@@ -84,10 +87,11 @@ export default function PivotFELCCForm({
                         <InputLabel.Field
                             type="text"
                             name="disability"
+                            error={!!errors.disability}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            value={person.disability}
+                            defaultValue={person.disability}
                         />
                     </InputLabel>
                 </div>
@@ -112,6 +116,7 @@ export default function PivotFELCCForm({
                         <Select
                             defaultValue={person.pivot.legal_status}
                             name="legal_status"
+                            error={!!errors.legal_status}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
@@ -126,10 +131,11 @@ export default function PivotFELCCForm({
                         <InputLabel.Field
                             type="text"
                             name="alias"
+                            error={!!errors.victim_relation}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            value={person.pivot.alias}
+                            defaultValue={person.pivot.alias}
                         />
                     </InputLabel>
                     <InputLabel>
@@ -137,10 +143,11 @@ export default function PivotFELCCForm({
                         <InputLabel.Field
                             type="text"
                             name="modus_operandi"
+                            error={!!errors.modus_operandi}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            value={person.pivot.modus_operandi}
+                            defaultValue={person.pivot.modus_operandi}
                         />
                     </InputLabel>
                 </div>

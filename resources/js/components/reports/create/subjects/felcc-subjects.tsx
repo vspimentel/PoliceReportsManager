@@ -90,6 +90,7 @@ export default function FELCCSubjectsForm({
                                             <InputLabel.Field
                                                 type="text"
                                                 name="grade"
+                                                error={true}
                                                 onChange={(e) => {
                                                     handleChange(e, index);
                                                 }}
@@ -102,6 +103,7 @@ export default function FELCCSubjectsForm({
                                                 onChange={(e) => {
                                                     handleChange(e, index);
                                                 }}
+                                                error={true}
                                                 name="military_branch"
                                                 defaultValue={person.military_branch}
                                             >
@@ -116,6 +118,7 @@ export default function FELCCSubjectsForm({
                                             <InputLabel.Field
                                                 type="text"
                                                 name="military_unit"
+                                                error={true}
                                                 onChange={(e) => {
                                                     handleChange(e, index);
                                                 }}

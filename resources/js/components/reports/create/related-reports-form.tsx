@@ -6,11 +6,11 @@ import { searchRecordsField } from "@/lib/utils/api";
 import { Icon } from "../../ui/icon";
 import { CircleXIcon } from "lucide-react";
 import { formatDateTime } from "@/lib/utils/common";
-import { ReportForm } from "@/types/modules/reports/reports";
+import { ReportForm, ReportRow } from "@/types/modules/reports/reports";
 import { AnyComplementForm } from "@/types/modules/reports/complements";
 
-export default function RelatedReportsForm({ setData }: { setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>> }) {
-    const [relatedReports, setRelatedReports] = useState<any[]>([]);
+export default function RelatedReportsForm({ setData, reports = null }: { setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>, reports?: ReportRow[] | null }) {
+    const [relatedReports, setRelatedReports] = useState<ReportRow[]>(reports ?? []);
 
     const searchFunction = useCallback((prompt: string) => {
         return searchRecordsField(

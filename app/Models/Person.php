@@ -25,10 +25,10 @@ class Person extends Model
         "military_unit",
     ];
 
-    public static function validate(array $data)
+    public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'ci' => 'nullable|string|max:20|unique:people,ci',
+            'ci' => 'nullable|string|max:20' . (!$update ? '|unique:people,ci' : ''),
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
             'name' => 'nullable|string|max:150',
             'sex' => 'required|in:HOMBRE,MUJER',
@@ -45,7 +45,27 @@ class Person extends Model
             'military_branch' => 'nullable|in:EJÉRCITO,FUERZA AÉREA,ARMADA BOLIVIANA,POLICÍA BOLIVIANA',
             'military_unit' => 'nullable|string|max:100',
         ];
-        return validator($data, $rules)->validate();
+
+        $attributes = [
+            'ci' => 'CI/Pasaporte',
+            'photo' => 'Foto',
+            'name' => 'Nombres y apellidos',
+            'sex' => 'Sexo',
+            'birthday' => 'Fecha de nacimiento',
+            'nationality' => 'Nacionalidad',
+            'civil_status' => 'Estado civil',
+            'education' => 'Nivel de in',
+            'occupation' => 'Ocupación',
+            'is_disabled' => 'Discapacitado',
+            'disability' => 'Discapacidad',
+            'is_anonymous' => 'Víctima anónima',
+            'is_military' => 'Perteneciente a las fuerzas armadas',
+            'grade' => 'Grado jerárquico',
+            'military_branch' => 'Fuerza militar',
+            'military_unit' => 'Unidad donde trabaja',
+        ];
+
+        return validator($data, $rules, [], $attributes)->validate();
     }
 
     public function felcvComplements()

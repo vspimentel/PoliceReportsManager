@@ -7,6 +7,7 @@ use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class ReportService
 {
@@ -91,8 +92,27 @@ class ReportService
             isset($request['related_reports']) && ReportUtils::createRelatedReports($report, $request['related_reports']);
             ReportUtils::createComplement($report, $request['complement']);
             return $report;
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception('Error creating report: ' . $e->getMessage());
+        }
+    }
+
+    public static function updateReport(Request $request, Report $report)
+    {
+        try {
+            $request = Report::validate($request->all(), true);
+            $report->fill($request);
+            $report->save();
+            isset($request['images']) && ReportUtils::updateImages($report, $request['images']);
+            isset($request['related_reports']) && ReportUtils::updateRelatedReports($report, $request['related_reports']);
+            ReportUtils::updateComplement($report, $request['complement']);
+            return $report;
+        } catch (ValidationException $e) {
+            throw $e;
+        } catch (Exception $e) {
+            throw new Exception('Error updating report: ' . $e->getMessage());
         }
     }
 }

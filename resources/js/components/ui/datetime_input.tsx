@@ -1,7 +1,7 @@
 import { formatDateIO, formatDateTimeIO, formatTimeIO } from "@/lib/utils/common";
 import InputLabel from "./input-label"
 
-const DateTimeInput = ({ defaultValue, name, onChange }: { defaultValue: string, name: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
+const DateTimeInput = ({ defaultValue, name, error = false, onChange }: { defaultValue: string, name: string, error?: boolean, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
     const datetime = defaultValue != '' ? new Date(defaultValue) : null;
     const date = datetime ? formatDateIO(datetime) : '';
     const time = datetime ? formatTimeIO(datetime) : '';
@@ -34,6 +34,7 @@ const DateTimeInput = ({ defaultValue, name, onChange }: { defaultValue: string,
                 type="date"
                 className="col-span-3"
                 name="date"
+                error={error}
                 defaultValue={date}
                 onChange={handleChange}
             />
@@ -41,6 +42,7 @@ const DateTimeInput = ({ defaultValue, name, onChange }: { defaultValue: string,
                 type="time"
                 className="col-span-2"
                 name="time"
+                error={error}
                 defaultValue={time}
                 onChange={handleChange}
             />

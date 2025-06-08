@@ -2,7 +2,7 @@ import { Icon } from '@/components/ui/icon';
 import Select from '@/components/ui/select';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import { getPersonByCI } from '@/lib/utils/api';
-import { extractValueFromEvent } from '@/lib/utils/common';
+import { cn, extractValueFromEvent } from '@/lib/utils/common';
 import { AnyPivot, PersonDataForm } from '@/types/modules/people/people';
 import { AnyComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
@@ -16,6 +16,7 @@ import InputAutocomplete from '../../ui/input-autocomplete';
 import InputLabel from '../../ui/input-label';
 import ToggleButton from '../../ui/toggle-button';
 import PivotForm from './pivots/pivot-form';
+import { usePage } from '@inertiajs/react';
 
 export default function PersonForm({
     children,
@@ -32,6 +33,8 @@ export default function PersonForm({
 }) {
     const [photoPreview, setPhotoPreview] = useState<string | null>(null);
     const [query, setQuery] = useState('');
+
+    const errors = usePage().props.errors as Record<string, string>;
 
     const { data: result, isLoading } = useQuery({
         queryKey: ['search_person', query],
@@ -109,7 +112,7 @@ export default function PersonForm({
 
     return (
         <div className="border-primary-900 relative rounded-sm border bg-white p-5 shadow-sm">
-            <div className="bg-primary-600 absolute top-0 right-0 cursor-pointer rounded-tr-sm p-1 text-white" onClick={handleRemovePerson}>
+            <div className="bg-primary-600 hover:bg-primary-500 transition-all duration-200 absolute top-0 right-0 cursor-pointer rounded-tr-sm p-1 text-white" onClick={handleRemovePerson}>
                 <Icon iconNode={X} className="h-4 w-4" />
             </div>
             <div className="flex items-stretch gap-3">
@@ -146,6 +149,7 @@ export default function PersonForm({
                                 <InputLabel.Field
                                     type="text"
                                     name="ci"
+                                    error={!!errors.ci}
                                     onChange={(e) => {
                                         handleChange(e, index);
                                     }}
@@ -157,7 +161,7 @@ export default function PersonForm({
                                     }}
                                     defaultValue={person.ci}
                                 />
-                                <div className="absolute top-1.5 right-2">{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={IdCard} />}</div>
+                                <div className="absolute top-1.5 right-2">{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={IdCard} className={cn(errors.ci && 'text-red-500')} />}</div>
                             </div>
                         </InputLabel>
                         <InputLabel>
@@ -165,6 +169,7 @@ export default function PersonForm({
                             <InputLabel.Field
                                 type="text"
                                 name="name"
+                                error={!!errors.name}
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
@@ -189,6 +194,7 @@ export default function PersonForm({
                             <InputLabel.Field
                                 type="date"
                                 name="birthday"
+                                error={!!errors.birthday}
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
@@ -202,6 +208,7 @@ export default function PersonForm({
                             <InputAutocomplete
                                 route="people"
                                 name="nationality"
+                                error={!!errors.nationality}
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
@@ -214,6 +221,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
+                                error={!!errors.civil_status}
                                 name="civil_status"
                                 defaultValue={person.civil_status}
                             >
@@ -231,6 +239,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
+                                error={!!errors.education}
                                 defaultValue={person.education}
                             />
                         </InputLabel>
@@ -242,6 +251,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
+                                error={!!errors.occupation}
                                 defaultValue={person.occupation}
                             />
                         </InputLabel>

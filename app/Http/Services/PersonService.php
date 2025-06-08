@@ -8,6 +8,7 @@ use App\Models\Person;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PersonService
 {
@@ -58,20 +59,24 @@ class PersonService
             $person = isset($request['photo']) ? PersonUtils::savePhoto($person, $request['photo']) : $person;
             $person->save();
             return $person;
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception('Error creating report: ' . $e->getMessage());
         }
     }
 
     public static function updatePerson(Person $person, array $request)
     {
         try {
-            $request = Person::validate($request);
+            $request = Person::validate($request, true);
             $person->fill($request);
             $person->save();
             return $person;
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw new Exception('Error creating report: ' . $e->getMessage());
         }
     }
 }
