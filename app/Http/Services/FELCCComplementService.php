@@ -2,13 +2,14 @@
 
 namespace App\Http\Services;
 
-use App\Http\Utils\FELCCComplementUtils;
 use App\Models\FELCCComplement;
 use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Utils\FELCCComplement\CreateUtils as FELCCComplementCreate;
+use App\Utils\FELCCComplement\UpdateUtils as FELCCComplementUpdate;
 
 class FELCCComplementService
 {
@@ -49,12 +50,12 @@ class FELCCComplementService
             $complement->fill($request);
             $complement->report()->associate($report);
             $complement->save();
-            isset($request['people']) && FELCCComplementUtils::createPeople($complement, $request['people']);
+            isset($request['people']) && FELCCComplementCreate::createPeople($complement, $request['people']);
             return $complement;
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            throw new Exception('Error creating report: ' . $e->getMessage());
+            throw new Exception('Error al crear el complemento: ' . $e->getMessage());
         }
     }
 
@@ -65,12 +66,12 @@ class FELCCComplementService
             $complement = $report->complement;
             $complement->fill($request);
             $complement->save();
-            isset($request['people']) && FELCCComplementUtils::updatePeople($complement, $request['people']);
+            isset($request['people']) && FELCCComplementUpdate::updatePeople($complement, $request['people']);
             return $complement;
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            throw new Exception('Error updating report: ' . $e->getMessage());
+            throw new Exception('Error al editar el complemento: ' . $e->getMessage());
         }
     }
 }

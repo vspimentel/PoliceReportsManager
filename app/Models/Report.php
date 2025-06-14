@@ -63,13 +63,7 @@ class Report extends Model
             'prosecutor' => 'nullable|string|max:150',
             'observation' => 'nullable|string',
             'images' => 'nullable|array',
-            'images.*' => $update
-                ? function ($attribute, $value, $fail) {
-                    if (!is_array($value) && !($value instanceof UploadedFile)) {
-                        $fail("El campo $attribute debe ser una imagen");
-                    }
-                }
-                : 'image|mimes:jpeg,png,jpg,gif,svg',
+            'images.*' => 'nullable|array',
             'related_reports' => 'nullable|array',
             'related_reports.*' => 'exists:reports,id',
             'complement' => 'required|array',
@@ -152,7 +146,6 @@ class Report extends Model
         return match ($this->report_class) {
             'felcc_report' => $this->felccComplement(),
             'felcv_report' => $this->felcvComplement(),
-            default => null,
         };
     }
 }

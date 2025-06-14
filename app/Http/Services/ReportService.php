@@ -2,12 +2,15 @@
 
 namespace App\Http\Services;
 
-use App\Http\Utils\ReportUtils;
 use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+
+use App\Utils\Report\CreateUtils as ReportCreate;
+use App\Utils\Report\UpdateUtils as ReportUpdate;
+use App\Utils\Report\ReadUtils as ReportRead;
 
 class ReportService
 {
@@ -24,8 +27,8 @@ class ReportService
                 'nature',
             );
 
-        $reports = ReportUtils::joinWithComplements($reports, ['nature']);
-        $reports = ReportUtils::filterReports($reports, $request);
+        $reports = ReportRead::joinWithComplements($reports, ['nature']);
+        $reports = ReportRead::filterReports($reports, $request);
 
         if ($request->filled('bounds.sw') && $request->filled('bounds.ne')) {
             $bounds = $request->bounds;
@@ -44,7 +47,7 @@ class ReportService
                 'lng',
                 'lat'
             );
-        $reports = ReportUtils::filterReports($reports, request());
+        $reports = ReportRead::filterReports($reports, request());
         return $reports->get();
     }
 
@@ -56,7 +59,7 @@ class ReportService
 
         $reports = Report::query();
         if (in_array('nature', $fields)) {
-            $reports = ReportUtils::joinWithComplements($reports, ['nature']);
+            $reports = ReportRead::joinWithComplements($reports, ['nature']);
         }
 
         $selects = [];
@@ -88,14 +91,14 @@ class ReportService
             $report->fill($request);
             $report->user_id = 1;
             $report->save();
-            isset($request['images']) && ReportUtils::createImages($report, $request['images']);
-            isset($request['related_reports']) && ReportUtils::createRelatedReports($report, $request['related_reports']);
-            ReportUtils::createComplement($report, $request['complement']);
+            isset($request['images']) && ReportCreate::createImages($report, $request['images']);
+            isset($request['related_reports']) && ReportCreate::createRelatedReports($report, $request['related_reports']);
+            ReportCreate::createComplement($report, $request['complement']);
             return $report;
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            throw new Exception('Error creating report: ' . $e->getMessage());
+            throw new Exception('Error al crear la denuncia: ' . $e->getMessage());
         }
     }
 
@@ -105,14 +108,14 @@ class ReportService
             $request = Report::validate($request->all(), true);
             $report->fill($request);
             $report->save();
-            isset($request['images']) && ReportUtils::updateImages($report, $request['images']);
-            isset($request['related_reports']) && ReportUtils::updateRelatedReports($report, $request['related_reports']);
-            ReportUtils::updateComplement($report, $request['complement']);
+            isset($request['images']) && ReportUpdate::updateImages($report, $request['images']);
+            isset($request['related_reports']) && ReportUpdate::updateRelatedReports($report, $request['related_reports']);
+            ReportUpdate::updateComplement($report, $request['complement']);
             return $report;
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            throw new Exception('Error updating report: ' . $e->getMessage());
+            throw new Exception('Error al editar la denuncia: ' . $e->getMessage());
         }
     }
 }

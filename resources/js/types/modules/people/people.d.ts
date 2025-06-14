@@ -37,7 +37,7 @@ export type PersonDataForm<T> = {
     name: string;
     nationality: string;
     occupation: string;
-    photo: File?;
+    photo: InputImage?;
     sex: string;
     pivot: T;
 };

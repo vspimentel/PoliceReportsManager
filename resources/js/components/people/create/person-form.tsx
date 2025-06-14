@@ -31,7 +31,7 @@ export default function PersonForm({
     index: number;
     person: PersonDataForm<AnyPivot>;
 }) {
-    const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+    const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
     const [query, setQuery] = useState('');
 
     const errors = usePage().props.errors as Record<string, string>;
@@ -78,7 +78,19 @@ export default function PersonForm({
             const file = e.target.files?.[0];
             if (file) {
                 setPhotoPreview(URL.createObjectURL(file));
-                handleChange(e, index);
+                setData((data: ReportForm<AnyComplementForm>) => ({
+                    ...data,
+                    complement: {
+                        ...data.complement,
+                        people: data.complement.people.map((person: any, i: number) => (i === index ? {
+                            ...person,
+                            photo: {
+                                type: "new" as const,
+                                file: file,
+                            }
+                        } : person)),
+                    },
+                }));
             } else {
                 setPhotoPreview(null);
             }
@@ -108,6 +120,19 @@ export default function PersonForm({
         }));
     }, [index]);
 
+    const onRemoveImage = useCallback((index: number) => {
+        setPhotoPreview(null);
+        setData((data: ReportForm<AnyComplementForm>) => ({
+            ...data,
+            complement: {
+                ...data.complement,
+                people: data.complement.people.map((person: any, i: number) =>
+                    i === index ? { ...person, photo: null } : person,
+                ),
+            },
+        }));
+    }, [index]);
+
     const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
 
     return (
@@ -118,14 +143,26 @@ export default function PersonForm({
             <div className="flex items-stretch gap-3">
                 <div className="flex flex-col gap-2">
                     <div
-                        className="border-primary-900 flex aspect-square h-33.5 items-center justify-center rounded-xs border bg-gray-300"
+                        className="border-primary-900 flex aspect-square h-33.5 items-center justify-center rounded-xs border bg-gray-300 relative"
                         {...getRootProps()}
                     >
                         <input {...getInputProps()} />
                         {isDragActive ? (
                             <div className="flex h-full w-full items-center justify-center bg-gray-300 text-gray-600">Soltar imagen</div>
                         ) : photoPreview ? (
-                            <img src={photoPreview} className="h-full w-full object-cover" />
+                            <>
+                                <img src={photoPreview} className="h-full w-full object-cover" />
+                                <div
+                                    className="absolute top-1 right-1"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        onRemoveImage(index)
+                                    }}
+                                >
+                                    <Icon iconNode={X} className="h-5 w-5 text-red-500 cursor-pointer p-0.5 bg-white rounded-full transition-all duration-200 hover:bg-red-500 hover:text-white" />
+                                </div>
+                            </>
                         ) : (
                             <Icon iconNode={User2Icon} className="h-20 w-20 text-gray-600" strokeWidth={1.5} />
                         )}

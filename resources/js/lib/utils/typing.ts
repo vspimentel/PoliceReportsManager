@@ -14,9 +14,17 @@ export function getComplementForm(reportType: string, complement: AnyComplement 
                 means: felccComplement?.means ?? '',
                 nature: felccComplement?.nature ?? '',
                 trafficking_purpose: felccComplement?.trafficking_purpose ?? '',
-                people:
-                    felccComplement?.people ??
-                    ([getPeopleForm(reportType, 'Víctima'), getPeopleForm(reportType, 'Sindicado')] as PersonDataForm<FELCCPivot>[]),
+                people: felccComplement?.people
+                    ? felccComplement?.people.map((person) => ({
+                          ...person,
+                          photo: person.photo
+                              ? {
+                                    filename: person.photo,
+                                    type: 'existing',
+                                }
+                              : null,
+                      }))
+                    : ([getPeopleForm(reportType, 'Víctima'), getPeopleForm(reportType, 'Sindicado')] as PersonDataForm<FELCCPivot>[]),
             } as FELCCComplementForm;
         }
         case 'FELCV': {
