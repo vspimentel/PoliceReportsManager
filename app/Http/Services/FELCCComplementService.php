@@ -7,7 +7,6 @@ use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 use App\Utils\FELCCComplement\CreateUtils as FELCCComplementCreate;
 use App\Utils\FELCCComplement\UpdateUtils as FELCCComplementUpdate;
 
@@ -52,10 +51,8 @@ class FELCCComplementService
             $complement->save();
             isset($request['people']) && FELCCComplementCreate::createPeople($complement, $request['people']);
             return $complement;
-        } catch (ValidationException $e) {
-            throw $e;
         } catch (Exception $e) {
-            throw new Exception('Error al crear el complemento: ' . $e->getMessage());
+            throw $e;
         }
     }
 
@@ -63,15 +60,13 @@ class FELCCComplementService
     {
         try {
             $request = FELCCComplement::validate($request);
-            $complement = $report->complement;
+            $complement = FELCCComplement::find($report->complement->id);
             $complement->fill($request);
             $complement->save();
             isset($request['people']) && FELCCComplementUpdate::updatePeople($complement, $request['people']);
             return $complement;
-        } catch (ValidationException $e) {
-            throw $e;
         } catch (Exception $e) {
-            throw new Exception('Error al editar el complemento: ' . $e->getMessage());
+            throw $e;
         }
     }
 }

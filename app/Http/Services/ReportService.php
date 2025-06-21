@@ -6,8 +6,6 @@ use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
-
 use App\Utils\Report\CreateUtils as ReportCreate;
 use App\Utils\Report\UpdateUtils as ReportUpdate;
 use App\Utils\Report\ReadUtils as ReportRead;
@@ -95,10 +93,8 @@ class ReportService
             isset($request['related_reports']) && ReportCreate::createRelatedReports($report, $request['related_reports']);
             ReportCreate::createComplement($report, $request['complement']);
             return $report;
-        } catch (ValidationException $e) {
-            throw $e;
         } catch (Exception $e) {
-            throw new Exception('Error al crear la denuncia: ' . $e->getMessage());
+            throw $e;
         }
     }
 
@@ -112,10 +108,18 @@ class ReportService
             isset($request['related_reports']) && ReportUpdate::updateRelatedReports($report, $request['related_reports']);
             ReportUpdate::updateComplement($report, $request['complement']);
             return $report;
-        } catch (ValidationException $e) {
-            throw $e;
         } catch (Exception $e) {
-            throw new Exception('Error al editar la denuncia: ' . $e->getMessage());
+            throw $e;
+        }
+    }
+
+    public static function deleteReport(Report $report)
+    {
+        try {
+            $report->deleted = true;
+            $report->save();
+        } catch (Exception $e) {
+            throw $e;
         }
     }
 }

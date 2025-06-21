@@ -29,6 +29,7 @@ class ReadUtils
 
     public static function filterReports($reports, Request $request)
     {
+        $reports->where('deleted', false);
 
         if ($request->filled('prompt')) {
             $reports->where('report_code', 'like', "%{$request->prompt}%")

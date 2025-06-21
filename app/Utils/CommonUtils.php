@@ -5,6 +5,7 @@ namespace App\Utils;
 use App\Helpers\FileTracker;
 use Exception;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class CommonUtils
 {
@@ -16,7 +17,17 @@ class CommonUtils
             $path = Storage::disk('public')->path($path);
             return $path;
         } catch (Exception $e) {
-            throw new Exception("Error al guardar la imagen: " . $e->getMessage());
+            throw $e;
         }
+    }
+
+    public static function addIndexToException(ValidationException $e, int $i): ValidationException
+    {
+        if (!$i) return $e;
+        $errors = [];
+        foreach ($e->errors() as $key => $error) {
+            $errors["{$key}_{$i}"] = $error;
+        }
+        return $e->withMessages($errors);
     }
 }

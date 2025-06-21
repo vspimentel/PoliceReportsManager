@@ -137,7 +137,10 @@ export default function PersonForm({
 
     return (
         <div className="border-primary-900 relative rounded-sm border bg-white p-5 shadow-sm">
-            <div className="bg-primary-600 hover:bg-primary-500 transition-all duration-200 absolute top-0 right-0 cursor-pointer rounded-tr-sm p-1 text-white" onClick={handleRemovePerson}>
+            <div
+                className="bg-primary-600 hover:bg-primary-500 transition-all duration-200 absolute top-0 right-0 cursor-pointer rounded-tr-xs p-1 text-white border-b border-l border-black"
+                onClick={handleRemovePerson}
+            >
                 <Icon iconNode={X} className="h-4 w-4" />
             </div>
             <div className="flex items-stretch gap-3">
@@ -186,7 +189,7 @@ export default function PersonForm({
                                 <InputLabel.Field
                                     type="text"
                                     name="ci"
-                                    error={!!errors.ci}
+                                    error={!!errors[`ci_${index}`]}
                                     onChange={(e) => {
                                         handleChange(e, index);
                                     }}
@@ -198,7 +201,7 @@ export default function PersonForm({
                                     }}
                                     defaultValue={person.ci}
                                 />
-                                <div className="absolute top-1.5 right-2">{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={IdCard} className={cn(errors.ci && 'text-red-500')} />}</div>
+                                <div className="absolute top-1.5 right-2">{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={IdCard} className={cn(errors[`ci_${index}`] && 'text-red-500')} />}</div>
                             </div>
                         </InputLabel>
                         <InputLabel>
@@ -206,7 +209,7 @@ export default function PersonForm({
                             <InputLabel.Field
                                 type="text"
                                 name="name"
-                                error={!!errors.name}
+                                error={!!errors[`name_${index}`]}
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
@@ -231,7 +234,7 @@ export default function PersonForm({
                             <InputLabel.Field
                                 type="date"
                                 name="birthday"
-                                error={!!errors.birthday}
+                                error={!!errors[`birthday_${index}`]}
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
@@ -245,7 +248,7 @@ export default function PersonForm({
                             <InputAutocomplete
                                 route="people"
                                 name="nationality"
-                                error={!!errors.nationality}
+                                error={!!errors[`nationality_${index}`]}
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
@@ -258,7 +261,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
-                                error={!!errors.civil_status}
+                                error={!!errors[`civil_status_${index}`]}
                                 name="civil_status"
                                 defaultValue={person.civil_status}
                             >
@@ -276,7 +279,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
-                                error={!!errors.education}
+                                error={!!errors[`education_${index}`]}
                                 defaultValue={person.education}
                             />
                         </InputLabel>
@@ -288,7 +291,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
-                                error={!!errors.occupation}
+                                error={!!errors[`occupation_${index}`]}
                                 defaultValue={person.occupation}
                             />
                         </InputLabel>

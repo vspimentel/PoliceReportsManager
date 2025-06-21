@@ -24,7 +24,7 @@ class CreateUtils
                 ]);
             }
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw $e;
         }
     }
 
@@ -40,7 +40,7 @@ class CreateUtils
                 }
             }
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw $e;
         }
     }
 
@@ -55,10 +55,8 @@ class CreateUtils
                 case 'felcv_report':
                     break;
             }
-        } catch (ValidationException $e) {
-            throw $e;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw $e;
         }
     }
 }

@@ -1,4 +1,5 @@
 import { FELCCPivot, FELCVPivot, Person, PersonDataForm } from '../people/people';
+import { FELCCPropertyForm } from './additional';
 
 export type AnyComplement = FELCCComplement | FELCVComplement;
 export type AnyComplementForm = FELCCComplementForm | FELCVComplementForm;
@@ -29,6 +30,7 @@ export type FELCCComplementForm = {
     nature: string;
     trafficking_purpose: string;
     people: PersonDataForm<FELCCPivot>[];
+    properties: FELCCPropertyForm[];
 };
 
 export type FELCVComplement = {

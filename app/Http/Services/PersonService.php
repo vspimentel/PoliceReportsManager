@@ -2,14 +2,14 @@
 
 namespace App\Http\Services;
 
-use App\Helpers\FileTracker;
 use App\Models\Person;
+use App\Utils\CommonUtils;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 use App\Utils\Person\CreateUtils as PersonCreate;
 use App\Utils\Person\UpdateUtils as PersonUpdate;
+use Illuminate\Validation\ValidationException;
 
 class PersonService
 {
@@ -51,7 +51,7 @@ class PersonService
         return null;
     }
 
-    public static function createPerson(array $request)
+    public static function createPerson(array $request, ?int $i = null)
     {
         try {
             $request = Person::validate($request);
@@ -61,13 +61,13 @@ class PersonService
             $person->save();
             return $person;
         } catch (ValidationException $e) {
-            throw $e;
+            throw CommonUtils::addIndexToException($e, $i);
         } catch (Exception $e) {
-            throw new Exception('Error al crear la persona: ' . $e->getMessage());
+            throw $e;
         }
     }
 
-    public static function updatePerson(Person $person, array $request)
+    public static function updatePerson(Person $person, array $request, ?int $i = null)
     {
         try {
             $request = Person::validate($request, true);
@@ -77,9 +77,9 @@ class PersonService
             $person->save();
             return $person;
         } catch (ValidationException $e) {
-            throw $e;
+            throw CommonUtils::addIndexToException($e, $i);
         } catch (Exception $e) {
-            throw new Exception('Error al editar la persona: ' . $e->getMessage());
+            throw $e;
         }
     }
 }

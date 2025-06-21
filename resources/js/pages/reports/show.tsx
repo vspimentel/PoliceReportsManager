@@ -65,9 +65,11 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                                 Editar denuncia
                             </Button>
                         </Link>
-                        <Button className="w-full border border-red-500 bg-white text-red-500" icon={Delete}>
-                            Eliminar denuncia
-                        </Button>
+                        <Link href={route('reports.destroy', report.id)} method='delete'>
+                            <Button className="w-full border border-red-500 bg-white text-red-500" icon={Delete}>
+                                Eliminar denuncia
+                            </Button>
+                        </Link>
                     </div>
                 </AppLayout.Sidebar>
                 <AppLayout.Content>

@@ -122,6 +122,14 @@ class ReportController extends Controller
      */
     public function destroy(Report $report)
     {
-        //
+        DB::beginTransaction();
+        try {
+            ReportService::deleteReport($report);
+            DB::commit();
+        } catch (Exception $e) {
+            DB::rollback();
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+        return redirect()->route('reports.index')->with('success', 'Denuncia eliminada correctamente.');
     }
 }

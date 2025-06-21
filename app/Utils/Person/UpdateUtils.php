@@ -27,7 +27,7 @@ class UpdateUtils
             $person->photo = $filename;
             return $person;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw $e;
         }
     }
 }

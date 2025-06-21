@@ -20,6 +20,7 @@ function Input({ className, inputClassname, type, icon, error = false, ...props 
                     error && 'border-red-500 focus-visible:ring-red-500 input-error'
                 )}
                 {...props}
+                onWheel={(e) => e.currentTarget.blur()}
             />
             {icon &&
                 <Icon

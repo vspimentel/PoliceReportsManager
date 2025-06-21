@@ -66,9 +66,6 @@ export default function Create({ errors }: { errors: Record<string, string> }) {
         }));
     }, []);
 
-    useEffect(() => {
-        console.log(report);
-    }, [report])
 
     useEffect(() => {
         const keys = Object.keys(errors);

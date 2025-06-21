@@ -27,7 +27,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 
 export default function Create({ _report, errors }: { _report: Report<AnyComplement>, errors: Record<string, string> }) {
-    const [markerPosition, setMarkerPosition] = useState<google.maps.LatLngLiteral>({
+    const [marker, setMarker] = useState<{ lat: number, lng: number }>({
         lat: parseFloat(_report.lat),
         lng: parseFloat(_report.lng),
     });
@@ -97,18 +97,13 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
         language: 'es',
     });
 
-    useEffect(() => {
-        console.log(report);
-    }, [report])
-
     const handleClickMap = useCallback(async (e: MapMouseEvent) => {
         const lat = e.detail.latLng?.lat;
         const lng = e.detail.latLng?.lng;
         if (lat && lng) {
-            setMarkerPosition({ lat, lng });
+            setMarker({ lat, lng });
             const result = await fromLatLng(lat, lng);
             const placeData = extractPlaceResult(result);
-            console.log(placeData);
             setData((data) => ({
                 ...data,
                 lng: lng.toString(),
@@ -167,9 +162,7 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
                                     <GoogleMap
                                         showInfoWindows={false}
                                         mapTypeControl={false}
-                                        markersData={[markerPosition]}
-                                        streetViewControl={false}
-                                        zoomControl={false}
+                                        markersData={[marker]}
                                         cameraControl={false}
                                         controlSize={22}
                                         clickableIcons={false}

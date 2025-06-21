@@ -1,4 +1,5 @@
 import { AnyPivot, FELCCPivot, FELCVPivot, PersonDataForm } from '@/types/modules/people/people';
+import { FELCCPropertyForm } from '@/types/modules/reports/additional';
 import { AnyComplement, AnyComplementForm, FELCCComplementForm, FELCVComplementForm } from '@/types/modules/reports/complements';
 
 export function getComplementForm(reportType: string, complement: AnyComplement | null = null): AnyComplementForm {
@@ -14,16 +15,9 @@ export function getComplementForm(reportType: string, complement: AnyComplement 
                 means: felccComplement?.means ?? '',
                 nature: felccComplement?.nature ?? '',
                 trafficking_purpose: felccComplement?.trafficking_purpose ?? '',
+                properties: felccComplement?.properties ?? [],
                 people: felccComplement?.people
-                    ? felccComplement?.people.map((person) => ({
-                          ...person,
-                          photo: person.photo
-                              ? {
-                                    filename: person.photo,
-                                    type: 'existing',
-                                }
-                              : null,
-                      }))
+                    ? felccComplement?.people.map(formatUpdatedPerson)
                     : ([getPeopleForm(reportType, 'Víctima'), getPeopleForm(reportType, 'Sindicado')] as PersonDataForm<FELCCPivot>[]),
             } as FELCCComplementForm;
         }
@@ -38,26 +32,41 @@ export function getComplementForm(reportType: string, complement: AnyComplement 
     }
 }
 
+function formatUpdatedPerson(person: any) {
+    return {
+        ...person,
+        photo: person.photo
+            ? {
+                  filename: person.photo,
+                  type: 'existing',
+              }
+            : null,
+    };
+}
+
 export function getPeopleForm(reportType: string, role: string): PersonDataForm<AnyPivot> {
+    const person = {
+        birthday: '',
+        ci: '',
+        civil_status: 'SOLTERO',
+        disability: 'NINGUNA',
+        education: '',
+        grade: '',
+        is_anonymous: false,
+        is_disabled: false,
+        is_military: false,
+        military_branch: '',
+        military_unit: '',
+        name: '',
+        nationality: '',
+        occupation: '',
+        photo: null,
+        sex: 'HOMBRE',
+    };
     switch (reportType) {
         case 'FELCC':
             return {
-                birthday: '',
-                ci: '',
-                civil_status: 'SOLTERO',
-                disability: 'NINGUNA',
-                education: '',
-                grade: '',
-                is_anonymous: false,
-                is_disabled: false,
-                is_military: false,
-                military_branch: '',
-                military_unit: '',
-                name: '',
-                nationality: '',
-                occupation: '',
-                photo: null,
-                sex: 'HOMBRE',
+                ...person,
                 pivot: {
                     alias: '',
                     legal_status: 'LIBRE',
@@ -69,22 +78,7 @@ export function getPeopleForm(reportType: string, role: string): PersonDataForm<
             } as PersonDataForm<FELCCPivot>;
         case 'FELCV':
             return {
-                birthday: '',
-                ci: '',
-                civil_status: '',
-                disability: '',
-                education: '',
-                grade: '',
-                is_anonymous: false,
-                is_disabled: false,
-                is_military: false,
-                military_branch: '',
-                military_unit: '',
-                name: '',
-                nationality: '',
-                occupation: '',
-                photo: null,
-                sex: 'HOMBRE',
+                ...person,
                 pivot: {
                     legal_status: '',
                     role: role,
@@ -93,4 +87,16 @@ export function getPeopleForm(reportType: string, role: string): PersonDataForm<
         default:
             throw new Error(`Unknown reportType: ${reportType}`);
     }
+}
+
+export function getFELCCPropertyForm(): FELCCPropertyForm {
+    return {
+        type: 'OTROS',
+        value: 0,
+        amount: 0,
+        description: '',
+        plate: '',
+        car_type: '',
+        currency: 'BOB',
+    };
 }

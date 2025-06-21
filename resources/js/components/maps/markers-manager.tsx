@@ -8,6 +8,7 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
     const [infoShown, setWindowShown] = useState(false);
 
     const handleWindowClose = () => setWindowShown(false);
+
     const handleMarkerClick = (marker: google.maps.marker.AdvancedMarkerElement) => {
         setSelectedMarker(marker);
         setWindowShown(true);
@@ -23,17 +24,26 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
     const map = useMap();
 
     useEffect(() => {
-        if (!map || !markersData || markersData.length == 0) return;
-
-        map.addListener('click', handleMapClick);
+        if (!map || !markersData || markersData.length === 0) return;
 
         const bounds = new google.maps.LatLngBounds();
         markersData.forEach((marker) => {
             bounds.extend(new google.maps.LatLng(marker.lat, marker.lng));
         });
 
-        map.fitBounds(bounds);
-        map.setZoom(17);
+        map.addListener('click', handleMapClick);
+
+        const listener = google.maps.event.addListenerOnce(map, 'idle', () => {
+            map.fitBounds(bounds);
+            const zoom = map.getZoom();
+            if (zoom !== undefined && zoom > 15) {
+                map.setZoom(15);
+            }
+        });
+
+        return () => {
+            google.maps.event.removeListener(listener);
+        };
     }, [map]);
 
     return (

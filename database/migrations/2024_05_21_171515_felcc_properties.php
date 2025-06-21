@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('felcc_properties', function (Blueprint $table) {
             $table->id();
             $table->foreignId('felcc_complement_id')->constrained('felcc_complements')->cascadeOnDelete();
-            $table->enum('type', ['Vehículos', 'Inmuebles', 'Divisas', 'Otros']);
+            $table->enum('type', ['VEHÍCULOS', 'INMUEBLES', 'DIVISAS', 'OTROS']);
             $table->decimal('value', 8, 2);
             $table->string('description', 100)->nullable();
             $table->string('plate', 20)->nullable();

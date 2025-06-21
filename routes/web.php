@@ -14,4 +14,5 @@ Route::controller(ReportController::class)->group(function () {
     Route::post('/report', 'store')->name('reports.store');
     Route::get('/report/{report}/edit', 'edit')->name('reports.edit');
     Route::put('/report/{report}', 'update')->name('reports.update');
+    Route::delete('/report/{report}', 'destroy')->name('reports.destroy');
 });

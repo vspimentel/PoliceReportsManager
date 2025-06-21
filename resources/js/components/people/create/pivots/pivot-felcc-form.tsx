@@ -62,7 +62,7 @@ export default function PivotFELCCForm({
                         <InputLabel.Field
                             type="text"
                             name="victim_relation"
-                            error={!!errors.victim_relation}
+                            error={!!errors[`victim_relation_${index}`]}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
@@ -87,7 +87,7 @@ export default function PivotFELCCForm({
                         <InputLabel.Field
                             type="text"
                             name="disability"
-                            error={!!errors.disability}
+                            error={!!errors[`disability_${index}`]}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
@@ -116,7 +116,7 @@ export default function PivotFELCCForm({
                         <Select
                             defaultValue={person.pivot.legal_status}
                             name="legal_status"
-                            error={!!errors.legal_status}
+                            error={!!errors[`legal_status_${index}`]}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
@@ -131,7 +131,7 @@ export default function PivotFELCCForm({
                         <InputLabel.Field
                             type="text"
                             name="alias"
-                            error={!!errors.victim_relation}
+                            error={!!errors[`victim_relation_${index}`]}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
@@ -143,7 +143,7 @@ export default function PivotFELCCForm({
                         <InputLabel.Field
                             type="text"
                             name="modus_operandi"
-                            error={!!errors.modus_operandi}
+                            error={!!errors[`modus_operandi_${index}`]}
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}

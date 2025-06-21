@@ -11,6 +11,7 @@ import { ReportForm } from '@/types/modules/reports/reports';
 import { PlusCircleIcon } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import Section from '../../../ui/section';
+import { usePage } from '@inertiajs/react';
 
 export default function FELCCSubjectsForm({
     people,
@@ -22,6 +23,7 @@ export default function FELCCSubjectsForm({
     reportClass: string;
 }) {
     const [showMilitaryData, setShowMilitaryData] = useState<{ [key: number]: boolean }>({});
+    const errors = usePage().props.errors as Record<string, string>;
 
     useEffect(() => {
         setData((data: ReportForm<AnyComplementForm>) => ({
@@ -90,7 +92,7 @@ export default function FELCCSubjectsForm({
                                             <InputLabel.Field
                                                 type="text"
                                                 name="grade"
-                                                error={true}
+                                                error={!!errors[`grade_${index}`]}
                                                 onChange={(e) => {
                                                     handleChange(e, index);
                                                 }}
@@ -103,7 +105,8 @@ export default function FELCCSubjectsForm({
                                                 onChange={(e) => {
                                                     handleChange(e, index);
                                                 }}
-                                                error={true}
+
+                                                error={!!errors[`military_branch_${index}`]}
                                                 name="military_branch"
                                                 defaultValue={person.military_branch}
                                             >
@@ -118,7 +121,7 @@ export default function FELCCSubjectsForm({
                                             <InputLabel.Field
                                                 type="text"
                                                 name="military_unit"
-                                                error={true}
+                                                error={!!errors[`military_unit_${index}`]}
                                                 onChange={(e) => {
                                                     handleChange(e, index);
                                                 }}

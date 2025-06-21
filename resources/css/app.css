@@ -52,6 +52,22 @@ html {
     filter: invert(27%) sepia(99%) saturate(7482%) hue-rotate(340deg) brightness(95%) contrast(90%);
 }
 
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+input[type='number']:focus {
+    pointer-events: auto;
+    overscroll-behavior: contain;
+}
+
 /* @theme {
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';

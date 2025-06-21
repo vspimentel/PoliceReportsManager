@@ -39,7 +39,7 @@ class UpdateUtils
             $report->images()->delete();
             $report->images()->createMany($images);
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw $e;
         }
     }
 
@@ -51,7 +51,7 @@ class UpdateUtils
             $report->parentReports()->detach();
             CreateUtils::createRelatedReports($report, $relatedReports);
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw $e;
         }
     }
 
@@ -65,10 +65,8 @@ class UpdateUtils
                 case 'felcv_report':
                     break;
             }
-        } catch (ValidationException $e) {
-            throw $e;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw $e;
         }
     }
 }

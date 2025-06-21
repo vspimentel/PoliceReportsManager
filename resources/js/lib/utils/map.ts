@@ -18,6 +18,7 @@ function getMapResultType(placeResults: any, type: string) {
         case 'street_address': {
             const streetName = getMapResultComponent(placeResult, 'route');
             const streetNo = getMapResultComponent(placeResult, 'street_number');
+            if (!streetName) return '';
             return streetNo ? `${streetName} N° ${streetNo}`.toUpperCase() : streetName.toUpperCase();
         }
         case 'neighborhood': {

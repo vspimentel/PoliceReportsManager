@@ -28,7 +28,7 @@ class Person extends Model
     public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'ci' => 'nullable|string|max:20' . (!$update ? '|unique:people,ci' : ''),
+            'ci' => 'nullable|string|max:20|unique:people,ci' . ($update ? ',' . $data['id'] : ''),
             'photo' => 'nullable|array',
             'name' => 'nullable|string|max:150',
             'sex' => 'required|in:HOMBRE,MUJER',

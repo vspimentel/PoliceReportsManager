@@ -13,10 +13,8 @@ class UpdateUtils
         try {
             $complement->people()->detach();
             CreateUtils::createPeople($complement, $people);
-        } catch (ValidationException $e) {
-            throw $e;
         } catch (Exception $e) {
-            throw new Exception($e->getMessage());
+            throw $e;
         }
     }
 }

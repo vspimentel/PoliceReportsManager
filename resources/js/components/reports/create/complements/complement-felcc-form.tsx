@@ -1,3 +1,4 @@
+import { Icon } from "@/components/ui/icon";
 import InputAutocomplete from "@/components/ui/input-autocomplete";
 import InputLabel from "@/components/ui/input-label";
 import Section from "@/components/ui/section";
@@ -5,7 +6,10 @@ import { extractValueFromEvent } from "@/lib/utils/common";
 import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
 import { usePage } from "@inertiajs/react";
+import { PlusCircleIcon } from "lucide-react";
 import { useCallback } from "react";
+import FELCCPropertyForm from "../additional-forms/felcc-property-form";
+import { getFELCCPropertyForm } from "@/lib/utils/typing";
 
 export default function ComplementFELCCForm({ complement, setData }: { complement: FELCCComplementForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>> }) {
     const errors = usePage().props.errors as Record<string, string>;
@@ -17,6 +21,16 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
             complement: {
                 ...data.complement,
                 [name]: value,
+            },
+        }));
+    }, []);
+
+    const handleAddProperty = useCallback(() => {
+        setData((data: ReportForm<FELCCComplementForm>) => ({
+            ...data,
+            complement: {
+                ...data.complement,
+                properties: [...data.complement.properties, getFELCCPropertyForm()],
             },
         }));
     }, []);
@@ -84,6 +98,20 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
                         onChange={handleChange}
                     />
                 </InputLabel>
+            </Section>
+            <Section title="Secuestro de bienes y divisas">
+                {complement.properties.map((property, index) => (
+                    <FELCCPropertyForm property={property} index={index} key={index} setData={setData} />
+                ))}
+                <div
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-dashed border-gray-500 p-3 text-gray-500 hover:border-gray-700 hover:text-gray-700"
+                    onClick={() => {
+                        handleAddProperty();
+                    }}
+                >
+                    <Icon iconNode={PlusCircleIcon} />
+                    <span>Agregar bienes</span>
+                </div>
             </Section>
         </>
     )
