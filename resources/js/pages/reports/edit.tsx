@@ -74,6 +74,8 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
         complement: getComplementForm('FELCC', _report.complement),
     } as ReportForm<AnyComplementForm>);
 
+    console.log(report);
+
     useEffect(() => {
         const keys = Object.keys(errors);
         if (keys.length > 0) {

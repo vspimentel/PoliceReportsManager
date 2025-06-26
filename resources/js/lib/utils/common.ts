@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -69,4 +70,32 @@ export function extractValueFromEvent(
         return e.target.checked;
     }
     return event.target.value;
+}
+
+export async function getCurrentCurrencyRates() {
+    const res = await axios.get(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/bob.json`);
+    return res.data;
+}
+
+export const currencyNames: Record<string, string> = {
+    BOB: 'BOLIVIANOS',
+    USD: 'DÓLARES',
+    EUR: 'EUROS',
+    GBP: 'LIBRAS',
+    PEN: 'SOLES',
+    ARS: 'PESOS ARGENTINOS',
+    BRL: 'REALES',
+    CLP: 'PESOS CHILENOS',
+    COP: 'PESOS COLOMBIANOS',
+    PYG: 'GUARANÍES',
+    UYU: 'PESOS URUGUAYOS',
+    VES: 'BOLÍVARES',
+    MXN: 'PESOS MEXICANOS',
+};
+
+export function countArrayWhere(array: any[], predicate: (item: any) => boolean): number {
+    return array.reduce((count, item) => (predicate(item) ? count + 1 : count), 0);
+}
+export function sumArrayWhere(array: any[], predicate: (item: any) => boolean, key: string): number {
+    return array.reduce((sum, item) => (predicate(item) ? sum + (parseFloat(item[key]) || 0) : sum), 0);
 }

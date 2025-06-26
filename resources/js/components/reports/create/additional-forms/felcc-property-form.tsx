@@ -1,16 +1,20 @@
 import { Icon } from "@/components/ui/icon";
 import InputLabel from "@/components/ui/input-label";
 import Select from "@/components/ui/select";
+import { PageContext } from "@/layouts/app-layout";
 import { extractValueFromEvent } from "@/lib/utils/common";
-import { FELCCProperty } from "@/types/modules/reports/additional";
+import { getFELCCPropertyForm } from "@/lib/utils/typing";
+import { FELCCPropertyForm } from "@/types/modules/reports/additional";
 import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
 import { usePage } from "@inertiajs/react";
 import { X } from "lucide-react";
-import { useCallback } from "react";
+import { useCallback, useContext, useEffect, useRef } from "react";
 
-export default function FELCCPropertyForm({ property, setData, index }: { property: FELCCProperty, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>, index: number }) {
+export default function PropertyFELCCForm({ property, setData, index }: { property: FELCCPropertyForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>, index: number }) {
     const errors = usePage().props.errors as Record<string, string>;
+    const rates = useContext(PageContext)?.currencyRates;
+    const previousType = useRef<string>(property.type);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
         const name = e.target.name;
@@ -33,6 +37,33 @@ export default function FELCCPropertyForm({ property, setData, index }: { proper
             },
         }));
     }, [index]);
+
+    useEffect(() => {
+        if (property.type === previousType.current) return;
+        setData((data: ReportForm<FELCCComplementForm>) => ({
+            ...data,
+            complement: {
+                ...data.complement,
+                properties: data.complement.properties.map((property: any, i: number) => (i === index ? getFELCCPropertyForm(property.type) : property)),
+            },
+        }));
+    }, [property.type]);
+
+
+    useEffect(() => {
+        if (property.type !== 'DIVISAS') return;
+        const currency = property.currency.toLocaleLowerCase();
+        if (!rates?.bob[currency]) return;
+        const rate = rates.bob[currency];
+        const conversion = property.amount ? Math.round(property.amount / rate).toFixed(2) : 0.00;
+        setData((data: ReportForm<FELCCComplementForm>) => ({
+            ...data,
+            complement: {
+                ...data.complement,
+                properties: data.complement.properties.map((property: any, i: number) => (i === index ? { ...property, value: conversion } : property)),
+            },
+        }));
+    }, [property.amount, property.currency]);
 
     return (
         <div className=" flex gap-2 items-end justify-between">
@@ -86,18 +117,18 @@ export default function FELCCPropertyForm({ property, setData, index }: { proper
                                 defaultValue={property.currency}
                             >
                                 <Select.Option value="BOB">BOLIVIANOS (BOB)</Select.Option>
-                                <Select.Option value="USD">DÓLARES ESTADOUNIDENSES (USD)</Select.Option>
+                                <Select.Option value="USD">DÓLARES (USD)</Select.Option>
                                 <Select.Option value="EUR">EUROS (EUR)</Select.Option>
-                                <Select.Option value="GBP">LIBRAS ESTERLINAS (GBP)</Select.Option>
-                                <Select.Option value="PEN">SOLES PERUANOS (PEN)</Select.Option>
+                                <Select.Option value="GBP">LIBRAS (GBP)</Select.Option>
+                                <Select.Option value="PEN">SOLES (PEN)</Select.Option>
                                 <Select.Option value="ARS">PESOS ARGENTINOS (ARS)</Select.Option>
-                                <Select.Option value="BRL">REALES BRASILEÑOS (BRL)</Select.Option>
+                                <Select.Option value="BRL">REALES (BRL)</Select.Option>
                                 <Select.Option value="CLP">PESOS CHILENOS (CLP)</Select.Option>
                                 <Select.Option value="COP">PESOS COLOMBIANOS (COP)</Select.Option>
+                                <Select.Option value="PYG">GUARANÍES (PYG)</Select.Option>
+                                <Select.Option value="UYU">PESOS URUGUAYOS (UYU)</Select.Option>
+                                <Select.Option value="VES">BOLÍVARES (VES)</Select.Option>
                                 <Select.Option value="MXN">PESOS MEXICANOS (MXN)</Select.Option>
-                                <Select.Option value="JPY">YENES JAPONESES (JPY)</Select.Option>
-                                <Select.Option value="CNY">YUANES CHINOS (CNY)</Select.Option>
-                                <Select.Option value="KRW">WONES SURCOREANOS (KRW)</Select.Option>
                             </Select>
                         </InputLabel>
                         <InputLabel className="col-span-1">
@@ -106,7 +137,7 @@ export default function FELCCPropertyForm({ property, setData, index }: { proper
                                 type="number"
                                 name="amount"
                                 error={!!errors[`amount_${index}`]}
-                                defaultValue={property.amount}
+                                defaultValue={property.amount ?? ""}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -116,7 +147,7 @@ export default function FELCCPropertyForm({ property, setData, index }: { proper
                                 type="number"
                                 name="value"
                                 error={!!errors[`value_${index}`]}
-                                defaultValue={property.value}
+                                value={property.value}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>

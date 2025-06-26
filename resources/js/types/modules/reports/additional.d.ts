@@ -10,11 +10,19 @@ export type FELCCProperty = {
 };
 
 export type FELCCPropertyForm = {
+    id?: number;
     type: 'VEHÍCULOS' | 'INMUEBLES' | 'DIVISAS' | 'OTROS';
     value: number;
     description: string;
     plate: string;
-    amount: number;
+    amount: number?;
     car_type: string;
     currency: string;
+};
+
+export type CurrencyRates = {
+    date: string;
+    bob: {
+        [key: string]: number;
+    };
 };

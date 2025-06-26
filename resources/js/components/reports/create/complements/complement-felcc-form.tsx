@@ -8,8 +8,8 @@ import { ReportForm } from "@/types/modules/reports/reports";
 import { usePage } from "@inertiajs/react";
 import { PlusCircleIcon } from "lucide-react";
 import { useCallback } from "react";
-import FELCCPropertyForm from "../additional-forms/felcc-property-form";
 import { getFELCCPropertyForm } from "@/lib/utils/typing";
+import PropertyFELCCForm from "../additional-forms/felcc-property-form";
 
 export default function ComplementFELCCForm({ complement, setData }: { complement: FELCCComplementForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>> }) {
     const errors = usePage().props.errors as Record<string, string>;
@@ -30,7 +30,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
             ...data,
             complement: {
                 ...data.complement,
-                properties: [...data.complement.properties, getFELCCPropertyForm()],
+                properties: [...data.complement.properties, getFELCCPropertyForm('OTROS')],
             },
         }));
     }, []);
@@ -101,7 +101,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
             </Section>
             <Section title="Secuestro de bienes y divisas">
                 {complement.properties.map((property, index) => (
-                    <FELCCPropertyForm property={property} index={index} key={index} setData={setData} />
+                    <PropertyFELCCForm property={property} index={index} key={property.id ?? index} setData={setData} />
                 ))}
                 <div
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-dashed border-gray-500 p-3 text-gray-500 hover:border-gray-700 hover:text-gray-700"

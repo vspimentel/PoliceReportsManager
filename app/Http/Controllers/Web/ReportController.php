@@ -68,6 +68,7 @@ class ReportController extends Controller
         $report['complement']['people'] = $report->complement->people;
         $report['images'] = $report->images;
         $report['related_reports'] = $report->relatedReports();
+        $report['properties'] = $report->complement->properties;
         foreach ($report['related_reports'] as $relatedReport) {
             $relatedReport['complement'] = $relatedReport->complement;
         }
@@ -86,6 +87,7 @@ class ReportController extends Controller
         $report['complement']['people'] = $report->complement->people;
         $report['images'] = $report->images;
         $report['related_reports'] = $report->relatedReports();
+        $report['properties'] = $report->complement->properties;
         foreach ($report['related_reports'] as $relatedReport) {
             $relatedReport['complement'] = $relatedReport->complement;
         }

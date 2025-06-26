@@ -15,7 +15,7 @@ import { DB_IMAGE_PATH, reportTypes } from '@/lib/constants';
 import { formatDateLiteral, formatDateTime } from '@/lib/utils/common';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { ControlPosition } from '@vis.gl/react-google-maps';
 import { ArrowLeft, Delete, Edit } from 'lucide-react';
 import { useState } from 'react';
@@ -65,11 +65,13 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                                 Editar denuncia
                             </Button>
                         </Link>
-                        <Link href={route('reports.destroy', report.id)} method='delete'>
-                            <Button className="w-full border border-red-500 bg-white text-red-500" icon={Delete}>
-                                Eliminar denuncia
-                            </Button>
-                        </Link>
+                        <Button
+                            className="w-full border border-red-500 bg-white text-red-500"
+                            icon={Delete}
+                            onClick={() => { router.delete(route('reports.destroy', report.id)) }}
+                        >
+                            Eliminar denuncia
+                        </Button>
                     </div>
                 </AppLayout.Sidebar>
                 <AppLayout.Content>
@@ -160,7 +162,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                             </Table>
                         </Section>
                         <Section title={'Acción Policial'}>
-                            <div className="grid grid-cols-2 gap-1">
+                            <div className="grid grid-cols-2">
                                 <Field>
                                     <Field.Label className="w-1/2">Remisión al caso</Field.Label>
                                     <Field.Value className="w-1/2 uppercase">{report.referral}</Field.Value>

@@ -120,6 +120,10 @@ export default function Create({ errors }: { errors: Record<string, string> }) {
         post(route('reports.store'));
     }, [report]);
 
+    useEffect(() => {
+        console.log(report);
+    }, [report])
+
     return (
         <>
             <AppLayout title="Registrar denuncia" page="reports">

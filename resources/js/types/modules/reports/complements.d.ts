@@ -18,6 +18,7 @@ export type FELCCComplement = {
     trafficking_purpose: string;
     updated_at: string;
     people: Person<FELCCPivot>[];
+    properties: FELCCProperty[];
 };
 
 export type FELCCComplementForm = {

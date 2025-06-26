@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils/common";
 
-const Field = ({children} : {children: React.ReactNode}) => {
+const Field = ({ children, className }: { children: React.ReactNode; className?: string }) => {
     return (
-        <div className="flex gap-1 w-full">
+        <div className={cn('flex gap-1 w-full', className)}>
             {children}
         </div>
     )

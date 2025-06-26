@@ -31,6 +31,7 @@ class FELCCComplement extends Model
             'death_cause' => ['nullable', 'string', 'max:200'],
             'trafficking_purpose' => ['nullable', 'string', 'max:200'],
             'people' => ['nullable', 'array'],
+            'properties' => ['nullable', 'array'],
         ];
 
         $attributes = [
@@ -86,5 +87,10 @@ class FELCCComplement extends Model
             "alias",
             "modus_operandi",
         ]);
+    }
+
+    public function properties()
+    {
+        return $this->hasMany(FELCCProperty::class, 'felcc_complement_id', 'id');
     }
 }

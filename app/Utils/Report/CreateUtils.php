@@ -6,7 +6,6 @@ use App\Http\Services\FELCCComplementService;
 use App\Utils\CommonUtils;
 use App\Models\Report;
 use Exception;
-use Illuminate\Validation\ValidationException;
 
 class CreateUtils
 {

@@ -16,22 +16,22 @@ class FELCCProperty extends Model
         'plate',
         'car_type',
         'currency',
+        'amount',
     ];
 
     public static function validate(array $data)
     {
         $rules = [
-            'felcc_complement_id' => ['required', 'integer', 'exists:felcc_complements,id'],
             'type' => ['required', 'in:VEHÍCULOS,INMUEBLES,DIVISAS,OTROS'],
             'value' => ['required', 'numeric', 'min:0'],
             'description' => ['nullable', 'string', 'max:100'],
             'plate' => ['nullable', 'string', 'max:20'],
             'car_type' => ['nullable', 'string', 'max:50'],
             'currency' => ['nullable', 'string', 'max:50'],
+            'amount' => ['nullable', 'numeric', 'min:0', 'decimal:0,2', 'max:999999.99'],
         ];
 
         $attributes = [
-            'felcc_complement_id' => 'Complemento FELCC',
             'type' => 'Tipo',
             'value' => 'Valor',
             'description' => 'Descripción',

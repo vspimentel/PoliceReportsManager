@@ -13,6 +13,7 @@ return new class extends Migration
             $table->foreignId("report1_id")->constrained("reports")->cascadeOnDelete();
             $table->foreignId("report2_id")->constrained("reports")->cascadeOnDelete();
             $table->unique(["report1_id", "report2_id"]);
+            $table->timestamps();
         });
     }
 

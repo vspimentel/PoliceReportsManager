@@ -89,14 +89,29 @@ export function getPeopleForm(reportType: string, role: string): PersonDataForm<
     }
 }
 
-export function getFELCCPropertyForm(): FELCCPropertyForm {
-    return {
-        type: 'OTROS',
-        value: 0,
-        amount: 0,
-        description: '',
-        plate: '',
-        car_type: '',
-        currency: 'BOB',
-    };
+export function getFELCCPropertyForm(type: 'VEHÍCULOS' | 'INMUEBLES' | 'DIVISAS' | 'OTROS'): FELCCPropertyForm {
+    switch (type) {
+        case 'VEHÍCULOS':
+        case 'OTROS':
+        case 'INMUEBLES':
+            return {
+                type: type,
+                value: 0,
+                description: '',
+                plate: '',
+                amount: null,
+                car_type: '',
+                currency: '',
+            };
+        case 'DIVISAS':
+            return {
+                type: type,
+                value: 0,
+                description: '',
+                plate: '',
+                amount: 0,
+                car_type: '',
+                currency: 'BOB',
+            };
+    }
 }

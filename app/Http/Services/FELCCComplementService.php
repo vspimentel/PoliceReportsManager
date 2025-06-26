@@ -50,6 +50,7 @@ class FELCCComplementService
             $complement->report()->associate($report);
             $complement->save();
             isset($request['people']) && FELCCComplementCreate::createPeople($complement, $request['people']);
+            isset($request['properties']) && FELCCComplementCreate::createProperties($complement, $request['properties']);
             return $complement;
         } catch (Exception $e) {
             throw $e;
@@ -64,6 +65,7 @@ class FELCCComplementService
             $complement->fill($request);
             $complement->save();
             isset($request['people']) && FELCCComplementUpdate::updatePeople($complement, $request['people']);
+            isset($request['properties']) && FELCCComplementUpdate::updateProperties($complement, $request['properties']);
             return $complement;
         } catch (Exception $e) {
             throw $e;
