@@ -4,14 +4,14 @@ import { Icon } from '@/components/ui/icon';
 import InputLabel from '@/components/ui/input-label';
 import Select from '@/components/ui/select';
 import { extractValueFromEvent } from '@/lib/utils/common';
-import { getPeopleForm } from '@/lib/utils/typing';
-import { AnyPivot, PersonDataForm } from '@/types/modules/people/people';
-import { AnyComplementForm } from '@/types/modules/reports/complements';
+import { AnyPivot, FELCCPivot, PersonDataForm } from '@/types/modules/people/people';
+import { AnyComplementForm, FELCCComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { PlusCircleIcon } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import Section from '../../../ui/section';
 import { usePage } from '@inertiajs/react';
+import { getPeopleForm } from '@/lib/utils/typing-person';
 
 export default function FELCCSubjectsForm({
     people,
@@ -19,14 +19,14 @@ export default function FELCCSubjectsForm({
     reportClass,
 }: {
     people: PersonDataForm<AnyPivot>[];
-    setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>;
+    setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>;
     reportClass: string;
 }) {
     const [showMilitaryData, setShowMilitaryData] = useState<{ [key: number]: boolean }>({});
     const errors = usePage().props.errors as Record<string, string>;
 
     useEffect(() => {
-        setData((data: ReportForm<AnyComplementForm>) => ({
+        setData((data: ReportForm<FELCCComplementForm>) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -40,7 +40,7 @@ export default function FELCCSubjectsForm({
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
-        setData((data: ReportForm<AnyComplementForm>) => ({
+        setData((data: ReportForm<FELCCComplementForm>) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -50,11 +50,11 @@ export default function FELCCSubjectsForm({
     }, []);
 
     const handleAddPerson = useCallback((role: string) => {
-        setData((data: ReportForm<AnyComplementForm>) => ({
+        setData((data: ReportForm<FELCCComplementForm>) => ({
             ...data,
             complement: {
                 ...data.complement,
-                people: [...data.complement.people, getPeopleForm('FELCC', role)],
+                people: [...data.complement.people, getPeopleForm('felcc', role) as PersonDataForm<FELCCPivot>],
             },
         }));
     }, []);
@@ -64,9 +64,9 @@ export default function FELCCSubjectsForm({
             <Section title={'Datos de los sindicados'}>
                 {people
                     .map((person, index) => ({ person, index }))
-                    .filter(({ person }) => person.pivot.role === 'Sindicado')
+                    .filter(({ person }) => person.pivot.role === 'SINDICADO')
                     .map(({ person, index }) => (
-                        <PersonForm key={index} setData={setData} reportClass={reportClass} index={index} person={person}>
+                        <PersonForm key={`s-${index}`} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>} reportClass={reportClass} index={index} person={person}>
                             <div className="border-primary-900 flex w-full flex-col gap-2 rounded-sm border p-3">
                                 <CheckboxLabel>
                                     <CheckboxLabel.Box
@@ -136,7 +136,7 @@ export default function FELCCSubjectsForm({
                 <div
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-dashed border-gray-500 p-3 text-gray-500 hover:border-gray-700 hover:text-gray-700"
                     onClick={() => {
-                        handleAddPerson('Sindicado');
+                        handleAddPerson('SINDICADO');
                     }}
                 >
                     <Icon iconNode={PlusCircleIcon} />
@@ -146,9 +146,9 @@ export default function FELCCSubjectsForm({
             <Section title={'Datos de las víctimas'}>
                 {people
                     .map((person, index) => ({ person, index }))
-                    .filter(({ person }) => person.pivot.role === 'Víctima')
+                    .filter(({ person }) => person.pivot.role === 'VICTIMA')
                     .map(({ person, index }) => (
-                        <PersonForm key={index} setData={setData} reportClass={reportClass} index={index} person={person}>
+                        <PersonForm key={`v-${index}`} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>} reportClass={reportClass} index={index} person={person}>
                             <div className="border-primary-900 w-full rounded-sm border p-3">
                                 <CheckboxLabel>
                                     <CheckboxLabel.Box
@@ -169,7 +169,7 @@ export default function FELCCSubjectsForm({
                 <div
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-dashed border-gray-500 p-3 text-gray-500 hover:border-gray-700 hover:text-gray-700"
                     onClick={() => {
-                        handleAddPerson('Víctima');
+                        handleAddPerson('VICTIMA');
                     }}
                 >
                     <Icon iconNode={PlusCircleIcon} />

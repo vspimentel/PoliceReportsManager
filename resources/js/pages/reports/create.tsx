@@ -3,6 +3,7 @@ import RelatedReportsForm from '@/components/reports/create/related-reports-form
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
 import DateTimeInput from '@/components/ui/datetime_input';
+import { Icon } from '@/components/ui/icon';
 import ImagesInput from '@/components/ui/images-input';
 import { Input } from '@/components/ui/input';
 import InputAutocomplete from '@/components/ui/input-autocomplete';
@@ -12,27 +13,28 @@ import Select from '@/components/ui/select';
 import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { extractValueFromEvent, formatDateTimeIO } from '@/lib/utils/common';
+import { reportTypes } from '@/lib/constants';
+import { cn, extractValueFromEvent, formatDateTimeIO } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
-import { getComplementForm } from '@/lib/utils/typing';
+import { getComplementForm } from '@/lib/utils/typing-report';
 import { AnyComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
-import { useForm, usePage } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { MapMouseEvent } from '@vis.gl/react-google-maps';
-import { File, Map, MapPin } from 'lucide-react';
+import { ArrowLeft, File, Map, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { fromLatLng, OutputFormat, setDefaults } from 'react-geocode';
 import { ToastContainer, toast } from 'react-toastify';
 import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 
-export default function Create({ errors }: { errors: Record<string, string> }) {
+export default function Create({ type, errors }: { type: string, errors: Record<string, string> }) {
     const [markerPosition, setMarkerPosition] = useState<google.maps.LatLngLiteral | null>(null);
     const apiKey = usePage().props.maps_api_key as string;
 
     const { data: report, setData, post } = useForm({
         report_code: '',
-        report_class: 'felcc_report',
+        report_class: type,
         register_datetime: '',
         report_datetime: '',
         event_datetime: '',
@@ -55,7 +57,7 @@ export default function Create({ errors }: { errors: Record<string, string> }) {
         observation: '',
         related_reports: [],
         images: [],
-        complement: getComplementForm('FELCC'),
+        complement: getComplementForm(type),
     } as ReportForm<AnyComplementForm>);
 
     useEffect(() => {
@@ -120,18 +122,35 @@ export default function Create({ errors }: { errors: Record<string, string> }) {
         post(route('reports.store'));
     }, [report]);
 
-    useEffect(() => {
-        console.log(report);
-    }, [report])
-
     return (
         <>
             <AppLayout title="Registrar denuncia" page="reports">
-                <AppLayout.Sidebar>{''}</AppLayout.Sidebar>
+                <AppLayout.Sidebar>
+                    <div className="flex flex-col gap-3">
+                        <div onClick={() => window.history.back()} className="text-primary-800 group flex cursor-pointer items-center gap-1 text-sm">
+                            <Icon iconNode={ArrowLeft} className="h-4 w-4"></Icon>
+                            <div className="group-hover:underline">Volver a la lista de reportes</div>
+                        </div>
+                        <div className="flex flex-col gap-1">
+                            <div className="font-inria text-2xl leading-none">Registrar denuncia</div>
+                            <div className="text-sm">Seleccionar tipo de denuncia</div>
+                        </div>
+                        {Object.entries(reportTypes).map(([key, value]) => (
+                            <Link href={route('reports.create', { type: key })} key={key}>
+                                <div className='flex gap-3 items-center group cursor-pointer'>
+                                    <div className='border border-primary-700 rounded-full w-4.5 h-4.5 flex justify-center items-center'>
+                                        {type === key && <div className='rounded-full w-3 h-3 bg-primary-700' />}
+                                    </div>
+                                    <div className={cn(type === key ? 'text-black' : 'text-gray-500 group-hover:text-black')}>{value.name}</div>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </AppLayout.Sidebar>
                 <AppLayout.Content>
                     <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
                         <div className="flex w-full items-center justify-between">
-                            <div className="font-inria text-2xl">Denuncia: Caso de la FELCC</div>
+                            <div className="font-inria text-2xl">Denuncia: {reportTypes[type].name}</div>
                             <div className="flex gap-4">
                                 <div className="font-inria text-xl whitespace-nowrap">N° del caso:</div>
                                 <Input className="w-45" name='report_code' error={!!errors.report_code} defaultValue={report.report_code} onChange={handleChange} />
@@ -196,7 +215,7 @@ export default function Create({ errors }: { errors: Record<string, string> }) {
                                     <div className="grid w-full grid-cols-3 gap-2">
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="area">Área</InputLabel.Label>
-                                            <ToggleButton defaultSelected={report.area?.toUpperCase()} name="area" onChange={handleChange}>
+                                            <ToggleButton defaultSelected={report.area} name="area" onChange={handleChange}>
                                                 <ToggleButton.Option text="URBANO" value="URBANO" />
                                                 <ToggleButton.Option text="RURAL" value="RURAL" />
                                             </ToggleButton>
@@ -266,7 +285,7 @@ export default function Create({ errors }: { errors: Record<string, string> }) {
                         <SubjectsComplementForm
                             complement={report.complement}
                             setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>}
-                            reportClass="felcc_report"
+                            reportClass={type}
                         />
                         <Section title="Imágenes relacionadas al caso">
                             <div className="border-primary-900 w-full rounded-sm border bg-white px-13 py-4">

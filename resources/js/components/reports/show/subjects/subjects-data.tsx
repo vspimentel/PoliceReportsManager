@@ -6,7 +6,7 @@ import FELCCSubjectsData from "./felcc-subjects-data";
 export default function SubjectsData({ report }: { report: Report<AnyComplement> }) {
     return (
         <>
-            {report.report_class === 'felcc_report' &&
+            {report.report_class === 'felcc' &&
                 (<FELCCSubjectsData people={report.complement.people as Person<FELCCPivot>[]} reportClass={report.report_class} />)}
         </>
     )

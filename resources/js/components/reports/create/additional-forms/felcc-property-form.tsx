@@ -3,7 +3,7 @@ import InputLabel from "@/components/ui/input-label";
 import Select from "@/components/ui/select";
 import { PageContext } from "@/layouts/app-layout";
 import { extractValueFromEvent } from "@/lib/utils/common";
-import { getFELCCPropertyForm } from "@/lib/utils/typing";
+import { getFELCCPropertyForm } from "@/lib/utils/typing-aditional";
 import { FELCCPropertyForm } from "@/types/modules/reports/additional";
 import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";

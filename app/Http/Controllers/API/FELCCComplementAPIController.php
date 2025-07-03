@@ -13,7 +13,7 @@ class FELCCComplementAPIController extends Controller
      */
     public function index(Request $request)
     {
-        $results = FELCCComplementService::searchComplements($request);
+        $results = FELCCComplementService::searchFELCCComplements($request);
         return response()->json($results);
     }
 }

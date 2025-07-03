@@ -8,8 +8,8 @@ import { ReportForm } from "@/types/modules/reports/reports";
 import { usePage } from "@inertiajs/react";
 import { PlusCircleIcon } from "lucide-react";
 import { useCallback } from "react";
-import { getFELCCPropertyForm } from "@/lib/utils/typing";
 import PropertyFELCCForm from "../additional-forms/felcc-property-form";
+import { getFELCCPropertyForm } from "@/lib/utils/typing-aditional";
 
 export default function ComplementFELCCForm({ complement, setData }: { complement: FELCCComplementForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>> }) {
     const errors = usePage().props.errors as Record<string, string>;
@@ -40,7 +40,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
             <Section title="Datos del caso de la FELCC">
                 <div className="grid grid-cols-16 gap-2">
                     <InputLabel className="col-span-6">
-                        <InputLabel.Label htmlFor="complement.nature">Naturaleza del caso</InputLabel.Label>
+                        <InputLabel.Label htmlFor="nature">Naturaleza del caso</InputLabel.Label>
                         <InputAutocomplete route='felcc-complements' error={!!errors.nature} name="nature" defaultValue={complement.nature} onChange={handleChange} />
                     </InputLabel>
                     <InputLabel className="col-span-5">

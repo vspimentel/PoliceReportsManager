@@ -144,8 +144,8 @@ class Report extends Model
     public function complement()
     {
         return match ($this->report_class) {
-            'felcc_report' => $this->felccComplement(),
-            'felcv_report' => $this->felcvComplement(),
+            'felcc' => $this->felccComplement(),
+            'felcv' => $this->felcvComplement(),
         };
     }
 }

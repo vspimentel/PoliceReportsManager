@@ -8,4 +8,5 @@ use Illuminate\Support\Facades\Route;
 Route::get('/reports', [ReportAPIController::class, 'index']); //->middleware('auth:sanctum');
 Route::get('/people', [PeopleAPIController::class, 'index']); //->middleware('auth:sanctum');
 Route::get('/people/{ci}', [PeopleAPIController::class, 'show']); //->middleware('auth:sanctum');
-Route::get('/felcc-complements', [FELCCComplementAPIController::class, 'index']);//->middleware('auth:sanctum');
+Route::get('/felcc-complements', [FELCCComplementAPIController::class, 'index']); //->middleware('auth:sanctum');
+Route::get('/felcv-complements', [FELCCComplementAPIController::class, 'index']);//->middleware('auth:sanctum');

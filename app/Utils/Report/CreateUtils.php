@@ -48,10 +48,10 @@ class CreateUtils
     {
         try {
             switch ($report->report_class) {
-                case 'felcc_report':
+                case 'felcc':
                     $complement = FELCCComplementService::createFELCCComplement($report, $complement);
                     break;
-                case 'felcv_report':
+                case 'felcv':
                     break;
             }
         } catch (Exception $e) {

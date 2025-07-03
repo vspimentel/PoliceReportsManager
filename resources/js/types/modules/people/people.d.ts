@@ -48,12 +48,18 @@ export type FELCCPivot = {
     alias: string;
     legal_status: string;
     modus_operandi: string;
-    role: string;
-    temperance: string;
+    role: 'VICTIMA' | 'SINDICADO';
+    temperance: 'SOBRIO' | 'EBRIO';
     victim_relation: string;
 };
 
 export type FELCVPivot = {
     legal_status: string;
-    role: string;
+    temperance: 'SOBRIO' | 'EBRIO';
+    days_off: string;
+    victim_relation: string;
+    protection_given: boolean;
+    cause: string;
+    instrument: string;
+    role: 'VICTIMA' | 'SINDICADO';
 };

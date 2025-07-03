@@ -44,6 +44,7 @@ class FELCCComplement extends Model
             'death_cause' => 'Causa de la muerte',
             'trafficking_purpose' => 'Fines de trata y tráfico',
             'people' => 'Personas',
+            'properties' => 'Bienes',
         ];
 
         return validator($data, $rules, [], $attributes)->validate();
@@ -52,8 +53,8 @@ class FELCCComplement extends Model
     public static function validatePivot(array $data)
     {
         $rules = [
-            'role' => 'required|in:Víctima,Sindicado',
-            'temperance' => 'required|string|max:15',
+            'role' => 'required|in:VICTIMA,SINDICADO',
+            'temperance' => 'required|in:SOBRIO,EBRIO',
             'victim_relation' => 'nullable|string',
             'legal_status' => 'nullable|string|max:30',
             'alias' => 'nullable|string|max:100',

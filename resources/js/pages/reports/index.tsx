@@ -116,9 +116,9 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                         <CheckboxLabel.Box
                             id="felcc"
                             onChange={(event) => {
-                                handleCheckbox({ checked: event.target.checked, value: 'felcc_report' });
+                                handleCheckbox({ checked: event.target.checked, value: 'felcc' });
                             }}
-                            defaultChecked={data.types.includes('felcc_report')}
+                            defaultChecked={data.types.includes('felcc')}
                         />
                         <CheckboxLabel.Label htmlFor="felcc">Casos de la FELCC</CheckboxLabel.Label>
                     </CheckboxLabel>
@@ -126,9 +126,9 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                         <CheckboxLabel.Box
                             id="felcv"
                             onChange={(event) => {
-                                handleCheckbox({ checked: event.target.checked, value: 'felcv_report' });
+                                handleCheckbox({ checked: event.target.checked, value: 'felcv' });
                             }}
-                            defaultChecked={data.types.includes('felcv_report')}
+                            defaultChecked={data.types.includes('felcv')}
                         />
                         <CheckboxLabel.Label htmlFor="felcv">Casos de la FELCV</CheckboxLabel.Label>
                     </CheckboxLabel>
@@ -138,7 +138,7 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                 <div className="flex flex-col gap-4">
                     <div className="flex justify-between">
                         <div className="font-inria text-3xl">Lista de denuncias</div>
-                        <Link href={route('reports.create')}>
+                        <Link href={route('reports.create', { type: 'felcc' })}>
                             <Button className="border-primary-700 text-primary-700 border bg-white px-2" icon={File}>
                                 Formulario de denuncias
                             </Button>

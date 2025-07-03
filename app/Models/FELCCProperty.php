@@ -9,7 +9,6 @@ class FELCCProperty extends Model
     protected $table = 'felcc_properties';
 
     protected $fillable = [
-        'felcc_complement_id',
         'type',
         'value',
         'description',
@@ -23,12 +22,12 @@ class FELCCProperty extends Model
     {
         $rules = [
             'type' => ['required', 'in:VEHÍCULOS,INMUEBLES,DIVISAS,OTROS'],
-            'value' => ['required', 'numeric', 'min:0'],
+            'value' => ['required', 'numeric', 'min:0', 'decimal:0,2'],
             'description' => ['nullable', 'string', 'max:100'],
             'plate' => ['nullable', 'string', 'max:20'],
             'car_type' => ['nullable', 'string', 'max:50'],
             'currency' => ['nullable', 'string', 'max:50'],
-            'amount' => ['nullable', 'numeric', 'min:0', 'decimal:0,2', 'max:999999.99'],
+            'amount' => ['nullable', 'numeric', 'min:0', 'decimal:0,2'],
         ];
 
         $attributes = [

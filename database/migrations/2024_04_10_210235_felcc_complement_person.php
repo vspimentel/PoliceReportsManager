@@ -14,8 +14,8 @@ return new class extends Migration
                 $table->id();
                 $table->foreignId("felcc_complement_id")->constrained("felcc_complements")->cascadeOnDelete();
                 $table->foreignId("person_id")->constrained("people")->cascadeOnDelete();
-                $table->enum('role', ['Víctima', 'Sindicado']);
-                $table->string('temperance', 15)->default('Sobrio');
+                $table->enum('role', ['VICTIMA', 'SINDICADO']);
+                $table->enum('temperance', ['SOBRIO', 'EBRIO']);
                 $table->string('victim_relation')->nullable();
                 $table->string('legal_status', 30)->nullable();
                 $table->string('alias', 100)->nullable();

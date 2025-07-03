@@ -59,10 +59,10 @@ class UpdateUtils
     {
         try {
             switch ($report->report_class) {
-                case 'felcc_report':
+                case 'felcc':
                     $complement = FELCCComplementService::updateFELCCComplement($report, $complement);
                     break;
-                case 'felcv_report':
+                case 'felcv':
                     break;
             }
         } catch (Exception $e) {

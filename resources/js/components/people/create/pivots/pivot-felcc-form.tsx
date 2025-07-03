@@ -42,7 +42,7 @@ export default function PivotFELCCForm({
 
     return (
         <>
-            {person.pivot.role === 'Víctima' && (
+            {person.pivot.role === 'VICTIMA' && (
                 <div className="grid w-full grid-cols-4 gap-2">
                     <InputLabel>
                         <InputLabel.Label htmlFor="temperance">Temperancia</InputLabel.Label>
@@ -96,7 +96,7 @@ export default function PivotFELCCForm({
                     </InputLabel>
                 </div>
             )}
-            {person.pivot.role === 'Sindicado' && (
+            {person.pivot.role === 'SINDICADO' && (
                 <div className="grid w-full grid-cols-4 gap-2">
                     <InputLabel>
                         <InputLabel.Label htmlFor="temperance">Temperancia</InputLabel.Label>

@@ -37,10 +37,22 @@ export type FELCCComplementForm = {
 export type FELCVComplement = {
     id: number;
     nature: string;
+    division: string;
+    felcv_unit: string;
+    aggression_type: string;
+    violence_type: string;
+    minors_situation: string;
+    teenage_pregnancy: boolean;
     people: Person<FELCVPivot>[];
 };
 
 export type FELCVComplementForm = {
     nature: string;
+    division: string;
+    felcv_unit: string;
+    aggression_type: string;
+    violence_type: string;
+    minors_situation: string;
+    teenage_pregnancy: boolean;
     people: PersonDataForm<FELCVPivot>[];
 };

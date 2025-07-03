@@ -62,11 +62,7 @@ class ReportService
 
         $selects = [];
         foreach ($fields as $field) {
-            if (in_array($field, $search)) {
-                $selects[] = DB::raw("UPPER($field) AS $field");
-            } else {
-                $selects[] = $field;
-            }
+            $selects[] = in_array($field, $search) ? DB::raw("UPPER($field) AS $field") : $field;
         }
         $reports->select($selects);
 

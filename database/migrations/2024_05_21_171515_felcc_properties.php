@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('felcc_complement_id')->constrained('felcc_complements')->cascadeOnDelete();
             $table->enum('type', ['VEHÍCULOS', 'INMUEBLES', 'DIVISAS', 'OTROS']);
-            $table->decimal('value', 15, 2);
-            $table->decimal('amount', 15, 2)->nullable();
+            $table->decimal('value', 10, 2);
+            $table->decimal('amount', 10, 2)->nullable();
             $table->string('description', 100)->nullable();
             $table->string('plate', 20)->nullable();
             $table->string('car_type', 50)->nullable();

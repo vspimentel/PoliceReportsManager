@@ -115,7 +115,7 @@ export default function PersonForm({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.filter((_, i: number) => i !== index),
+                people: data.complement.people.filter((_, i: number) => i !== index) as PersonDataForm<any>[],
             },
         }));
     }, [index]);

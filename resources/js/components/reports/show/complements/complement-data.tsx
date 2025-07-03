@@ -5,7 +5,7 @@ import FELCCComplementData from "./felcc-complement-data";
 export default function ComplementData({ report }: { report: Report<AnyComplement> }) {
     return (
         <>
-            {report.report_class === 'felcc_report' &&
+            {report.report_class === 'felcc' &&
                 (<FELCCComplementData report={report as Report<FELCCComplement>} />)}
         </>
     )

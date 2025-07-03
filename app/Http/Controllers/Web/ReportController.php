@@ -32,9 +32,9 @@ class ReportController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(string $type)
     {
-        return Inertia::render('reports/create');
+        return Inertia::render('reports/create', ['type' => $type]);
     }
 
     /**

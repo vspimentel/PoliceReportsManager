@@ -4,7 +4,7 @@ import { FELCCPivot, Person } from '@/types/modules/people/people';
 export default function PivotFELCCData({ person }: { person: Person<FELCCPivot> }) {
     return (
         <>
-            {person.pivot.role == 'Víctima' && (
+            {person.pivot.role == 'VICTIMA' && (
                 <>
                     <div className="grid grid-cols-2 gap-1">
                         <Field>
@@ -28,7 +28,7 @@ export default function PivotFELCCData({ person }: { person: Person<FELCCPivot> 
                     </div>
                 </>
             )}
-            {person.pivot.role == 'Sindicado' && (
+            {person.pivot.role == 'SINDICADO' && (
                 <>
                     <div className="grid grid-cols-2 gap-1">
                         <Field>

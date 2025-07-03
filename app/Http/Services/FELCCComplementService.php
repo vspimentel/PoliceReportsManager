@@ -12,7 +12,7 @@ use App\Utils\FELCCComplement\UpdateUtils as FELCCComplementUpdate;
 
 class FELCCComplementService
 {
-    public static function searchComplements(Request $request)
+    public static function searchFELCCComplements(Request $request)
     {
         $prompt = $request->prompt;
         $fields = $request->fields;
@@ -22,11 +22,7 @@ class FELCCComplementService
 
         $selects = [];
         foreach ($fields as $field) {
-            if (in_array($field, $search)) {
-                $selects[] = DB::raw("UPPER($field) AS $field");
-            } else {
-                $selects[] = $field;
-            }
+            $selects[] = in_array($field, $search) ? DB::raw("UPPER($field) AS $field") : $field;
         }
         $reports->select($selects);
 

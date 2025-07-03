@@ -14,7 +14,7 @@ import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
 import { extractValueFromEvent } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
-import { getComplementForm } from '@/lib/utils/typing';
+import { getComplementForm } from '@/lib/utils/typing-report';
 import { AnyComplement, AnyComplementForm } from '@/types/modules/reports/complements';
 import { Report, ReportForm, ReportRow } from '@/types/modules/reports/reports';
 import { useForm, usePage } from '@inertiajs/react';
@@ -45,7 +45,7 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
     const { data: report, setData, post } = useForm({
         _method: 'put',
         report_code: _report.report_code,
-        report_class: 'felcc_report',
+        report_class: 'felcc',
         register_datetime: _report.register_datetime,
         report_datetime: _report.report_datetime,
         event_datetime: _report.event_datetime,
@@ -71,7 +71,7 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
             ...img,
             type: 'existing'
         })),
-        complement: getComplementForm('FELCC', _report.complement),
+        complement: getComplementForm('felcc', _report.complement),
     } as ReportForm<AnyComplementForm>);
 
     console.log(report);
