@@ -1,7 +1,9 @@
 import { AnyPivot, FELCCPivot, FELCVPivot, PersonDataForm } from '@/types/modules/people/people';
+import { v4 as uuidv4 } from 'uuid';
 
 export function getPeopleForm(reportType: string, role: string): PersonDataForm<AnyPivot> {
     const person = {
+        id: uuidv4(),
         birthday: '',
         ci: '',
         civil_status: 'SOLTERO',

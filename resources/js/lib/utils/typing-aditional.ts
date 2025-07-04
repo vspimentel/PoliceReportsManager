@@ -1,4 +1,5 @@
 import { FELCCPropertyForm } from '@/types/modules/reports/additional';
+import { v4 as uuidv4 } from 'uuid';
 
 export function getFELCCPropertyForm(type: 'VEHÍCULOS' | 'INMUEBLES' | 'DIVISAS' | 'OTROS'): FELCCPropertyForm {
     switch (type) {
@@ -6,6 +7,7 @@ export function getFELCCPropertyForm(type: 'VEHÍCULOS' | 'INMUEBLES' | 'DIVISAS
         case 'OTROS':
         case 'INMUEBLES':
             return {
+                id: uuidv4(),
                 type: type,
                 value: 0,
                 description: '',
@@ -16,6 +18,7 @@ export function getFELCCPropertyForm(type: 'VEHÍCULOS' | 'INMUEBLES' | 'DIVISAS
             };
         case 'DIVISAS':
             return {
+                id: uuidv4(),
                 type: type,
                 value: 0,
                 description: '',

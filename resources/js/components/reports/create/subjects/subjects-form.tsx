@@ -5,7 +5,6 @@ import { FELCCPivot, FELCVPivot, PersonDataForm } from "@/types/modules/people/p
 import FELCVSubjectsForm from "./felcv-subjects";
 
 export default function SubjectsForm({ complement, setData, reportClass }: { complement: AnyComplementForm, setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>, reportClass: string }) {
-    console.log(reportClass);
     return (
         <>
             {reportClass === 'felcc' && (

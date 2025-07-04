@@ -35,6 +35,17 @@ export function formatDateLiteral(dateString: string) {
     }).format(date);
 }
 
+export function formatDateTimeLiteral(dateString: string) {
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat('es-BO', {
+        year: 'numeric',
+        month: 'long',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+    }).format(date);
+}
+
 export function calculateAge(birthDate: string) {
     const birth = new Date(birthDate);
     const today = new Date();

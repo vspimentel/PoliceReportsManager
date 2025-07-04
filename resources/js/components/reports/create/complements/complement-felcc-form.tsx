@@ -100,8 +100,8 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
                 </InputLabel>
             </Section>
             <Section title="Secuestro de bienes y divisas">
-                {complement.properties.map((property, index) => (
-                    <PropertyFELCCForm property={property} index={index} key={property.id ?? index} setData={setData} />
+                {complement.properties.map((property) => (
+                    <PropertyFELCCForm property={property} index={property.id} key={property.id} setData={setData} />
                 ))}
                 <div
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-dashed border-gray-500 p-3 text-gray-500 hover:border-gray-700 hover:text-gray-700"

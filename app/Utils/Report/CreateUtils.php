@@ -3,6 +3,7 @@
 namespace App\Utils\Report;
 
 use App\Http\Services\FELCCComplementService;
+use App\Http\Services\FELCVComplementService;
 use App\Utils\CommonUtils;
 use App\Models\Report;
 use Exception;
@@ -52,7 +53,10 @@ class CreateUtils
                     $complement = FELCCComplementService::createFELCCComplement($report, $complement);
                     break;
                 case 'felcv':
+                    $complement = FELCVComplementService::createFELCVComplement($report, $complement);
                     break;
+                default:
+                    throw new Exception('Tipo de reporte no existente.');
             }
         } catch (Exception $e) {
             throw $e;

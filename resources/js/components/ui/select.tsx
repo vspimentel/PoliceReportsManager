@@ -13,7 +13,7 @@ const Select = ({ children, className, error = false, ...props }: SelectProps) =
     return (
         <div className="relative w-full">
             <select
-                className={cn('appearance-none h-7 w-full pr-8 min-w-0 rounded-xs border bg-white px-2 py-1 select-none  text-xs shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:opacity-50',
+                className={cn('appearance-none h-7 w-full min-w-0 rounded-xs border bg-white px-2 pr-7 py-1 select-none  text-xs shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:opacity-50',
                     'focus-visible:ring-[1px]',
                     className,
                     error && 'border-red-500 focus-visible:ring-red-500'

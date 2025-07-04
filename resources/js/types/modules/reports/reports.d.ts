@@ -30,6 +30,8 @@ export type Report<T> = {
     updated_at: string;
     user_id: number;
     zone: string;
+    created_at: string;
+    updated_at: string;
     complement: T;
 };
 
@@ -37,6 +39,7 @@ export type ReportForm<T> = {
     report_code: string;
     register_datetime: string;
     report_datetime: string;
+    report_class: string;
     event_datetime: string;
     lng: string;
     lat: string;

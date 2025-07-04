@@ -28,7 +28,7 @@ export default function PersonForm({
     children?: React.ReactNode;
     setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>;
     reportClass: string;
-    index: number;
+    index: number | string;
     person: PersonDataForm<AnyPivot>;
 }) {
     const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
@@ -48,8 +48,8 @@ export default function PersonForm({
                 ...data,
                 complement: {
                     ...data.complement,
-                    people: data.complement.people.map((person: any, i: number) =>
-                        i === index ? { pivot: person.pivot, ...result.person } : person,
+                    people: data.complement.people.map((person: any) =>
+                        person.id === index ? { pivot: person.pivot, ...result.person } : person,
                     ),
                 },
             }));
@@ -61,20 +61,20 @@ export default function PersonForm({
         }
     }, [result]);
 
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setData((data: ReportForm<AnyComplementForm>) => ({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.map((person: any, i: number) => (i === index ? { ...person, [name]: value } : person)),
+                people: data.complement.people.map((person: any) => (person.id === index ? { ...person, [name]: value } : person)),
             },
         }));
     }, []);
 
     const handlePhotoChange = useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+        (e: React.ChangeEvent<HTMLInputElement>, index: number | string) => {
             const file = e.target.files?.[0];
             if (file) {
                 setPhotoPreview(URL.createObjectURL(file));
@@ -82,7 +82,7 @@ export default function PersonForm({
                     ...data,
                     complement: {
                         ...data.complement,
-                        people: data.complement.people.map((person: any, i: number) => (i === index ? {
+                        people: data.complement.people.map((person: any) => (person.id === index ? {
                             ...person,
                             photo: {
                                 type: "new" as const,
@@ -115,19 +115,19 @@ export default function PersonForm({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.filter((_, i: number) => i !== index) as PersonDataForm<any>[],
+                people: data.complement.people.filter((person: any) => person.id !== index) as PersonDataForm<any>[],
             },
         }));
     }, [index]);
 
-    const onRemoveImage = useCallback((index: number) => {
+    const onRemoveImage = useCallback((index: number | string) => {
         setPhotoPreview(null);
         setData((data: ReportForm<AnyComplementForm>) => ({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.map((person: any, i: number) =>
-                    i === index ? { ...person, photo: null } : person,
+                people: data.complement.people.map((person: any) =>
+                    person.id === index ? { ...person, photo: null } : person,
                 ),
             },
         }));

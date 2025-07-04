@@ -3,6 +3,7 @@ import RelatedReportsForm from '@/components/reports/create/related-reports-form
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
 import DateTimeInput from '@/components/ui/datetime_input';
+import { Icon } from '@/components/ui/icon';
 import ImagesInput from '@/components/ui/images-input';
 import { Input } from '@/components/ui/input';
 import InputAutocomplete from '@/components/ui/input-autocomplete';
@@ -12,14 +13,15 @@ import Select from '@/components/ui/select';
 import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { extractValueFromEvent } from '@/lib/utils/common';
+import { reportTypes } from '@/lib/constants';
+import { extractValueFromEvent, formatDateTimeLiteral } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing-report';
 import { AnyComplement, AnyComplementForm } from '@/types/modules/reports/complements';
 import { Report, ReportForm, ReportRow } from '@/types/modules/reports/reports';
-import { useForm, usePage } from '@inertiajs/react';
+import { router, useForm, usePage } from '@inertiajs/react';
 import { MapMouseEvent } from '@vis.gl/react-google-maps';
-import { File, Map, MapPin } from 'lucide-react';
+import { ArrowLeft, Delete, File, Map, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { fromLatLng, OutputFormat, setDefaults } from 'react-geocode';
 import { ToastContainer, toast } from 'react-toastify';
@@ -39,13 +41,14 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
         municipality: report.municipality,
         street: report.street,
         nature: report.complement?.nature || '',
-    } as ReportRow
-    ));
+    } as ReportRow));
+
     const apiKey = usePage().props.maps_api_key as string;
+
     const { data: report, setData, post } = useForm({
         _method: 'put',
         report_code: _report.report_code,
-        report_class: 'felcc',
+        report_class: _report.report_class,
         register_datetime: _report.register_datetime,
         report_datetime: _report.report_datetime,
         event_datetime: _report.event_datetime,
@@ -71,10 +74,8 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
             ...img,
             type: 'existing'
         })),
-        complement: getComplementForm('felcc', _report.complement),
+        complement: getComplementForm(_report.report_class, _report.complement),
     } as ReportForm<AnyComplementForm>);
-
-    console.log(report);
 
     useEffect(() => {
         const keys = Object.keys(errors);
@@ -132,7 +133,35 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
     return (
         <>
             <AppLayout title="Registrar denuncia" page="reports">
-                <AppLayout.Sidebar>{''}</AppLayout.Sidebar>
+                <AppLayout.Sidebar>
+                    <div onClick={() => window.history.back()} className="text-primary-800 group flex cursor-pointer items-center gap-1 text-sm">
+                        <Icon iconNode={ArrowLeft} className="h-4 w-4"></Icon>
+                        <div className="group-hover:underline">Volver a la denuncia</div>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <div className="font-inria text-3xl leading-none">Editar denuncia</div>
+                        <div className="text-sm">{reportTypes[report.report_class].name}</div>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <div className="font-inria text-xl leading-none">Registrado por:</div>
+                        <div className="text-sm">Administrador</div>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <div className="font-inria text-xl leading-none">Fecha de creación:</div>
+                        <div className="text-sm">{formatDateTimeLiteral(_report.created_at)}</div>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <div className="font-inria text-xl leading-none">Ult. Fecha de edición:</div>
+                        <div className="text-sm">{formatDateTimeLiteral(_report.updated_at)}</div>
+                    </div>
+                    <Button
+                        className="w-full border border-red-500 bg-white text-red-500"
+                        icon={Delete}
+                        onClick={() => { router.delete(route('reports.destroy', _report.id)) }}
+                    >
+                        Eliminar denuncia
+                    </Button>
+                </AppLayout.Sidebar>
                 <AppLayout.Content>
                     <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
                         <div className="flex w-full items-center justify-between">
@@ -272,7 +301,7 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
                         <SubjectsComplementForm
                             complement={report.complement}
                             setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>}
-                            reportClass="felcc_report"
+                            reportClass={_report.report_class}
                         />
                         <Section title="Imágenes relacionadas al caso">
                             <div className="border-primary-900 w-full rounded-sm border bg-white px-13 py-4">
@@ -281,7 +310,7 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
                         </Section>
                         <Section title="Observaciones">
                             <TextArea
-                                name="observations"
+                                name="observation"
                                 error={!!errors.observation}
                                 rows={6}
                                 defaultValue={report.observation}

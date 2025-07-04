@@ -11,19 +11,19 @@ import { usePage } from "@inertiajs/react";
 import { X } from "lucide-react";
 import { useCallback, useContext, useEffect, useRef } from "react";
 
-export default function PropertyFELCCForm({ property, setData, index }: { property: FELCCPropertyForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>, index: number }) {
+export default function PropertyFELCCForm({ property, setData, index }: { property: FELCCPropertyForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>, index: number | string }) {
     const errors = usePage().props.errors as Record<string, string>;
     const rates = useContext(PageContext)?.currencyRates;
     const previousType = useRef<string>(property.type);
 
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setData((data: ReportForm<FELCCComplementForm>) => ({
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.map((property: any, i: number) => (i === index ? { ...property, [name]: value } : property)),
+                properties: data.complement.properties.map((property: any) => (property.id === index ? { ...property, [name]: value } : property)),
             },
         }));
     }, []);
@@ -33,7 +33,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.filter((_, i: number) => i !== index),
+                properties: data.complement.properties.filter((property: any) => property.id !== index),
             },
         }));
     }, [index]);
@@ -44,7 +44,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.map((property: any, i: number) => (i === index ? getFELCCPropertyForm(property.type) : property)),
+                properties: data.complement.properties.map((property: any) => (property.id === index ? getFELCCPropertyForm(property.type) : property)),
             },
         }));
     }, [property.type]);

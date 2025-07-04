@@ -246,7 +246,7 @@ export default function Create({ type, errors }: { type: string, errors: Record<
                             <div className="grid grid-cols-8 gap-2">
                                 <InputLabel className="col-span-3">
                                     <InputLabel.Label htmlFor="complainant">Denunciante</InputLabel.Label>
-                                    <InputLabel.Field type="text" name="complainant" defaultValue={report.complainant_name} error={!!errors.complainant} onChange={handleChange} />
+                                    <InputLabel.Field type="text" name="complainant_name" defaultValue={report.complainant_name} error={!!errors.complainant_name} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel className="col-span-2">
                                     <InputLabel.Label htmlFor="report_type">Tipo de denuncia</InputLabel.Label>
@@ -294,7 +294,7 @@ export default function Create({ type, errors }: { type: string, errors: Record<
                         </Section>
                         <Section title="Observaciones">
                             <TextArea
-                                name="observations"
+                                name="observation"
                                 rows={6}
                                 defaultValue={report.observation}
                                 onChange={(e) => {

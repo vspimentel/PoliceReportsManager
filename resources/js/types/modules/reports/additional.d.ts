@@ -10,7 +10,7 @@ export type FELCCProperty = {
 };
 
 export type FELCCPropertyForm = {
-    id?: number;
+    id: number | string;
     type: 'VEHÍCULOS' | 'INMUEBLES' | 'DIVISAS' | 'OTROS';
     value: number;
     description: string;

@@ -27,7 +27,7 @@ export default function Pagination({ data }: { data: PaginationData }) {
                     <Link
                         key={index}
                         href={link.url || ''}
-                        className={`${link.active ? 'bg-primary-500 text-white' : 'text-gray-700'} ${link.url ? 'hover:bg-primary-500 hover:text-white' : 'pointer-events-none opacity-50'} inline-flex items-center transition-all duration-300 rounded-md border border-gray-400 p-1 text-sm font-medium`}
+                        className={`${link.active ? 'bg-primary-500 text-white' : 'text-gray-700'} ${link.url ? 'hover:bg-primary-500 hover:text-white' : 'pointer-events-none opacity-50'} inline-flex items-center select-none transition-all duration-300 rounded-md border border-gray-400 p-1 text-sm font-medium`}
                         dangerouslySetInnerHTML={{ __html: link.label }}
                         preserveScroll={true}
                     />

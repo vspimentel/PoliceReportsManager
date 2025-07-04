@@ -14,19 +14,19 @@ export default function PivotFELCVForm({
     person,
 }: {
     setData: React.Dispatch<React.SetStateAction<ReportForm<FELCVComplementForm>>>;
-    index: number;
+    index: number | string;
     person: PersonDataForm<FELCVPivot>;
 }) {
     const errors = usePage().props.errors as Record<string, string>;
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setData((data: any) => ({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.map((person: any, i: number) =>
-                    i === index
+                people: data.complement.people.map((person: any) =>
+                    person.id === index
                         ? {
                             ...person,
                             pivot: {

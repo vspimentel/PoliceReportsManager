@@ -1,4 +1,4 @@
-import { calculateAge, formatDate } from '@/lib/utils/common';
+import { calculateAge, cn, formatDate } from '@/lib/utils/common';
 import { AnyPivot, Person } from '@/types/modules/people/people';
 import Field from '../../ui/field';
 import { User2Icon } from 'lucide-react';
@@ -6,7 +6,7 @@ import { DB_IMAGE_PATH } from '@/lib/constants';
 import { Icon } from '@/components/ui/icon';
 import PivotData from './pivots/pivot-data';
 
-export default function PersonData({ person, reportClass }: { person: Person<AnyPivot>, reportClass: string }) {
+export default function PersonData({ person, showMilitaryData = false, reportClass }: { person: Person<AnyPivot>, showMilitaryData?: boolean, reportClass: string }) {
     return (
         <>
             <div className="flex w-full gap-1">
@@ -20,12 +20,12 @@ export default function PersonData({ person, reportClass }: { person: Person<Any
                 <div className="flex flex-1 flex-col gap-2">
                     <Field>
                         <Field.Label className="w-1/4">Nombre</Field.Label>
-                        <Field.Value className="w-3/4 uppercase">{person.name}</Field.Value>
+                        <Field.Value className={cn("w-3/4 uppercase", person.is_anonymous && 'text-gray-500')}>{person.is_anonymous ? '(ANÓNIMO)' : person.name}</Field.Value>
                     </Field>
                     <div className="grid grid-cols-2 gap-1">
                         <Field>
                             <Field.Label className="w-1/2">Cédula de identidad</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{person.ci}</Field.Value>
+                            <Field.Value className={cn("w-1/2 uppercase", person.is_anonymous && 'text-gray-500')}>{person.is_anonymous ? '(ANÓNIMO)' : person.ci}</Field.Value>
                         </Field>
                         <Field>
                             <Field.Label className="w-1/2">Sexo</Field.Label>
@@ -64,11 +64,32 @@ export default function PersonData({ person, reportClass }: { person: Person<Any
                     </div>
                 </div>
             </div>
-            <div>
-                <div className='flex flex-col gap-2'>
-                    <PivotData person={person} type={reportClass} />
-                </div>
+            <div className='flex flex-col gap-2'>
+                <PivotData person={person} type={reportClass} />
             </div>
+            {showMilitaryData && person.is_military && (
+                <>
+                    <Field>
+                        <Field.Label className="w-full">Datos referentes al cargo militar</Field.Label>
+                    </Field>
+                    <div className='flex flex-col gap-2'>
+                        <div className="grid grid-cols-2 ">
+                            <Field>
+                                <Field.Label className="w-1/2">Grado jerárquico</Field.Label>
+                                <Field.Value className="w-1/2 uppercase">{person.grade}</Field.Value>
+                            </Field>
+                            <Field>
+                                <Field.Label className="w-1/2">Fuerza militar</Field.Label>
+                                <Field.Value className="w-1/2 uppercase">{person.military_branch}</Field.Value>
+                            </Field>
+                        </div>
+                        <Field>
+                            <Field.Label className="w-1/4">Unidad</Field.Label>
+                            <Field.Value className="w-3/4 uppercase">{person.military_unit}</Field.Value>
+                        </Field>
+                    </div>
+                </>
+            )}
         </>
 
     );

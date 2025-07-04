@@ -46,7 +46,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                     <div className="flex flex-col gap-3">
                         <div onClick={() => window.history.back()} className="text-primary-800 group flex cursor-pointer items-center gap-1 text-sm">
                             <Icon iconNode={ArrowLeft} className="h-4 w-4"></Icon>
-                            <div className="group-hover:underline">Volver a la lista de reportes</div>
+                            <div className="group-hover:underline">Volver a la lista de denuncias</div>
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-3xl leading-none">Denuncia</div>
@@ -116,6 +116,14 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                                 <Field>
                                     <Field.Label className="w-1/2">Municipio</Field.Label>
                                     <Field.Value className="w-1/2 uppercase">{report.municipality}</Field.Value>
+                                </Field>
+                                <Field>
+                                    <Field.Label className="w-1/2">Área</Field.Label>
+                                    <Field.Value className="w-1/2 uppercase">{report.area}</Field.Value>
+                                </Field>
+                                <Field>
+                                    <Field.Label className="w-1/2">Distrito</Field.Label>
+                                    <Field.Value className="w-1/2 uppercase">{report.district}</Field.Value>
                                 </Field>
                                 <Field>
                                     <Field.Label className="w-1/2">Zona</Field.Label>

@@ -18,6 +18,7 @@ export async function getPersonByCI(ci: string) {
     const res = await axios.get(`${API_URL}/people/${ci}`);
     if (!res.data.ci) return { photo: null, person: null };
     const person = {
+        id: res.data.id,
         birthday: res.data.birthday,
         ci: res.data.ci,
         civil_status: res.data.civil_status,

@@ -1,4 +1,5 @@
 export type Person<T> = {
+    id: number;
     birthday: string;
     ci: string;
     civil_status: string;
@@ -23,6 +24,7 @@ export type Person<T> = {
 };
 
 export type PersonDataForm<T> = {
+    id: number | string;
     birthday: string;
     ci: string;
     civil_status: string;

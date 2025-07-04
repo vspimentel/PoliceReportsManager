@@ -8,7 +8,7 @@ import { AnyPivot, FELCCPivot, PersonDataForm } from '@/types/modules/people/peo
 import { AnyComplementForm, FELCCComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { PlusCircleIcon } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import Section from '../../../ui/section';
 import { usePage } from '@inertiajs/react';
 import { getPeopleForm } from '@/lib/utils/typing-person';
@@ -22,7 +22,6 @@ export default function FELCCSubjectsForm({
     setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>;
     reportClass: string;
 }) {
-    const [showMilitaryData, setShowMilitaryData] = useState<{ [key: number]: boolean }>({});
     const errors = usePage().props.errors as Record<string, string>;
 
     useEffect(() => {
@@ -30,21 +29,21 @@ export default function FELCCSubjectsForm({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.map((person: any, i: number) =>
-                    !showMilitaryData[i] ? { ...person, grade: '', military_branch: '', military_unit: '' } : { ...person, military_branch: 'EJÉRCITO' },
+                people: data.complement.people.map((person: any) =>
+                    !person.is_military ? { ...person, grade: '', military_branch: 'EJÉRCITO', military_unit: '' } : person,
                 ),
             },
         }));
-    }, [showMilitaryData]);
+    }, [people.map((person) => person.is_military).join(',')]);
 
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setData((data: ReportForm<FELCCComplementForm>) => ({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.map((person: any, i: number) => (i === index ? { ...person, [name]: value } : person)),
+                people: data.complement.people.map((person: any) => (person.id === index ? { ...person, [name]: value } : person)),
             },
         }));
     }, []);
@@ -62,39 +61,33 @@ export default function FELCCSubjectsForm({
     return (
         <>
             <Section title={'Datos de los sindicados'}>
-                {people
-                    .map((person, index) => ({ person, index }))
-                    .filter(({ person }) => person.pivot.role === 'SINDICADO')
-                    .map(({ person, index }) => (
-                        <PersonForm key={`s-${index}`} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>} reportClass={reportClass} index={index} person={person}>
+                {people.filter((person) => person.pivot.role === 'SINDICADO')
+                    .map((person) => (
+                        <PersonForm key={person.id} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>} reportClass={reportClass} index={person.id} person={person}>
                             <div className="border-primary-900 flex w-full flex-col gap-2 rounded-sm border p-3">
                                 <CheckboxLabel>
                                     <CheckboxLabel.Box
-                                        id={`military_data_${index}`}
+                                        id={`military_data_${person.id}`}
                                         onChange={(e) => {
-                                            handleChange(e, index);
-                                            setShowMilitaryData((prev) => ({
-                                                ...prev,
-                                                [index]: e.target.checked,
-                                            }));
+                                            handleChange(e, person.id);
                                         }}
                                         name="is_military"
                                         defaultChecked={person.is_military}
                                     />
-                                    <CheckboxLabel.Label htmlFor={`military_data_${index}`}>
+                                    <CheckboxLabel.Label htmlFor={`military_data_${person.id}`}>
                                         Perteneciente a la policía o fuerzas armadas
                                     </CheckboxLabel.Label>
                                 </CheckboxLabel>
-                                {showMilitaryData[index] && (
+                                {person.is_military && (
                                     <div className="grid grid-cols-3 gap-2">
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="grade">Grado jerárquico</InputLabel.Label>
                                             <InputLabel.Field
                                                 type="text"
                                                 name="grade"
-                                                error={!!errors[`grade_${index}`]}
+                                                error={!!errors[`grade_${person.id}`]}
                                                 onChange={(e) => {
-                                                    handleChange(e, index);
+                                                    handleChange(e, person.id);
                                                 }}
                                                 defaultValue={person.grade}
                                             />
@@ -103,10 +96,10 @@ export default function FELCCSubjectsForm({
                                             <InputLabel.Label htmlFor="military_branch">Fuerza militar</InputLabel.Label>
                                             <Select
                                                 onChange={(e) => {
-                                                    handleChange(e, index);
+                                                    handleChange(e, person.id);
                                                 }}
 
-                                                error={!!errors[`military_branch_${index}`]}
+                                                error={!!errors[`military_branch_${person.id}`]}
                                                 name="military_branch"
                                                 defaultValue={person.military_branch}
                                             >
@@ -117,13 +110,13 @@ export default function FELCCSubjectsForm({
                                             </Select>
                                         </InputLabel>
                                         <InputLabel>
-                                            <InputLabel.Label htmlFor="military_unit">Unidad donde trabaja</InputLabel.Label>
+                                            <InputLabel.Label htmlFor="military_unit">Unidad</InputLabel.Label>
                                             <InputLabel.Field
                                                 type="text"
                                                 name="military_unit"
-                                                error={!!errors[`military_unit_${index}`]}
+                                                error={!!errors[`military_unit_${person.id}`]}
                                                 onChange={(e) => {
-                                                    handleChange(e, index);
+                                                    handleChange(e, person.id);
                                                 }}
                                                 defaultValue={person.military_unit}
                                             />
@@ -144,22 +137,20 @@ export default function FELCCSubjectsForm({
                 </div>
             </Section>
             <Section title={'Datos de las víctimas'}>
-                {people
-                    .map((person, index) => ({ person, index }))
-                    .filter(({ person }) => person.pivot.role === 'VICTIMA')
-                    .map(({ person, index }) => (
-                        <PersonForm key={`v-${index}`} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>} reportClass={reportClass} index={index} person={person}>
+                {people.filter((person) => person.pivot.role === 'VICTIMA')
+                    .map((person) => (
+                        <PersonForm key={person.id} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>} reportClass={reportClass} index={person.id} person={person}>
                             <div className="border-primary-900 w-full rounded-sm border p-3">
                                 <CheckboxLabel>
                                     <CheckboxLabel.Box
-                                        id={`is_anonymous_${index}`}
+                                        id={`is_anonymous_${person.id}`}
                                         onChange={(event) => {
-                                            handleChange(event, index);
+                                            handleChange(event, person.id);
                                         }}
                                         name="is_anonymous"
                                         defaultChecked={person.is_anonymous}
                                     />
-                                    <CheckboxLabel.Label htmlFor={`is_anonymous_${index}`}>
+                                    <CheckboxLabel.Label htmlFor={`is_anonymous_${person.id}`}>
                                         Víctima protegida bajo anonimato (No se mostrará en la lista de perfiles)
                                     </CheckboxLabel.Label>
                                 </CheckboxLabel>
