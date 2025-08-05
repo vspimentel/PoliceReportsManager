@@ -55,7 +55,7 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                                     </Field>
                                     <Field>
                                         <Field.Label className="w-1/2">Valor (Bs.)</Field.Label>
-                                        <Field.Value className="w-1/2">{property.value}</Field.Value>
+                                        <Field.Value className="w-1/2">{property.value != 0 ? property.value : 'N/A'}</Field.Value>
                                     </Field>
                                 </>
                             )}
@@ -67,7 +67,7 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                                     </Field>
                                     <Field>
                                         <Field.Label className="w-1/2">Valor (Bs.)</Field.Label>
-                                        <Field.Value className="w-1/2">{property.value}</Field.Value>
+                                        <Field.Value className="w-1/2">{property.value != 0 ? property.value : 'N/A'}</Field.Value>
                                     </Field>
                                 </>
                             )}
@@ -85,7 +85,7 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                                     </div>
                                     <Field>
                                         <Field.Label className="w-1/2">Valor (Bs.)</Field.Label>
-                                        <Field.Value className="w-1/2">{property.value}</Field.Value>
+                                        <Field.Value className="w-1/2">{property.value != 0 ? property.value : 'N/A'}</Field.Value>
                                     </Field>
                                 </>
                             )}
@@ -103,7 +103,7 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                                     </div>
                                     <Field>
                                         <Field.Label className="w-1/2">Valor (Bs.)</Field.Label>
-                                        <Field.Value className="w-1/2">{property.value}</Field.Value>
+                                        <Field.Value className="w-1/2">{property.value != 0 ? property.value : 'N/A'}</Field.Value>
                                     </Field>
                                 </>
                             )}

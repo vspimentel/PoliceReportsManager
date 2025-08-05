@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('report_id')->constrained('reports')->cascadeOnDelete();
             $table->string('nature', 200);
-            $table->string('division', 100);
-            $table->string('felcc_unit', 100);
+            $table->string('division', 100)->nullable();
+            $table->string('felcc_unit', 100)->nullable();
             $table->string('cause', 200)->nullable();
             $table->string('means', 100)->nullable();
             $table->string('instrument', 100)->nullable();

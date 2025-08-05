@@ -45,7 +45,9 @@ class ReportService
                 'lng',
                 'lat'
             );
+        $reports = ReportRead::joinWithComplements($reports, ['nature']);
         $reports = ReportRead::filterReports($reports, request());
+
         return $reports->get();
     }
 

@@ -23,8 +23,8 @@ class FELCCComplement extends Model
     {
         $rules = [
             'nature' => ['required', 'string', 'max:200'],
-            'division' => ['required', 'string', 'max:100'],
-            'felcc_unit' => ['required', 'string', 'max:100'],
+            'division' => ['nullable', 'string', 'max:100'],
+            'felcc_unit' => ['nullable', 'string', 'max:100'],
             'cause' => ['nullable', 'string', 'max:200'],
             'means' => ['nullable', 'string', 'max:100'],
             'instrument' => ['nullable', 'string', 'max:100'],
@@ -54,7 +54,7 @@ class FELCCComplement extends Model
     {
         $rules = [
             'role' => 'required|in:VICTIMA,SINDICADO',
-            'temperance' => 'required|in:SOBRIO,EBRIO',
+            'temperance' => 'nullable|in:SOBRIO,EBRIO',
             'victim_relation' => 'nullable|string',
             'legal_status' => 'nullable|string|max:30',
             'alias' => 'nullable|string|max:100',
@@ -71,6 +71,19 @@ class FELCCComplement extends Model
         ];
 
         return validator($data, $rules, [], $attributes)->validate();
+    }
+
+    public static function normalizeTemperance(string $temperance): string
+    {
+        $normalized = trim(strtoupper($temperance));
+
+        if (preg_match('/\bSOBRIO(O|A)\b/i', $normalized)) {
+            return 'SOBRIO';
+        } elseif (preg_match('/\bEBRIO(O|A)\b/i', $normalized)) {
+            return 'EBRIO';
+        } else {
+            return 'SOBRIO';
+        }
     }
 
     public function report()

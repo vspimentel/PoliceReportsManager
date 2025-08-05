@@ -15,4 +15,11 @@ Route::controller(ReportController::class)->group(function () {
     Route::get('/report/{report}/edit', 'edit')->name('reports.edit');
     Route::put('/report/{report}', 'update')->name('reports.update');
     Route::delete('/report/{report}', 'destroy')->name('reports.destroy');
+    Route::post('/report/import', 'import')->name('reports.import');
+});
+
+
+//CSRF Token (Delete later)
+Route::get("/token", function () {
+    return csrf_token();
 });

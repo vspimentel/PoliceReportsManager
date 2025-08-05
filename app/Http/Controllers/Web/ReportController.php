@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Web;
 use App\Helpers\FileTracker;
 use App\Http\Controllers\Controller;
 use App\Http\Services\ReportService;
+use App\Imports\FELCC\FELCCReportImport;
 use App\Models\Report;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\DB;
 use Exception;
 use Illuminate\Validation\ValidationException;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
@@ -133,5 +135,17 @@ class ReportController extends Controller
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
         return redirect()->route('reports.index')->with('success', 'Denuncia eliminada correctamente.');
+    }
+
+    public function import(Request $request)
+    {
+        $import =  new FELCCReportImport;
+        Excel::import($import, request()->file('file'));
+        $errors = $import->getErrors();
+        return json_encode([
+            'success' => true,
+            'message' => 'Importación finalizada.',
+            'errors' => $errors
+        ]);
     }
 }

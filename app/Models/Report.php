@@ -42,7 +42,7 @@ class Report extends Model
     public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'report_code' => 'required|string|max:50' . (!$update ? '|unique:reports,report_code' : ''),
+            'report_code' => 'required|string|max:50|unique:reports,report_code' . ($update ? $data['report_code'] : ''),
             'report_class' => 'required|string|max:50',
             'register_datetime' => 'required|date',
             'report_datetime' => 'required|date',
@@ -99,6 +99,21 @@ class Report extends Model
         ];
 
         return validator($data, $rules, [], $attributes)->validate();
+    }
+
+    public static function normalizeReportType(string $reportType): string
+    {
+        $normalized = trim(strtoupper($reportType));
+
+        if (preg_match('/\bQUERELLA\b/i', $normalized)) {
+            return 'QUERELLA';
+        } elseif (preg_match('/\bDIRECTA\b/i', $normalized)) {
+            return 'ACCIÓN DIRECTA';
+        } elseif (preg_match('/\bDENUNCIA\b/i', $normalized)) {
+            return 'DENUNCIA VERBAL O ESCRITA';
+        } else {
+            return 'QUERELLA';
+        }
     }
 
     public function images()

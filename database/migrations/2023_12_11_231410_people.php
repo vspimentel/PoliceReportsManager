@@ -13,10 +13,10 @@ return new class extends Migration
             $table->string("ci", 20)->nullable()->unique();
             $table->string("photo", 200)->nullable();
             $table->string("name", 150)->nullable();
-            $table->enum("sex", ['HOMBRE', 'MUJER'])->default('HOMBRE');
+            $table->enum("sex", ['HOMBRE', 'MUJER'])->default('HOMBRE')->nullable();
             $table->date("birthday")->nullable();
             $table->string("nationality", 50)->nullable();
-            $table->enum("civil_status", ['SOLTERO', 'CASADO', 'VIUDO', 'DIVORCIADO'])->default('SOLTERO');
+            $table->enum("civil_status", ['SOLTERO', 'CASADO', 'VIUDO', 'DIVORCIADO'])->default('SOLTERO')->nullable();
             $table->string("education", 50)->nullable();
             $table->string("occupation", 50)->nullable();
             $table->boolean("is_disabled")->default(false);
