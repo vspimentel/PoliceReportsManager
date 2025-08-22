@@ -37,7 +37,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '14' => 'nullable|string|max:70', // Place
             '15' => 'required|string|regex:/^-?\d{1,4}\.\d{1,8},\s*-?\d{1,4}\.\d{1,8}$/', // Coordinates (lng,lat)
             '16' => 'nullable|string|max:200', // Nature
-            '18' => 'nullable|string|max:200', // Death cause / Trafficking purpose
+            '18' => 'nullable|string|max:200', // Death cause/Trafficking purpose
             '20' => 'nullable|string|max:100', // Division
             '21' => 'nullable|string|max:100', // FELCC Unit
             '22' => 'nullable|string|max:100', // Unit
@@ -47,9 +47,10 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '28' => 'nullable|max:20', // Victim CI
             '24' => 'nullable|string|max:150', // Victim name
             '25' => 'nullable|string|max:20', // Victim sex
-            '27' => 'nullable|numeric|between:0,100', // Age of victim
+            '27' => 'nullable|numeric|between:0,110', // Age of victim
             '29' => 'nullable|string|max:50', // Victim nationality
             '30' => 'nullable|string|max:50', // Victim civil status
+            '31' => 'nullable|string|max:20', // Victim temperance
             '32' => 'nullable|string|max:50', // Victim occupation
             '33' => 'nullable|string|max:20', // Victim disability
             '34' => 'nullable|string|max:50', // Victim relation with the syndicated
@@ -58,7 +59,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '41' => 'nullable|max:20', // Syndicated CI
             '35' => 'nullable|string|max:150', // Syndicated name
             '38' => 'nullable|string|max:20', // Syndicated sex
-            '40' => 'nullable|numeric|between:0,100', // Age of syndicated
+            '40' => 'nullable|numeric|between:0,110', // Age of syndicated
             '42' => 'nullable|string|max:50', // Syndicated nationality
             '43' => 'nullable|string|max:50', // Syndicated civil status
             '45' => 'nullable|string|max:50', // Syndicated occupation
@@ -88,8 +89,75 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
     public function customValidationMessages(): array
     {
         return [
-            '2.unique' => 'El código de reporte ya fue registrado.',
+            '2.unique' => 'El código de denuncias ya fue registrado en el sistema.',
             '15.regex' => 'Las coordenadas no se encuentran en el formato correcto (lng,lat).',
+            '27.numeric' => 'La edad de la víctima debe estar entre 0 y 110 años.',
+            '40.numeric' => 'La edad del sindicado debe estar entre 0 y 110 años.',
+        ];
+    }
+
+    public function customValidationAttributes(): array
+    {
+        return [
+            // Report fields
+            '2' => 'código de denuncia',
+            '5' => 'fecha de denuncia',
+            '6' => 'fecha del evento',
+            '7' => 'hora del evento',
+            '8' => 'departamento',
+            '9' => 'provincia',
+            '10' => 'municipio',
+            '12' => 'zona',
+            '13' => 'calle',
+            '14' => 'lugar',
+            '15' => 'coordenadas',
+            '16' => 'naturaleza',
+            '18' => 'causa de muerte/propósito de trata',
+            '20' => 'división',
+            '21' => 'unidad FELCC',
+            '22' => 'unidad',
+            '23' => 'tipo de denuncia',
+
+            // Victim fields
+            '28' => 'CI de la víctima',
+            '24' => 'nombre de la víctima',
+            '25' => 'sexo de la víctima',
+            '27' => 'edad de la víctima',
+            '29' => 'nacionalidad de la víctima',
+            '30' => 'estado civil de la víctima',
+            '31' => 'temperancia de la víctima',
+            '32' => 'ocupación de la víctima',
+            '33' => 'discapacidad de la víctima',
+            '34' => 'relación de la víctima',
+
+            // Syndicated fields
+            '41' => 'CI del sindicado',
+            '35' => 'nombre del sindicado',
+            '38' => 'sexo del sindicado',
+            '40' => 'edad del sindicado',
+            '42' => 'nacionalidad del sindicado',
+            '43' => 'estado civil del sindicado',
+            '45' => 'ocupación del sindicado',
+            '46' => 'situación jurídica',
+            '49' => 'grado jerárquico',
+            '50' => 'fuerza militar',
+            '51' => 'unidad militar',
+            '37' => 'alias',
+            '44' => 'temperancia del sindicado',
+            '48' => 'modus operandi',
+
+            // Other fields
+            '52' => 'causa',
+            '54' => 'medios',
+            '55' => 'instrumento',
+            '56' => 'inmueble',
+            '57' => 'vehículo',
+            '58' => 'divisas',
+            '59' => 'otros',
+            '60' => 'investigador',
+            '61' => 'remisión al caso',
+            '63' => 'fiscal asignado',
+            '64' => 'observaciones',
         ];
     }
 
@@ -106,9 +174,17 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
     public function onFailure(Failure ...$failures)
     {
         foreach ($failures as $failure) {
+            $exists = array_filter($this->errors, function ($error) use ($failure) {
+                return $error['row'] === $failure->row();
+            });
+
+            if (!empty($exists)) {
+                continue;
+            }
+
             $this->errors[] = [
                 'row' => $failure->row(),
-                'error' => implode(', ', $failure->errors()),
+                'message' => $failure->errors()[0],
             ];
         }
     }

@@ -17,8 +17,8 @@ export default function InputAutocomplete({ route, name, defaultValue, error = f
   const debouncedQuery = useDebounce(query, 200)
 
   const { data: results = [], isLoading } = useQuery({
-    queryKey: ['autocomplete', debouncedQuery],
-    queryFn: async () => { if (isFocused) return searchRecordsField(debouncedQuery, [name!], [name!], route) },
+    queryKey: [`autocomplete-${name}`, debouncedQuery],
+    queryFn: async () => { if (isFocused) return searchRecordsField(debouncedQuery, [name], [name], route) },
     enabled: isFocused && !!debouncedQuery
   })
 

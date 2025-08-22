@@ -38,3 +38,12 @@ export async function getPersonByCI(ci: string) {
     };
     return { photo: res.data.photo, person: person };
 }
+
+export async function importExcel(data: FormData) {
+    const res = await axios.post(`/report/import`, data, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
+    });
+    return res.data;
+}

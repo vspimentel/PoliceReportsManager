@@ -58,7 +58,7 @@ class ReportController extends Controller
             FileTracker::rollback();
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
-        return redirect()->route('reports.show', $report->id)->with('success', 'Denuncia creada correctamente.');
+        return redirect()->route('reports.show', $report->id)->with('success', 'Denuncia registrada correctamente.');
     }
 
     /**
@@ -118,7 +118,7 @@ class ReportController extends Controller
             FileTracker::rollback();
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
-        return redirect()->route('reports.show', $report->id)->with('success', 'Denuncia editada correctamente.');
+        return redirect()->route('reports.show', $report->id)->with('success', 'Denuncia actualizada correctamente.');
     }
 
     /**
@@ -139,12 +139,20 @@ class ReportController extends Controller
 
     public function import(Request $request)
     {
-        $import =  new FELCCReportImport;
+        $type = $request->input('type');
+        switch ($type) {
+            case 'felcc':
+                $import = new FELCCReportImport;
+                break;
+            case 'felcv':
+                //$import = new FELCVReportImport;
+                break;
+        }
         Excel::import($import, request()->file('file'));
         $errors = $import->getErrors();
         return json_encode([
             'success' => true,
-            'message' => 'Importación finalizada.',
+            'message' => 'Importación de denuncias finalizada',
             'errors' => $errors
         ]);
     }

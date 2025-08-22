@@ -10,7 +10,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 export default function Button({ children, className, icon, ...props }: ButtonProps) {
     return (
         <button
-            className={twMerge("flex cursor-pointer transition-all px-2 py-1 duration-200 items-center justify-center gap-1 rounded-xs text-center text-sm drop-shadow-md select-none hover:drop-shadow-none", className)}
+            className={twMerge("flex cursor-pointer transition-all px-2 py-1 duration-200 items-center justify-center gap-1 rounded-xs text-center text-sm drop-shadow-md select-none hover:drop-shadow-none disabled:opacity-90 disabled:drop-shadow-none disabled:cursor-default", className)}
             {...props}
         >
             {icon && <Icon iconNode={icon} />}

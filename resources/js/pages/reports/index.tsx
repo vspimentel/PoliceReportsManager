@@ -7,14 +7,21 @@ import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
-import { formatDateTime } from '@/lib/utils/common';
+import { formatDateTime, showToast } from '@/lib/utils/common';
 import { Bounds, HeatmapData } from '@/types/components/map';
 import { ReportFilters, ReportResponse } from '@/types/modules/reports/reports';
 import { Link, router, useForm } from '@inertiajs/react';
 import { File, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { ToastContainer } from 'react-toastify';
 
-export default function Index({ reports, coords, filters }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters }) {
+export default function Index({ reports, coords, filters, success }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters, success: string | null }) {
+    useEffect(() => {
+        if (success) {
+            showToast(success, 'success');
+        }
+    }, [success]);
+
     const { data, setData } = useForm({
         prompt: filters.prompt || '',
         since: filters.since || '',
@@ -156,8 +163,8 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                                 <Table.Row key={index}>
                                     <Table.BodyCell>
                                         <Link className="flex items-center gap-1.5 hover:underline" href={route('reports.show', report.id)}>
-                                            <Icon iconNode={File} />
-                                            <div className="flex flex-1 truncate">{report.report_code}</div>
+                                            <Icon iconNode={File} className='text-primary-700' />
+                                            <div className="flex flex-1 truncate text-primary-700">{report.report_code}</div>
                                         </Link>
                                     </Table.BodyCell>
                                     <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
@@ -171,6 +178,7 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                     </Table>
                     <Pagination data={reports} />
                 </div>
+                <ToastContainer />
             </AppLayout.Content>
         </AppLayout>
     );

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { type ClassValue, clsx } from 'clsx';
+import { toast } from 'react-toastify';
 import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
@@ -104,9 +105,24 @@ export const currencyNames: Record<string, string> = {
     MXN: 'PESOS MEXICANOS',
 };
 
-export function countArrayWhere(array: any[], predicate: (item: any) => boolean): number {
-    return array.reduce((count, item) => (predicate(item) ? count + 1 : count), 0);
+export function countArrayWhere(array: any[], condition: (item: any) => boolean): number {
+    return array.reduce((count, item) => (condition(item) ? count + 1 : count), 0);
 }
-export function sumArrayWhere(array: any[], predicate: (item: any) => boolean, key: string): number {
-    return array.reduce((sum, item) => (predicate(item) ? sum + (parseFloat(item[key]) || 0) : sum), 0);
+export function sumArrayWhere(array: any[], condition: (item: any) => boolean, key: string): number {
+    return array.reduce((sum, item) => (condition(item) ? sum + (parseFloat(item[key]) || 0) : sum), 0);
+}
+
+export function showToast(message: string, type: 'error' | 'success', options: any | null = null) {
+    toast[type](
+        message,
+        options ?? {
+            position: 'bottom-right',
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            progress: undefined,
+            className: 'text-sm bg-white',
+        },
+    );
 }

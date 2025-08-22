@@ -14,7 +14,7 @@ import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
 import { reportTypes } from '@/lib/constants';
-import { extractValueFromEvent, formatDateTimeLiteral } from '@/lib/utils/common';
+import { extractValueFromEvent, formatDateTimeLiteral, showToast } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing-report';
 import { AnyComplement, AnyComplementForm } from '@/types/modules/reports/complements';
@@ -24,11 +24,27 @@ import { MapMouseEvent } from '@vis.gl/react-google-maps';
 import { ArrowLeft, Delete, File, Map, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { fromLatLng, OutputFormat, setDefaults } from 'react-geocode';
-import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
 import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 
-export default function Create({ _report, errors }: { _report: Report<AnyComplement>, errors: Record<string, string> }) {
+export default function Create({ _report, errors, success }: { _report: Report<AnyComplement>, errors: Record<string, string>, success: string | null }) {
+    useEffect(() => {
+        const keys = Object.keys(errors);
+        if (keys.length > 0) {
+            const key = keys[0];
+            const length = keys.length;
+            showToast(`${errors[key]}${length > 1 ? ` (Y otros ${length - 1} errores)` : ''}`, 'error')
+            console.error(errors[key]);
+        }
+    }, [errors]);
+
+    useEffect(() => {
+        if (success) {
+            showToast(success, 'success');
+        }
+    }, [success]);
+
     const [marker, setMarker] = useState<{ lat: number, lng: number }>({
         lat: parseFloat(_report.lat),
         lng: parseFloat(_report.lng),
@@ -76,23 +92,6 @@ export default function Create({ _report, errors }: { _report: Report<AnyComplem
         })),
         complement: getComplementForm(_report.report_class, _report.complement),
     } as ReportForm<AnyComplementForm>);
-
-    useEffect(() => {
-        const keys = Object.keys(errors);
-        if (keys.length > 0) {
-            const key = keys[0];
-            const length = keys.length;
-            toast.error(`${errors[key]}${length > 1 ? ` (Y otros ${length - 1} errores)` : ''}`, {
-                position: 'bottom-right',
-                autoClose: 5000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                progress: undefined,
-                className: 'text-sm bg-white'
-            });
-        }
-    }, [errors]);
 
     setDefaults({
         key: apiKey,

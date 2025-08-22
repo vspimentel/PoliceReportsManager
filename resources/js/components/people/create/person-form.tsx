@@ -76,26 +76,27 @@ export default function PersonForm({
     const handlePhotoChange = useCallback(
         (e: React.ChangeEvent<HTMLInputElement>, index: number | string) => {
             const file = e.target.files?.[0];
-            if (file) {
-                setPhotoPreview(URL.createObjectURL(file));
-                setData((data: ReportForm<AnyComplementForm>) => ({
-                    ...data,
-                    complement: {
-                        ...data.complement,
-                        people: data.complement.people.map((person: any) => (person.id === index ? {
-                            ...person,
-                            photo: {
-                                type: "new" as const,
-                                file: file,
-                            }
-                        } : person)),
-                    },
-                }));
-            } else {
+            if (!file) {
                 setPhotoPreview(null);
+                return;
             }
+            setPhotoPreview(URL.createObjectURL(file));
+            setData((data: ReportForm<AnyComplementForm>) => ({
+                ...data,
+                complement: {
+                    ...data.complement,
+                    people: data.complement.people.map((person: any) => (person.id === index ? {
+                        ...person,
+                        photo: {
+                            type: "new" as const,
+                            file: file,
+                        }
+                    } : person)),
+                },
+            }));
+
         },
-        [handleChange],
+        [],
     );
 
     const onDrop = useCallback((acceptedFiles: File[]) => {

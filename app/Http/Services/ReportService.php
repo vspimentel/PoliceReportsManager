@@ -99,6 +99,7 @@ class ReportService
     public static function updateReport(Request $request, Report $report)
     {
         try {
+            $request['id'] = $report->id;
             $request = Report::validate($request->all(), true);
             $report->fill($request);
             $report->save();

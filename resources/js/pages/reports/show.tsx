@@ -12,15 +12,21 @@ import Section from '@/components/ui/section';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
 import { DB_IMAGE_PATH, reportTypes } from '@/lib/constants';
-import { formatDateLiteral, formatDateTime } from '@/lib/utils/common';
+import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
 import { Link, router } from '@inertiajs/react';
 import { ControlPosition } from '@vis.gl/react-google-maps';
 import { ArrowLeft, Delete, Edit } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { ToastContainer } from 'react-toastify';
 
-export default function Show({ report }: { report: Report<AnyComplement> }) {
+export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
+
+    useEffect(() => {
+        if (success) showToast(success, 'success');
+    }, [success]);
+
     const marker = {
         lat: parseFloat(report.lat),
         lng: parseFloat(report.lng),
@@ -224,6 +230,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                             </FieldCol>
                         </Section>
                     </div>
+                    <ToastContainer />
                 </AppLayout.Content>
                 {report.images.length > 0 && (
                     <Modal show={showGallery} onClose={handleCloseGallery} maxWidth="md">

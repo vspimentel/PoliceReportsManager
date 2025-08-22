@@ -10,8 +10,8 @@ import { useContext, useEffect } from "react";
 import { PageContext } from "@/layouts/app-layout";
 
 export default function Modal({
-    children, show = false, maxWidth = "2xl", onClose = () => {}} : 
-    {children: React.ReactNode, show?: boolean, maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl", onClose?: () => void}) {
+    children, show = false, maxWidth = "2xl", onClose = () => { }, closeOnClickOutside = true
+}: { children: React.ReactNode, show?: boolean, maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl", onClose?: () => void, closeOnClickOutside?: boolean }) {
 
     const maxWidthClass = {
         sm: "sm:max-w-sm",
@@ -37,7 +37,7 @@ export default function Modal({
                 as="div"
                 className="fixed inset-0 z-40 flex transform items-center px-4 py-6 transition-all sm:px-0 "
                 onClose={() => {
-                    onClose();
+                    if (closeOnClickOutside) onClose();
                 }}
             >
                 <TransitionChild
@@ -63,8 +63,8 @@ export default function Modal({
                         className={`z-50 mb-6 relative transform rounded-lg bg-white shadow-xl transition-all mx-auto w-full ${maxWidthClass}`}
                     >
                         <div className="relative w-full">
-                            <div onClick={() => onClose()} 
-                            className="bg-primary-700 hover:bg-primary-500 z-10 absolute top-0 right-0 cursor-pointer rounded-bl-xs p-1 text-white transition-all duration-200">
+                            <div onClick={() => onClose()}
+                                className="bg-primary-700 hover:bg-primary-600 z-10 absolute top-0 right-0 cursor-pointer rounded-bl-xs p-1 text-white transition-all duration-200">
                                 <Icon iconNode={X} className="h-5 w-5"></Icon>
                             </div>
                             {children}

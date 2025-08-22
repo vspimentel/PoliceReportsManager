@@ -42,7 +42,7 @@ class Report extends Model
     public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'report_code' => 'required|string|max:50|unique:reports,report_code' . ($update ? $data['report_code'] : ''),
+            'report_code' => 'required|string|max:50|unique:reports,report_code' . ($update ? ",{$data['id']}" : ''),
             'report_class' => 'required|string|max:50',
             'register_datetime' => 'required|date',
             'report_datetime' => 'required|date',
