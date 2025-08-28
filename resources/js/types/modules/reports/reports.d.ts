@@ -89,4 +89,6 @@ export type ReportFilters = {
     types: string[];
     bounds: Bounds;
     page: number;
+    sort: string;
+    order: string;
 };

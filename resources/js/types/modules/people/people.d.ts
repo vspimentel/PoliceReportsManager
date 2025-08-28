@@ -1,3 +1,5 @@
+import { PageLink } from '@/components/ui/pagination';
+
 export type Person<T> = {
     id: number;
     birthday: string;
@@ -64,4 +66,32 @@ export type FELCVPivot = {
     cause: string;
     instrument: string;
     role: 'VICTIMA' | 'SINDICADO';
+};
+
+export type PersonRow = {
+    id: number;
+    photo: string;
+    name: string;
+    ci: string;
+    birthday: string;
+    sex: string;
+    civil_status: string;
+    nationality: string;
+    occupation: string;
+    reports: number;
+};
+
+export type PersonResponse = {
+    data: PersonRow[];
+    current_page: number;
+    from: number;
+    to: number;
+    total: number;
+    links: PageLink[];
+};
+
+export type PersonFilters = {
+    page: number;
+    sortBy: string;
+    order: string;
 };

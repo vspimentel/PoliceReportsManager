@@ -39,6 +39,11 @@ class Report extends Model
         FELCVComplement::class,
     ];
 
+    public const REPORT_RELATION_TABLES = [
+        'felcc_complement_person',
+        'felcv_complement_person',
+    ];
+
     public static function validate(array $data, bool $update = false)
     {
         $rules = [

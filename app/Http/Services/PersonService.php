@@ -10,9 +10,34 @@ use Illuminate\Support\Facades\DB;
 use App\Utils\Person\CreateUtils as PersonCreate;
 use App\Utils\Person\UpdateUtils as PersonUpdate;
 use Illuminate\Validation\ValidationException;
+use App\Utils\Person\ReadUtils as PersonRead;
 
 class PersonService
 {
+
+    public static function getIndexPeople(Request $request)
+    {
+        $people = Person::query()
+            ->select(
+                'id',
+                'photo',
+                'name',
+                'ci',
+                'birthday',
+                'sex',
+                'civil_status',
+                'nationality',
+                'occupation',
+                'reports'
+            );
+
+        //$people = PersonRead::filterPeople($people, $request);
+        $people = PersonRead::joinWithCount($people);
+
+        $people->orderBy($request->sortBy ?? 'name', $request->order ?? 'asc');
+        return $people->paginate(20)->withQueryString()->onEachSide(1);
+    }
+
     public static function searchPeople(Request $request)
     {
         $prompt = $request->prompt;

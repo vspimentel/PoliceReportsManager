@@ -29,6 +29,8 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         types: filters.types || [],
         bounds: filters.bounds || { sw: null, ne: null },
         page: filters.page || 1,
+        sortBy: filters.sort || 'event_datetime',
+        order: filters.order || 'desc',
     });
 
     const [boundsChanged, setBoundsChanged] = useState(false);
@@ -75,7 +77,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
     const handleCheckbox = ({ checked, value }: { checked: string | boolean; value: string }) => {
         setData((data) => ({
             ...data,
-            types: checked ? [...data.types, value] : data.types.filter((type) => type !== value),
+            types: checked ? [...data.types, value] : data.types.filter((type: string) => type !== value),
         }));
     };
 
@@ -152,19 +154,22 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                         </Link>
                     </div>
                     <Table>
-                        <Table.Header>
-                            <Table.HeaderCell className="w-1/5">Código</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/5">Fecha y hora del hecho</Table.HeaderCell>
-                            <Table.HeaderCell className="w-2/5">Lugar del hecho</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/5">Naturaleza del caso</Table.HeaderCell>
+                        <Table.Header
+                            filters={data}
+                            setFilters={setData}
+                        >
+                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'report_code'}>Código</Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'event_datetime'}>Fecha y hora</Table.HeaderCell>
+                            <Table.HeaderCell className="w-2/5" sortable={true} columnName={'street'}>Lugar del hecho</Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'nature'}>Naturaleza del caso</Table.HeaderCell>
                         </Table.Header>
                         <Table.Body>
                             {reports.data.map((report, index) => (
                                 <Table.Row key={index}>
                                     <Table.BodyCell>
-                                        <Link className="flex items-center gap-1.5 hover:underline" href={route('reports.show', report.id)}>
+                                        <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
                                             <Icon iconNode={File} className='text-primary-700' />
-                                            <div className="flex flex-1 truncate text-primary-700">{report.report_code}</div>
+                                            <div className="flex flex-1 truncate text-primary-700 hover:underline">{report.report_code}</div>
                                         </Link>
                                     </Table.BodyCell>
                                     <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>

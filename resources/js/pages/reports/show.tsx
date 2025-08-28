@@ -1,13 +1,11 @@
 import { Gallery } from '@/components/gallery';
 import GoogleMap from '@/components/maps/google-map';
+import GalleryModal from '@/components/modals/gallery-modal';
 import PeopleComplementData from '@/components/reports/show/subjects-complement-data';
 import Button from '@/components/ui/button';
-import CustomSlider from '@/components/ui/custom-slider';
-import DownloadButton from '@/components/ui/download-button';
 import Field from '@/components/ui/field';
 import FieldCol from '@/components/ui/field-col';
 import { Icon } from '@/components/ui/icon';
-import Modal from '@/components/ui/modal';
 import Section from '@/components/ui/section';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
@@ -233,29 +231,13 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                     <ToastContainer />
                 </AppLayout.Content>
                 {report.images.length > 0 && (
-                    <Modal show={showGallery} onClose={handleCloseGallery} maxWidth="md">
-                        <DownloadButton
-                            filepath={`${DB_IMAGE_PATH}/${report.images[currentImage].filename}`}
-                            className="border-primary-700 text-primary-700 absolute top-3 left-4 z-20 border bg-white px-2 py-1"
-                        >
-                            Descargar
-                        </DownloadButton>
-                        <div className="bg-gray-200 px-9 py-5">
-                            <CustomSlider
-                                images={report.images}
-                                initialSlide={currentImage}
-                                onChange={(index) => {
-                                    setCurrentImage(index);
-                                }}
-                            />
-                        </div>
-                        <div className="bg-primary-500 flex flex-col items-center justify-center p-5">
-                            <div className="font-inria text-lg select-none">Imágenes</div>
-                            <div className="font-inria text-xl select-none">
-                                {currentImage + 1}/{report.images.length}
-                            </div>
-                        </div>
-                    </Modal>
+                    <GalleryModal
+                        show={showGallery}
+                        onClose={handleCloseGallery}
+                        images={report.images}
+                        currentImage={currentImage}
+                        onImageChange={setCurrentImage}
+                    />
                 )}
             </AppLayout>
         </>

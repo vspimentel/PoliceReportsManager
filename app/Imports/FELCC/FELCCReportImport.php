@@ -44,8 +44,8 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '23' => 'required|string|max:50', // Report type
 
             // Victim fields
-            '28' => 'nullable|max:20', // Victim CI
-            '24' => 'nullable|string|max:150', // Victim name
+            '28' => 'nullable|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Victim CI
+            '24' => 'nullable|string|regex:/^[^,-]*$/|max:150', // Victim name
             '25' => 'nullable|string|max:20', // Victim sex
             '27' => 'nullable|numeric|between:0,110', // Age of victim
             '29' => 'nullable|string|max:50', // Victim nationality
@@ -56,8 +56,8 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '34' => 'nullable|string|max:50', // Victim relation with the syndicated
 
             // Syndicated fields
-            '41' => 'nullable|max:20', // Syndicated CI
-            '35' => 'nullable|string|max:150', // Syndicated name
+            '41' => 'nullable|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Syndicated CI
+            '35' => 'nullable|string|regex:/^[^,-]*$/|max:150', // Syndicated name
             '38' => 'nullable|string|max:20', // Syndicated sex
             '40' => 'nullable|numeric|between:0,110', // Age of syndicated
             '42' => 'nullable|string|max:50', // Syndicated nationality
@@ -93,6 +93,10 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '15.regex' => 'Las coordenadas no se encuentran en el formato correcto (lng,lat).',
             '27.numeric' => 'La edad de la víctima debe estar entre 0 y 110 años.',
             '40.numeric' => 'La edad del sindicado debe estar entre 0 y 110 años.',
+            '28.regex' => 'El CI de la víctima no tiene el formato correcto.',
+            '41.regex' => 'El CI del sindicado no tiene el formato correcto.',
+            '24.regex' => 'No se puede introducir varias víctimas en el mismo campo.',
+            '35.regex' => 'No se puede introducir varios sindicados en el mismo campo.',
         ];
     }
 

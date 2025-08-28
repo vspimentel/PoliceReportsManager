@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\PeopleController;
 use App\Http\Controllers\Web\ReportController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,9 @@ Route::controller(ReportController::class)->group(function () {
     Route::post('/report/import', 'import')->name('reports.import');
 });
 
+Route::controller(PeopleController::class)->group(function () {
+    Route::get('/people', 'index')->name('people.index');
+});
 
 //CSRF Token (Delete later)
 Route::get("/token", function () {
