@@ -11,8 +11,8 @@ class ReadUtils
     public static function joinWithComplements($reports, $cols)
     {
         $complements = null;
-        foreach (Report::REPORT_CLASSES as $complementClass) {
-            $complement = $complementClass::query()->select('report_id', ...$cols);
+        foreach (Report::REPORT_COMPLEMENTS as $complement) {
+            $complement = $complement['class']::query()->select('report_id', ...$cols);
             if ($complements) {
                 $complements->union($complement);
             } else {

@@ -54,11 +54,11 @@ class Person extends Model
             'birthday' => 'Fecha de nacimiento',
             'nationality' => 'Nacionalidad',
             'civil_status' => 'Estado civil',
-            'education' => 'Nivel de in',
+            'education' => 'Nivel de instrucción',
             'occupation' => 'Ocupación',
             'is_disabled' => 'Discapacitado',
             'disability' => 'Discapacidad',
-            'is_anonymous' => 'Víctima anónima',
+            'is_anonymous' => 'Es anónimo',
             'is_military' => 'Perteneciente a las fuerzas armadas',
             'grade' => 'Grado jerárquico',
             'military_branch' => 'Fuerza militar',
@@ -144,6 +144,16 @@ class Person extends Model
     {
         $reports = $this->felcvComplements
             ->merge($this->felccComplements);
+        return $reports;
+    }
+
+    public function reports()
+    {
+        $reports = [];
+        foreach ($this->complements() as $complement) {
+            $reports[] = $complement->report;
+        }
+
         return $reports;
     }
 }

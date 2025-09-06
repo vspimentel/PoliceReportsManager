@@ -29,7 +29,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         types: filters.types || [],
         bounds: filters.bounds || { sw: null, ne: null },
         page: filters.page || 1,
-        sortBy: filters.sort || 'event_datetime',
+        sortBy: filters.sortBy || 'event_datetime',
         order: filters.order || 'desc',
     });
 
@@ -84,7 +84,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
     return (
         <AppLayout title="Denuncias" page="reports">
             <AppLayout.Sidebar>
-                <div className="text text-lg">Búsqueda</div>
+                <div className="text-lg">Búsqueda</div>
                 <Input
                     type="text"
                     name="prompt"
@@ -93,7 +93,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                     placeholder="Buscar denuncia..."
                     defaultValue={data.prompt}
                 />
-                <div className="text text-lg">Fecha del hecho</div>
+                <div className="text-lg">Fecha del hecho</div>
                 <div className="grid grid-cols-2 gap-2">
                     <InputLabel>
                         <InputLabel.Label htmlFor="since">Desde</InputLabel.Label>
@@ -104,7 +104,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                         <InputLabel.Field type="date" name="until" onChange={handleChange} defaultValue={data.until} />
                     </InputLabel>
                 </div>
-                <div className="text text-lg">Zona del hecho</div>
+                <div className="text-lg">Zona del hecho</div>
                 <div className="border-primary-900 relative aspect-square w-full border">
                     <GoogleMap
                         heatmapData={coords}
@@ -119,7 +119,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                         clickableIcons={false}
                     />
                 </div>
-                <div className="text text-lg">Tipos de denuncia</div>
+                <div className="text-lg">Tipos de denuncia</div>
                 <div className="flex flex-col gap-1">
                     <CheckboxLabel>
                         <CheckboxLabel.Box
@@ -173,10 +173,10 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                                         </Link>
                                     </Table.BodyCell>
                                     <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
-                                    <Table.BodyCell className={'uppercase'}>
+                                    <Table.BodyCell className={'uppercase'} title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}>
                                         {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
                                     </Table.BodyCell>
-                                    <Table.BodyCell className={'uppercase'}>{report.nature}</Table.BodyCell>
+                                    <Table.BodyCell className={'uppercase'} title={report.nature}>{report.nature}</Table.BodyCell>
                                 </Table.Row>
                             ))}
                         </Table.Body>

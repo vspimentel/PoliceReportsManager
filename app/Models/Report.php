@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\UploadedFile;
 
 class Report extends Model
 {
@@ -34,14 +33,20 @@ class Report extends Model
         "user_id",
     ];
 
-    public const REPORT_CLASSES = [
-        FELCCComplement::class,
-        FELCVComplement::class,
-    ];
+    public const REPORT_COMPLEMENTS = [
+        'FELCC' => [
+            'class' => FELCCComplement::class,
+            'table' => 'felcc_complements',
+            'relation_table' => 'felcc_complement_person',
+            'relation_id' => 'felcc_complement_id',
+        ],
 
-    public const REPORT_RELATION_TABLES = [
-        'felcc_complement_person',
-        'felcv_complement_person',
+        'FELCV' => [
+            'class' => FELCVComplement::class,
+            'table' => 'felcv_complements',
+            'relation_table' => 'felcv_complement_person',
+            'relation_id' => 'felcv_complement_id',
+        ]
     ];
 
     public static function validate(array $data, bool $update = false)

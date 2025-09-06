@@ -21,6 +21,7 @@ Route::controller(ReportController::class)->group(function () {
 
 Route::controller(PeopleController::class)->group(function () {
     Route::get('/people', 'index')->name('people.index');
+    Route::get('/person/{person}', 'show')->name('people.show');
 });
 
 //CSRF Token (Delete later)

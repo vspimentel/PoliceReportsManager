@@ -22,7 +22,9 @@ export type Person<T> = {
     photo: string;
     pivot: T;
     sex: string;
+    created_at: string;
     updated_at: string;
+    reports: Report<AnyPivot>[];
 };
 
 export type PersonDataForm<T> = {
@@ -91,6 +93,9 @@ export type PersonResponse = {
 };
 
 export type PersonFilters = {
+    prompt: string;
+    age: [number, number];
+    sex: 'HOMBRE' | 'MUJER' | 'AMBOS';
     page: number;
     sortBy: string;
     order: string;

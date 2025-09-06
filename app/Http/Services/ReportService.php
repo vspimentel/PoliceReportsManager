@@ -34,7 +34,7 @@ class ReportService
                 ->whereBetween('lng', [$bounds['sw']['lng'], $bounds['ne']['lng']]);
         }
 
-        $reports->orderBy($request->sort ?? 'event_datetime', $request->order ?? 'desc');
+        $reports->orderBy($request->sortBy ?? 'event_datetime', $request->order ?? 'desc');
         return $reports->paginate(20)->withQueryString()->onEachSide(1);
     }
 

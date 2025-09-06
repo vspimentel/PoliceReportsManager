@@ -1,11 +1,13 @@
-import { cn, getCurrentCurrencyRates } from '@/lib/utils/common';
+import { getCurrentCurrencyRates } from '@/lib/utils/common';
 import { Head } from '@inertiajs/react';
 import { useQuery } from '@tanstack/react-query';
-import { createContext, ReactNode, useContext, useState } from 'react';
+import { createContext, ReactNode, useState } from 'react';
 import Navbar from './app/navbar';
 import { CurrencyRates } from '@/types/modules/reports/additional';
+import Content from './app/content';
+import Sidebar from './app/sidebar';
 
-type PageContextType = {
+export type PageContextType = {
     scrollbarHidden: boolean;
     setScrollbarHidden?: (value: boolean) => void;
     currencyRates?: CurrencyRates;
@@ -35,27 +37,7 @@ const AppLayout = ({ children, title, page }: { children: ReactNode; title: stri
     );
 };
 
-const Sidebar = ({ children }: { children: ReactNode }) => {
-    const context = useContext(PageContext);
-    if (!context) {
-        throw new Error('Sidebar must be used within AppLayout');
-    }
-    const { scrollbarHidden } = context;
-    return (
-        <div
-            className={cn(
-                'bg-primary-500 border-primary-900 scrollbar-none fixed top-16 left-0 flex h-[calc(100vh-4rem)] flex-col gap-2 overflow-y-auto border-r p-4',
-                scrollbarHidden ? 'w-[calc(100vw*2/9-15px*2/9)]' : 'w-2/9',
-            )}
-        >
-            {children}
-        </div>
-    );
-};
 
-const Content = ({ children }: { children: ReactNode }) => {
-    return <div className="min-h-screen w-7/9 bg-gray-100 p-8">{children}</div>;
-};
 
 AppLayout.Content = Content;
 AppLayout.Sidebar = Sidebar;

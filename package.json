@@ -58,6 +58,7 @@
         "react-dom": "^19.0.0",
         "react-dropzone": "^14.3.8",
         "react-geocode": "^2.0.1",
+        "react-range-slider-input": "^3.2.1",
         "react-slick": "^0.30.3",
         "react-spinners": "^0.17.0",
         "react-toastify": "^11.0.5",

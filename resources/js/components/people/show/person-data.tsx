@@ -6,7 +6,9 @@ import { DB_IMAGE_PATH } from '@/lib/constants';
 import { Icon } from '@/components/ui/icon';
 import PivotData from './pivots/pivot-data';
 
-export default function PersonData({ person, showMilitaryData = false, reportClass }: { person: Person<AnyPivot>, showMilitaryData?: boolean, reportClass: string }) {
+//TODO: Age should be shown based on the crime date
+
+export default function PersonData({ person, showMilitaryData = false, reportClass }: { person: Person<AnyPivot>, showMilitaryData?: boolean, reportClass?: string }) {
     return (
         <>
             <div className="flex w-full gap-1">
@@ -64,9 +66,11 @@ export default function PersonData({ person, showMilitaryData = false, reportCla
                     </div>
                 </div>
             </div>
-            <div className='flex flex-col gap-2'>
-                <PivotData person={person} type={reportClass} />
-            </div>
+            {reportClass && (
+                <div className='flex flex-col gap-2'>
+                    <PivotData person={person} type={reportClass} />
+                </div>
+            )}
             {showMilitaryData && person.is_military && (
                 <>
                     <Field>

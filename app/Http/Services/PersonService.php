@@ -31,7 +31,7 @@ class PersonService
                 'reports'
             );
 
-        //$people = PersonRead::filterPeople($people, $request);
+        $people = PersonRead::filterPeople($people, $request);
         $people = PersonRead::joinWithCount($people);
 
         $people->orderBy($request->sortBy ?? 'name', $request->order ?? 'asc');

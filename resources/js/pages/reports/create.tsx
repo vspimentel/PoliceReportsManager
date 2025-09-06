@@ -32,6 +32,8 @@ import 'slick-carousel/slick/slick.css';
 import * as XLSX from 'xlsx';
 
 
+//TODO: Add confirmation modal
+
 export default function Create({ type, errors, success }: { type: string, errors: Record<string, string>, success: string | null }) {
     useEffect(() => {
         const keys = Object.keys(errors);

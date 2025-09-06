@@ -8,12 +8,12 @@ const Table = ({ children }: { children: React.ReactNode }) => {
     return <table className={cn('w-full table-fixed border-separate border-spacing-y-1.5')}>{children}</table>;
 };
 
-const HeaderContext = createContext<{ filters: any; setFilters: any }>({ filters: {}, setFilters: () => { } });
+const HeaderContext = createContext<{ filters: any; setFilters: any } | null>(null);
 
 
-const TableHeader = ({ children, filters, setFilters }: { children: React.ReactNode; filters: AnyFilters; setFilters: any }) => {
+const TableHeader = ({ children, filters, setFilters }: { children: React.ReactNode; filters?: AnyFilters; setFilters?: any }) => {
     return (
-        <HeaderContext.Provider value={{ filters, setFilters }}>
+        <HeaderContext.Provider value={filters && setFilters ? { filters, setFilters } : null}>
             <thead>
                 <tr>{children}</tr>
             </thead>
@@ -27,7 +27,7 @@ const TableBody = ({ children }: { children: React.ReactNode }) => {
 };
 
 const HeaderCell = ({ children, className, sortable = false, columnName = null }: { children: string; className?: string; sortable?: boolean; columnName?: string | null; }) => {
-    const { filters, setFilters } = useContext(HeaderContext);
+    const { filters, setFilters } = useContext(HeaderContext) || {};
     return (
         <th className={cn('bg-primary-500 font-inria border-primary-700 border-r px-2 py-2 text-left text-sm font-bold last:border-0', className)}>
             <div className="flex w-full justify-between items-center">

@@ -1,13 +1,17 @@
 import { Icon } from '@/components/ui/icon';
+import { Input } from '@/components/ui/input';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
+import RangeSlider from "react-range-slider-input";
+import 'react-range-slider-input/dist/style.css';
 import { calculateAge, formatDate, showToast } from '@/lib/utils/common';
 import { PersonFilters, PersonResponse } from '@/types/modules/people/people';
 import { Link, router, useForm } from '@inertiajs/react';
-import { File, User2Icon } from 'lucide-react';
-import { useEffect } from 'react';
+import { File, Search, User2Icon } from 'lucide-react';
+import { useCallback, useEffect, useRef } from 'react';
 import { ToastContainer } from 'react-toastify';
+import ToggleButton from '@/components/ui/toggle-button';
 
 export default function Index({ people, filters, success }: { people: PersonResponse, filters: PersonFilters, success: string | null }) {
     useEffect(() => {
@@ -17,6 +21,9 @@ export default function Index({ people, filters, success }: { people: PersonResp
     }, [success]);
 
     const { data, setData } = useForm({
+        prompt: filters.prompt || '',
+        age: filters.age || [0, 120],
+        sex: filters.sex || 'AMBOS',
         page: filters.page || 1,
         sortBy: filters.sortBy || 'name',
         order: filters.order || 'asc',
@@ -29,11 +36,68 @@ export default function Index({ people, filters, success }: { people: PersonResp
         });
     }, [data]);
 
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+        setData((data) => ({
+            ...data,
+            [name]: value,
+            page: 1,
+        }));
+    }, []);
+
+    const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter') {
+            const { name, value } = e.currentTarget;
+            e.currentTarget.blur();
+            setData((data) => ({
+                ...data,
+                [name]: value,
+                page: 1,
+            }));
+        }
+    }, []);
+
+    const ageRef = useRef<HTMLDivElement>(null);
+    const handleAgeChanged = useCallback(() => {
+        const age = ageRef.current!.textContent!.match(/\d+/g)!.map(Number);
+        setData((data) => ({
+            ...data,
+            age: age as [number, number],
+            page: 1,
+        }));
+    }, []);
+
     return (
         <AppLayout title="Perfiles" page="people">
             <AppLayout.Sidebar>
-                <div className="text text-lg">Búsqueda</div>
-
+                <div className="text-lg">Búsqueda</div>
+                <Input
+                    type="text"
+                    name="prompt"
+                    onKeyDown={handleKeyDown}
+                    icon={Search}
+                    placeholder="Buscar perfil..."
+                    defaultValue={data.prompt}
+                />
+                <div className='flex w-full justify-between items-baseline'>
+                    <div className='text-lg'>Edad</div>
+                    <div className='text-xs italic' ref={ageRef}>0 - 120 años</div>
+                </div>
+                <RangeSlider min={0} max={120}
+                    id='age-range-slider'
+                    defaultValue={data.age}
+                    onInput={(value) => {
+                        ageRef.current!.textContent = `${value[0]} - ${value[1]} años`;
+                    }}
+                    onRangeDragEnd={handleAgeChanged}
+                    onThumbDragEnd={handleAgeChanged}
+                />
+                <div className='text-lg'>Sexo</div>
+                <ToggleButton defaultSelected={data.sex} type='FILTER' name="sex" onChange={handleChange}>
+                    <ToggleButton.Option text="AMBOS" value="AMBOS" />
+                    <ToggleButton.Option text="HOMBRE" value="HOMBRE" />
+                    <ToggleButton.Option text="MUJER" value="MUJER" />
+                </ToggleButton>
             </AppLayout.Sidebar>
             <AppLayout.Content>
                 <div className="flex flex-col gap-4">
@@ -53,11 +117,11 @@ export default function Index({ people, filters, success }: { people: PersonResp
                             {people.data.map((person, index) => (
                                 <Table.Row key={index}>
                                     <Table.BodyCell>
-                                        <Link href="#" className='flex items-center gap-2 group'>
+                                        <Link href={route('people.show', person.id)} className='flex items-center gap-2 group'>
                                             <div className='w-13 aspect-square border border-primary-900 flex items-center justify-center bg-gray-300'>
                                                 <Icon iconNode={User2Icon} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
                                             </div>
-                                            <div className='flex flex-1 flex-col min-w-0'>
+                                            <div className='flex flex-1 flex-col min-w-0' title={person.name}>
                                                 <div className='text-sm uppercase w-full truncate text-primary-700 group-hover:underline'>{person.name}</div>
                                                 <div className='text-xs uppercase w-full truncate text-gray-500 group-hover:underline'>CI: {person.ci}</div>
                                             </div>
@@ -75,8 +139,8 @@ export default function Index({ people, filters, success }: { people: PersonResp
                                             <div className='text-xs text-gray-500'>{person.civil_status ?? 'N/A'}</div>
                                         </div>
                                     </Table.BodyCell>
-                                    <Table.BodyCell>{person.nationality ?? 'N/A'}</Table.BodyCell>
-                                    <Table.BodyCell>{person.occupation ?? 'N/A'}</Table.BodyCell>
+                                    <Table.BodyCell title={person.nationality}>{person.nationality ?? 'N/A'}</Table.BodyCell>
+                                    <Table.BodyCell title={person.occupation}>{person.occupation ?? 'N/A'}</Table.BodyCell>
                                     <Table.BodyCell>
                                         <div className='flex flex-col'>
                                             <div className='text-xs text-gray-500'>Presente en:</div>
