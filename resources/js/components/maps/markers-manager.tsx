@@ -16,6 +16,7 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
 
     const handleMapClick = () => {
         if (selectedMarker) {
+            console.log('click map');
             setWindowShown(false);
             setSelectedMarker(null);
         }
@@ -31,20 +32,19 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
             bounds.extend(new google.maps.LatLng(marker.lat, marker.lng));
         });
 
-        map.addListener('click', handleMapClick);
-
-        const listener = google.maps.event.addListenerOnce(map, 'idle', () => {
+        google.maps.event.addListenerOnce(map, 'idle', () => {
             map.fitBounds(bounds);
             const zoom = map.getZoom();
             if (zoom !== undefined && zoom > 15) {
                 map.setZoom(15);
             }
         });
-
-        return () => {
-            google.maps.event.removeListener(listener);
-        };
     }, [map]);
+
+    useEffect(() => {
+        if (!map) return;
+        map.addListener('click', handleMapClick);
+    }, [map, selectedMarker]);
 
     return (
         <>
@@ -57,7 +57,15 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
                     );
                 })}
             {showInfoWindows && infoShown && selectedMarker && (
-                <InfoWindow anchor={selectedMarker} headerDisabled={true} onClose={handleWindowClose}></InfoWindow>
+                <InfoWindow anchor={selectedMarker} headerDisabled={true} onClose={handleWindowClose}>
+                    <div className='flex flex-col gap-1 p-2 bg-primary-300'>
+                        {markersData
+                            .find((marker) => marker.lat === selectedMarker.position?.lat &&
+                                marker.lng === selectedMarker.position?.lng)?.infoWindow
+                            || (<div className="font-bold">Sin información</div>)
+                        }
+                    </div>
+                </InfoWindow>
             )}
         </>
     );

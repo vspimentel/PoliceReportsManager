@@ -6,8 +6,8 @@ import {
 } from "@headlessui/react";
 import { Icon } from "./icon";
 import { X } from "lucide-react";
-import { useContext, useEffect } from "react";
-import { PageContext } from "@/layouts/app-layout";
+import { useEffect } from "react";
+import { usePageContext } from "@/lib/contexts/page-context";
 
 export default function Modal({
     children, show = false, maxWidth = "2xl", onClose = () => { }, closeOnClickOutside = true
@@ -21,11 +21,7 @@ export default function Modal({
         "2xl": "sm:max-w-2xl",
     }[maxWidth];
 
-    const context = useContext(PageContext);
-    if (!context) {
-        throw new Error("Modal must be used within AppLayout");
-    }
-    const { setScrollbarHidden } = context;
+    const { setScrollbarHidden } = usePageContext();
 
     useEffect(() => {
         if (setScrollbarHidden) setScrollbarHidden(show);

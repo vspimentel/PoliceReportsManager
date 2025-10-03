@@ -3,7 +3,7 @@ import { useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
 import { useEffect, useMemo, useState } from 'react';
 import Button from '../ui/button';
 
-const DrawBounds = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds; onBoundsChange: (bounds: Bounds) => void }) => {
+const DrawManager = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds; onBoundsChange: (bounds: Bounds) => void }) => {
     const map = useMap();
     const drawing = useMapsLibrary('drawing');
     const [filter, setFilter] = useState<google.maps.Rectangle | null>(null);
@@ -99,4 +99,4 @@ const DrawBounds = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds;
     }
 };
 
-export default DrawBounds;
+export default DrawManager;

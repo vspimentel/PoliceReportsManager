@@ -7,6 +7,15 @@ export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
 
+export function formatDate(dateString: string) {
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat('es-BO', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).format(date);
+}
+
 export function formatDateTime(dateString: string) {
     const date = new Date(dateString);
     return new Intl.DateTimeFormat('es-BO', {
@@ -15,15 +24,6 @@ export function formatDateTime(dateString: string) {
         day: '2-digit',
         hour: '2-digit',
         minute: '2-digit',
-    }).format(date);
-}
-
-export function formatDate(dateString: string) {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat('es-BO', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
     }).format(date);
 }
 
@@ -47,14 +47,12 @@ export function formatDateTimeLiteral(dateString: string) {
     }).format(date);
 }
 
-export function calculateAge(birthDate: string) {
+export function calculateAge(birthDate: string, toDate?: string) {
     const birth = new Date(birthDate);
-    const today = new Date();
-    let age = today.getFullYear() - birth.getFullYear();
-    const monthDiff = today.getMonth() - birth.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-        age--;
-    }
+    const date = toDate ? new Date(toDate) : new Date();
+    let age = date.getFullYear() - birth.getFullYear();
+    const diff = date.getMonth() - birth.getMonth();
+    if (diff < 0 || (diff === 0 && date.getDate() < birth.getDate())) age--;
     return age;
 }
 

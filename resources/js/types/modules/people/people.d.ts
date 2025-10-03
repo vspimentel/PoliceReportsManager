@@ -1,4 +1,6 @@
 import { PageLink } from '@/components/ui/pagination';
+import { AnyComplement } from '../reports/complements';
+import { Report } from '../reports/reports';
 
 export type Person<T> = {
     id: number;
@@ -24,7 +26,7 @@ export type Person<T> = {
     sex: string;
     created_at: string;
     updated_at: string;
-    reports: Report<AnyPivot>[];
+    reports?: Report<AnyComplement>[];
 };
 
 export type PersonDataForm<T> = {

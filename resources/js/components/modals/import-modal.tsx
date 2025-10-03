@@ -1,7 +1,6 @@
 import Button from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import Modal from '@/components/ui/modal';
-import { reportTypes } from '@/lib/constants';
 import { importExcel } from '@/lib/utils/api';
 import { showToast } from '@/lib/utils/common';
 import { useMutation } from '@tanstack/react-query';
@@ -9,6 +8,7 @@ import { Check, CircleAlert, FileSpreadsheet, Import } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import { MoonLoader } from 'react-spinners';
+import { REPORT_TYPES } from '@/lib/constants';
 
 export default function ImportModal({
     show,
@@ -63,7 +63,7 @@ export default function ImportModal({
     return (
         <Modal show={show} onClose={handleClose} maxWidth='xl' closeOnClickOutside={false}>
             <div className='bg-primary-500 w-full p-7 flex gap-3 flex-col'>
-                <div className='font-inria text-xl'>Importar denuncias ({reportTypes[type].name})</div>
+                <div className='font-inria text-xl'>Importar denuncias ({REPORT_TYPES[type].type})</div>
                 <div className='flex gap-2 flex-col'>
                     <div className='text-sm'>Archivo subido</div>
                     <div className='w-full p-5 border-primary-900 border flex gap-3'>

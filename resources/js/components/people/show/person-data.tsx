@@ -5,10 +5,10 @@ import { User2Icon } from 'lucide-react';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import { Icon } from '@/components/ui/icon';
 import PivotData from './pivots/pivot-data';
+import { AnyComplement } from '@/types/modules/reports/complements';
+import { Report } from '@/types/modules/reports/reports';
 
-//TODO: Age should be shown based on the crime date
-
-export default function PersonData({ person, showMilitaryData = false, reportClass }: { person: Person<AnyPivot>, showMilitaryData?: boolean, reportClass?: string }) {
+export default function PersonData({ person, showMilitaryData = false, report }: { person: Person<AnyPivot>, showMilitaryData?: boolean, report?: Report<AnyComplement> }) {
     return (
         <>
             <div className="flex w-full gap-1">
@@ -41,7 +41,7 @@ export default function PersonData({ person, showMilitaryData = false, reportCla
                         </Field>
                         <Field>
                             <Field.Label className="w-1/2">Edad</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{calculateAge(person.birthday)} AÑOS</Field.Value>
+                            <Field.Value className="w-1/2 uppercase">{calculateAge(person.birthday, report?.event_datetime)} AÑOS</Field.Value>
                         </Field>
                     </div>
                     <div className="grid grid-cols-2 gap-1">
@@ -66,9 +66,9 @@ export default function PersonData({ person, showMilitaryData = false, reportCla
                     </div>
                 </div>
             </div>
-            {reportClass && (
+            {report && (
                 <div className='flex flex-col gap-2'>
-                    <PivotData person={person} type={reportClass} />
+                    <PivotData person={person} type={report.report_class} />
                 </div>
             )}
             {showMilitaryData && person.is_military && (

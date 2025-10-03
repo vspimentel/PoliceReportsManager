@@ -22,7 +22,7 @@ class FileTracker
     public static function commit(): void
     {
         foreach (self::$toDelete as $path) {
-            Storage::disk(name: 'public')->delete($path);
+            Storage::disk('public')->delete($path);
         }
 
         self::$toSave = [];
@@ -32,7 +32,7 @@ class FileTracker
     public static function rollback(): void
     {
         foreach (self::$toSave as $path) {
-            Storage::disk(name: 'public')->delete($path);
+            Storage::disk('public')->delete($path);
         }
 
         self::$toSave = [];

@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import InputLabel from "@/components/ui/input-label";
 import Select from "@/components/ui/select";
-import { PageContext } from "@/layouts/app-layout";
+import { usePageContext } from "@/lib/contexts/page-context";
 import { extractValueFromEvent } from "@/lib/utils/common";
 import { getFELCCPropertyForm } from "@/lib/utils/typing-aditional";
 import { FELCCPropertyForm } from "@/types/modules/reports/additional";
@@ -9,11 +9,11 @@ import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
 import { usePage } from "@inertiajs/react";
 import { X } from "lucide-react";
-import { useCallback, useContext, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 export default function PropertyFELCCForm({ property, setData, index }: { property: FELCCPropertyForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>, index: number | string }) {
     const errors = usePage().props.errors as Record<string, string>;
-    const rates = useContext(PageContext)?.currencyRates;
+    const { currencyRates: rates } = usePageContext();
     const previousType = useRef<string>(property.type);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {

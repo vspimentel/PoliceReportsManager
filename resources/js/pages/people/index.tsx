@@ -24,9 +24,9 @@ export default function Index({ people, filters, success }: { people: PersonResp
         prompt: filters.prompt || '',
         age: filters.age || [0, 120],
         sex: filters.sex || 'AMBOS',
-        page: filters.page || 1,
         sortBy: filters.sortBy || 'name',
         order: filters.order || 'asc',
+        page: filters.page || 1,
     });
 
     useEffect(() => {
@@ -51,7 +51,7 @@ export default function Index({ people, filters, success }: { people: PersonResp
             e.currentTarget.blur();
             setData((data) => ({
                 ...data,
-                [name]: value,
+                [name]: value.toUpperCase(),
                 page: 1,
             }));
         }
@@ -146,11 +146,12 @@ export default function Index({ people, filters, success }: { people: PersonResp
                                             <div className='text-xs text-gray-500'>Presente en:</div>
                                             <div className='flex items-center gap-1.5 text-sm tracking-wide'>
                                                 <Icon iconNode={File} />
-                                                <div style={{ wordSpacing: '-1px' }}>{person.reports} denuncia</div>
+                                                <div style={{ wordSpacing: '-1px' }}>{person.reports} {person.reports === 1 ? 'denuncia' : 'denuncias'}</div>
                                             </div>
                                         </div>
                                     </Table.BodyCell>
-                                </Table.Row>))}
+                                </Table.Row>
+                            ))}
                         </Table.Body>
                     </Table>
                     <Pagination data={people} />

@@ -156,7 +156,7 @@ export default function FELCVSubjectsForm({
                                         defaultChecked={person.pivot.protection_given}
                                     />
                                     <CheckboxLabel.Label htmlFor={`protection_given_${person.id}`}>
-                                        Se otorgaron medidas de protección
+                                        Se otorgaron medidas de protección a la víctima
                                     </CheckboxLabel.Label>
                                 </CheckboxLabel>
                             </div>

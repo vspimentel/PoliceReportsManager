@@ -1,4 +1,5 @@
 import { Image, InputImage } from '@/types/components/images';
+import { PageLink } from '@/types/components/pagination';
 
 export type Report<T> = {
     area: string;

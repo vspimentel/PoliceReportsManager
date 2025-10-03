@@ -4,31 +4,49 @@ export const API_URL = '/api';
 
 type ReportLabels = {
     name: string;
+    type: string;
+    plural: string;
 };
 
-export const reportTypes: Record<string, ReportLabels> = {
+export const REPORT_TYPES: Record<string, ReportLabels> = {
     felcc: {
-        name: 'Caso de la FELCC',
+        name: 'FELCC',
+        type: 'Caso de la FELCC',
+        plural: 'Casos de la FELCC',
     },
     felcv: {
-        name: 'Caso de la FELCV',
+        name: 'FELCV',
+        type: 'Caso de la FELCV',
+        plural: 'Casos de la FELCV',
     },
     transit: {
-        name: 'Caso de tránsito',
+        name: 'Tránsito',
+        type: 'Caso de tránsito',
+        plural: 'Casos de tránsito',
     },
     contravention: {
-        name: 'Contravención',
+        name: 'Contravenciones',
+        type: 'Contravención',
+        plural: 'Contravenciones',
     },
     interpol: {
-        name: 'Caso de la Interpol',
+        name: 'Interpol',
+        type: 'Caso de la Interpol',
+        plural: 'Casos de la Interpol',
     },
     pofoma: {
-        name: 'Caso de la POFOMA',
+        name: 'POFOMA',
+        type: 'Caso de la POFOMA',
+        plural: 'Casos de la POFOMA',
     },
     diprove: {
-        name: 'Caso de la DIPROVE',
+        name: 'DIPROVE',
+        type: 'Caso de la DIPROVE',
+        plural: 'Casos de la DIPROVE',
     },
-    firefigthers: {
-        name: 'Caso de bomberos',
+    firefighters: {
+        name: 'Bomberos',
+        type: 'Caso de bomberos',
+        plural: 'Casos de bomberos',
     },
 };

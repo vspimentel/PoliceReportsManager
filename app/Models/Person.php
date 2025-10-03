@@ -142,9 +142,9 @@ class Person extends Model
 
     public function complements()
     {
-        $reports = $this->felcvComplements
+        $complements = $this->felcvComplements
             ->merge($this->felccComplements);
-        return $reports;
+        return collect($complements);
     }
 
     public function reports()
@@ -154,6 +154,6 @@ class Person extends Model
             $reports[] = $complement->report;
         }
 
-        return $reports;
+        return collect($reports);
     }
 }

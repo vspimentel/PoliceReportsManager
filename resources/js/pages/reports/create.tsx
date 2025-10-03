@@ -3,6 +3,7 @@ import ImportModal from '@/components/modals/import-modal';
 import RelatedReportsForm from '@/components/reports/create/related-reports-form';
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
+import { confirm } from '@/components/ui/confimation';
 import DateTimeInput from '@/components/ui/datetime_input';
 import FileButton, { FileButtonRef } from '@/components/ui/file-button';
 import { Icon } from '@/components/ui/icon';
@@ -15,7 +16,7 @@ import Select from '@/components/ui/select';
 import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { reportTypes } from '@/lib/constants';
+import { REPORT_TYPES } from '@/lib/constants';
 import { cn, extractValueFromEvent, formatDateTimeIO, showToast } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing-report';
@@ -32,16 +33,13 @@ import 'slick-carousel/slick/slick.css';
 import * as XLSX from 'xlsx';
 
 
-//TODO: Add confirmation modal
-
 export default function Create({ type, errors, success }: { type: string, errors: Record<string, string>, success: string | null }) {
     useEffect(() => {
         const keys = Object.keys(errors);
         if (keys.length > 0) {
             const key = keys[0];
             const length = keys.length;
-            showToast(`${errors[key]}${length > 1 ? ` (Y otros ${length - 1} errores)` : ''}`, 'error');
-            console.error(errors[key]);
+            showToast(`${errors[key]}${length > 2 ? ` (Y otros ${length - 1} errores)` : '(Y otro error)'}`, 'error');
         }
     }, [errors]);
 
@@ -121,8 +119,15 @@ export default function Create({ type, errors, success }: { type: string, errors
         }));
     }, []);
 
-    const onSubmit = useCallback((e: React.FormEvent<HTMLButtonElement>) => {
+    const onSubmit = useCallback(async (e: React.FormEvent<HTMLButtonElement>) => {
         e.preventDefault();
+        const result = await confirm({
+            title: 'Registrar denuncia',
+            message: "¿Está seguro de que desea registrar la denuncia y los datos de los implicados?",
+            action: 'Registrar',
+            type: 'warning',
+        });
+        if (!result) return;
         post(route('reports.store'));
     }, [report]);
 
@@ -174,13 +179,13 @@ export default function Create({ type, errors, success }: { type: string, errors
                             <div className="font-inria text-2xl leading-none">Registrar denuncia</div>
                             <div className="text-sm">Seleccionar tipo de denuncia</div>
                         </div>
-                        {Object.entries(reportTypes).map(([key, value]) => (
+                        {Object.entries(REPORT_TYPES).map(([key, report]) => (
                             <Link href={route('reports.create', { type: key })} key={key}>
                                 <div className='flex gap-3 items-center group cursor-pointer'>
                                     <div className='border border-primary-700 rounded-full w-4.5 h-4.5 flex justify-center items-center'>
                                         {type === key && <div className='rounded-full w-3 h-3 bg-primary-700' />}
                                     </div>
-                                    <div className={cn(type === key ? 'text-black' : 'text-gray-500 group-hover:text-black')}>{value.name}</div>
+                                    <div className={cn(type === key ? 'text-black' : 'text-gray-500 group-hover:text-black')}>{report.type}</div>
                                 </div>
                             </Link>
                         ))}
@@ -197,7 +202,7 @@ export default function Create({ type, errors, success }: { type: string, errors
                 <AppLayout.Content>
                     <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
                         <div className="flex w-full items-center justify-between">
-                            <div className="font-inria text-2xl">Denuncia: {reportTypes[type].name}</div>
+                            <div className="font-inria text-2xl">Denuncia: {REPORT_TYPES[type].type}</div>
                             <div className="flex gap-4">
                                 <div className="font-inria text-xl whitespace-nowrap">N° del caso:</div>
                                 <Input className="w-45" name='report_code' error={!!errors.report_code} defaultValue={report.report_code} onChange={handleChange} />
@@ -350,7 +355,9 @@ export default function Create({ type, errors, success }: { type: string, errors
                             />
                         </Section>
                         <div className='w-full flex justify-end'>
-                            <Button onClick={onSubmit} className="border-primary-700 text-primary-700 border bg-white px-3" icon={File}>Crear denuncia</Button>
+                            <Button onClick={onSubmit} className="border-primary-700 text-primary-700 border bg-white px-3" icon={File}>
+                                Registrar denuncia
+                            </Button>
                         </div>
                     </div>
                     <ToastContainer />

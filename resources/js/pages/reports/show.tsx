@@ -3,13 +3,14 @@ import GoogleMap from '@/components/maps/google-map';
 import GalleryModal from '@/components/modals/gallery-modal';
 import PeopleComplementData from '@/components/reports/show/subjects-complement-data';
 import Button from '@/components/ui/button';
+import { confirm } from '@/components/ui/confimation';
 import Field from '@/components/ui/field';
 import FieldCol from '@/components/ui/field-col';
 import { Icon } from '@/components/ui/icon';
 import Section from '@/components/ui/section';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
-import { DB_IMAGE_PATH, reportTypes } from '@/lib/constants';
+import { DB_IMAGE_PATH, REPORT_TYPES } from '@/lib/constants';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
@@ -43,6 +44,17 @@ export default function Show({ report, success }: { report: Report<AnyComplement
         setShowGallery(false);
     };
 
+    const handleDelete = async () => {
+        const result = await confirm({
+            title: 'Eliminar denuncia',
+            message: "¿Está seguro de que desea eliminar esta denuncia? Esta acción no se puede deshacer.",
+            action: 'Eliminar',
+            type: 'error',
+        });
+        if (!result) return;
+        router.delete(route('reports.destroy', report.id));
+    };
+
     return (
         <>
             <AppLayout title="Denuncia" page="reports">
@@ -54,7 +66,7 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-3xl leading-none">Denuncia</div>
-                            <div className="text-sm">{reportTypes[report.report_class].name}</div>
+                            <div className="text-sm">{REPORT_TYPES[report.report_class].name}</div>
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Registrado por:</div>
@@ -72,7 +84,7 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                         <Button
                             className="w-full border border-red-500 bg-white text-red-500"
                             icon={Delete}
-                            onClick={() => { router.delete(route('reports.destroy', report.id)) }}
+                            onClick={handleDelete}
                         >
                             Eliminar denuncia
                         </Button>

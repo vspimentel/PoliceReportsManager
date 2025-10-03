@@ -10,8 +10,7 @@ const Table = ({ children }: { children: React.ReactNode }) => {
 
 const HeaderContext = createContext<{ filters: any; setFilters: any } | null>(null);
 
-
-const TableHeader = ({ children, filters, setFilters }: { children: React.ReactNode; filters?: AnyFilters; setFilters?: any }) => {
+const Header = ({ children, filters, setFilters }: { children: React.ReactNode; filters?: AnyFilters; setFilters?: any }) => {
     return (
         <HeaderContext.Provider value={filters && setFilters ? { filters, setFilters } : null}>
             <thead>
@@ -22,7 +21,7 @@ const TableHeader = ({ children, filters, setFilters }: { children: React.ReactN
 };
 
 
-const TableBody = ({ children }: { children: React.ReactNode }) => {
+const Body = ({ children }: { children: React.ReactNode }) => {
     return <tbody>{children}</tbody>
 };
 
@@ -71,8 +70,8 @@ const TableRow = ({ children, className }: { children: React.ReactNode; classNam
     );
 }
 
-Table.Header = TableHeader;
-Table.Body = TableBody;
+Table.Header = Header;
+Table.Body = Body;
 Table.HeaderCell = HeaderCell;
 Table.BodyCell = BodyCell;
 Table.Row = TableRow;

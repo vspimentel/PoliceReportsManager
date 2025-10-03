@@ -1,13 +1,9 @@
-import { ReactNode, useContext } from "react";
-import { PageContext } from "../app-layout";
+import { ReactNode } from "react";
 import { cn } from "@/lib/utils/common";
+import { usePageContext } from "@/lib/contexts/page-context";
 
 const Sidebar = ({ children }: { children: ReactNode }) => {
-    const context = useContext(PageContext);
-    if (!context) {
-        throw new Error('Sidebar must be used within AppLayout');
-    }
-    const { scrollbarHidden } = context;
+    const { scrollbarHidden } = usePageContext();
     return (
         <div
             className={cn(

@@ -2,6 +2,7 @@ import GoogleMap from '@/components/maps/google-map';
 import RelatedReportsForm from '@/components/reports/create/related-reports-form';
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
+import { confirm } from '@/components/ui/confimation';
 import DateTimeInput from '@/components/ui/datetime_input';
 import { Icon } from '@/components/ui/icon';
 import ImagesInput from '@/components/ui/images-input';
@@ -19,9 +20,9 @@ import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing-report';
 import { AnyComplement, AnyComplementForm } from '@/types/modules/reports/complements';
 import { Report, ReportForm, ReportRow } from '@/types/modules/reports/reports';
-import { router, useForm, usePage } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import { MapMouseEvent } from '@vis.gl/react-google-maps';
-import { ArrowLeft, Delete, File, Map, MapPin } from 'lucide-react';
+import { ArrowLeft, File, Map, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { fromLatLng, OutputFormat, setDefaults } from 'react-geocode';
 import { ToastContainer } from 'react-toastify';
@@ -35,7 +36,6 @@ export default function Create({ _report, errors, success }: { _report: Report<A
             const key = keys[0];
             const length = keys.length;
             showToast(`${errors[key]}${length > 1 ? ` (Y otros ${length - 1} errores)` : ''}`, 'error')
-            console.error(errors[key]);
         }
     }, [errors]);
 
@@ -124,8 +124,15 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         }));
     }, []);
 
-    const onSubmit = useCallback((e: React.FormEvent<HTMLButtonElement>) => {
+    const onSubmit = useCallback(async (e: React.FormEvent<HTMLButtonElement>) => {
         e.preventDefault();
+        const result = await confirm({
+            title: 'Actualizar denuncia',
+            message: "¿Está seguro de que desea actualizar la denuncia y los datos de los implicados?",
+            action: 'Actualizar',
+            type: 'warning',
+        });
+        if (!result) return;
         post(route('reports.update', { report: _report.id }))
     }, [report]);
 
@@ -153,13 +160,6 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                         <div className="font-inria text-xl leading-none">Ult. Fecha de edición:</div>
                         <div className="text-sm">{formatDateTimeLiteral(_report.updated_at)}</div>
                     </div>
-                    <Button
-                        className="w-full border border-red-500 bg-white text-red-500"
-                        icon={Delete}
-                        onClick={() => { router.delete(route('reports.destroy', _report.id)) }}
-                    >
-                        Eliminar denuncia
-                    </Button>
                 </AppLayout.Sidebar>
                 <AppLayout.Content>
                     <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
