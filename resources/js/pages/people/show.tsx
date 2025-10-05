@@ -4,7 +4,7 @@ import AppLayout from '@/layouts/app-layout';
 import { calculateAge, formatDate, formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { AnyPivot, FELCCPivot, Person } from '@/types/modules/people/people';
 import { ArrowLeft, Edit, File, User2Icon } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import Section from '@/components/ui/section';
 import { ToastContainer } from 'react-toastify';
 import PersonData from '@/components/people/show/person-data';
@@ -15,11 +15,21 @@ import { REPORT_TYPES } from '@/lib/constants';
 import Table from '@/components/ui/table';
 import { Link } from '@inertiajs/react';
 import PivotData from '@/components/people/show/pivots/pivot-data';
+import EditModal from '@/components/people/edit/edit-modal';
 
-export default function Show({ person, success }: { person: Person<AnyPivot>, success: string | null }) {
+export default function Show({ person, success, errors }: { person: Person<AnyPivot>, success: string | null, errors: Record<string, any> }) {
     useEffect(() => {
         if (success) showToast(success, 'success');
     }, [success]);
+
+    useEffect(() => {
+        const keys = Object.keys(errors);
+        if (keys.length > 0) {
+            const key = keys[0];
+            const length = keys.length;
+            showToast(`${errors[key]} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
+        }
+    }, [errors]);
 
     const reportsCoords = useMemo(() => {
         return person.reports?.map((report) => ({
@@ -27,9 +37,9 @@ export default function Show({ person, success }: { person: Person<AnyPivot>, su
             lng: parseFloat(report.lng),
             infoWindow: (<>
                 <div className="font-bold">Denuncia {report.report_code}</div>
-                <div>Unidad: {REPORT_TYPES[report.report_class].type}</div>
+                <div>Unidad: {REPORT_TYPES[report.report_class].type.toUpperCase()}</div>
                 <div>Naturaleza: {report.complement.nature}</div>
-                <div>Fecha: {formatDateLiteral(report.event_datetime)}</div>
+                <div>Fecha: {formatDateTime(report.event_datetime)}</div>
             </>)
         } as MarkerData));
     }, [person]);
@@ -49,6 +59,17 @@ export default function Show({ person, success }: { person: Person<AnyPivot>, su
         people = people?.filter(p => p.id !== person.id);
         return people ? Array.from(new Set(people)) : [];
     }, [person]);
+
+    const [showEdit, setShowEdit] = useState(false);
+
+    const handleOpenEdit = () => {
+        setShowEdit(true);
+    };
+
+    const handleCloseEdit = () => {
+        setShowEdit(false);
+    };
+
 
     return (
         <>
@@ -71,7 +92,7 @@ export default function Show({ person, success }: { person: Person<AnyPivot>, su
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
                             <div className="text-sm">{formatDateLiteral(person.created_at)}</div>
                         </div>
-                        <Button className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
+                        <Button onClick={handleOpenEdit} className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
                             Editar perfil
                         </Button>
                     </div>
@@ -108,12 +129,12 @@ export default function Show({ person, success }: { person: Person<AnyPivot>, su
                                             <Table.HeaderCell className='w-1/5'>Rol en el hecho</Table.HeaderCell>
                                         </Table.Header>
                                         <Table.Body>
-                                            {reports?.map((report, index: number) => {
+                                            {reports?.map((report) => {
                                                 const complement = report.complement;
                                                 const self = complement.people.find(p => p.id === person.id);
                                                 return (
-                                                    <>
-                                                        <Table.Row key={`report-${index}`}>
+                                                    <Fragment key={report.id}>
+                                                        <Table.Row key={`report-${report.id}`}>
                                                             <Table.BodyCell>
                                                                 <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
                                                                     <Icon iconNode={File} className='text-primary-700' />
@@ -124,17 +145,17 @@ export default function Show({ person, success }: { person: Person<AnyPivot>, su
                                                             <Table.BodyCell>{report.complement.nature}</Table.BodyCell>
                                                             <Table.BodyCell>{self?.pivot.role}</Table.BodyCell>
                                                         </Table.Row>
-                                                        <Table.Row key={`button-${index}`}>
+                                                        <Table.Row key={`button-${report.id}`}>
                                                             <Table.BodyCell
                                                                 colSpan={4}
                                                                 className='bg-primary-500 text-center text-xs cursor-pointer hover:underline'
-                                                                onClick={() => toggleDetails(index)}
+                                                                onClick={() => toggleDetails(report.id)}
                                                             >
-                                                                {detailsVisible.includes(index) ? 'Ocultar detalles' : 'Ver detalles'}
+                                                                {detailsVisible.includes(report.id) ? 'Ocultar detalles' : 'Ver detalles'}
                                                             </Table.BodyCell>
                                                         </Table.Row>
-                                                        {detailsVisible.includes(index) && (
-                                                            <Table.Row key={`details-${index}`}>
+                                                        {detailsVisible.includes(report.id) && (
+                                                            <Table.Row key={`details-${report.id}`}>
                                                                 <Table.BodyCell colSpan={4} className='p-0 bg-white'>
                                                                     <div className='flex flex-col gap-1'>
                                                                         <PivotData person={self as Person<FELCCPivot>} type={type} />
@@ -142,7 +163,7 @@ export default function Show({ person, success }: { person: Person<AnyPivot>, su
                                                                 </Table.BodyCell>
                                                             </Table.Row>
                                                         )}
-                                                    </>
+                                                    </Fragment>
                                                 )
                                             })}
                                         </Table.Body>
@@ -162,8 +183,8 @@ export default function Show({ person, success }: { person: Person<AnyPivot>, su
                                         <Table.HeaderCell className="w-1/10">Ocupación</Table.HeaderCell>
                                     </Table.Header>
                                     <Table.Body>
-                                        {relatedPeople.map((person, index) => (
-                                            <Table.Row key={index}>
+                                        {relatedPeople.map((person) => (
+                                            <Table.Row key={person.id}>
                                                 <Table.BodyCell>
                                                     <Link href={route('people.show', person.id)} className='flex items-center gap-2 group'>
                                                         <div className='w-13 aspect-square border border-primary-900 flex items-center justify-center bg-gray-300'>
@@ -198,7 +219,12 @@ export default function Show({ person, success }: { person: Person<AnyPivot>, su
                     </div>
                     <ToastContainer />
                 </AppLayout.Content>
-
+                <EditModal
+                    show={showEdit}
+                    onClose={handleCloseEdit}
+                    _person={person}
+                    errors={errors}
+                />
             </AppLayout>
         </>
     );

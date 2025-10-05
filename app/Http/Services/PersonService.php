@@ -98,7 +98,7 @@ class PersonService
             $person->save();
             return $person;
         } catch (ValidationException $e) {
-            throw CommonUtils::addIndexToException($e, $i);
+            throw $i ? CommonUtils::addIndexToException($e, $i) : $e;
         } catch (Exception $e) {
             throw $e;
         }

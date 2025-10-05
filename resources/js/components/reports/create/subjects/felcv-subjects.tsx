@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/icon';
 import InputLabel from '@/components/ui/input-label';
 import Select from '@/components/ui/select';
 import { extractValueFromEvent } from '@/lib/utils/common';
-import { FELCVPivot, PersonDataForm } from '@/types/modules/people/people';
+import { FELCVPivot, PersonForm as PersonFormType } from '@/types/modules/people/people';
 import { AnyComplementForm, FELCVComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { PlusCircleIcon } from 'lucide-react';
@@ -18,7 +18,7 @@ export default function FELCVSubjectsForm({
     setData,
     reportClass,
 }: {
-    people: PersonDataForm<FELCVPivot>[];
+    people: PersonFormType<FELCVPivot>[];
     setData: React.Dispatch<React.SetStateAction<ReportForm<FELCVComplementForm>>>;
     reportClass: string;
 }) {
@@ -57,7 +57,7 @@ export default function FELCVSubjectsForm({
             ...data,
             complement: {
                 ...data.complement,
-                people: [...data.complement.people, getPeopleForm('felcc', role) as PersonDataForm<FELCVPivot>],
+                people: [...data.complement.people, getPeopleForm('felcc', role) as PersonFormType<FELCVPivot>],
             },
         }));
     }, []);

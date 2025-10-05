@@ -29,7 +29,7 @@ export type Person<T> = {
     reports?: Report<AnyComplement>[];
 };
 
-export type PersonDataForm<T> = {
+export type PersonForm<T> = {
     id: number | string;
     birthday: string;
     ci: string;

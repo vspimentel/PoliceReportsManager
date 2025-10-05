@@ -14,7 +14,7 @@ import Select from '@/components/ui/select';
 import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { reportTypes } from '@/lib/constants';
+import { REPORT_TYPES } from '@/lib/constants';
 import { extractValueFromEvent, formatDateTimeLiteral, showToast } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing-report';
@@ -56,7 +56,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         event_datetime: report.event_datetime,
         municipality: report.municipality,
         street: report.street,
-        nature: report.complement?.nature || '',
+        nature: report.complement.nature,
     } as ReportRow));
 
     const apiKey = usePage().props.maps_api_key as string;
@@ -124,7 +124,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         }));
     }, []);
 
-    const onSubmit = useCallback(async (e: React.FormEvent<HTMLButtonElement>) => {
+    const onSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
         e.preventDefault();
         const result = await confirm({
             title: 'Actualizar denuncia',
@@ -134,7 +134,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         });
         if (!result) return;
         post(route('reports.update', { report: _report.id }))
-    }, [report]);
+    };
 
     return (
         <>
@@ -146,7 +146,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                     </div>
                     <div className="flex flex-col gap-1">
                         <div className="font-inria text-3xl leading-none">Editar denuncia</div>
-                        <div className="text-sm">{reportTypes[report.report_class].name}</div>
+                        <div className="text-sm">{REPORT_TYPES[report.report_class].type}</div>
                     </div>
                     <div className="flex flex-col gap-1">
                         <div className="font-inria text-xl leading-none">Registrado por:</div>
@@ -167,22 +167,22 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                             <div className="font-inria text-2xl">Denuncia: Caso de la FELCC</div>
                             <div className="flex gap-4">
                                 <div className="font-inria text-xl whitespace-nowrap">N° del caso:</div>
-                                <Input className="w-45" name='report_code' error={!!errors.report_code} defaultValue={report.report_code} onChange={handleChange} />
+                                <Input className="w-45" name='report_code' error={!!errors.report_code} value={report.report_code} onChange={handleChange} />
                             </div>
                         </div>
                         <Section title="Datos temporales">
                             <div className="grid w-full grid-cols-3 gap-2">
                                 <InputLabel>
                                     <InputLabel.Label htmlFor="register_datetime">Fecha de registro</InputLabel.Label>
-                                    <DateTimeInput name="register_datetime" error={!!errors.register_datetime} defaultValue={report.register_datetime} onChange={handleChange} />
+                                    <DateTimeInput name="register_datetime" error={!!errors.register_datetime} value={report.register_datetime} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel>
                                     <InputLabel.Label htmlFor="report_datetime">Fecha y hora de la denuncia</InputLabel.Label>
-                                    <DateTimeInput name="report_datetime" error={!!errors.report_datetime} defaultValue={report.report_datetime} onChange={handleChange} />
+                                    <DateTimeInput name="report_datetime" error={!!errors.report_datetime} value={report.report_datetime} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel>
                                     <InputLabel.Label htmlFor="event_datetime">Fecha y hora del hecho</InputLabel.Label>
-                                    <DateTimeInput name="event_datetime" error={!!errors.event_datetime} defaultValue={report.event_datetime} onChange={handleChange} />
+                                    <DateTimeInput name="event_datetime" error={!!errors.event_datetime} value={report.event_datetime} onChange={handleChange} />
                                 </InputLabel>
                             </div>
                         </Section>
@@ -240,7 +240,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                                     <div className="grid w-full grid-cols-3 gap-2">
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="district">Distrito</InputLabel.Label>
-                                            <InputLabel.Field type="text" name="district" error={!!errors.district} defaultValue={report.district} onChange={handleChange} />
+                                            <InputLabel.Field type="text" name="district" error={!!errors.district} value={report.district} onChange={handleChange} />
                                         </InputLabel>
                                         <InputLabel className="col-span-2">
                                             <InputLabel.Label htmlFor="street">Calle/Avenida</InputLabel.Label>
@@ -249,7 +249,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                                     </div>
                                     <InputLabel>
                                         <InputLabel.Label htmlFor="place">Lugar específico</InputLabel.Label>
-                                        <InputLabel.Field type="text" name="place" defaultValue={report.place} error={!!errors.place} onChange={handleChange} />
+                                        <InputLabel.Field type="text" name="place" value={report.place} error={!!errors.place} onChange={handleChange} />
                                     </InputLabel>
                                 </div>
                             </div>
@@ -258,7 +258,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                             <div className="grid grid-cols-8 gap-2">
                                 <InputLabel className="col-span-3">
                                     <InputLabel.Label htmlFor="complainant_name">Denunciante</InputLabel.Label>
-                                    <InputLabel.Field type="text" name="complainant_name" defaultValue={report.complainant_name} error={!!errors.complainant_name} onChange={handleChange} />
+                                    <InputLabel.Field type="text" name="complainant_name" value={report.complainant_name} error={!!errors.complainant_name} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel className="col-span-2">
                                     <InputLabel.Label htmlFor="report_type">Tipo de denuncia</InputLabel.Label>
@@ -266,7 +266,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                                         onChange={handleChange}
                                         name="civil_status"
                                         error={!!errors.report_type}
-                                        defaultValue={report.report_type}
+                                        value={report.report_type}
                                     >
                                         <Select.Option value="QUERELLA">QUERELLA</Select.Option>
                                         <Select.Option value="ACCIÓN DIRECTA">ACCIÓN DIRECTA</Select.Option>
@@ -275,21 +275,21 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                                 </InputLabel>
                                 <InputLabel className="col-span-3">
                                     <InputLabel.Label htmlFor="unit">Unidad operativa</InputLabel.Label>
-                                    <InputAutocomplete route="reports" error={!!errors.unit} name="unit" defaultValue={report.unit} onChange={handleChange} />
+                                    <InputAutocomplete route="reports" error={!!errors.unit} name="unit" value={report.unit} onChange={handleChange} />
                                 </InputLabel>
                             </div>
                             <div className="grid grid-cols-8 gap-2">
                                 <InputLabel className="col-span-3">
                                     <InputLabel.Label htmlFor="investigator">Rango y nombre del investigador</InputLabel.Label>
-                                    <InputLabel.Field type="text" error={!!errors.investigator} name="investigator" defaultValue={report.investigator} onChange={handleChange} />
+                                    <InputLabel.Field type="text" error={!!errors.investigator} name="investigator" value={report.investigator} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel className="col-span-2">
                                     <InputLabel.Label htmlFor="referral">Remisión al caso</InputLabel.Label>
-                                    <InputAutocomplete route="reports" error={!!errors.referral} name="referral" defaultValue={report.referral} onChange={handleChange} />
+                                    <InputAutocomplete route="reports" error={!!errors.referral} name="referral" value={report.referral} onChange={handleChange} />
                                 </InputLabel>
                                 <InputLabel className="col-span-3">
                                     <InputLabel.Label htmlFor="prosecutor">Fiscal asignado</InputLabel.Label>
-                                    <InputLabel.Field type="text" error={!!errors.prosecutor} name="prosecutor" defaultValue={report.prosecutor} onChange={handleChange} />
+                                    <InputLabel.Field type="text" error={!!errors.prosecutor} name="prosecutor" value={report.prosecutor} onChange={handleChange} />
                                 </InputLabel>
                             </div>
                         </Section>
@@ -312,7 +312,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                                 name="observation"
                                 error={!!errors.observation}
                                 rows={6}
-                                defaultValue={report.observation}
+                                value={report.observation}
                                 onChange={(e) => {
                                     handleChange(e);
                                 }}

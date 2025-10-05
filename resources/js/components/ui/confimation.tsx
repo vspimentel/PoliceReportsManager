@@ -19,7 +19,9 @@ const Confirmation = ({ show, proceed, title, message, action, type }: ConfirmDi
                     <div className='text-sm'>{message}</div>
                 </div>
                 <div className='w-full flex gap-3 justify-end'>
-                    <Button className='px-2 py-1.5 text-xs bg-white text-primary-700 border border-primary-700 rounded-xs' onClick={() => proceed(false)}>
+                    <Button
+                        onClick={() => proceed(false)}
+                        className='px-2 py-1.5 text-xs bg-white text-primary-700 border border-primary-700 rounded-xs'>
                         Cancelar
                     </Button>
                     <Button onClick={() => proceed(true)}

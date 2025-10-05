@@ -8,8 +8,8 @@ import { searchRecordsField } from '@/lib/utils/api'
 import { Icon } from './icon'
 import { WholeWord } from 'lucide-react'
 
-export default function InputAutocomplete({ route, name, defaultValue, error = false, onChange }: { route: string, name: string, defaultValue?: string, error?: boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
-  const [query, setQuery] = useState(defaultValue ?? '')
+export default function InputAutocomplete({ route, name, value, error = false, onChange }: { route: string, name: string, value?: string, error?: boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
+  const [query, setQuery] = useState(value ?? '')
   const [isFocused, setIsFocused] = useState(false)
   const [highlighted, setHighlighted] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)

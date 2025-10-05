@@ -1,14 +1,14 @@
 import { formatDateIO, formatDateTimeIO, formatTimeIO } from "@/lib/utils/common";
 import InputLabel from "./input-label"
 
-const DateTimeInput = ({ defaultValue, name, error = false, onChange }: { defaultValue: string, name: string, error?: boolean, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
-    const datetime = defaultValue != '' ? new Date(defaultValue) : null;
+const DateTimeInput = ({ value, name, error = false, onChange }: { value: string, name: string, error?: boolean, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
+    const datetime = value != '' ? new Date(value) : null;
     const date = datetime ? formatDateIO(datetime) : '';
     const time = datetime ? formatTimeIO(datetime) : '';
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name: nameElement, value } = e.target;
-        const newDateTime = new Date(defaultValue);
+        const newDateTime = new Date(value);
 
         if (nameElement === 'date') {
             const [year, month, day] = value.split('-').map(Number);
@@ -35,7 +35,7 @@ const DateTimeInput = ({ defaultValue, name, error = false, onChange }: { defaul
                 className="col-span-3"
                 name="date"
                 error={error}
-                defaultValue={date}
+                value={date}
                 onChange={handleChange}
             />
             <InputLabel.Field
@@ -43,7 +43,7 @@ const DateTimeInput = ({ defaultValue, name, error = false, onChange }: { defaul
                 className="col-span-2"
                 name="time"
                 error={error}
-                defaultValue={time}
+                value={time}
                 onChange={handleChange}
             />
         </div>

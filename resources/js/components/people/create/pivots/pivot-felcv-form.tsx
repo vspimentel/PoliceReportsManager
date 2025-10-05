@@ -2,7 +2,7 @@ import InputLabel from '@/components/ui/input-label';
 import Select from '@/components/ui/select';
 import ToggleButton from '@/components/ui/toggle-button';
 import { extractValueFromEvent } from '@/lib/utils/common';
-import { FELCVPivot, PersonDataForm } from '@/types/modules/people/people';
+import { FELCVPivot, PersonForm } from '@/types/modules/people/people';
 import { FELCVComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { usePage } from '@inertiajs/react';
@@ -15,7 +15,7 @@ export default function PivotFELCVForm({
 }: {
     setData: React.Dispatch<React.SetStateAction<ReportForm<FELCVComplementForm>>>;
     index: number | string;
-    person: PersonDataForm<FELCVPivot>;
+    person: PersonForm<FELCVPivot>;
 }) {
     const errors = usePage().props.errors as Record<string, string>;
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {

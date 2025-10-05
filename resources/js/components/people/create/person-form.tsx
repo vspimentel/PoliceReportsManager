@@ -3,7 +3,7 @@ import Select from '@/components/ui/select';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import { getPersonByCI } from '@/lib/utils/api';
 import { cn, extractValueFromEvent } from '@/lib/utils/common';
-import { AnyPivot, PersonDataForm } from '@/types/modules/people/people';
+import { AnyPivot, PersonForm as PersonFormType } from '@/types/modules/people/people';
 import { AnyComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { useQuery } from '@tanstack/react-query';
@@ -29,7 +29,7 @@ export default function PersonForm({
     setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>;
     reportClass: string;
     index: number | string;
-    person: PersonDataForm<AnyPivot>;
+    person: PersonFormType<AnyPivot>;
 }) {
     const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
     const [query, setQuery] = useState('');
@@ -88,7 +88,7 @@ export default function PersonForm({
                     people: data.complement.people.map((person: any) => (person.id === index ? {
                         ...person,
                         photo: {
-                            type: "new" as const,
+                            type: "new",
                             file: file,
                         }
                     } : person)),
@@ -103,11 +103,9 @@ export default function PersonForm({
         const dataTransfer = new DataTransfer();
         acceptedFiles.forEach((file) => dataTransfer.items.add(file));
         const files = dataTransfer.files;
-
         const event = {
             target: { name: 'photo', files: files, type: 'file' },
         } as React.ChangeEvent<HTMLInputElement>;
-
         handlePhotoChange(event, index);
     }, []);
 
@@ -116,7 +114,7 @@ export default function PersonForm({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.filter((person: any) => person.id !== index) as PersonDataForm<any>[],
+                people: data.complement.people.filter((person: any) => person.id !== index) as PersonFormType<AnyPivot>[],
             },
         }));
     }, [index]);
@@ -200,7 +198,7 @@ export default function PersonForm({
                                             setQuery(e.currentTarget.value);
                                         }
                                     }}
-                                    defaultValue={person.ci}
+                                    value={person.ci}
                                 />
                                 <div className="absolute top-1.5 right-2">{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={IdCard} className={cn(errors[`ci_${index}`] && 'text-red-500')} />}</div>
                             </div>
@@ -214,7 +212,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
-                                defaultValue={person.name}
+                                value={person.name}
                             />
                         </InputLabel>
                         <InputLabel>
@@ -239,7 +237,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
-                                defaultValue={person.birthday}
+                                value={person.birthday}
                             />
                         </InputLabel>
                     </div>
@@ -253,7 +251,7 @@ export default function PersonForm({
                                 onChange={(e) => {
                                     handleChange(e, index);
                                 }}
-                                defaultValue={person.nationality}
+                                value={person.nationality}
                             />
                         </InputLabel>
                         <InputLabel>
@@ -264,7 +262,7 @@ export default function PersonForm({
                                 }}
                                 error={!!errors[`civil_status_${index}`]}
                                 name="civil_status"
-                                defaultValue={person.civil_status}
+                                value={person.civil_status}
                             >
                                 <Select.Option value="SOLTERO">SOLTERO</Select.Option>
                                 <Select.Option value="CASADO">CASADO</Select.Option>
@@ -281,7 +279,7 @@ export default function PersonForm({
                                     handleChange(e, index);
                                 }}
                                 error={!!errors[`education_${index}`]}
-                                defaultValue={person.education}
+                                value={person.education}
                             />
                         </InputLabel>
                         <InputLabel>
@@ -293,7 +291,7 @@ export default function PersonForm({
                                     handleChange(e, index);
                                 }}
                                 error={!!errors[`occupation_${index}`]}
-                                defaultValue={person.occupation}
+                                value={person.occupation}
                             />
                         </InputLabel>
                     </div>
