@@ -12,6 +12,7 @@ import { File, Search, User2Icon } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
 import { ToastContainer } from 'react-toastify';
 import ToggleButton from '@/components/ui/toggle-button';
+import { DB_IMAGE_PATH } from '@/lib/constants';
 
 export default function Index({ people, filters, success }: { people: PersonResponse, filters: PersonFilters, success: string | null }) {
     useEffect(() => {
@@ -86,9 +87,7 @@ export default function Index({ people, filters, success }: { people: PersonResp
                 <RangeSlider min={0} max={120}
                     id='age-range-slider'
                     defaultValue={data.age}
-                    onInput={(value) => {
-                        ageRef.current!.textContent = `${value[0]} - ${value[1]} años`;
-                    }}
+                    onInput={(value) => ageRef.current!.textContent = `${value[0]} - ${value[1]} años`}
                     onRangeDragEnd={handleAgeChanged}
                     onThumbDragEnd={handleAgeChanged}
                 />
@@ -119,7 +118,11 @@ export default function Index({ people, filters, success }: { people: PersonResp
                                     <Table.BodyCell>
                                         <Link href={route('people.show', person.id)} className='flex items-center gap-2 group'>
                                             <div className='w-13 aspect-square border border-primary-900 flex items-center justify-center bg-gray-300'>
-                                                <Icon iconNode={User2Icon} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
+                                                {person.photo ? (
+                                                    <img src={`${DB_IMAGE_PATH}/${person.photo}`} className="h-full w-full object-cover" />
+                                                ) : (
+                                                    <Icon iconNode={User2Icon} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
+                                                )}
                                             </div>
                                             <div className='flex flex-1 flex-col min-w-0' title={person.name}>
                                                 <div className='text-sm uppercase w-full truncate text-primary-700 group-hover:underline'>{person.name}</div>

@@ -11,6 +11,7 @@ use App\Utils\Person\CreateUtils as PersonCreate;
 use App\Utils\Person\UpdateUtils as PersonUpdate;
 use Illuminate\Validation\ValidationException;
 use App\Utils\Person\ReadUtils as PersonRead;
+use Illuminate\Support\Collection;
 
 class PersonService
 {
@@ -72,14 +73,12 @@ class PersonService
         return null;
     }
 
-    public static function createPerson(array $request, ?int $i = null)
+    public static function createPerson(Collection $data, ?int $i = null)
     {
         try {
-            $request = Person::validate($request);
-            $person = new Person();
-            $person->fill($request);
-            $person = isset($request['photo']) ? PersonCreate::savePhoto($person, $request['photo']) : $person;
-            $person->save();
+            $data = Person::validate($data->all());
+            $person = Person::create($data->all());
+            $person = $data->has('photo') ? PersonCreate::savePhoto($person, $data->get("photo")) : $person;
             return $person;
         } catch (ValidationException $e) {
             throw CommonUtils::addIndexToException($e, $i);
@@ -88,14 +87,13 @@ class PersonService
         }
     }
 
-    public static function updatePerson(Person $person, array $request, ?int $i = null)
+    public static function updatePerson(Person $person, Collection $data, ?int $i = null)
     {
         try {
-            $request = Person::validate($request, true);
+            $data = Person::validate($data->all(), true);
             $oldPhoto = $person->photo;
-            $person->fill($request);
-            $person = PersonUpdate::updatePhoto($person, $request['photo'], $oldPhoto);
-            $person->save();
+            $person->update($data->all());
+            $person = PersonUpdate::updatePhoto($person, $data->get("photo"), $oldPhoto);
             return $person;
         } catch (ValidationException $e) {
             throw $i ? CommonUtils::addIndexToException($e, $i) : $e;

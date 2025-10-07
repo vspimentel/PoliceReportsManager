@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 class Person extends Model
@@ -38,7 +39,7 @@ class Person extends Model
             'education' => 'nullable|string|max:50',
             'occupation' => 'nullable|string|max:50',
             'is_disabled' => 'boolean',
-            'disability' => 'required|string|max:50',
+            'disability' => 'nullable|string|max:50',
             'is_anonymous' => 'boolean',
             'is_military' => 'boolean',
             'grade' => 'nullable|string|max:100',
@@ -65,7 +66,7 @@ class Person extends Model
             'military_unit' => 'Unidad donde trabaja',
         ];
 
-        return validator($data, $rules, [], $attributes)->validate();
+        return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
     public static function normalizeSex(string $sex): string
@@ -116,44 +117,26 @@ class Person extends Model
     }
     public function felcvComplements()
     {
-        return $this->belongsToMany(FELCVComplement::class, 'felcv_complement_person', 'person_id', 'felcv_complement_id')->withPivot([
-            "role",
-            "temperance",
-            "victim_relation",
-            "days_off",
-            "legal_status",
-            "protection_given",
-            "cause",
-            "instrument",
-        ]);
+        return $this->belongsToMany(FELCVComplement::class, 'felcv_complement_person', 'person_id', 'felcv_complement_id')
+            ->using(FELCVComplementPerson::class)->withPivot(FELCVComplementPerson::attributes);
     }
 
     public function felccComplements()
     {
-        return $this->belongsToMany(FELCCComplement::class, 'felcc_complement_person', 'person_id', 'felcc_complement_id')->withPivot([
-            "role",
-            "temperance",
-            "victim_relation",
-            "legal_status",
-            "alias",
-            "modus_operandi",
-        ]);
+        return $this->belongsToMany(FELCCComplement::class, 'felcc_complement_person', 'person_id', 'felcc_complement_id')
+            ->using(FELCCComplementPerson::class)->withPivot(FELCCComplementPerson::attributes);
     }
 
     public function complements()
     {
-        $complements = $this->felcvComplements
-            ->merge($this->felccComplements);
-        return collect($complements);
+        $felcv = $this->felcvComplements()->get();
+        $felcc = $this->felccComplements()->get();
+        return collect($felcv->merge($felcc));
     }
 
     public function reports()
     {
-        $reports = [];
-        foreach ($this->complements() as $complement) {
-            $reports[] = $complement->report;
-        }
-
+        $reports = $this->complements()->map(fn($complement) => $complement->report);
         return collect($reports);
     }
 }

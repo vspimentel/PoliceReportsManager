@@ -15,17 +15,22 @@ class UpdateUtils
             if ($photo == null) {
                 $person->photo = null;
                 FileTracker::addToDelete("database/{$old}");
+                $person->save();
                 return $person;
             }
-            if ($photo['type'] === 'existing') {
-                $person->photo = $photo['filename'];
+            $photo = collect($photo);
+            if ($photo->get("type") === 'existing') {
+                $person->photo = $photo->get("filename");
+                $person->save();
+                return $person;
+            } else {
+                $path = CommonUtils::saveFile($photo->get("file"), 'database');
+                if ($old) FileTracker::addToDelete("database/{$old}");
+                $filename = basename($path);
+                $person->photo = $filename;
+                $person->save();
                 return $person;
             }
-            $path = CommonUtils::saveFile($photo['file'], 'database');
-            if ($old) FileTracker::addToDelete("database/{$old}");
-            $filename = basename($path);
-            $person->photo = $filename;
-            return $person;
         } catch (Exception $e) {
             throw $e;
         }

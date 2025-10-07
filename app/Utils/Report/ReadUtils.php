@@ -12,7 +12,7 @@ class ReadUtils
     {
         $complements = null;
         foreach (Report::REPORT_COMPLEMENTS as $complement) {
-            $complement = $complement['class']::query()->select('report_id', ...$cols);
+            $complement = $complement['class']::query()->select('id', ...$cols);
             if ($complements) {
                 $complements->union($complement);
             } else {
@@ -21,7 +21,7 @@ class ReadUtils
         }
 
         $reports->joinSub($complements, 'complements', function (JoinClause $join) {
-            $join->on('reports.id', '=', 'complements.report_id');
+            $join->on('reports.complement_id', '=', 'complements.id');
         });
 
         return $reports;

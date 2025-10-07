@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Utils\FELCVComplement\CreateUtils as FELCVComplementCreate;
 use App\Utils\FELCVComplement\UpdateUtils as FELCVComplementUpdate;
+use Illuminate\Support\Collection;
 
 class FELCVComplementService
 {
@@ -37,29 +38,42 @@ class FELCVComplementService
         return $reports->get();
     }
 
-    public static function createFELCVComplement(Report $report, array $request): FELCVComplement
+    public static function getFELCVReport(Report $report)
+    {
+        $report = $report->load(
+            'complement.people',
+            'images',
+        );
+
+        $report->complement->people->each(fn($person) => $person->pivot->load('snapshot'));
+
+        $report['related_reports'] = $report->relatedReports();
+        foreach ($report['related_reports'] as $r) {
+            $r['complement'] = $r->complement;
+        }
+
+        return $report;
+    }
+
+    public static function createFELCVComplement(Report $report, Collection $data): FELCVComplement
     {
         try {
-            $request = FELCVComplement::validate($request);
-            $complement = new FELCVComplement();
-            $complement->fill($request);
-            $complement->report()->associate($report);
-            $complement->save();
-            isset($request['people']) && FELCVComplementCreate::createPeople($complement, $request['people']);
+            $data = FELCVComplement::validate($data->all());
+            $complement = FELCVComplement::create($data->all());
+            $data->has('people') && FELCVComplementCreate::createPeople($complement, $data->get('people'));
             return $complement;
         } catch (Exception $e) {
             throw $e;
         }
     }
 
-    public static function updateFELCVComplement(Report $report, array $request): FELCVComplement
+    public static function updateFELCVComplement(Report $report, Collection $data): FELCVComplement
     {
         try {
-            $request = FELCVComplement::validate($request);
+            $data = FELCVComplement::validate($data->all());
             $complement = FELCVComplement::find($report->complement->id);
-            $complement->fill($request);
-            $complement->save();
-            isset($request['people']) && FELCVComplementUpdate::updatePeople($complement, $request['people']);
+            $complement->update($data->all());
+            $data->has('people') && FELCVComplementUpdate::updatePeople($complement, $data->get('people'));
             return $complement;
         } catch (Exception $e) {
             throw $e;

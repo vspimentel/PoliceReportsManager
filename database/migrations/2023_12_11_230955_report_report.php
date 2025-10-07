@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create("report_report", function (Blueprint $table) {
             $table->id();
-            $table->foreignId("report1_id")->constrained("reports")->cascadeOnDelete();
-            $table->foreignId("report2_id")->constrained("reports")->cascadeOnDelete();
+            $table->foreignId("report1_id")->constrained("reports")->onDelete("cascade");
+            $table->foreignId("report2_id")->constrained("reports")->onDelete("cascade");
             $table->unique(["report1_id", "report2_id"]);
             $table->timestamps();
         });

@@ -3,6 +3,7 @@
 namespace App\Imports\FELCC;
 
 use App\Models\FELCCComplement;
+use App\Models\FELCCComplementPerson;
 use App\Models\Person;
 
 class PersonImport
@@ -28,12 +29,6 @@ class PersonImport
             'modus_operandi' => $row[48],
         ];
 
-        $person = Person::where('ci', $ci)->first();
-        if ($person) {
-            $complement->people()->attach($person->id, $pivot);
-            return $person;
-        }
-
         $age = $role == 'VICTIMA' ? $row[27] : $row[40];
         $birthday = $role == 'VICTIMA'
             ? ($row[27] != '' ? now()->subYears((int)$age)->format('Y-m-d') : null)
@@ -42,7 +37,7 @@ class PersonImport
         $isDisabled = $row[33] !== null && $row[33] !== 'NINGUNO' ? true : false;
         $isMilitary = $row[49] !== null ? true : false;
 
-        $person = $role == 'VICTIMA' ? [
+        $data = $role == 'VICTIMA' ? [
             "ci" => $ci,
             "photo" => null,
             "name" => $row[24],
@@ -78,10 +73,15 @@ class PersonImport
             "military_unit" => $isMilitary ? $row[51] : null,
         ];
 
-        $person = new Person($person);
-        $person->save();
-        $complement->people()->attach($person->id, $pivot);
+        $person = Person::where('ci', $ci)->first();
+        if ($person) $person->update($data);
+        else $person = Person::create($data);
 
+        $complement->people()->attach($person->id, $pivot);
+        $pivot = FELCCComplementPerson::where(['person_id' => $person->id])
+            ->where('felcc_complement_id', $complement->id)
+            ->first();
+        $pivot->snapshot()->create($data);
         return $person;
     }
 }

@@ -39,7 +39,7 @@ export default function Create({ type, errors, success }: { type: string, errors
         if (keys.length > 0) {
             const key = keys[0];
             const length = keys.length;
-            showToast(`${errors[key]}${length > 2 ? ` (Y otros ${length - 1} errores)` : '(Y otro error)'}`, 'error');
+            showToast(`${errors[key]} ${length > 2 ? `(Y otros ${length - 1} errores)` : '(Y otro error)'}`, 'error');
         }
     }, [errors]);
 
@@ -64,7 +64,7 @@ export default function Create({ type, errors, success }: { type: string, errors
         district: '',
         province: '',
         municipality: '',
-        area: 'URBANO',
+        area: 'URBANA',
         zone: '',
         street: '',
         place: '',
@@ -268,7 +268,7 @@ export default function Create({ type, errors, success }: { type: string, errors
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="area">Área</InputLabel.Label>
                                             <ToggleButton defaultSelected={report.area} name="area" onChange={handleChange}>
-                                                <ToggleButton.Option text="URBANO" value="URBANO" />
+                                                <ToggleButton.Option text="URBANA" value="URBANA" />
                                                 <ToggleButton.Option text="RURAL" value="RURAL" />
                                             </ToggleButton>
                                         </InputLabel>
@@ -349,9 +349,7 @@ export default function Create({ type, errors, success }: { type: string, errors
                                 name="observation"
                                 rows={6}
                                 value={report.observation}
-                                onChange={(e) => {
-                                    handleChange(e);
-                                }}
+                                onChange={handleChange}
                             />
                         </Section>
                         <div className='w-full flex justify-end'>

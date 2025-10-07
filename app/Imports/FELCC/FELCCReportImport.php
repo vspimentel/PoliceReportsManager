@@ -2,9 +2,6 @@
 
 namespace App\Imports\FELCC;
 
-use App\Models\FELCCComplement;
-use App\Models\Person;
-use App\Models\Report;
 use Maatwebsite\Excel\Concerns\OnEachRow;
 use Maatwebsite\Excel\Concerns\SkipsOnFailure;
 use Maatwebsite\Excel\Concerns\WithStartRow;
@@ -45,7 +42,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
 
             // Victim fields
             '28' => 'nullable|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Victim CI
-            '24' => 'nullable|string|regex:/^[^,-]*$/|max:150', // Victim name
+            '24' => 'nullable|string|regex:/^[^,-]*(?!\s+[Yy]\s+)[^,-]*$/|max:150', // Victim name
             '25' => 'nullable|string|max:20', // Victim sex
             '27' => 'nullable|numeric|between:0,110', // Age of victim
             '29' => 'nullable|string|max:50', // Victim nationality
@@ -57,7 +54,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
 
             // Syndicated fields
             '41' => 'nullable|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Syndicated CI
-            '35' => 'nullable|string|regex:/^[^,-]*$/|max:150', // Syndicated name
+            '35' => 'nullable|string|regex:/^[^,-]*(?!\s+[Yy]\s+)[^,-]*$/|max:150', // Syndicated name
             '38' => 'nullable|string|max:20', // Syndicated sex
             '40' => 'nullable|numeric|between:0,110', // Age of syndicated
             '42' => 'nullable|string|max:50', // Syndicated nationality
@@ -178,13 +175,12 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
     public function onFailure(Failure ...$failures)
     {
         foreach ($failures as $failure) {
-            $exists = array_filter($this->errors, function ($error) use ($failure) {
-                return $error['row'] === $failure->row();
-            });
+            $exists = array_filter(
+                $this->errors,
+                fn($error) => $error['row'] === $failure->row()
+            );
 
-            if (!empty($exists)) {
-                continue;
-            }
+            if (!empty($exists)) continue;
 
             $this->errors[] = [
                 'row' => $failure->row(),

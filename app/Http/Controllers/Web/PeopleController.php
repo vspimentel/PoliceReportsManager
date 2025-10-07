@@ -28,10 +28,7 @@ class PeopleController extends Controller
     {
         $reports = $person->reports();
         $reports = $reports->filter(fn($report) => !$report->deleted);
-        foreach ($reports as $report) {
-            $report['complement'] = $report->complement;
-            $report['complement']['people'] = $report->complement->people;
-        }
+        $reports = $reports->map(fn($report) => $report->load('complement.people'));
         $person['reports'] = $reports->values();
         return Inertia::render('people/show', [
             'person' => $person,

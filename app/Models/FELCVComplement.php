@@ -42,52 +42,17 @@ class FELCVComplement extends Model
             'people' => 'Personas',
         ];
 
-        return validator($data, $rules, [], $attributes)->validate();
-    }
-
-    public static function validatePivot(array $data)
-    {
-        $rules = [
-            'role' => 'required|in:VICTIMA,SINDICADO',
-            'temperance' => 'required|in:SOBRIO,EBRIO',
-            'days_off' => 'nullable|string|max:30',
-            'victim_relation' => 'nullable|string',
-            'legal_status' => 'nullable|string|max:50',
-            'protection_given' => 'boolean',
-            'cause' => 'nullable|string|max:50',
-            'instrument' => 'nullable|string|max:50',
-        ];
-
-        $attributes = [
-            'role' => 'Rol',
-            'temperance' => 'Temperancia',
-            'days_off' => 'Días de impedimento',
-            'victim_relation' => 'Relación con la víctima',
-            'legal_status' => 'Situación jurídica',
-            'protection_given' => 'Protección otorgada',
-            'cause' => 'Causa',
-            'instrument' => 'Instrumento',
-        ];
-
-        return validator($data, $rules, [], $attributes)->validate();
+        return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
     public function people()
     {
-        return $this->belongsToMany(Person::class, 'felcv_complement_person', 'felcv_complement_id', 'person_id')->withPivot([
-            "role",
-            "temperance",
-            "victim_relation",
-            "days_off",
-            "legal_status",
-            "protection_given",
-            "cause",
-            "instrument",
-        ]);
+        return $this->belongsToMany(Person::class, 'felcv_complement_person', 'felcv_complement_id', 'person_id')
+            ->using(FELCVComplementPerson::class)->withPivot(FELCVComplementPerson::attributes);
     }
 
     public function report()
     {
-        return $this->belongsTo(Report::class);
+        return $this->morphOne(Report::class, 'complement');
     }
 }

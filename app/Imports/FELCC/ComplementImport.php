@@ -20,9 +20,9 @@ class ComplementImport
             "trafficking_purpose" => $row[18],
         ];
 
-        $complement = new FELCCComplement($complement);
-        $complement->report()->associate($report);
-        $complement->save();
+        $complement = FELCCComplement::create($complement);
+        $report->complement()->associate($complement);
+        $report->save();
 
         return $complement;
     }

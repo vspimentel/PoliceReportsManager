@@ -10,9 +10,10 @@ return new class extends Migration
     {
         Schema::create("reports", function (Blueprint $table) {
             $table->id();
-            $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
-            $table->string("report_code", 50)->unique();
+            $table->foreignId("user_id")->nullable()->constrained("users")->onDelete("set null");
+            $table->morphs("complement");
             $table->string("report_class", 50);
+            $table->string("report_code", 50)->unique();
             $table->dateTime("register_datetime");
             $table->dateTime("report_datetime");
             $table->dateTime("event_datetime");
@@ -24,7 +25,7 @@ return new class extends Migration
             $table->string("municipality", 70);
             $table->string("zone", 70)->nullable();
             $table->string("street", 70)->nullable();
-            $table->enum("area", ['URBANO', 'RURAL'])->default('URBANA');
+            $table->enum("area", ['URBANA', 'RURAL'])->default('URBANA')->nullable();
             $table->string("place", 70)->nullable();
             $table->string("complainant_name", 150)->nullable();
             $table->string("unit", 100)->nullable();

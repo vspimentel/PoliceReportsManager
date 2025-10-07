@@ -50,9 +50,31 @@ export type PersonForm<T> = {
     pivot: T;
 };
 
-export type AnyPivot = FELCCPivot | FELCVPivot;
+type Snapshot = {
+    birthday: string;
+    ci: string;
+    name: string;
+    nationality: string;
+    sex: string;
+
+    civil_status: string;
+    disability: string;
+    education: string;
+    grade: string;
+    is_anonymous: boolean;
+    is_disabled: boolean;
+    is_military: boolean;
+    military_branch: string;
+    military_unit: string;
+    occupation: string;
+};
+
+export type AnyPivot = {
+    snapshot: Snapshot;
+} & (FELCCPivot | FELCVPivot);
 
 export type FELCCPivot = {
+    snapshot: Snapshot;
     alias: string;
     legal_status: string;
     modus_operandi: string;
@@ -62,6 +84,7 @@ export type FELCCPivot = {
 };
 
 export type FELCVPivot = {
+    snapshot: Snapshot;
     legal_status: string;
     temperance: 'SOBRIO' | 'EBRIO';
     days_off: string;

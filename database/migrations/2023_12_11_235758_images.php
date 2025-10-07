@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create("images", function (Blueprint $table) {
             $table->id();
-            $table->foreignId("report_id")->constrained("reports")->cascadeOnDelete();
+            $table->foreignId("report_id")->constrained("reports")->onDelete("cascade");
             $table->integer("width");
             $table->integer("height");
             $table->string("filename", 200);

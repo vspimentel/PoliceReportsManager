@@ -47,30 +47,7 @@ class FELCCComplement extends Model
             'properties' => 'Bienes',
         ];
 
-        return validator($data, $rules, [], $attributes)->validate();
-    }
-
-    public static function validatePivot(array $data)
-    {
-        $rules = [
-            'role' => 'required|in:VICTIMA,SINDICADO',
-            'temperance' => 'nullable|in:SOBRIO,EBRIO',
-            'victim_relation' => 'nullable|string',
-            'legal_status' => 'nullable|string|max:30',
-            'alias' => 'nullable|string|max:100',
-            'modus_operandi' => 'nullable|string|max:100',
-        ];
-
-        $attributes = [
-            'role' => 'Rol',
-            'temperance' => 'Temperancia',
-            'victim_relation' => 'Relación con la víctima',
-            'legal_status' => 'Situación jurídica',
-            'alias' => 'Alias',
-            'modus_operandi' => 'Modus operandi',
-        ];
-
-        return validator($data, $rules, [], $attributes)->validate();
+        return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
     public static function normalizeTemperance(string $temperance): string
@@ -88,19 +65,13 @@ class FELCCComplement extends Model
 
     public function report()
     {
-        return $this->belongsTo(Report::class);
+        return $this->morphOne(Report::class, 'complement');
     }
 
     public function people()
     {
-        return $this->belongsToMany(Person::class, 'felcc_complement_person', 'felcc_complement_id', 'person_id')->withPivot([
-            "role",
-            "temperance",
-            "victim_relation",
-            "legal_status",
-            "alias",
-            "modus_operandi",
-        ]);
+        return $this->belongsToMany(Person::class, 'felcc_complement_person', 'felcc_complement_id', 'person_id')
+            ->using(FELCCComplementPerson::class)->withPivot(FELCCComplementPerson::attributes);
     }
 
     public function properties()

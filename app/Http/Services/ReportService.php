@@ -16,7 +16,7 @@ class ReportService
     {
         $reports = Report::query()
             ->select(
-                'id',
+                'reports.id',
                 'report_code',
                 'event_datetime',
                 'department',
@@ -79,17 +79,26 @@ class ReportService
         return $reports->get();
     }
 
+    public static function getReport(Report $report)
+    {
+        $report = match ($report->report_class) {
+            'felcc' => FELCCComplementService::getFELCCReport($report),
+            'felcv' => FELCVComplementService::getFELCVReport($report),
+            default => $report,
+        };
+        return $report;
+    }
+
     public static function createReport(Request $request)
     {
         try {
             $request = Report::validate($request->all());
             $report = new Report();
-            $report->fill($request);
+            $report->fill($request->all());
             $report->user_id = 1;
-            $report->save();
-            isset($request['images']) && ReportCreate::createImages($report, $request['images']);
-            isset($request['related_reports']) && ReportCreate::createRelatedReports($report, $request['related_reports']);
-            ReportCreate::createComplement($report, $request['complement']);
+            $report = ReportCreate::createComplement($report, collect($request->get('complement')));
+            $request->has('images') && ReportCreate::createImages($report, $request->get('images'));
+            $request->has('related_reports') && ReportCreate::createRelatedReports($report, $request->get('related_reports'));
             return $report;
         } catch (Exception $e) {
             throw $e;
@@ -99,13 +108,11 @@ class ReportService
     public static function updateReport(Request $request, Report $report)
     {
         try {
-            $request['id'] = $report->id;
             $request = Report::validate($request->all(), true);
-            $report->fill($request);
-            $report->save();
-            isset($request['images']) && ReportUpdate::updateImages($report, $request['images']);
-            isset($request['related_reports']) && ReportUpdate::updateRelatedReports($report, $request['related_reports']);
-            ReportUpdate::updateComplement($report, $request['complement']);
+            $report->update($request->all());
+            ReportUpdate::updateComplement($report, collect($request->get('complement')));
+            $request->has('images') && ReportUpdate::updateImages($report, $request->get('images'));
+            $request->has('related_reports') && ReportUpdate::updateRelatedReports($report, $request->get('related_reports'));
             return $report;
         } catch (Exception $e) {
             throw $e;

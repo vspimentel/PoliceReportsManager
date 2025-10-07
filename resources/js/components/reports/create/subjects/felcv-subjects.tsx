@@ -67,7 +67,13 @@ export default function FELCVSubjectsForm({
             <Section title={'Datos de los sindicados'}>
                 {people.filter((person) => person.pivot.role === 'SINDICADO')
                     .map((person) => (
-                        <PersonForm key={person.id} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>} reportClass={reportClass} index={person.id} person={person}>
+                        <PersonForm
+                            key={person.id}
+                            setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>}
+                            reportClass={reportClass}
+                            index={person.id}
+                            person={person}
+                        >
                             <div className="border-primary-900 flex w-full flex-col gap-2 rounded-sm border p-3">
                                 <CheckboxLabel>
                                     <CheckboxLabel.Box
@@ -144,7 +150,13 @@ export default function FELCVSubjectsForm({
             <Section title={'Datos de las víctimas'}>
                 {people.filter((person) => person.pivot.role === 'VICTIMA')
                     .map((person) => (
-                        <PersonForm key={person.id} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>} reportClass={reportClass} index={person.id} person={person}>
+                        <PersonForm
+                            key={person.id}
+                            setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>}
+                            reportClass={reportClass}
+                            index={person.id}
+                            person={person}
+                        >
                             <div className="border-primary-900 w-full rounded-sm border p-3">
                                 <CheckboxLabel>
                                     <CheckboxLabel.Box

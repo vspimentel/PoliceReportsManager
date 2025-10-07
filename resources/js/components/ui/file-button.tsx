@@ -13,6 +13,7 @@ export interface FileButtonRef {
 
 const FileButton = forwardRef<FileButtonRef, FileButtonProps>(({ children, className, icon, ...props }, ref) => {
     const inputRef = useRef<HTMLInputElement>(null);
+    const disabled = props.disabled;
 
     const handleClick = () => {
         inputRef.current?.click();
@@ -29,7 +30,7 @@ const FileButton = forwardRef<FileButtonRef, FileButtonProps>(({ children, class
     return (
         <div>
             <input type="file" className="hidden" ref={inputRef} {...props} />
-            <Button className={className} icon={icon} onClick={handleClick}>
+            <Button className={className} icon={icon} onClick={handleClick} disabled={disabled}>
                 {children}
             </Button>
         </div>

@@ -45,11 +45,6 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         }
     }, [success]);
 
-    const [marker, setMarker] = useState<{ lat: number, lng: number }>({
-        lat: parseFloat(_report.lat),
-        lng: parseFloat(_report.lng),
-    });
-
     const relatedReports = _report.related_reports.map(report => ({
         id: report.id,
         report_code: report.report_code,
@@ -63,6 +58,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
 
     const { data: report, setData, post } = useForm({
         _method: 'put',
+        id: _report.id,
         report_code: _report.report_code,
         report_class: _report.report_class,
         register_datetime: _report.register_datetime,
@@ -73,7 +69,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         department: _report.department,
         province: _report.province,
         municipality: _report.municipality,
-        area: _report.area,
+        area: _report.area || 'URBANA',
         zone: _report.zone || '',
         district: _report.district || '',
         street: _report.street || '',
@@ -92,6 +88,11 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         })),
         complement: getComplementForm(_report.report_class, _report.complement),
     } as ReportForm<AnyComplementForm>);
+
+    const [marker, setMarker] = useState<{ lat: number, lng: number }>({
+        lat: parseFloat(_report.lat),
+        lng: parseFloat(_report.lng),
+    });
 
     setDefaults({
         key: apiKey,
@@ -227,8 +228,8 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                                     <div className="grid w-full grid-cols-3 gap-2">
                                         <InputLabel>
                                             <InputLabel.Label htmlFor="area">Área</InputLabel.Label>
-                                            <ToggleButton defaultSelected={report.area?.toUpperCase()} name="area" onChange={handleChange}>
-                                                <ToggleButton.Option text="URBANO" value="URBANO" />
+                                            <ToggleButton defaultSelected={report.area.toUpperCase()} name="area" onChange={handleChange}>
+                                                <ToggleButton.Option text="URBANA" value="URBANA" />
                                                 <ToggleButton.Option text="RURAL" value="RURAL" />
                                             </ToggleButton>
                                         </InputLabel>
@@ -313,9 +314,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                                 error={!!errors.observation}
                                 rows={6}
                                 value={report.observation}
-                                onChange={(e) => {
-                                    handleChange(e);
-                                }}
+                                onChange={handleChange}
                             />
                         </Section>
                         <div className='w-full flex justify-end'>

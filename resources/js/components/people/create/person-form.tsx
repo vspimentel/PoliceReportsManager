@@ -28,6 +28,7 @@ export default function PersonForm({
     children?: React.ReactNode;
     setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>;
     reportClass: string;
+    isEditing?: boolean;
     index: number | string;
     person: PersonFormType<AnyPivot>;
 }) {
@@ -53,13 +54,20 @@ export default function PersonForm({
                     ),
                 },
             }));
-            if (result.photo) {
-                setPhotoPreview(`${DB_IMAGE_PATH}/${result.photo}`);
-            } else {
-                setPhotoPreview(null);
-            }
+            if (result.photo) setPhotoPreview(`${DB_IMAGE_PATH}/${result.photo}`);
+            else setPhotoPreview(null);
         }
     }, [result]);
+
+    const handleRemovePerson = useCallback(() => {
+        setData((data: ReportForm<AnyComplementForm>) => ({
+            ...data,
+            complement: {
+                ...data.complement,
+                people: data.complement.people.filter((person: any) => person.id !== index) as PersonFormType<AnyPivot>[],
+            },
+        }));
+    }, [index]);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
@@ -85,7 +93,8 @@ export default function PersonForm({
                 ...data,
                 complement: {
                     ...data.complement,
-                    people: data.complement.people.map((person: any) => (person.id === index ? {
+                    people: data.complement.people.map((person: any) =>
+                    (person.id === index ? {
                         ...person,
                         photo: {
                             type: "new",
@@ -109,16 +118,6 @@ export default function PersonForm({
         handlePhotoChange(event, index);
     }, []);
 
-    const handleRemovePerson = useCallback(() => {
-        setData((data: ReportForm<AnyComplementForm>) => ({
-            ...data,
-            complement: {
-                ...data.complement,
-                people: data.complement.people.filter((person: any) => person.id !== index) as PersonFormType<AnyPivot>[],
-            },
-        }));
-    }, [index]);
-
     const onRemoveImage = useCallback((index: number | string) => {
         setPhotoPreview(null);
         setData((data: ReportForm<AnyComplementForm>) => ({
@@ -132,7 +131,7 @@ export default function PersonForm({
         }));
     }, [index]);
 
-    const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
+    const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, noClick: true });
 
     return (
         <div className="border-primary-900 relative rounded-sm border bg-white p-5 shadow-sm">

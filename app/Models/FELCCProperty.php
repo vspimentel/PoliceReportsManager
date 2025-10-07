@@ -39,7 +39,7 @@ class FELCCProperty extends Model
             'currency' => 'Moneda',
         ];
 
-        return validator($data, $rules, [], $attributes)->validate();
+        return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
     public function complement()

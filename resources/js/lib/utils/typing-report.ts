@@ -1,49 +1,53 @@
-import { FELCCPivot, FELCVPivot, PersonDataForm } from '@/types/modules/people/people';
+import { AnyPivot, FELCCPivot, FELCVPivot, PersonForm } from '@/types/modules/people/people';
 import { AnyComplement, AnyComplementForm, FELCCComplementForm, FELCVComplementForm } from '@/types/modules/reports/complements';
 import { getPeopleForm } from './typing-person';
 
-export function getComplementForm(reportType: string, complement: AnyComplement | null = null): AnyComplementForm {
-    switch (reportType) {
+export function getComplementForm(type: string, complement: AnyComplement | null = null): AnyComplementForm {
+    switch (type) {
         case 'felcc': {
-            const felccComplement = complement as FELCCComplementForm | null;
+            const _complement = complement as FELCCComplementForm | null;
             return {
-                cause: felccComplement?.cause ?? '',
-                death_cause: felccComplement?.death_cause ?? '',
-                division: felccComplement?.division ?? '',
-                felcc_unit: felccComplement?.felcc_unit ?? '',
-                instrument: felccComplement?.instrument ?? '',
-                means: felccComplement?.means ?? '',
-                nature: felccComplement?.nature ?? '',
-                trafficking_purpose: felccComplement?.trafficking_purpose ?? '',
-                properties: felccComplement?.properties ?? [],
-                people: felccComplement?.people
-                    ? felccComplement?.people.map(formatUpdatedPerson)
-                    : ([getPeopleForm(reportType, 'VICTIMA'), getPeopleForm(reportType, 'SINDICADO')] as PersonDataForm<FELCCPivot>[]),
+                cause: _complement?.cause ?? '',
+                death_cause: _complement?.death_cause ?? '',
+                division: _complement?.division ?? '',
+                felcc_unit: _complement?.felcc_unit ?? '',
+                instrument: _complement?.instrument ?? '',
+                means: _complement?.means ?? '',
+                nature: _complement?.nature ?? '',
+                trafficking_purpose: _complement?.trafficking_purpose ?? '',
+                properties: _complement?.properties ?? [],
+                people: _complement?.people
+                    ? _complement?.people.map(formatUpdatedPerson)
+                    : ([getPeopleForm(type, 'VICTIMA'), getPeopleForm(type, 'SINDICADO')] as PersonForm<FELCCPivot>[]),
             } as FELCCComplementForm;
         }
         case 'felcv': {
-            const felcvComplement = complement as FELCVComplementForm | null;
+            const _complement = complement as FELCVComplementForm | null;
             return {
-                nature: felcvComplement?.nature ?? '',
-                division: felcvComplement?.division ?? '',
-                felcv_unit: felcvComplement?.felcv_unit ?? '',
-                aggression_type: felcvComplement?.aggression_type ?? '',
-                violence_type: felcvComplement?.violence_type ?? '',
-                minors_situation: felcvComplement?.minors_situation ?? '',
-                teenage_pregnancy: felcvComplement?.teenage_pregnancy ?? false,
-                people: felcvComplement?.people
-                    ? felcvComplement?.people.map(formatUpdatedPerson)
-                    : ([getPeopleForm(reportType, 'VICTIMA'), getPeopleForm(reportType, 'SINDICADO')] as PersonDataForm<FELCVPivot>[]),
+                nature: _complement?.nature ?? '',
+                division: _complement?.division ?? '',
+                felcv_unit: _complement?.felcv_unit ?? '',
+                aggression_type: _complement?.aggression_type ?? '',
+                violence_type: _complement?.violence_type ?? '',
+                minors_situation: _complement?.minors_situation ?? '',
+                teenage_pregnancy: _complement?.teenage_pregnancy ?? false,
+                people: _complement?.people
+                    ? _complement?.people.map(formatUpdatedPerson)
+                    : ([getPeopleForm(type, 'VICTIMA'), getPeopleForm(type, 'SINDICADO')] as PersonForm<FELCVPivot>[]),
             } as FELCVComplementForm;
         }
         default:
-            throw new Error(`Unknown reportType: ${reportType}`);
+            throw new Error(`Unknown type: ${type}`);
     }
 }
 
-function formatUpdatedPerson(person: any) {
+function formatUpdatedPerson(person: PersonForm<AnyPivot>): PersonForm<AnyPivot> {
     return {
         ...person,
+        pivot: {
+            ...person.pivot,
+            temperance: person.pivot.temperance ?? 'SOBRIO',
+        },
         photo: person.photo
             ? {
                   filename: person.photo,

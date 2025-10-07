@@ -31,7 +31,10 @@ export default function ImportModal({
     const onSubmitFile = useMutation({
         mutationFn: async (data: FormData) => importExcel(data),
         onSuccess: (data) => {
-            if (!data.success) showToast(data.message, 'error');
+            if (!data.success) {
+                showToast(data.message, 'error')
+                return;
+            };
             setImportErrors(data.errors);
             const imported = (file?.rows ?? 0) - data.errors.length;
             setImported(imported);

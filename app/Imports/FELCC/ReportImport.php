@@ -33,7 +33,7 @@ class ReportImport
             "unit" => $row[22],
             "report_type" => Report::normalizeReportType($row[23]),
             "investigator"  => $row[60],
-            "area" => 'URBANO',
+            "area" => null,
             "referral" => $row[61],
             "prosecutor" => $row[63],
             "observation" => $row[64],
@@ -41,8 +41,6 @@ class ReportImport
         ];
 
         $report = new Report($report);
-        $report->save();
-
         return $report;
     }
 }

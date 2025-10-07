@@ -73,7 +73,7 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
 
     return (
         <>
-            <AppLayout title="Denuncia" page="people">
+            <AppLayout title="Perfil" page="people">
                 <AppLayout.Sidebar>
                     <div className="flex flex-col gap-3">
                         <div onClick={() => window.history.back()} className="text-primary-800 group flex cursor-pointer items-center gap-1 text-sm">

@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Utils\FELCCComplement\CreateUtils as FELCCComplementCreate;
 use App\Utils\FELCCComplement\UpdateUtils as FELCCComplementUpdate;
+use Illuminate\Support\Collection;
 
 class FELCCComplementService
 {
@@ -37,31 +38,45 @@ class FELCCComplementService
         return $reports->get();
     }
 
-    public static function createFELCCComplement(Report $report, array $request): FELCCComplement
+    public static function getFELCCReport(Report $report)
+    {
+        $report = $report->load(
+            'complement.people',
+            'images',
+            'complement.properties'
+        );
+
+        $report->complement->people->each(fn($person) => $person->pivot->load('snapshot'));
+
+        $report['related_reports'] = $report->relatedReports();
+        foreach ($report['related_reports'] as $r) {
+            $r['complement'] = $r->complement;
+        }
+
+        return $report;
+    }
+
+    public static function createFELCCComplement(Report $report, Collection $data): FELCCComplement
     {
         try {
-            $request = FELCCComplement::validate($request);
-            $complement = new FELCCComplement();
-            $complement->fill($request);
-            $complement->report()->associate($report);
-            $complement->save();
-            isset($request['people']) && FELCCComplementCreate::createPeople($complement, $request['people']);
-            isset($request['properties']) && FELCCComplementCreate::createProperties($complement, $request['properties']);
+            $data = FELCCComplement::validate($data->all());
+            $complement = FELCCComplement::create($data->all());
+            $data->has('people') && FELCCComplementCreate::createPeople($complement, $data->get("people"));
+            $data->has('properties') && FELCCComplementCreate::createProperties($complement, $data->get("properties"));
             return $complement;
         } catch (Exception $e) {
             throw $e;
         }
     }
 
-    public static function updateFELCCComplement(Report $report, array $request): FELCCComplement
+    public static function updateFELCCComplement(Report $report, Collection $data): FELCCComplement
     {
         try {
-            $request = FELCCComplement::validate($request);
+            $data = FELCCComplement::validate($data->all());
             $complement = FELCCComplement::find($report->complement->id);
-            $complement->fill($request);
-            $complement->save();
-            isset($request['people']) && FELCCComplementUpdate::updatePeople($complement, $request['people']);
-            isset($request['properties']) && FELCCComplementUpdate::updateProperties($complement, $request['properties']);
+            $complement->update($data->all());
+            $data->has('people') && FELCCComplementUpdate::updatePeople($complement, $data->get("people"));
+            $data->has('properties') && FELCCComplementUpdate::updateProperties($complement, $data->get("properties"));
             return $complement;
         } catch (Exception $e) {
             throw $e;

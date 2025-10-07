@@ -2,6 +2,7 @@ import Field from '@/components/ui/field';
 import { FELCVPivot, Person } from '@/types/modules/people/people';
 
 export default function PivotFELCVData({ person }: { person: Person<FELCVPivot> }) {
+    const snapshot = person.pivot.snapshot;
     return (
         <>
             {person.pivot.role == 'VICTIMA' && (
@@ -19,7 +20,7 @@ export default function PivotFELCVData({ person }: { person: Person<FELCVPivot> 
                     <div className="grid grid-cols-2 gap-1">
                         <Field>
                             <Field.Label className="w-1/2">Discapacitado</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{person.is_disabled ? 'SÍ' : 'NO'}</Field.Value>
+                            <Field.Value className="w-1/2 uppercase">{snapshot ? (snapshot.is_disabled ? 'SÍ' : 'NO') : (person.is_disabled ? 'SÍ' : 'NO')}</Field.Value>
                         </Field>
                         <Field>
                             <Field.Label className="w-1/2">Días de impedimento</Field.Label>

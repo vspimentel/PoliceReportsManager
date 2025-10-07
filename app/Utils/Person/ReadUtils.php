@@ -12,23 +12,21 @@ class ReadUtils
 {
     public static function filterPeople($reports, Request $request)
     {
-        $reports->where('deleted', false);
-
-        if ($request->filled('prompt')) {
+        if ($request->filled('prompt'))
             $reports->where('name', 'like', "%{$request->prompt}%")
                 ->orWhere('ci', 'like', "%{$request->prompt}%")
                 ->orWhere('occupation', 'like', "%{$request->prompt}%")
                 ->orWhere('nationality', 'like', "%{$request->prompt}%");
-        }
+
 
         if ($request->filled('age')) {
             $reports->whereRaw('EXTRACT(YEAR FROM AGE(CURRENT_DATE, birthday)) >= ?', [$request->age[0]]);
             $reports->whereRaw('EXTRACT(YEAR FROM AGE(CURRENT_DATE, birthday)) <= ?', [$request->age[1]]);
         }
 
-        if ($request->filled('sex') && $request->sex !== 'AMBOS') {
+        if ($request->filled('sex') && $request->sex !== 'AMBOS')
             $reports->where('sex', $request->sex);
-        }
+
 
         return $reports;
     }
@@ -37,17 +35,13 @@ class ReadUtils
     {
         $allReports = null;
         foreach (Report::REPORT_COMPLEMENTS as $complement) {
-
-            $reports = DB::table($complement['relation_table'])
+            $reports = DB::table($complement['people_relation_table'])
                 ->select('person_id', 'deleted')
-                ->join($complement['table'], "{$complement['table']}.id", '=', "{$complement['relation_table']}.{$complement['relation_id']}")
-                ->join('reports', 'reports.id', '=', "{$complement['table']}.report_id");
+                ->join($complement['table'], "{$complement['table']}.id", '=', "{$complement['people_relation_table']}.{$complement['people_relation_id']}")
+                ->join('reports', 'reports.complement_id', '=', "{$complement['table']}.id");
 
-            if ($allReports) {
-                $allReports->unionAll($reports);
-            } else {
-                $allReports = $reports;
-            }
+            if ($allReports) $allReports->unionAll($reports);
+            else $allReports = $reports;
         }
 
         $complements = DB::table(DB::raw("({$allReports->toSql()}) as reports_count"))

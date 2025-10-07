@@ -7,6 +7,7 @@ use App\Http\Services\FELCVComplementService;
 use App\Utils\CommonUtils;
 use App\Models\Report;
 use Exception;
+use Illuminate\Support\Collection;
 
 class CreateUtils
 {
@@ -14,7 +15,8 @@ class CreateUtils
     {
         try {
             foreach ($images as $image) {
-                $path = CommonUtils::saveFile($image['file']);
+                $image = collect($image);
+                $path = CommonUtils::saveFile($image->get('file'));
                 $filename = basename($path);
                 $size = getimagesize($path);
                 $image = $report->images()->create([
@@ -33,11 +35,8 @@ class CreateUtils
     {
         try {
             foreach ($relatedReports as $relatedReport) {
-                if ($report->id > $relatedReport) {
-                    $report->childReports()->attach($relatedReport);
-                } else {
-                    $report->parentReports()->attach($relatedReport);
-                }
+                if ($report->id > $relatedReport) $report->childReports()->attach($relatedReport);
+                else $report->parentReports()->attach($relatedReport);
             }
         } catch (Exception $e) {
             throw $e;
@@ -45,19 +44,17 @@ class CreateUtils
     }
 
 
-    public static function createComplement(Report $report, array $complement)
+    public static function createComplement(Report $report, Collection $complement)
     {
         try {
-            switch ($report->report_class) {
-                case 'felcc':
-                    $complement = FELCCComplementService::createFELCCComplement($report, $complement);
-                    break;
-                case 'felcv':
-                    $complement = FELCVComplementService::createFELCVComplement($report, $complement);
-                    break;
-                default:
-                    throw new Exception('Tipo de reporte no existente.');
-            }
+            $complement = match ($report->report_class) {
+                'felcc' => FELCCComplementService::createFELCCComplement($report, $complement),
+                'felcv' => FELCVComplementService::createFELCVComplement($report, $complement),
+                default => throw new Exception('Tipo de denuncia no existente.'),
+            };
+            $report->complement()->associate($complement);
+            $report->save();
+            return $report;
         } catch (Exception $e) {
             throw $e;
         }

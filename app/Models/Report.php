@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Report extends Model
 {
     protected $fillable = [
-        "report_code",
         "report_class",
+        "report_code",
         "register_datetime",
         "report_datetime",
         "event_datetime",
@@ -37,23 +37,23 @@ class Report extends Model
         'FELCC' => [
             'class' => FELCCComplement::class,
             'table' => 'felcc_complements',
-            'relation_table' => 'felcc_complement_person',
-            'relation_id' => 'felcc_complement_id',
+            'people_relation_table' => 'felcc_complement_person',
+            'people_relation_id' => 'felcc_complement_id',
         ],
 
         'FELCV' => [
             'class' => FELCVComplement::class,
             'table' => 'felcv_complements',
-            'relation_table' => 'felcv_complement_person',
-            'relation_id' => 'felcv_complement_id',
+            'people_relation_table' => 'felcv_complement_person',
+            'people_relation_id' => 'felcv_complement_id',
         ]
     ];
 
     public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'report_code' => 'required|string|max:50|unique:reports,report_code' . ($update ? ",{$data['id']}" : ''),
             'report_class' => 'required|string|max:50',
+            'report_code' => 'required|string|max:50|unique:reports,report_code' . ($update ? ",{$data['id']}" : ''),
             'register_datetime' => 'required|date',
             'report_datetime' => 'required|date',
             'event_datetime' => 'required|date',
@@ -64,7 +64,7 @@ class Report extends Model
             'municipality' => 'required|string|max:70',
             'zone' => 'nullable|string|max:70',
             'street' => 'nullable|string|max:70',
-            'area' => 'required|in:URBANO,RURAL',
+            'area' => 'required|in:URBANA,RURAL',
             'place' => 'nullable|string|max:70',
             'district' => 'nullable|string|max:20',
             'complainant_name' => 'nullable|string|max:150',
@@ -82,8 +82,8 @@ class Report extends Model
         ];
 
         $attributes = [
-            'report_code' => 'N° de reporte',
             'report_class' => 'Clase de reporte',
+            'report_code' => 'N° de reporte',
             'register_datetime' => 'Fecha y hora de registro',
             'report_datetime' => 'Fecha y hora de la denuncia',
             'event_datetime' => 'Fecha y hora del evento',
@@ -108,7 +108,7 @@ class Report extends Model
             'complement' => 'Complemento',
         ];
 
-        return validator($data, $rules, [], $attributes)->validate();
+        return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
     public static function normalizeReportType(string $reportType): string
@@ -124,6 +124,13 @@ class Report extends Model
         } else {
             return 'QUERELLA';
         }
+    }
+
+    protected static function booted()
+    {
+        static::deleting(function ($report) {
+            $report->complement->delete();
+        });
     }
 
     public function images()
@@ -158,21 +165,8 @@ class Report extends Model
         return $parentReports->merge($childReports);
     }
 
-    public function felcvComplement()
-    {
-        return $this->hasOne(FELCVComplement::class);
-    }
-
-    public function felccComplement()
-    {
-        return $this->hasOne(FELCCComplement::class);
-    }
-
     public function complement()
     {
-        return match ($this->report_class) {
-            'felcc' => $this->felccComplement(),
-            'felcv' => $this->felcvComplement(),
-        };
+        return $this->morphTo('complement');
     }
-}
+};

@@ -8,12 +8,14 @@ use Exception;
 
 class CreateUtils
 {
-    public static function savePhoto(Person $person, $photo)
+    public static function savePhoto(Person $person, array $photo)
     {
         try {
-            $path = CommonUtils::saveFile($photo['file'], 'database');
+            $photo = collect($photo);
+            $path = CommonUtils::saveFile($photo->get("file"), 'database');
             $filename = basename($path);
             $person->photo = $filename;
+            $person->save();
             return $person;
         } catch (Exception $e) {
             throw $e;

@@ -20,8 +20,11 @@ import { ArrowLeft, Delete, Edit } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ToastContainer } from 'react-toastify';
 
-export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
+//TODO: Add links to related reports
+//TODO: Add download all button for images
 
+export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
+    console.log(report);
     useEffect(() => {
         if (success) showToast(success, 'success');
     }, [success]);
@@ -66,7 +69,7 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-3xl leading-none">Denuncia</div>
-                            <div className="text-sm">{REPORT_TYPES[report.report_class].name}</div>
+                            <div className="text-sm">{REPORT_TYPES[report.report_class].type}</div>
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Registrado por:</div>
@@ -177,7 +180,7 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                                         ))
                                     ) : (
                                         <tr>
-                                            <Table.BodyCell colSpan={4} className="text-center">
+                                            <Table.BodyCell colSpan={4} className="text-center text-sm">
                                                 No hay delitos conexos
                                             </Table.BodyCell>
                                         </tr>

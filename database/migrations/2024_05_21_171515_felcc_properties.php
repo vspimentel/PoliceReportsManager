@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('felcc_properties', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('felcc_complement_id')->constrained('felcc_complements')->cascadeOnDelete();
+            $table->foreignId('felcc_complement_id')->constrained('felcc_complements')->onDelete("cascade");
             $table->enum('type', ['VEHÍCULOS', 'INMUEBLES', 'DIVISAS', 'OTROS']);
             $table->decimal('value', 10, 2);
             $table->decimal('amount', 10, 2)->nullable();

@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('felcv_complements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('report_id')->constrained('reports')->cascadeOnDelete();
             $table->string('nature', 200);
             $table->string('division', 100);
             $table->string('felcv_unit', 100);

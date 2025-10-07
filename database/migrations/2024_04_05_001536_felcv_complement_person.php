@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('felcv_complement_person', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('felcv_complement_id')->constrained('felcv_complements')->cascadeOnDelete();
+            $table->foreignId('felcv_complement_id')->constrained('felcv_complements')->onDelete("cascade");
             $table->foreignId('person_id')->constrained('people');
             $table->enum('role', ['VICTIMA', 'SINDICADO']);
             $table->enum('temperance', ['SOBRIO', 'EBRIO']);
