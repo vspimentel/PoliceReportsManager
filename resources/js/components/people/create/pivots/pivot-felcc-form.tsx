@@ -66,7 +66,7 @@ export default function PivotFELCCForm({
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            defaultValue={person.pivot.victim_relation}
+                            value={person.pivot.victim_relation}
                         />
                     </InputLabel>
                     <InputLabel>
@@ -91,7 +91,7 @@ export default function PivotFELCCForm({
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            defaultValue={person.disability}
+                            value={person.disability}
                         />
                     </InputLabel>
                 </div>
@@ -114,7 +114,7 @@ export default function PivotFELCCForm({
                     <InputLabel>
                         <InputLabel.Label htmlFor="legal_status">Situación jurídica</InputLabel.Label>
                         <Select
-                            defaultValue={person.pivot.legal_status}
+                            value={person.pivot.legal_status}
                             name="legal_status"
                             error={!!errors[`legal_status_${index}`]}
                             onChange={(e) => {
@@ -135,7 +135,7 @@ export default function PivotFELCCForm({
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            defaultValue={person.pivot.alias}
+                            value={person.pivot.alias}
                         />
                     </InputLabel>
                     <InputLabel>
@@ -147,7 +147,7 @@ export default function PivotFELCCForm({
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            defaultValue={person.pivot.modus_operandi}
+                            value={person.pivot.modus_operandi}
                         />
                     </InputLabel>
                 </div>

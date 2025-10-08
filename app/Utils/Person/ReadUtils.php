@@ -7,7 +7,6 @@ use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
-
 class ReadUtils
 {
     public static function filterPeople($reports, Request $request)

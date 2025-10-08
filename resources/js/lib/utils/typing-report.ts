@@ -37,22 +37,38 @@ export function getComplementForm(type: string, complement: AnyComplement | null
             } as FELCVComplementForm;
         }
         default:
-            throw new Error(`Unknown type: ${type}`);
+            throw new Error(`Tipo de complemento desconocido: ${type}`);
     }
 }
 
 function formatUpdatedPerson(person: PersonForm<AnyPivot>): PersonForm<AnyPivot> {
+    const snapshot = person.pivot ? person.pivot.snapshot : null;
     return {
-        ...person,
+        id: person.id,
+        birthday: snapshot ? snapshot.birthday : person.birthday,
+        ci: snapshot ? snapshot.ci : person.ci,
+        civil_status: snapshot ? snapshot.civil_status : person.civil_status,
+        disability: snapshot ? snapshot.disability : person.disability,
+        education: snapshot ? snapshot.education : person.education,
+        grade: snapshot ? snapshot.grade : person.grade,
+        is_anonymous: snapshot ? snapshot.is_anonymous : person.is_anonymous,
+        is_disabled: snapshot ? snapshot.is_disabled : person.is_disabled,
+        is_military: snapshot ? snapshot.is_military : person.is_military,
+        military_branch: snapshot ? snapshot.military_branch : person.military_branch,
+        military_unit: snapshot ? snapshot.military_unit : person.military_unit,
+        name: snapshot ? snapshot.name : person.name,
+        nationality: snapshot ? snapshot.nationality : person.nationality,
+        occupation: snapshot ? snapshot.occupation : person.occupation,
+        sex: snapshot ? snapshot.sex : person.sex,
+        photo: (snapshot ? snapshot.photo : person.photo)
+            ? {
+                  filename: snapshot ? snapshot.photo : person.photo,
+                  type: 'existing',
+              }
+            : null,
         pivot: {
             ...person.pivot,
             temperance: person.pivot.temperance ?? 'SOBRIO',
         },
-        photo: person.photo
-            ? {
-                  filename: person.photo,
-                  type: 'existing',
-              }
-            : null,
     };
 }

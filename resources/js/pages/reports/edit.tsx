@@ -2,7 +2,7 @@ import GoogleMap from '@/components/maps/google-map';
 import RelatedReportsForm from '@/components/reports/create/related-reports-form';
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
-import { confirm } from '@/components/ui/confimation';
+import { confirm } from '@/components/ui/confirmation';
 import DateTimeInput from '@/components/ui/datetime_input';
 import { Icon } from '@/components/ui/icon';
 import ImagesInput from '@/components/ui/images-input';

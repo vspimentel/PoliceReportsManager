@@ -74,21 +74,16 @@ export default function RelatedReportsForm({ setData, reports = null }: { setDat
                         {relatedReports.length > 0 ? (relatedReports.map((report, index) => (
                             <Table.Row key={index}>
                                 <Table.BodyCell>
-                                    <div
-                                        className="flex items-center gap-1.5 cursor-pointer hover:underline"
-                                        onClick={() => {
-                                            handleRemoveReport(report);
-                                        }}
-                                    >
-                                        <Icon iconNode={CircleXIcon} />
-                                        <div className="flex flex-1 truncate">{report.report_code}</div>
+                                    <div className="flex items-center gap-1.5">
+                                        <Icon iconNode={CircleXIcon} className="cursor-pointer text-gray-500 hover:text-red-500" onClick={() => handleRemoveReport(report)} />
+                                        <div className="flex-1 min-w-0 truncate">{report.report_code}</div>
                                     </div>
                                 </Table.BodyCell>
                                 <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
-                                <Table.BodyCell className={'uppercase'}>
+                                <Table.BodyCell className={'uppercase'} title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}>
                                     {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
                                 </Table.BodyCell>
-                                <Table.BodyCell className={'uppercase'}>{report.nature}</Table.BodyCell>
+                                <Table.BodyCell className={'uppercase'} title={report.nature}>{report.nature}</Table.BodyCell>
                             </Table.Row>
                         ))) : (
                             <Table.Row>

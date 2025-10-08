@@ -6,28 +6,42 @@ use App\Http\Services\PersonService;
 use App\Models\FELCCComplement;
 use App\Models\FELCCComplementPerson;
 use App\Models\Person;
+use App\Models\PersonSnapshot;
 use Exception;
+use Illuminate\Support\Collection;
+use App\Utils\Person\UpdateUtils as PersonUpdate;
 
 class UpdateUtils
 {
     public static function updatePeople(FELCCComplement $complement, array $people)
     {
         try {
-            $complement->people()->detach();
             foreach ($people as $i => $data) {
                 $data = collect($data);
                 $pivot = FELCCComplementPerson::validate($data->get("pivot"));
-                $person = ($found = Person::where('ci', $data->get('ci'))->first())
-                    ? PersonService::updatePerson($found, $data->only('photo', 'id'), $i)
-                    : PersonService::createPerson($data, $i);
-                $complement->people()->attach($person->id, $pivot->all());
-                $pivot = FELCCComplementPerson::query()
-                    ->where('person_id', $person->id)
-                    ->where('felcc_complement_id', $complement->id)
-                    ->first();
-                if ($pivot->snapshot()) $pivot->snapshot()->delete();
-                $pivot->snapshot()->create($data->all());
+                $person = ($found = Person::where('ci', $data->get("ci"))->first())
+                    ? $found : PersonService::createPerson($data, $i);
+                $complement->people()
+                    ->wherePivot('person_id', $person->id)
+                    ->updateExistingPivot($person->id, $pivot->all());
+                self::updatePersonSnapshot($person, $data, $complement);
             }
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+
+    public static function updatePersonSnapshot(Person $person, Collection $data, FELCCComplement $complement)
+    {
+        try {
+            $pivot = FELCCComplementPerson::query()
+                ->where('person_id', $person->id)
+                ->where('felcc_complement_id', $complement->id)
+                ->first();
+            $oldPhoto = $pivot->snapshot?->photo;
+            if ($pivot->snapshot()) $pivot->snapshot()->delete();
+            $snapshot = $pivot->snapshot()->create($data->except("photo")->toArray());
+            PersonUpdate::updateSnapshotPhoto($snapshot, $data->get("photo"), $oldPhoto);
         } catch (Exception $e) {
             throw $e;
         }

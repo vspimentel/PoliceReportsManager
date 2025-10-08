@@ -41,21 +41,21 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
                 <div className="grid grid-cols-16 gap-2">
                     <InputLabel className="col-span-6">
                         <InputLabel.Label htmlFor="nature">Naturaleza del caso</InputLabel.Label>
-                        <InputAutocomplete route='felcc-complements' error={!!errors.nature} name="nature" defaultValue={complement.nature} onChange={handleChange} />
+                        <InputAutocomplete route='felcc-complements' error={!!errors.nature} name="nature" value={complement.nature} onChange={handleChange} />
                     </InputLabel>
                     <InputLabel className="col-span-5">
                         <InputLabel.Label htmlFor="division">División</InputLabel.Label>
-                        <InputAutocomplete route='felcc-complements' error={!!errors.division} name="division" defaultValue={complement.division} onChange={handleChange} />
+                        <InputAutocomplete route='felcc-complements' error={!!errors.division} name="division" value={complement.division} onChange={handleChange} />
                     </InputLabel>
                     <InputLabel className="col-span-5">
                         <InputLabel.Label htmlFor="felcc_unit">Unidad policial FELCC</InputLabel.Label>
-                        <InputAutocomplete route='felcc-complements' error={!!errors.felcc_unit} name="felcc_unit" defaultValue={complement.felcc_unit} onChange={handleChange} />
+                        <InputAutocomplete route='felcc-complements' error={!!errors.felcc_unit} name="felcc_unit" value={complement.felcc_unit} onChange={handleChange} />
                     </InputLabel>
                 </div>
                 <div className="grid grid-cols-16 gap-2">
                     <InputLabel className="col-span-6">
                         <InputLabel.Label htmlFor="cause">Causas</InputLabel.Label>
-                        <InputAutocomplete route='felcc-complements' error={!!errors.cause} name="cause" defaultValue={complement.cause} onChange={handleChange} />
+                        <InputAutocomplete route='felcc-complements' error={!!errors.cause} name="cause" value={complement.cause} onChange={handleChange} />
                     </InputLabel>
                     <InputLabel className="col-span-5">
                         <InputLabel.Label htmlFor="means">Medios utilizados</InputLabel.Label>
@@ -63,7 +63,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
                             type="text"
                             name="means"
                             error={!!errors.means}
-                            defaultValue={complement.means}
+                            value={complement.means}
                             onChange={handleChange}
                         />
                     </InputLabel>
@@ -73,7 +73,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
                             type="text"
                             name="instrument"
                             error={!!errors.instrument}
-                            defaultValue={complement.instrument}
+                            value={complement.instrument}
                             onChange={handleChange}
                         />
                     </InputLabel>
@@ -84,7 +84,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
                         type="text"
                         name="death_cause"
                         error={!!errors.death_cause}
-                        defaultValue={complement.death_cause}
+                        value={complement.death_cause}
                         onChange={handleChange}
                     />
                 </InputLabel>
@@ -94,7 +94,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
                         type="text"
                         name="trafficking_purpose"
                         error={!!errors.trafficking_purpose}
-                        defaultValue={complement.trafficking_purpose}
+                        value={complement.trafficking_purpose}
                         onChange={handleChange}
                     />
                 </InputLabel>

@@ -3,7 +3,7 @@ import GoogleMap from '@/components/maps/google-map';
 import GalleryModal from '@/components/modals/gallery-modal';
 import PeopleComplementData from '@/components/reports/show/subjects-complement-data';
 import Button from '@/components/ui/button';
-import { confirm } from '@/components/ui/confimation';
+import { confirm } from '@/components/ui/confirmation';
 import Field from '@/components/ui/field';
 import FieldCol from '@/components/ui/field-col';
 import { Icon } from '@/components/ui/icon';
@@ -16,15 +16,13 @@ import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
 import { Link, router } from '@inertiajs/react';
 import { ControlPosition } from '@vis.gl/react-google-maps';
-import { ArrowLeft, Delete, Edit } from 'lucide-react';
+import { ArrowLeft, Delete, Download, Edit, File } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ToastContainer } from 'react-toastify';
-
-//TODO: Add links to related reports
-//TODO: Add download all button for images
+import axios from 'axios';
+import JSZip from 'jszip';
 
 export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
-    console.log(report);
     useEffect(() => {
         if (success) showToast(success, 'success');
     }, [success]);
@@ -58,6 +56,23 @@ export default function Show({ report, success }: { report: Report<AnyComplement
         router.delete(route('reports.destroy', report.id));
     };
 
+    const handleDownloadAll = async () => {
+        const zip = new JSZip();
+        const folder = zip.folder(`imagenes-${report.report_code}`);
+        const downloads = report.images.map(async (image) => {
+            const url = `${DB_IMAGE_PATH}/${image.filename}`;
+            const response = await axios.get(url, { responseType: 'blob' });
+            folder?.file(image.filename, response.data);
+        });
+        await Promise.allSettled(downloads);
+        const zipFile = await zip.generateAsync({ type: 'blob' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(zipFile);
+        link.download = `imagenes-${report.report_code}.zip`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
     return (
         <>
             <AppLayout title="Denuncia" page="reports">
@@ -170,12 +185,17 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                                     {report.related_reports.length > 0 ? (
                                         report.related_reports.map((report) => (
                                             <Table.Row key={report.id}>
-                                                <Table.BodyCell>{report.report_code}</Table.BodyCell>
-                                                <Table.BodyCell>{report.event_datetime}</Table.BodyCell>
-                                                <Table.BodyCell className="uppercase">
+                                                <Table.BodyCell>
+                                                    <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
+                                                        <Icon iconNode={File} className='text-primary-700' />
+                                                        <div className="flex-1 truncate text-primary-700 hover:underline">{report.report_code}</div>
+                                                    </Link>
+                                                </Table.BodyCell>
+                                                <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
+                                                <Table.BodyCell className="uppercase" title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}>
                                                     {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
                                                 </Table.BodyCell>
-                                                <Table.BodyCell className="uppercase">{report.complement.nature}</Table.BodyCell>
+                                                <Table.BodyCell className="uppercase" title={report.complement.nature}>{report.complement.nature}</Table.BodyCell>
                                             </Table.Row>
                                         ))
                                     ) : (
@@ -219,7 +239,18 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                         <PeopleComplementData report={report} />
                         <Section title={'Misceláneo'}>
                             <FieldCol>
-                                <FieldCol.Label>Imágenes</FieldCol.Label>
+                                <FieldCol.Label className='flex justify-between items-center'>
+                                    <div>Imágenes</div>
+                                    {report.images.length > 0 && (
+                                        <Button
+                                            icon={Download}
+                                            className='border border-primary-700 bg-white text-primary-700 px-2 py-1'
+                                            onClick={handleDownloadAll}
+                                        >
+                                            Descarga todos
+                                        </Button>
+                                    )}
+                                </FieldCol.Label>
                                 <FieldCol.Value>
                                     {report.images.length > 0 ? (
                                         <div>

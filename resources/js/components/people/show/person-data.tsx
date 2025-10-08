@@ -14,8 +14,8 @@ export default function PersonData({ person, showMilitaryData = false, report }:
         <>
             <div className="flex w-full gap-1">
                 <div className="border-primary-900 flex aspect-square w-52 items-center justify-center rounded-xs border bg-gray-300">
-                    {person.photo ? (
-                        <img src={`${DB_IMAGE_PATH}/${person.photo}`} className="h-full w-full object-cover" />
+                    {(snapshot ? snapshot.photo : person.photo) ? (
+                        <img src={`${DB_IMAGE_PATH}/${(snapshot ? snapshot.photo : person.photo)}`} className="h-full w-full object-cover" />
                     ) : (
                         <Icon iconNode={User2Icon} className="h-35 w-35 text-gray-600" strokeWidth={1.5} />
                     )}

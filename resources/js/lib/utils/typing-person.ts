@@ -1,7 +1,7 @@
-import { AnyPivot, FELCCPivot, FELCVPivot, PersonDataForm } from '@/types/modules/people/people';
+import { AnyPivot, FELCCPivot, FELCVPivot, PersonForm } from '@/types/modules/people/people';
 import { v4 as uuidv4 } from 'uuid';
 
-export function getPeopleForm(reportType: string, role: string): PersonDataForm<AnyPivot> {
+export function getPeopleForm(reportType: string, role: string): PersonForm<AnyPivot> {
     const person = {
         id: uuidv4(),
         birthday: '',
@@ -21,34 +21,35 @@ export function getPeopleForm(reportType: string, role: string): PersonDataForm<
         photo: null,
         sex: 'HOMBRE',
     };
+    return {
+        ...person,
+        pivot: getPivotForm(reportType, role),
+    } as PersonForm<AnyPivot>;
+}
+
+export function getPivotForm(reportType: string, role: string): AnyPivot {
     switch (reportType) {
         case 'felcc':
             return {
-                ...person,
-                pivot: {
-                    alias: '',
-                    legal_status: 'LIBRE',
-                    modus_operandi: '',
-                    role: role,
-                    temperance: 'SOBRIO',
-                    victim_relation: '',
-                } as FELCCPivot,
-            } as PersonDataForm<FELCCPivot>;
+                alias: '',
+                legal_status: 'LIBRE',
+                modus_operandi: '',
+                role: role,
+                temperance: 'SOBRIO',
+                victim_relation: '',
+            } as FELCCPivot;
         case 'felcv':
             return {
-                ...person,
-                pivot: {
-                    legal_status: '',
-                    temperance: 'SOBRIO',
-                    days_off: '',
-                    victim_relation: '',
-                    protection_given: false,
-                    cause: '',
-                    instrument: '',
-                    role: role,
-                } as FELCVPivot,
-            } as PersonDataForm<FELCVPivot>;
+                legal_status: '',
+                temperance: 'SOBRIO',
+                days_off: '',
+                victim_relation: '',
+                protection_given: false,
+                cause: '',
+                instrument: '',
+                role: role,
+            } as FELCVPivot;
         default:
-            throw new Error(`Unknown reportType: ${reportType}`);
+            throw new Error(`Tipo de denuncia desconocido: ${reportType}`);
     }
 }

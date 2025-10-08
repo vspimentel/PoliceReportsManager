@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->morphs('complement_person');
             $table->string("ci", 20)->nullable();
+            $table->string("photo", 255)->nullable();
             $table->string("name", 150)->nullable();
             $table->enum("sex", ['HOMBRE', 'MUJER'])->default('HOMBRE')->nullable();
             $table->date("birthday")->nullable();

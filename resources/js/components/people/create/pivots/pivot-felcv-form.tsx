@@ -66,7 +66,7 @@ export default function PivotFELCVForm({
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            defaultValue={person.pivot.victim_relation}
+                            value={person.pivot.victim_relation}
                         />
                     </InputLabel>
                     <InputLabel>
@@ -91,7 +91,7 @@ export default function PivotFELCVForm({
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            defaultValue={person.pivot.days_off}
+                            value={person.pivot.days_off}
                         />
                     </InputLabel>
                 </div>
@@ -114,7 +114,7 @@ export default function PivotFELCVForm({
                     <InputLabel>
                         <InputLabel.Label htmlFor="legal_status">Situación jurídica</InputLabel.Label>
                         <Select
-                            defaultValue={person.pivot.legal_status}
+                            value={person.pivot.legal_status}
                             name="legal_status"
                             error={!!errors[`legal_status_${index}`]}
                             onChange={(e) => {
@@ -135,7 +135,7 @@ export default function PivotFELCVForm({
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            defaultValue={person.pivot.cause}
+                            value={person.pivot.cause}
                         />
                     </InputLabel>
                     <InputLabel>
@@ -147,7 +147,7 @@ export default function PivotFELCVForm({
                             onChange={(e) => {
                                 handleChange(e, index);
                             }}
-                            defaultValue={person.pivot.instrument}
+                            value={person.pivot.instrument}
                         />
                     </InputLabel>
                 </div>

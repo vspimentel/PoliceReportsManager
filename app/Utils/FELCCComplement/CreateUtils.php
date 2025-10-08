@@ -21,12 +21,21 @@ class CreateUtils
                     ? PersonService::updatePerson($found, $data, $i)
                     : PersonService::createPerson($data, $i);
                 $complement->people()->attach($person->id, $pivot->all());
-                $pivot = FELCCComplementPerson::query()
-                    ->where('person_id', $person->id)
-                    ->where('felcc_complement_id', $complement->id)
-                    ->first();
-                $pivot->snapshot()->create($data->all());
+                self::createPersonSnapshot($person, $complement);
             }
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+
+    public static function createPersonSnapshot(Person $person, FELCCComplement $complement)
+    {
+        try {
+            $pivot = FELCCComplementPerson::query()
+                ->where('person_id', $person->id)
+                ->where('felcc_complement_id', $complement->id)
+                ->first();
+            $pivot->snapshot()->create($person->toArray());
         } catch (Exception $e) {
             throw $e;
         }

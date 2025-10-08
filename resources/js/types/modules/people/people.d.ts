@@ -56,7 +56,7 @@ type Snapshot = {
     name: string;
     nationality: string;
     sex: string;
-
+    photo: string;
     civil_status: string;
     disability: string;
     education: string;

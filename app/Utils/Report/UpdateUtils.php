@@ -17,24 +17,24 @@ class UpdateUtils
     public static function updateImages(Report $report, array $images)
     {
         try {
-            $new = [];
+            $new = new Collection();
             foreach ($images as $image) {
                 $image = collect($image);
                 if ($image->get('type') === 'existing') {
-                    $new[] = $image->toArray();
+                    $new->push($image->all());
                 } else {
                     $path = CommonUtils::saveFile($image->get('file'));
                     $filename = basename($path);
                     $size = getimagesize($path);
-                    $new[] = [
+                    $new->push([
                         'filename' => $filename,
                         'width' => $size[0],
                         'height' => $size[1],
-                    ];
+                    ]);
                 }
             }
             foreach ($report->images as $image) {
-                if (!in_array($image->filename, array_column($new, 'filename')))
+                if (!$new->pluck('filename')->contains($image->filename))
                     FileTracker::addToDelete("database/{$image->filename}");
             }
             $report->images()->delete();

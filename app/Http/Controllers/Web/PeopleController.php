@@ -39,7 +39,7 @@ class PeopleController extends Controller
     {
         DB::beginTransaction();
         try {
-            $person = PersonService::updatePerson($person, $request->all());
+            $person = PersonService::updatePerson($person, collect($request->all()));
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {

@@ -44,13 +44,13 @@ export default function PersonForm({
     });
 
     useEffect(() => {
-        if (result && result.person) {
+        if (result) {
             setData((data: ReportForm<AnyComplementForm>) => ({
                 ...data,
                 complement: {
                     ...data.complement,
-                    people: data.complement.people.map((person: any) =>
-                        person.id === index ? { pivot: person.pivot, ...result.person } : person,
+                    people: data.complement.people.map((person: PersonFormType<AnyPivot>) =>
+                        person.id === index ? { ...result, pivot: person.pivot } : person,
                     ),
                 },
             }));

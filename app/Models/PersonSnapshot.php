@@ -10,6 +10,7 @@ class PersonSnapshot extends Model
         "ci",
         "name",
         "sex",
+        "photo",
         "birthday",
         "nationality",
         "civil_status",

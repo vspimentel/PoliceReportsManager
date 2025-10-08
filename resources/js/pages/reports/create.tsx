@@ -3,7 +3,7 @@ import ImportModal from '@/components/modals/import-modal';
 import RelatedReportsForm from '@/components/reports/create/related-reports-form';
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
-import { confirm } from '@/components/ui/confimation';
+import { confirm } from '@/components/ui/confirmation';
 import DateTimeInput from '@/components/ui/datetime_input';
 import FileButton, { FileButtonRef } from '@/components/ui/file-button';
 import { Icon } from '@/components/ui/icon';

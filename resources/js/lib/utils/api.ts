@@ -1,3 +1,4 @@
+import { AnyPivot, PersonForm } from '@/types/modules/people/people';
 import axios from 'axios';
 import { API_URL } from '../constants';
 
@@ -13,10 +14,10 @@ export async function searchRecordsField(prompt: string, fields: string[], searc
     return res.data;
 }
 
-export async function getPersonByCI(ci: string) {
-    if (!ci) return { photo: null, person: null };
+export async function getPersonByCI(ci: string): Promise<PersonForm<AnyPivot> | null> {
+    if (!ci) return null;
     const res = await axios.get(`${API_URL}/people/${ci}`);
-    if (!res.data.ci) return { photo: null, person: null };
+    if (!res.data.ci) return null;
     const person = {
         id: res.data.id,
         birthday: res.data.birthday,
@@ -33,10 +34,15 @@ export async function getPersonByCI(ci: string) {
         name: res.data.name,
         nationality: res.data.nationality,
         occupation: res.data.occupation,
-        photo: null,
+        photo: res.data.photo
+            ? {
+                  filename: res.data.photo,
+                  type: 'existing',
+              }
+            : null,
         sex: res.data.sex,
-    };
-    return { photo: res.data.photo, person: person };
+    } as PersonForm<AnyPivot>;
+    return person;
 }
 
 export async function importExcel(data: FormData) {

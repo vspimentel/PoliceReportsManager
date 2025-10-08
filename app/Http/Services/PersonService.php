@@ -77,7 +77,7 @@ class PersonService
     {
         try {
             $data = Person::validate($data->all());
-            $person = Person::create($data->all());
+            $person = Person::create($data->except("photo")->toArray());
             $person = $data->has('photo') ? PersonCreate::savePhoto($person, $data->get("photo")) : $person;
             return $person;
         } catch (ValidationException $e) {
@@ -92,7 +92,7 @@ class PersonService
         try {
             $data = Person::validate($data->all(), true);
             $oldPhoto = $person->photo;
-            $person->update($data->all());
+            $person->update($data->except("photo")->toArray());
             $person = PersonUpdate::updatePhoto($person, $data->get("photo"), $oldPhoto);
             return $person;
         } catch (ValidationException $e) {

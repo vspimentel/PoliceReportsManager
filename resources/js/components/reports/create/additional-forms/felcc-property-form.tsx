@@ -74,7 +74,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
                         onChange={(e) => handleChange(e, index)}
                         error={!!errors[`type_${index}`]}
                         name="type"
-                        defaultValue={property.type}
+                        value={property.type}
                     >
                         <Select.Option value="OTROS">OTROS</Select.Option>
                         <Select.Option value="VEHÍCULOS">VEHÍCULOS</Select.Option>
@@ -90,7 +90,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
                                 type="text"
                                 name="description"
                                 error={!!errors[`description_${index}`]}
-                                defaultValue={property.description}
+                                value={property.description}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -100,7 +100,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
                                 type="number"
                                 name="value"
                                 error={!!errors[`value_${index}`]}
-                                defaultValue={property.value}
+                                value={property.value}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -114,7 +114,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
                                 onChange={(e) => handleChange(e, index)}
                                 error={!!errors[`currency_${index}`]}
                                 name="currency"
-                                defaultValue={property.currency}
+                                value={property.currency}
                             >
                                 <Select.Option value="BOB">BOLIVIANOS (BOB)</Select.Option>
                                 <Select.Option value="USD">DÓLARES (USD)</Select.Option>
@@ -137,7 +137,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
                                 type="number"
                                 name="amount"
                                 error={!!errors[`amount_${index}`]}
-                                defaultValue={property.amount ?? ""}
+                                value={property.amount ?? ""}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -161,7 +161,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
                                 type="text"
                                 name="car_type"
                                 error={!!errors[`car_type_${index}`]}
-                                defaultValue={property.car_type}
+                                value={property.car_type}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -171,7 +171,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
                                 type="text"
                                 name="plate"
                                 error={!!errors[`plate_${index}`]}
-                                defaultValue={property.plate}
+                                value={property.plate}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -181,7 +181,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
                                 type="number"
                                 name="value"
                                 error={!!errors[`value_${index}`]}
-                                defaultValue={property.value}
+                                value={property.value}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>

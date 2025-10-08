@@ -1,5 +1,5 @@
 import Button from "@/components/ui/button";
-import { confirm } from "@/components/ui/confimation";
+import { confirm } from "@/components/ui/confirmation";
 import FileButton from "@/components/ui/file-button";
 import { Icon } from "@/components/ui/icon";
 import InputAutocomplete from "@/components/ui/input-autocomplete";
@@ -310,7 +310,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                                 name="grade"
                                 error={!!errors[`grade`]}
                                 onChange={handleChange}
-                                defaultValue={person.grade}
+                                value={person.grade}
                             />
                         </InputLabel>
                         <InputLabel>
@@ -319,7 +319,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                                 onChange={handleChange}
                                 error={!!errors[`military_branch`]}
                                 name="military_branch"
-                                defaultValue={person.military_branch}
+                                value={person.military_branch}
                             >
                                 <Select.Option value="EJÉRCITO">EJÉRCITO</Select.Option>
                                 <Select.Option value="FUERZA AÉREA">FUERZA AÉREA</Select.Option>
@@ -334,7 +334,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                                 name="military_unit"
                                 error={!!errors[`military_unit`]}
                                 onChange={handleChange}
-                                defaultValue={person.military_unit}
+                                value={person.military_unit}
                             />
                         </InputLabel>
                     </div>
