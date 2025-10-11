@@ -138,12 +138,12 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
                                                             <Table.BodyCell>
                                                                 <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
                                                                     <Icon iconNode={File} className='text-primary-700' />
-                                                                    <div className="flex flex-1 truncate text-primary-700 hover:underline">{report.report_code}</div>
+                                                                    <div className="flex-1 truncate text-primary-700 uppercase hover:underline">{report.report_code}</div>
                                                                 </Link>
                                                             </Table.BodyCell>
                                                             <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
-                                                            <Table.BodyCell>{report.complement.nature}</Table.BodyCell>
-                                                            <Table.BodyCell>{self?.pivot.role}</Table.BodyCell>
+                                                            <Table.BodyCell className='uppercase' >{report.complement.nature}</Table.BodyCell>
+                                                            <Table.BodyCell className='uppercase'>{self?.pivot.role}</Table.BodyCell>
                                                         </Table.Row>
                                                         <Table.Row key={`button-${report.id}`}>
                                                             <Table.BodyCell

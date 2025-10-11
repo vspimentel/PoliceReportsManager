@@ -17,6 +17,7 @@ import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
 import { REPORT_TYPES } from '@/lib/constants';
+import useLoader from '@/lib/hooks/use-loader';
 import { cn, extractValueFromEvent, formatDateTimeIO, showToast } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing-report';
@@ -31,7 +32,6 @@ import { ToastContainer } from 'react-toastify';
 import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 import * as XLSX from 'xlsx';
-
 
 export default function Create({ type, errors, success }: { type: string, errors: Record<string, string>, success: string | null }) {
     useEffect(() => {
@@ -52,7 +52,7 @@ export default function Create({ type, errors, success }: { type: string, errors
     const [markerPosition, setMarkerPosition] = useState<google.maps.LatLngLiteral | null>(null);
     const apiKey = usePage().props.maps_api_key as string;
 
-    const { data: report, setData, post } = useForm({
+    const { data: report, setData, post, processing } = useForm({
         report_code: '',
         report_class: type,
         register_datetime: '',
@@ -79,6 +79,26 @@ export default function Create({ type, errors, success }: { type: string, errors
         images: [],
         complement: getComplementForm(type),
     } as ReportForm<AnyComplementForm>);
+
+    const onSubmit = useCallback(async (e: React.FormEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        const confirmed = await confirm({
+            title: 'Registrar denuncia',
+            message: "¿Está seguro de que desea registrar la denuncia y los datos de los implicados?",
+            action: 'Registrar',
+            type: 'warning',
+        });
+        if (!confirmed) return;
+        post(route('reports.store'));
+    }, [report]);
+
+    const { showLoader, hideLoader } = useLoader('Registrando...');
+
+    useEffect(() => {
+        if (processing) showLoader();
+        else hideLoader();
+        return () => hideLoader();
+    }, [processing]);
 
     useEffect(() => {
         const currentDate = new Date();
@@ -118,19 +138,6 @@ export default function Create({ type, errors, success }: { type: string, errors
             [name]: value,
         }));
     }, []);
-
-    const onSubmit = useCallback(async (e: React.FormEvent<HTMLButtonElement>) => {
-        e.preventDefault();
-        const result = await confirm({
-            title: 'Registrar denuncia',
-            message: "¿Está seguro de que desea registrar la denuncia y los datos de los implicados?",
-            action: 'Registrar',
-            type: 'warning',
-        });
-        if (!result) return;
-        post(route('reports.store'));
-    }, [report]);
-
 
     const [showImport, setShowImport] = useState(false);
 
@@ -228,6 +235,7 @@ export default function Create({ type, errors, success }: { type: string, errors
                             <div className="flex h-73 items-stretch gap-4">
                                 <div className="aspect-square h-full border">
                                     <GoogleMap
+                                        showInfoWindows={false}
                                         mapTypeControl={false}
                                         streetViewControl={false}
                                         zoomControl={false}
@@ -353,7 +361,12 @@ export default function Create({ type, errors, success }: { type: string, errors
                             />
                         </Section>
                         <div className='w-full flex justify-end'>
-                            <Button onClick={onSubmit} className="border-primary-700 text-primary-700 border bg-white px-3" icon={File}>
+                            <Button
+                                onClick={onSubmit}
+                                className="border-primary-700 text-primary-700 border bg-white px-3"
+                                icon={File}
+                                disabled={processing}
+                            >
                                 Registrar denuncia
                             </Button>
                         </div>

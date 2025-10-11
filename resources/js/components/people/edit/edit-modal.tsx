@@ -8,6 +8,7 @@ import Modal from "@/components/ui/modal"
 import Select from "@/components/ui/select";
 import ToggleButton from "@/components/ui/toggle-button";
 import { DB_IMAGE_PATH } from "@/lib/constants";
+import useLoader from "@/lib/hooks/use-loader";
 import { extractValueFromEvent } from "@/lib/utils/common";
 import { AnyPivot, PersonForm } from "@/types/modules/people/people";
 import { useForm } from "@inertiajs/react";
@@ -17,7 +18,7 @@ import { useDropzone } from "react-dropzone";
 
 const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose: () => void, _person: PersonForm<AnyPivot>, errors: Record<string, any> }) => {
 
-    const { data: person, setData, post } = useForm<PersonForm<AnyPivot>>({
+    const { data: person, setData, post, processing } = useForm<PersonForm<AnyPivot>>({
         _method: 'put',
         id: _person.id,
         name: _person.name || '',
@@ -43,33 +44,35 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
 
     const onSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        const result = await confirm({
+        const confirmed = await confirm({
             title: 'Actualizar perfil',
             message: "¿Está seguro de que desea actualizar este perfil?",
             action: 'Actualizar',
             type: 'warning',
         });
-        if (!result) return;
+        if (!confirmed) return;
         post(route('people.update', { id: person.id }), {
             preserveScroll: true,
-            onSuccess: () => {
-                const keys = Object.keys(errors);
-                if (keys.length <= 0) {
-                    onClose();
-                }
-            },
+            onSuccess: () => { if (Object.keys(errors).length === 0) onClose() }
         });
     }
 
+    const { showLoader, hideLoader } = useLoader('Editando...');
+
     useEffect(() => {
-        if (!person.is_military) {
+        if (processing) showLoader();
+        else hideLoader();
+        return () => hideLoader();
+    }, [processing]);
+
+    useEffect(() => {
+        if (!person.is_military)
             setData((data: PersonForm<AnyPivot>) => ({
                 ...data,
                 grade: '',
                 military_branch: 'EJÉRCITO',
                 military_unit: ''
             }));
-        }
     }, [person.is_military]);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>) => {
@@ -343,14 +346,16 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                     <Button
                         onClick={onClose}
                         className='px-2 py-1 text-sm bg-white text-primary-700 border border-primary-700 rounded-xs'
+                        disabled={processing}
                     >
                         Cancelar
                     </Button>
                     <Button
                         onClick={onSubmit}
                         className="px-2 py-1 text-sm text-white bg-primary-700"
+                        disabled={processing}
                     >
-                        Guardar
+                        Editar
                     </Button>
                 </div>
             </div>

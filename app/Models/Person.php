@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 class Person extends Model
@@ -115,6 +114,12 @@ class Person extends Model
             return 'EJÉRCITO';
         }
     }
+
+    // protected static function booted()
+    // {
+    //     static::updating(fn($person) => $person->updated_at = now());
+    // }
+
     public function felcvComplements()
     {
         return $this->belongsToMany(FELCVComplement::class, 'felcv_complement_person', 'person_id', 'felcv_complement_id')

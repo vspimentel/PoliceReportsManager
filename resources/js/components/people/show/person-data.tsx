@@ -1,4 +1,4 @@
-import { calculateAge, cn, formatDate } from '@/lib/utils/common';
+import { calculateAge, cn, formatDate, roundTimestamp } from '@/lib/utils/common';
 import { AnyPivot, Person } from '@/types/modules/people/people';
 import Field from '../../ui/field';
 import { User2Icon } from 'lucide-react';
@@ -7,13 +7,39 @@ import { Icon } from '@/components/ui/icon';
 import PivotData from './pivots/pivot-data';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
+import ToggleButton from '@/components/ui/toggle-button';
+import { useCallback, useMemo, useState } from 'react';
 
 export default function PersonData({ person, showMilitaryData = false, report }: { person: Person<AnyPivot>, showMilitaryData?: boolean, report?: Report<AnyComplement> }) {
-    const snapshot = person.pivot ? person.pivot.snapshot : null;
+
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+        const { value } = e.target;
+        setShowSnapshot(value === "true");
+    }, []);
+
+    const isCurrent = useMemo(() => {
+        if (!person.pivot) return true;
+        const personTimestamp = roundTimestamp(person.updated_at);
+        const snapshotTimestamp = roundTimestamp(person.pivot.snapshot.created_at);
+        return personTimestamp === snapshotTimestamp;
+    }, [person.pivot]);
+
+    const [showSnapshot, setShowSnapshot] = useState<boolean>(true);
+
+    const snapshot = useMemo(() => {
+        return person.pivot && showSnapshot ? person.pivot.snapshot : null
+    }, [person.pivot, showSnapshot]);
+
     return (
         <>
             <div className="flex w-full gap-1">
-                <div className="border-primary-900 flex aspect-square w-52 items-center justify-center rounded-xs border bg-gray-300">
+                <div className="border-primary-900 flex aspect-square w-52 items-center justify-center rounded-xs border bg-gray-300 relative overflow-hidden">
+                    {!isCurrent && person.pivot && <div className='absolute top-1 left-1/2 -translate-x-1/2 z-20 w-30'>
+                        <ToggleButton type='FILTER' onChange={handleChange} defaultSelected={"true"}>
+                            <ToggleButton.Option text="Registro" value="true" />
+                            <ToggleButton.Option text="Actual" value="false" />
+                        </ToggleButton>
+                    </div>}
                     {(snapshot ? snapshot.photo : person.photo) ? (
                         <img src={`${DB_IMAGE_PATH}/${(snapshot ? snapshot.photo : person.photo)}`} className="h-full w-full object-cover" />
                     ) : (

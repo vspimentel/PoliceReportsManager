@@ -15,6 +15,7 @@ import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
 import { REPORT_TYPES } from '@/lib/constants';
+import useLoader from '@/lib/hooks/use-loader';
 import { extractValueFromEvent, formatDateTimeLiteral, showToast } from '@/lib/utils/common';
 import { extractPlaceResult } from '@/lib/utils/map';
 import { getComplementForm } from '@/lib/utils/typing-report';
@@ -35,7 +36,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         if (keys.length > 0) {
             const key = keys[0];
             const length = keys.length;
-            showToast(`${errors[key]}${length > 1 ? ` (Y otros ${length - 1} errores)` : ''}`, 'error')
+            showToast(`${errors[key]} ${length > 2 ? `(Y otros ${length - 1} errores)` : '(Y otro error)'}`, 'error');
         }
     }, [errors]);
 
@@ -56,7 +57,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
 
     const apiKey = usePage().props.maps_api_key as string;
 
-    const { data: report, setData, post } = useForm({
+    const { data: report, setData, post, processing } = useForm({
         _method: 'put',
         id: _report.id,
         report_code: _report.report_code,
@@ -88,6 +89,26 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         })),
         complement: getComplementForm(_report.report_class, _report.complement),
     } as ReportForm<AnyComplementForm>);
+
+    const onSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        const confirmed = await confirm({
+            title: 'Actualizar denuncia',
+            message: "¿Está seguro de que desea actualizar la denuncia y los datos de los implicados?",
+            action: 'Actualizar',
+            type: 'warning',
+        });
+        if (!confirmed) return;
+        post(route('reports.update', { report: _report.id }))
+    };
+
+    const { showLoader, hideLoader } = useLoader('Editando...');
+
+    useEffect(() => {
+        if (processing) showLoader();
+        else hideLoader();
+        return () => hideLoader();
+    }, [processing]);
 
     const [marker, setMarker] = useState<{ lat: number, lng: number }>({
         lat: parseFloat(_report.lat),
@@ -124,18 +145,6 @@ export default function Create({ _report, errors, success }: { _report: Report<A
             [name]: value,
         }));
     }, []);
-
-    const onSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
-        e.preventDefault();
-        const result = await confirm({
-            title: 'Actualizar denuncia',
-            message: "¿Está seguro de que desea actualizar la denuncia y los datos de los implicados?",
-            action: 'Actualizar',
-            type: 'warning',
-        });
-        if (!result) return;
-        post(route('reports.update', { report: _report.id }))
-    };
 
     return (
         <>
@@ -318,7 +327,14 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                             />
                         </Section>
                         <div className='w-full flex justify-end'>
-                            <Button onClick={onSubmit} className="border-primary-700 text-primary-700 border bg-white px-3" icon={File}>Editar denuncia</Button>
+                            <Button
+                                onClick={onSubmit}
+                                className="border-primary-700 text-primary-700 border bg-white px-3"
+                                icon={File}
+                                disabled={processing}
+                            >
+                                Editar denuncia
+                            </Button>
                         </div>
                     </div>
                     <ToastContainer />

@@ -128,9 +128,7 @@ class Report extends Model
 
     protected static function booted()
     {
-        static::deleting(function ($report) {
-            $report->complement->delete();
-        });
+        static::deleting(fn($report) => $report->complement->delete());
     }
 
     public function images()

@@ -7,10 +7,11 @@ import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
+import useLoader from '@/lib/hooks/use-loader';
 import { formatDateTime, showToast } from '@/lib/utils/common';
 import { Bounds, HeatmapData } from '@/types/components/map';
 import { ReportFilters, ReportResponse } from '@/types/modules/reports/reports';
-import { Link, router, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import { File, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { ToastContainer } from 'react-toastify';
@@ -22,7 +23,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         }
     }, [success]);
 
-    const { data, setData } = useForm({
+    const { data, setData, get, processing } = useForm({
         prompt: filters.prompt || '',
         since: filters.since || '',
         until: filters.until || '',
@@ -33,10 +34,19 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         order: filters.order || 'desc',
     });
 
+
+    const { showLoader, hideLoader } = useLoader('Buscando...');
+
+    useEffect(() => {
+        if (processing) showLoader();
+        else hideLoader();
+        return () => hideLoader();
+    }, [processing]);
+
     const [boundsChanged, setBoundsChanged] = useState(false);
 
     useEffect(() => {
-        router.get(route('reports.index'), data, {
+        get(route('reports.index'), {
             except: boundsChanged ? ['coords'] : [],
             preserveState: true,
             preserveScroll: true,
@@ -169,7 +179,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                                     <Table.BodyCell>
                                         <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
                                             <Icon iconNode={File} className='text-primary-700' />
-                                            <div className="flex flex-1 truncate text-primary-700 hover:underline">{report.report_code}</div>
+                                            <div className="flex-1 truncate text-primary-700 uppercase min-w-0 hover:underline">{report.report_code}</div>
                                         </Link>
                                     </Table.BodyCell>
                                     <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>

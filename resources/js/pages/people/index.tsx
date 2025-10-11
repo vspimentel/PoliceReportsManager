@@ -7,12 +7,13 @@ import RangeSlider from "react-range-slider-input";
 import 'react-range-slider-input/dist/style.css';
 import { calculateAge, formatDate, showToast } from '@/lib/utils/common';
 import { PersonFilters, PersonResponse } from '@/types/modules/people/people';
-import { Link, router, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import { File, Search, User2Icon } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
 import { ToastContainer } from 'react-toastify';
 import ToggleButton from '@/components/ui/toggle-button';
 import { DB_IMAGE_PATH } from '@/lib/constants';
+import useLoader from '@/lib/hooks/use-loader';
 
 export default function Index({ people, filters, success }: { people: PersonResponse, filters: PersonFilters, success: string | null }) {
     useEffect(() => {
@@ -21,7 +22,7 @@ export default function Index({ people, filters, success }: { people: PersonResp
         }
     }, [success]);
 
-    const { data, setData } = useForm({
+    const { data, setData, get, processing } = useForm({
         prompt: filters.prompt || '',
         age: filters.age || [0, 120],
         sex: filters.sex || 'AMBOS',
@@ -30,8 +31,16 @@ export default function Index({ people, filters, success }: { people: PersonResp
         page: filters.page || 1,
     });
 
+    const { showLoader, hideLoader } = useLoader('Buscando...');
+
     useEffect(() => {
-        router.get(route('people.index'), data, {
+        if (processing) showLoader();
+        else hideLoader();
+        return () => hideLoader();
+    }, [processing]);
+
+    useEffect(() => {
+        get(route('people.index'), {
             preserveState: true,
             preserveScroll: true,
         });
@@ -132,7 +141,7 @@ export default function Index({ people, filters, success }: { people: PersonResp
                                     </Table.BodyCell>
                                     <Table.BodyCell>
                                         <div className='flex flex-col'>
-                                            <div className='text-sm'>{person.birthday ? `${calculateAge(person.birthday)} años` : 'N/A'} </div>
+                                            <div className='text-sm'>{person.birthday ? `${calculateAge(person.birthday)} AÑOS` : 'N/A'} </div>
                                             <div className='text-xs text-gray-500'>{person.birthday ? formatDate(person.birthday) : 'INDETERMINADO'}</div>
                                         </div>
                                     </Table.BodyCell>
@@ -142,8 +151,8 @@ export default function Index({ people, filters, success }: { people: PersonResp
                                             <div className='text-xs text-gray-500'>{person.civil_status ?? 'N/A'}</div>
                                         </div>
                                     </Table.BodyCell>
-                                    <Table.BodyCell title={person.nationality}>{person.nationality ?? 'N/A'}</Table.BodyCell>
-                                    <Table.BodyCell title={person.occupation}>{person.occupation ?? 'N/A'}</Table.BodyCell>
+                                    <Table.BodyCell className='uppercase' title={person.nationality}>{person.nationality ?? 'N/A'}</Table.BodyCell>
+                                    <Table.BodyCell className='uppercase' title={person.occupation}>{person.occupation ?? 'N/A'}</Table.BodyCell>
                                     <Table.BodyCell>
                                         <div className='flex flex-col'>
                                             <div className='text-xs text-gray-500'>Presente en:</div>

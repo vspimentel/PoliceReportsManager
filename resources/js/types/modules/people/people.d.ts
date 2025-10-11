@@ -67,6 +67,8 @@ type Snapshot = {
     military_branch: string;
     military_unit: string;
     occupation: string;
+    created_at: string;
+    updated_at: string;
 };
 
 export type AnyPivot = {

@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils/common";
-import { usePageContext } from "@/lib/contexts/page-context";
+import { usePageContext } from "@/lib/hooks/use-page-context";
 
 const Sidebar = ({ children }: { children: ReactNode }) => {
     const { scrollbarHidden } = usePageContext();

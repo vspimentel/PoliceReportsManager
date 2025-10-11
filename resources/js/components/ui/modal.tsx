@@ -7,7 +7,7 @@ import {
 import { Icon } from "./icon";
 import { X } from "lucide-react";
 import { useEffect } from "react";
-import { usePageContext } from "@/lib/contexts/page-context";
+import { usePageContext } from "@/lib/hooks/use-page-context";
 
 export default function Modal({
     children, show = false, maxWidth = "2xl", onClose = () => { }, closeOnClickOutside = true

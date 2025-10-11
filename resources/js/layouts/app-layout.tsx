@@ -4,8 +4,12 @@ import Navbar from './app/navbar';
 import Content from './app/content';
 import Sidebar from './app/sidebar';
 import { ContextAwareConfirmation } from 'react-confirm';
+import { MoonLoader } from 'react-spinners';
+import { usePageContext } from '@/lib/hooks/use-page-context';
 
 const AppLayout = ({ children, title, page }: { children: ReactNode; title: string; page: string }) => {
+    const { showLoader, loaderText } = usePageContext();
+
     return (
         <>
             <Head title={title} />
@@ -15,6 +19,10 @@ const AppLayout = ({ children, title, page }: { children: ReactNode; title: stri
                 {children}
             </div>
             <ContextAwareConfirmation.ConfirmationRoot />
+            {showLoader && <div className='fixed z-50 shadow-2xl bg-primary-500 rounded-sm flex gap-3 flex-col items-center p-5 px-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+                <MoonLoader className="mt-1" size={30} />
+                <div className="text-lg">{loaderText}</div>
+            </div>}
         </>
     );
 };

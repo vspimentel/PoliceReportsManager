@@ -47,15 +47,6 @@ export function formatDateTimeLiteral(dateString: string) {
     }).format(date);
 }
 
-export function calculateAge(birthDate: string, toDate?: string) {
-    const birth = new Date(birthDate);
-    const date = toDate ? new Date(toDate) : new Date();
-    let age = date.getFullYear() - birth.getFullYear();
-    const diff = date.getMonth() - birth.getMonth();
-    if (diff < 0 || (diff === 0 && date.getDate() < birth.getDate())) age--;
-    return age;
-}
-
 export function formatDateTimeIO(date: Date) {
     return date.toISOString().split('T').join(' ').slice(0, 19);
 }
@@ -66,6 +57,22 @@ export function formatDateIO(date: Date) {
 
 export function formatTimeIO(date: Date) {
     return date.toTimeString().split(' ')[0].slice(0, 5);
+}
+
+export function calculateAge(birthDate: string, toDate?: string) {
+    const birth = new Date(birthDate);
+    const date = toDate ? new Date(toDate) : new Date();
+    let age = date.getFullYear() - birth.getFullYear();
+    const diff = date.getMonth() - birth.getMonth();
+    if (diff < 0 || (diff === 0 && date.getDate() < birth.getDate())) age--;
+    return age;
+}
+
+export function roundTimestamp(dateString: string) {
+    const date = new Date(dateString);
+    if (date.getSeconds() >= 55) date.setMinutes(date.getMinutes() + 1);
+    date.setSeconds(0, 0);
+    return date.getTime();
 }
 
 export function extractValueFromEvent(

@@ -94,6 +94,7 @@ class PersonService
             $oldPhoto = $person->photo;
             $person->update($data->except("photo")->toArray());
             $person = PersonUpdate::updatePhoto($person, $data->get("photo"), $oldPhoto);
+            $person->touch();
             return $person;
         } catch (ValidationException $e) {
             throw $i ? CommonUtils::addIndexToException($e, $i) : $e;
