@@ -2,18 +2,27 @@ import InputAutocomplete from "@/components/ui/input-autocomplete";
 import InputLabel from "@/components/ui/input-label";
 import Section from "@/components/ui/section";
 import ToggleButton from "@/components/ui/toggle-button";
+import { useReportContext } from "@/lib/hooks/use-report-context";
 import { extractValueFromEvent } from "@/lib/utils/common";
 import { FELCVComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
-import { usePage } from "@inertiajs/react";
+import { SetDataAction, usePage } from "@inertiajs/react";
 import { useCallback } from "react";
 
-export default function ComplementFELCVForm({ complement, setData }: { complement: FELCVComplementForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCVComplementForm>>> }) {
+export default function ComplementFELCVForm() {
     const errors = usePage().props.errors as Record<string, string>;
+
+    const { report, setReport } = useReportContext() as {
+        report: ReportForm<FELCVComplementForm>,
+        setReport: SetDataAction<ReportForm<FELCVComplementForm>>
+    };
+
+    const complement = report.complement;
+
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
-        setData((data: ReportForm<FELCVComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,

@@ -1,18 +1,14 @@
-import { AnyComplementForm, FELCCComplementForm, FELCVComplementForm } from "@/types/modules/reports/complements";
 import ComplementFELCCForm from "./complement-felcc-form";
-import { ReportForm } from "@/types/modules/reports/reports";
 import ComplementFELCVForm from "./complement-felcv-form";
+import { useReportContext } from "@/lib/hooks/use-report-context";
 
-export default function ComplementForm({ complement, setData, reportClass }: { complement: AnyComplementForm, setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>, reportClass: string }) {
+export default function ComplementForm() {
+    const { report } = useReportContext();
     return (
         <>
-            {reportClass === 'felcc' && (
-                <ComplementFELCCForm complement={complement as FELCCComplementForm} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>} />
-            )}
+            {report.report_class === 'felcc' && <ComplementFELCCForm />}
 
-            {reportClass === 'felcv' && (
-                <ComplementFELCVForm complement={complement as FELCVComplementForm} setData={setData as React.Dispatch<React.SetStateAction<ReportForm<FELCVComplementForm>>>} />
-            )}
+            {report.report_class === 'felcv' && <ComplementFELCVForm />}
         </>
     );
 }

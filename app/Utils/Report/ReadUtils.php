@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class ReadUtils
 {
-    public static function joinWithComplements($reports, $cols)
+    public static function joinWithComplements($reports, array $cols)
     {
         $complements = null;
         foreach (Report::REPORT_COMPLEMENTS as $complement) {

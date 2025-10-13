@@ -4,8 +4,6 @@ import { DB_IMAGE_PATH } from '@/lib/constants';
 import { getPersonByCI } from '@/lib/utils/api';
 import { cn, extractValueFromEvent } from '@/lib/utils/common';
 import { AnyPivot, PersonForm as PersonFormType } from '@/types/modules/people/people';
-import { AnyComplementForm } from '@/types/modules/reports/complements';
-import { ReportForm } from '@/types/modules/reports/reports';
 import { useQuery } from '@tanstack/react-query';
 import { IdCard, User2Icon, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
@@ -17,25 +15,16 @@ import InputLabel from '../../ui/input-label';
 import ToggleButton from '../../ui/toggle-button';
 import PivotForm from './pivots/pivot-form';
 import { usePage } from '@inertiajs/react';
+import { useReportContext } from '@/lib/hooks/use-report-context';
 
-export default function PersonForm({
-    children,
-    setData,
-    reportClass,
-    index,
-    person,
-}: {
-    children?: React.ReactNode;
-    setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>;
-    reportClass: string;
-    isEditing?: boolean;
-    index: number | string;
-    person: PersonFormType<AnyPivot>;
-}) {
+export default function PersonForm({ children, index, person }: { children?: React.ReactNode; index: number | string; person: PersonFormType<AnyPivot>; }) {
+
     const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
     const [query, setQuery] = useState('');
 
     const errors = usePage().props.errors as Record<string, string>;
+
+    const { setReport } = useReportContext()
 
     const { data: result, isLoading } = useQuery({
         queryKey: ['search_person', query],
@@ -45,7 +34,7 @@ export default function PersonForm({
 
     useEffect(() => {
         if (result) {
-            setData((data: ReportForm<AnyComplementForm>) => ({
+            setReport((data) => ({
                 ...data,
                 complement: {
                     ...data.complement,
@@ -60,7 +49,7 @@ export default function PersonForm({
     }, [result]);
 
     const handleRemovePerson = useCallback(() => {
-        setData((data: ReportForm<AnyComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -72,7 +61,7 @@ export default function PersonForm({
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
-        setData((data: ReportForm<AnyComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -89,7 +78,7 @@ export default function PersonForm({
                 return;
             }
             setPhotoPreview(URL.createObjectURL(file));
-            setData((data: ReportForm<AnyComplementForm>) => ({
+            setReport((data) => ({
                 ...data,
                 complement: {
                     ...data.complement,
@@ -120,7 +109,7 @@ export default function PersonForm({
 
     const onRemoveImage = useCallback((index: number | string) => {
         setPhotoPreview(null);
-        setData((data: ReportForm<AnyComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -294,7 +283,7 @@ export default function PersonForm({
                             />
                         </InputLabel>
                     </div>
-                    <PivotForm setData={setData} reportClass={reportClass} index={index} person={person} />
+                    <PivotForm index={index} person={person} />
                 </div>
             </div>
             <div className="mt-3 flex w-full flex-col gap-3">{children}</div>

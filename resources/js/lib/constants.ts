@@ -1,3 +1,5 @@
+import { CarFront, Flame, Globe, House, LucideProps, ShieldBan, Target, TrafficCone, TreePine } from 'lucide-react';
+
 export const APP_IMAGE_PATH = '/images/app';
 export const DB_IMAGE_PATH = '/storage/database';
 export const API_URL = '/api';
@@ -6,47 +8,56 @@ type ReportLabels = {
     name: string;
     type: string;
     plural: string;
+    icon: React.ComponentType<LucideProps>;
 };
 
 export const REPORT_TYPES: Record<string, ReportLabels> = {
     felcc: {
         name: 'FELCC',
-        type: 'Caso de la FELCC',
-        plural: 'Casos de la FELCC',
+        type: 'Caso de FELCC',
+        plural: 'Casos de FELCC',
+        icon: ShieldBan,
     },
     felcv: {
         name: 'FELCV',
-        type: 'Caso de la FELCV',
-        plural: 'Casos de la FELCV',
+        type: 'Caso de FELCV',
+        plural: 'Casos de FELCV',
+        icon: House,
     },
     transit: {
         name: 'Tránsito',
         type: 'Caso de tránsito',
         plural: 'Casos de tránsito',
+        icon: TrafficCone,
     },
     contravention: {
         name: 'Contravenciones',
         type: 'Contravención',
         plural: 'Contravenciones',
+        icon: Target,
     },
     interpol: {
         name: 'Interpol',
-        type: 'Caso de la Interpol',
-        plural: 'Casos de la Interpol',
+        type: 'Caso de Interpol',
+        plural: 'Casos de Interpol',
+        icon: Globe,
     },
     pofoma: {
         name: 'POFOMA',
-        type: 'Caso de la POFOMA',
-        plural: 'Casos de la POFOMA',
+        type: 'Caso de POFOMA',
+        plural: 'Casos de POFOMA',
+        icon: TreePine,
     },
     diprove: {
         name: 'DIPROVE',
-        type: 'Caso de la DIPROVE',
-        plural: 'Casos de la DIPROVE',
+        type: 'Caso de DIPROVE',
+        plural: 'Casos de DIPROVE',
+        icon: CarFront,
     },
     firefighters: {
         name: 'Bomberos',
         type: 'Caso de bomberos',
         plural: 'Casos de bomberos',
+        icon: Flame,
     },
 };

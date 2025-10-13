@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
-import { resolve } from 'node:path';
+import path from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -18,8 +18,14 @@ export default defineConfig({
         jsx: 'automatic',
     },
     resolve: {
+        preserveSymlinks: true,
         alias: {
-            'ziggy-js': resolve(__dirname, 'vendor/tightenco/ziggy'),
+            '@VinSystems/ui-views-js': path.resolve(__dirname, '../../library/npm/ui-views-js/src'),
+            '@tanstack/react-query': path.resolve(__dirname, './node_modules/@tanstack/react-query'),
+            '@inertiajs/react': path.resolve(__dirname, './node_modules/@inertiajs/react'),
         },
+    },
+    build: {
+        rollupOptions: { external: ['react', 'react-dom', 'axios', '@tanstack/react-query', '@inertiajs/react'] },
     },
 });

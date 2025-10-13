@@ -14,9 +14,9 @@ import { ReportFilters, ReportResponse } from '@/types/modules/reports/reports';
 import { Link, useForm } from '@inertiajs/react';
 import { File, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { ToastContainer } from 'react-toastify';
 
 export default function Index({ reports, coords, filters, success }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters, success: string | null }) {
+
     useEffect(() => {
         if (success) {
             showToast(success, 'success');
@@ -33,7 +33,6 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         sortBy: filters.sortBy || 'event_datetime',
         order: filters.order || 'desc',
     });
-
 
     const { showLoader, hideLoader } = useLoader('Buscando...');
 
@@ -174,7 +173,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                             <Table.HeaderCell className="w-1/5" sortable={true} columnName={'nature'}>Naturaleza del caso</Table.HeaderCell>
                         </Table.Header>
                         <Table.Body>
-                            {reports.data.map((report, index) => (
+                            {reports.data.length > 0 ? (reports.data.map((report, index) => (
                                 <Table.Row key={index}>
                                     <Table.BodyCell>
                                         <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
@@ -188,12 +187,15 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                                     </Table.BodyCell>
                                     <Table.BodyCell className={'uppercase'} title={report.nature}>{report.nature}</Table.BodyCell>
                                 </Table.Row>
-                            ))}
+                            ))) : (
+                                <Table.Row>
+                                    <Table.BodyCell colSpan={4} className="text-center">No se encontraron resultados</Table.BodyCell>
+                                </Table.Row>
+                            )}
                         </Table.Body>
                     </Table>
                     <Pagination data={reports} />
                 </div>
-                <ToastContainer />
             </AppLayout.Content>
         </AppLayout>
     );

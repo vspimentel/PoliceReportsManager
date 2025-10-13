@@ -10,7 +10,6 @@ import { PersonFilters, PersonResponse } from '@/types/modules/people/people';
 import { Link, useForm } from '@inertiajs/react';
 import { File, Search, User2Icon } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
-import { ToastContainer } from 'react-toastify';
 import ToggleButton from '@/components/ui/toggle-button';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import useLoader from '@/lib/hooks/use-loader';
@@ -122,7 +121,7 @@ export default function Index({ people, filters, success }: { people: PersonResp
                             <Table.HeaderCell className="w-1/10" sortable={true} columnName={'reports'}>Denuncias</Table.HeaderCell>
                         </Table.Header>
                         <Table.Body>
-                            {people.data.map((person, index) => (
+                            {people.data.length > 0 ? (people.data.map((person, index) => (
                                 <Table.Row key={index}>
                                     <Table.BodyCell>
                                         <Link href={route('people.show', person.id)} className='flex items-center gap-2 group'>
@@ -163,12 +162,15 @@ export default function Index({ people, filters, success }: { people: PersonResp
                                         </div>
                                     </Table.BodyCell>
                                 </Table.Row>
-                            ))}
+                            ))) : (
+                                <Table.Row>
+                                    <Table.BodyCell colSpan={6} className="text-center">No se encontraron resultados</Table.BodyCell>
+                                </Table.Row>
+                            )}
                         </Table.Body>
                     </Table>
                     <Pagination data={people} />
                 </div>
-                <ToastContainer />
             </AppLayout.Content>
         </AppLayout>
     );

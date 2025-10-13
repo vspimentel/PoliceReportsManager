@@ -34,7 +34,7 @@ export default function PersonData({ person, showMilitaryData = false, report }:
         <>
             <div className="flex w-full gap-1">
                 <div className="border-primary-900 flex aspect-square w-52 items-center justify-center rounded-xs border bg-gray-300 relative overflow-hidden">
-                    {!isCurrent && person.pivot && <div className='absolute top-1 left-1/2 -translate-x-1/2 z-20 w-30'>
+                    {!isCurrent && person.pivot && <div className='absolute top-3 left-1/2 -translate-x-1/2 z-20 w-30'>
                         <ToggleButton type='FILTER' onChange={handleChange} defaultSelected={"true"}>
                             <ToggleButton.Option text="Registro" value="true" />
                             <ToggleButton.Option text="Actual" value="false" />

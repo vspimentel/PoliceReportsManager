@@ -3,13 +3,13 @@ import React, { ComponentType } from 'react';
 import { Input } from './input';
 import { cn } from '@/lib/utils/common';
 
-const InputLabel = ({ children, className }: { children: React.ReactNode; className?: string }) => {
-    return <div className={cn("flex flex-col gap-1", className)}>{children}</div>;
+const InputLabel = ({ children, className, horizontal = false }: { children: React.ReactNode; className?: string; horizontal?: boolean }) => {
+    return <div className={cn("flex", className, horizontal ? "gap-3 items-center" : "flex-col gap-1")}>{children}</div>;
 };
 
 const Label = ({ htmlFor, children, className }: { htmlFor: string; children: React.ReactNode; className?: string }) => {
     return (
-        <label htmlFor={htmlFor} className={cn('text-sm text-gray-700', className)}>
+        <label htmlFor={htmlFor} className={cn('text-sm text-gray-700 whitespace-nowrap', className)}>
             {children}
         </label>
     );

@@ -4,11 +4,13 @@ import { useCallback, useRef } from "react";
 import { useDropzone } from "react-dropzone";
 import Slider from "react-slick";
 import { Icon } from "./icon";
-import { AnyComplementForm } from "@/types/modules/reports/complements";
-import { ReportForm } from "@/types/modules/reports/reports";
 import { DB_IMAGE_PATH } from "@/lib/constants";
+import { useReportContext } from "@/lib/hooks/use-report-context";
 
-const ImagesInput = ({ report, setData }: { report: ReportForm<AnyComplementForm>, setData: React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>> }) => {
+const ImagesInput = () => {
+
+  const { report, setReport } = useReportContext()
+
   const sliderRef = useRef<Slider | null>(null);
 
   const settings = {
@@ -30,18 +32,18 @@ const ImagesInput = ({ report, setData }: { report: ReportForm<AnyComplementForm
       }
     });
 
-    setData((prev: ReportForm<AnyComplementForm>) => {
+    setReport((data) => {
       return {
-        ...prev,
-        images: [...prev.images, ...Array.from(files)],
+        ...data,
+        images: [...data.images, ...Array.from(files)],
       };
     });
   }, []);
 
   const onRemoveImage = useCallback((index: number) => {
-    setData((prev: ReportForm<AnyComplementForm>) => ({
-      ...prev,
-      images: prev.images.filter((_, i) => i !== index),
+    setReport((data) => ({
+      ...data,
+      images: data.images.filter((_, i) => i !== index),
     }))
   }, []);
 

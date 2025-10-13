@@ -1,27 +1,26 @@
 import InputLabel from '@/components/ui/input-label';
 import Select from '@/components/ui/select';
 import ToggleButton from '@/components/ui/toggle-button';
+import { useReportContext } from '@/lib/hooks/use-report-context';
 import { extractValueFromEvent } from '@/lib/utils/common';
 import { FELCVPivot, PersonForm } from '@/types/modules/people/people';
 import { FELCVComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
-import { usePage } from '@inertiajs/react';
+import { SetDataAction, usePage } from '@inertiajs/react';
 import { useCallback } from 'react';
 
-export default function PivotFELCVForm({
-    setData,
-    index,
-    person,
-}: {
-    setData: React.Dispatch<React.SetStateAction<ReportForm<FELCVComplementForm>>>;
-    index: number | string;
-    person: PersonForm<FELCVPivot>;
-}) {
+export default function PivotFELCVForm({ index, person, }: { index: number | string; person: PersonForm<FELCVPivot>; }) {
+
     const errors = usePage().props.errors as Record<string, string>;
+
+    const { setReport } = useReportContext() as {
+        setReport: SetDataAction<ReportForm<FELCVComplementForm>>
+    };
+
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
-        setData((data: any) => ({
+        setReport((data: any) => ({
             ...data,
             complement: {
                 ...data.complement,

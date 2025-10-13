@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Web\PeopleController;
 use App\Http\Controllers\Web\ReportController;
+use App\Http\Controllers\Web\StatisticsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,6 +24,10 @@ Route::controller(PeopleController::class)->group(function () {
     Route::get('/people', 'index')->name('people.index');
     Route::get('/person/{person}', 'show')->name('people.show');
     Route::put('/person/{person}', 'update')->name('people.update');
+});
+
+Route::controller(StatisticsController::class)->group(function () {
+    Route::get('/statistics', 'index')->name('statistics.index');
 });
 
 //CSRF Token (Delete later)

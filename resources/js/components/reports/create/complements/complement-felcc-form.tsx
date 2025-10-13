@@ -5,18 +5,27 @@ import Section from "@/components/ui/section";
 import { extractValueFromEvent } from "@/lib/utils/common";
 import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
-import { usePage } from "@inertiajs/react";
+import { SetDataAction, usePage } from "@inertiajs/react";
 import { PlusCircleIcon } from "lucide-react";
 import { useCallback } from "react";
 import PropertyFELCCForm from "../additional-forms/felcc-property-form";
 import { getFELCCPropertyForm } from "@/lib/utils/typing-aditional";
+import { useReportContext } from "@/lib/hooks/use-report-context";
 
-export default function ComplementFELCCForm({ complement, setData }: { complement: FELCCComplementForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>> }) {
+export default function ComplementFELCCForm() {
     const errors = usePage().props.errors as Record<string, string>;
+
+    const { report, setReport } = useReportContext() as {
+        report: ReportForm<FELCCComplementForm>,
+        setReport: SetDataAction<ReportForm<FELCCComplementForm>>
+    };
+
+    const complement = report.complement;
+
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -26,7 +35,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
     }, []);
 
     const handleAddProperty = useCallback(() => {
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -101,7 +110,7 @@ export default function ComplementFELCCForm({ complement, setData }: { complemen
             </Section>
             <Section title="Secuestro de bienes y divisas">
                 {complement.properties.map((property) => (
-                    <PropertyFELCCForm property={property} index={property.id} key={property.id} setData={setData} />
+                    <PropertyFELCCForm property={property} index={property.id} key={property.id} />
                 ))}
                 <div
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-dashed border-gray-500 p-3 text-gray-500 hover:border-gray-700 hover:text-gray-700"

@@ -4,28 +4,29 @@ import { Icon } from '@/components/ui/icon';
 import InputLabel from '@/components/ui/input-label';
 import Select from '@/components/ui/select';
 import { extractValueFromEvent } from '@/lib/utils/common';
-import { AnyPivot, FELCCPivot, PersonForm as PersonFormType } from '@/types/modules/people/people';
-import { AnyComplementForm, FELCCComplementForm } from '@/types/modules/reports/complements';
+import { FELCCPivot, PersonForm as PersonFormType } from '@/types/modules/people/people';
+import { FELCCComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { PlusCircleIcon } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
 import Section from '../../../ui/section';
-import { usePage } from '@inertiajs/react';
+import { SetDataAction, usePage } from '@inertiajs/react';
 import { getPeopleForm } from '@/lib/utils/typing-person';
+import { useReportContext } from '@/lib/hooks/use-report-context';
 
-export default function FELCCSubjectsForm({
-    people,
-    setData,
-    reportClass,
-}: {
-    people: PersonFormType<AnyPivot>[];
-    setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>;
-    reportClass: string;
-}) {
+export default function FELCCSubjectsForm() {
+
     const errors = usePage().props.errors as Record<string, string>;
 
+    const { report, setReport } = useReportContext() as {
+        report: ReportForm<FELCCComplementForm>,
+        setReport: SetDataAction<ReportForm<FELCCComplementForm>>
+    };
+
+    const people = report.complement.people;
+
     useEffect(() => {
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -39,7 +40,7 @@ export default function FELCCSubjectsForm({
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -49,7 +50,7 @@ export default function FELCCSubjectsForm({
     }, []);
 
     const handleAddPerson = useCallback((role: string) => {
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -63,13 +64,7 @@ export default function FELCCSubjectsForm({
             <Section title={'Datos de los sindicados'}>
                 {people.filter((person) => person.pivot.role === 'SINDICADO')
                     .map((person) => (
-                        <PersonForm
-                            key={person.id}
-                            setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>}
-                            reportClass={reportClass}
-                            index={person.id}
-                            person={person}
-                        >
+                        <PersonForm key={person.id} index={person.id} person={person}>
                             <div className="border-primary-900 flex w-full flex-col gap-2 rounded-sm border p-3">
                                 <CheckboxLabel>
                                     <CheckboxLabel.Box
@@ -145,13 +140,7 @@ export default function FELCCSubjectsForm({
             <Section title={'Datos de las víctimas'}>
                 {people.filter((person) => person.pivot.role === 'VICTIMA')
                     .map((person) => (
-                        <PersonForm
-                            key={person.id}
-                            setData={setData as React.Dispatch<React.SetStateAction<ReportForm<AnyComplementForm>>>}
-                            reportClass={reportClass}
-                            index={person.id}
-                            person={person}
-                        >
+                        <PersonForm key={person.id} index={person.id} person={person}>
                             <div className="border-primary-900 w-full rounded-sm border p-3">
                                 <CheckboxLabel>
                                     <CheckboxLabel.Box

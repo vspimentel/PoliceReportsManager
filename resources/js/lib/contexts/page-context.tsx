@@ -24,6 +24,9 @@ export const PageContextProvider = ({ children }: { children: ReactNode }) => {
     const { data: rates } = useQuery({
         queryKey: ['currency'],
         queryFn: async () => getCurrentCurrencyRates(),
+        staleTime: Infinity,
+        refetchOnWindowFocus: false,
+        refetchOnMount: false,
     });
 
     return (

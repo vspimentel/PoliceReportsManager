@@ -53,28 +53,19 @@ class ReportService
 
     public static function searchReports(Request $request)
     {
-        $prompt = $request->prompt;
+        $prompt = strtoupper($request->prompt);
         $fields = $request->fields;
         $search = $request->search;
 
-        $reports = Report::query();
-        if (in_array('nature', $fields)) {
-            $reports = ReportRead::joinWithComplements($reports, ['nature']);
-        }
-
-        $selects = [];
-        foreach ($fields as $field) {
-            $selects[] = in_array($field, $search) ? DB::raw("UPPER($field) AS $field") : $field;
-        }
-        $reports->select($selects);
-
-        $reports->where(function ($reports) use ($search, $prompt) {
-            foreach ($search as $s) {
-                $reports->orWhere($s, 'like', "%{$prompt}%");
-            }
-        });
-
-        $reports->distinct()->limit(5);
+        $reports = Report::query()
+            ->select($fields)
+            ->where(function ($query) use ($search, $prompt) {
+                foreach ($search as $field) {
+                    $query->orWhereRaw("UPPER($field) LIKE ?", ["%{$prompt}%"]);
+                }
+            })
+            ->distinct()
+            ->limit(5);
 
         return $reports->get();
     }

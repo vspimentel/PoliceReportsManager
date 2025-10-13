@@ -14,15 +14,16 @@ import { DB_IMAGE_PATH, REPORT_TYPES } from '@/lib/constants';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
-import { Link, router } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 import { ControlPosition } from '@vis.gl/react-google-maps';
 import { ArrowLeft, Delete, Download, Edit, File } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { ToastContainer } from 'react-toastify';
 import axios from 'axios';
 import JSZip from 'jszip';
+import useLoader from '@/lib/hooks/use-loader';
 
 export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
+
     useEffect(() => {
         if (success) showToast(success, 'success');
     }, [success]);
@@ -45,20 +46,32 @@ export default function Show({ report, success }: { report: Report<AnyComplement
         setShowGallery(false);
     };
 
+    const { delete: destroy, processing } = useForm();
+
     const handleDelete = async () => {
-        const result = await confirm({
+        const confirmed = await confirm({
             title: 'Eliminar denuncia',
             message: "¿Está seguro de que desea eliminar esta denuncia? Esta acción no se puede deshacer.",
             action: 'Eliminar',
             type: 'error',
         });
-        if (!result) return;
-        router.delete(route('reports.destroy', report.id));
+        if (!confirmed) return;
+        destroy(route('reports.destroy', { report: report.id }), {
+            preserveScroll: true,
+        });
     };
+
+    const { showLoader, hideLoader } = useLoader('Eliminando...');
+
+    useEffect(() => {
+        if (processing) showLoader();
+        else hideLoader();
+        return () => hideLoader();
+    }, [processing]);
 
     const handleDownloadAll = async () => {
         const zip = new JSZip();
-        const folder = zip.folder(`imagenes-${report.report_code}`);
+        const folder = zip.folder(`imágenes-${report.report_code}`);
         const downloads = report.images.map(async (image) => {
             const url = `${DB_IMAGE_PATH}/${image.filename}`;
             const response = await axios.get(url, { responseType: 'blob' });
@@ -66,13 +79,15 @@ export default function Show({ report, success }: { report: Report<AnyComplement
         });
         await Promise.allSettled(downloads);
         const zipFile = await zip.generateAsync({ type: 'blob' });
+
         const link = document.createElement('a');
         link.href = URL.createObjectURL(zipFile);
-        link.download = `imagenes-${report.report_code}.zip`;
+        link.download = `imágenes-${report.report_code}.zip`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
     }
+
     return (
         <>
             <AppLayout title="Denuncia" page="reports">
@@ -274,7 +289,6 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                             </FieldCol>
                         </Section>
                     </div>
-                    <ToastContainer />
                 </AppLayout.Content>
                 {report.images.length > 0 && (
                     <GalleryModal

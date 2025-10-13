@@ -2,24 +2,28 @@ import { Icon } from "@/components/ui/icon";
 import InputLabel from "@/components/ui/input-label";
 import Select from "@/components/ui/select";
 import { usePageContext } from "@/lib/hooks/use-page-context";
+import { useReportContext } from "@/lib/hooks/use-report-context";
 import { extractValueFromEvent } from "@/lib/utils/common";
 import { getFELCCPropertyForm } from "@/lib/utils/typing-aditional";
 import { FELCCPropertyForm } from "@/types/modules/reports/additional";
 import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
-import { usePage } from "@inertiajs/react";
+import { SetDataAction, usePage } from "@inertiajs/react";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 
-export default function PropertyFELCCForm({ property, setData, index }: { property: FELCCPropertyForm, setData: React.Dispatch<React.SetStateAction<ReportForm<FELCCComplementForm>>>, index: number | string }) {
+export default function PropertyFELCCForm({ property, index }: { property: FELCCPropertyForm, index: number | string }) {
     const errors = usePage().props.errors as Record<string, string>;
+
     const { currencyRates: rates } = usePageContext();
+    const { setReport } = useReportContext() as { setReport: SetDataAction<ReportForm<FELCCComplementForm>> };
+
     const previousType = useRef<string>(property.type);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -29,7 +33,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
     }, []);
 
     const handleRemoveProperty = useCallback(() => {
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -40,7 +44,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
 
     useEffect(() => {
         if (property.type === previousType.current) return;
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
@@ -56,7 +60,7 @@ export default function PropertyFELCCForm({ property, setData, index }: { proper
         if (!rates?.bob[currency]) return;
         const rate = rates.bob[currency];
         const conversion = property.amount ? Math.round(property.amount / rate).toFixed(2) : 0.00;
-        setData((data: ReportForm<FELCCComplementForm>) => ({
+        setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,

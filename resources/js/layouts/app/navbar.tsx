@@ -27,7 +27,7 @@ export default function Navbar({ page }: { page: string }) {
                     Perfiles
                 </Link>
                 <Link
-                    href={''}
+                    href={route('statistics.index')}
                     className={
                         'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
                         (page == 'statistics' ? 'underline' : 'text-gray-500')

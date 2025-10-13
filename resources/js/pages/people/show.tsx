@@ -6,7 +6,6 @@ import { AnyPivot, FELCCPivot, Person } from '@/types/modules/people/people';
 import { ArrowLeft, Edit, File, User2Icon } from 'lucide-react';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import Section from '@/components/ui/section';
-import { ToastContainer } from 'react-toastify';
 import PersonData from '@/components/people/show/person-data';
 import GoogleMap from '@/components/maps/google-map';
 import { ControlPosition } from '@vis.gl/react-google-maps';
@@ -25,9 +24,9 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
     useEffect(() => {
         const keys = Object.keys(errors);
         if (keys.length > 0) {
-            const key = keys[0];
+            const error = errors[keys[0]];
             const length = keys.length;
-            showToast(`${errors[key]} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
+            showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
         }
     }, [errors]);
 
@@ -217,7 +216,6 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
                             </Section>
                         )}
                     </div>
-                    <ToastContainer />
                 </AppLayout.Content>
                 <EditModal
                     show={showEdit}

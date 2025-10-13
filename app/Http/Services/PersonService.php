@@ -6,7 +6,6 @@ use App\Models\Person;
 use App\Utils\CommonUtils;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Utils\Person\CreateUtils as PersonCreate;
 use App\Utils\Person\UpdateUtils as PersonUpdate;
 use Illuminate\Validation\ValidationException;
@@ -41,25 +40,19 @@ class PersonService
 
     public static function searchPeople(Request $request)
     {
-        $prompt = $request->prompt;
+        $prompt = strtoupper($request->prompt);
         $fields = $request->fields;
         $search = $request->search;
 
-        $reports = Person::query();
-
-        $selects = [];
-        foreach ($fields as $field) {
-            $selects[] = in_array($field, $search) ? DB::raw("UPPER($field) AS $field") : $field;
-        }
-        $reports->select($selects);
-
-        $reports->where(function ($reports) use ($search, $prompt) {
-            foreach ($search as $s) {
-                $reports->orWhere($s, 'like', "%{$prompt}%");
-            }
-        });
-
-        $reports->distinct()->limit(5);
+        $reports = Person::query()
+            ->select($fields)
+            ->where(function ($query) use ($search, $prompt) {
+                foreach ($search as $field) {
+                    $query->orWhereRaw("UPPER($field) LIKE ?", ["%{$prompt}%"]);
+                }
+            })
+            ->distinct()
+            ->limit(5);
 
         return $reports->get();
     }
