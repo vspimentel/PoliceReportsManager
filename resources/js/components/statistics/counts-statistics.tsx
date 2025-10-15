@@ -25,7 +25,7 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
             preserveScroll: true,
             replace: true,
         });
-    }, [filters]);
+    }, [filters.counts]);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -47,7 +47,7 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
     });
 
     return (
-        <div className="w-full border border-black rounded-sm bg-primary-500 flex flex-col">
+        <div className="w-full border border-black rounded-xs bg-primary-500 flex flex-col">
             <div className="w-full flex justify-between p-3 border-b border-black">
                 <div className="font-inria text-xl">Estadísticas generales</div>
                 <div className="flex gap-3">
@@ -72,7 +72,7 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
 
 const ReportsCount = ({ count }: { count: ReportsCountType }) => {
     return (
-        <div className="w-full bg-white border rounded-sm p-3 h-25 flex flex-col gap-1 justify-center">
+        <div className="w-full bg-white border rounded-xs p-3 h-25 flex flex-col gap-1 justify-center">
             <div className="flex items-center gap-1">
                 <Icon iconNode={REPORT_TYPES[count.report_class].icon} className="w-8 h-8 leading-none" />
                 <div className="text-3xl">{count.count}</div>

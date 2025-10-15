@@ -14,8 +14,11 @@ class StatisticsController extends Controller
     {
         return Inertia::render('statistics/index', [
             'counts' => fn() => StatisticsService::getCountStatistics($request),
+            'coords' => fn() => StatisticsService::getCoordsStatistics($request),
+            'natures' => fn() => StatisticsService::getNatureStatistics($request),
             'filters' => [
                 'counts' => $request->input('counts', []),
+                'heatmap' => $request->input('heatmap', []),
             ],
         ]);
     }

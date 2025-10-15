@@ -10,6 +10,7 @@ import { SetDataAction, usePage } from "@inertiajs/react";
 import { useCallback } from "react";
 
 export default function ComplementFELCVForm() {
+
     const errors = usePage().props.errors as Record<string, string>;
 
     const { report, setReport } = useReportContext() as {

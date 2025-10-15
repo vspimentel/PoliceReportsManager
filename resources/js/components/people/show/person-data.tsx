@@ -1,4 +1,4 @@
-import { calculateAge, cn, formatDate, roundTimestamp } from '@/lib/utils/common';
+import { calculateAge, cn, formatDate } from '@/lib/utils/common';
 import { AnyPivot, Person } from '@/types/modules/people/people';
 import Field from '../../ui/field';
 import { User2Icon } from 'lucide-react';
@@ -17,13 +17,6 @@ export default function PersonData({ person, showMilitaryData = false, report }:
         setShowSnapshot(value === "true");
     }, []);
 
-    const isCurrent = useMemo(() => {
-        if (!person.pivot) return true;
-        const personTimestamp = roundTimestamp(person.updated_at);
-        const snapshotTimestamp = roundTimestamp(person.pivot.snapshot.created_at);
-        return personTimestamp === snapshotTimestamp;
-    }, [person.pivot]);
-
     const [showSnapshot, setShowSnapshot] = useState<boolean>(true);
 
     const snapshot = useMemo(() => {
@@ -34,7 +27,7 @@ export default function PersonData({ person, showMilitaryData = false, report }:
         <>
             <div className="flex w-full gap-1">
                 <div className="border-primary-900 flex aspect-square w-52 items-center justify-center rounded-xs border bg-gray-300 relative overflow-hidden">
-                    {!isCurrent && person.pivot && <div className='absolute top-3 left-1/2 -translate-x-1/2 z-20 w-30'>
+                    {person.pivot && <div className='absolute top-3 left-1/2 -translate-x-1/2 z-20 w-30'>
                         <ToggleButton type='FILTER' onChange={handleChange} defaultSelected={"true"}>
                             <ToggleButton.Option text="Registro" value="true" />
                             <ToggleButton.Option text="Actual" value="false" />

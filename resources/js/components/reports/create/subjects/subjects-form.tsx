@@ -6,12 +6,8 @@ export default function SubjectsForm() {
     const { report } = useReportContext()
     return (
         <>
-            {report.report_class === 'felcc' &&
-                <FELCCSubjectsForm />
-            }
-            {report.report_class === 'felcv' &&
-                <FELCVSubjectsForm />
-            }
+            {report.report_class === 'felcc' && <FELCCSubjectsForm />}
+            {report.report_class === 'felcv' && <FELCVSubjectsForm />}
         </>
     );
 }

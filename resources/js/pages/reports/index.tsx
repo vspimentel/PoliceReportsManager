@@ -83,7 +83,7 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         }));
     }, []);
 
-    const handleCheckbox = ({ checked, value }: { checked: string | boolean; value: string }) => {
+    const handleCheckbox = (checked: string | boolean, value: string) => {
         setData((data) => ({
             ...data,
             types: checked ? [...data.types, value] : data.types.filter((type: string) => type !== value),
@@ -133,20 +133,16 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                     <CheckboxLabel>
                         <CheckboxLabel.Box
                             id="felcc"
-                            onChange={(event) => {
-                                handleCheckbox({ checked: event.target.checked, value: 'felcc' });
-                            }}
-                            defaultChecked={data.types.includes('felcc')}
+                            onChange={(event) => handleCheckbox(event.target.checked, 'felcc')}
+                            defaultValue={data.types.includes('felcc')}
                         />
                         <CheckboxLabel.Label htmlFor="felcc">Casos de la FELCC</CheckboxLabel.Label>
                     </CheckboxLabel>
                     <CheckboxLabel>
                         <CheckboxLabel.Box
                             id="felcv"
-                            onChange={(event) => {
-                                handleCheckbox({ checked: event.target.checked, value: 'felcv' });
-                            }}
-                            defaultChecked={data.types.includes('felcv')}
+                            onChange={(event) => handleCheckbox(event.target.checked, 'felcv')}
+                            defaultValue={data.types.includes('felcv')}
                         />
                         <CheckboxLabel.Label htmlFor="felcv">Casos de la FELCV</CheckboxLabel.Label>
                     </CheckboxLabel>

@@ -32,18 +32,15 @@ class ReadUtils
 
     public static function joinWithCount($people)
     {
-        $allReports = null;
-        foreach (Report::REPORT_COMPLEMENTS as $complement) {
+        $allReports = array_reduce(Report::REPORT_COMPLEMENTS, function ($acc, $complement) {
             $reports = DB::table($complement['people_relation_table'])
                 ->select('person_id', 'deleted')
                 ->join($complement['table'], "{$complement['table']}.id", '=', "{$complement['people_relation_table']}.{$complement['people_relation_id']}")
                 ->join('reports', 'reports.complement_id', '=', "{$complement['table']}.id");
+            return $acc ? $acc->unionAll($reports) : $reports;
+        }, null);
 
-            if ($allReports) $allReports->unionAll($reports);
-            else $allReports = $reports;
-        }
-
-        $complements = DB::table(DB::raw("({$allReports->toSql()}) as reports_count"))
+        $complements = DB::table(DB::raw("({$allReports?->toSql()}) as reports_count"))
             ->select('person_id', DB::raw('COUNT(*) as reports'))
             ->where('deleted', false)
             ->groupBy('person_id');

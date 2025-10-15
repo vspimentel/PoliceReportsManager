@@ -9,10 +9,11 @@ import { SetDataAction, usePage } from "@inertiajs/react";
 import { PlusCircleIcon } from "lucide-react";
 import { useCallback } from "react";
 import PropertyFELCCForm from "../additional-forms/felcc-property-form";
-import { getFELCCPropertyForm } from "@/lib/utils/typing-aditional";
+import { getFELCCPropertyForm } from "@/lib/utils/typing-additional";
 import { useReportContext } from "@/lib/hooks/use-report-context";
 
 export default function ComplementFELCCForm() {
+
     const errors = usePage().props.errors as Record<string, string>;
 
     const { report, setReport } = useReportContext() as {
@@ -114,9 +115,7 @@ export default function ComplementFELCCForm() {
                 ))}
                 <div
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-dashed border-gray-500 p-3 text-gray-500 hover:border-gray-700 hover:text-gray-700"
-                    onClick={() => {
-                        handleAddProperty();
-                    }}
+                    onClick={() => { handleAddProperty() }}
                 >
                     <Icon iconNode={PlusCircleIcon} />
                     <span>Agregar bienes</span>

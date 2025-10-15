@@ -1,16 +1,20 @@
-import CountsStatistics from "@/components/statistics/counts";
+import CountsStatistics from "@/components/statistics/counts-statistics";
+import HeatmapStatistics from "@/components/statistics/heatmap-statisctics";
 import AppLayout from "@/layouts/app-layout";
 import { StatisticsContextProvider } from "@/lib/contexts/statistics-context";
+import { HeatmapData } from "@/types/components/map";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import { StatisticsFilters } from "@/types/modules/statistics/general";
+import { NaturesCount } from "@/types/modules/statistics/heatmap";
 
-export default function Index({ counts, filters }: { counts: ReportsCount[]; filters: StatisticsFilters }) {
+export default function Index({ counts, coords, natures, filters }: { counts: ReportsCount[]; coords: HeatmapData[]; natures: NaturesCount[]; filters: StatisticsFilters }) {
     return (
         <AppLayout title="Denuncias" page="statistics">
             <AppLayout.Content className="w-full">
                 <StatisticsContextProvider filters={filters}>
                     <div className="flex flex-col gap-4 w-full">
                         <CountsStatistics counts={counts} />
+                        <HeatmapStatistics coords={coords} natures={natures} />
                     </div>
                 </StatisticsContextProvider>
             </AppLayout.Content>

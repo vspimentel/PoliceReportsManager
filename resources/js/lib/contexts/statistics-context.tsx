@@ -13,11 +13,20 @@ export type StatisticsContextType = {
 export const StatisticsContext = createContext<StatisticsContextType | undefined>(undefined);
 
 export const StatisticsContextProvider = ({ children, filters }: { children: ReactNode, filters: StatisticsFilters }) => {
+
     const { data, setData, get, processing } = useForm({
         counts: filters?.counts || {
             since: '',
             until: '',
-        }
+        },
+        heatmap: filters?.heatmap || {
+            types: [],
+            natures: [],
+            sinceDate: '',
+            untilDate: '',
+            sinceTime: '',
+            untilTime: '',
+        },
     } as StatisticsFilters);
 
     return (

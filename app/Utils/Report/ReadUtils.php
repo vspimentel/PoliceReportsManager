@@ -10,15 +10,10 @@ class ReadUtils
 {
     public static function joinWithComplements($reports, array $cols)
     {
-        $complements = null;
-        foreach (Report::REPORT_COMPLEMENTS as $complement) {
+        $complements = array_reduce(Report::REPORT_COMPLEMENTS, function ($acc, $complement) use ($cols) {
             $complement = $complement['class']::query()->select('id', ...$cols);
-            if ($complements) {
-                $complements->union($complement);
-            } else {
-                $complements = $complement;
-            }
-        }
+            return $acc ? $acc->union($complement) : $complement;
+        }, null);
 
         $reports->joinSub($complements, 'complements', function (JoinClause $join) {
             $join->on('reports.complement_id', '=', 'complements.id');

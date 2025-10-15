@@ -35,7 +35,7 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
             lat: parseFloat(report.lat),
             lng: parseFloat(report.lng),
             infoWindow: (<>
-                <div className="font-bold">Denuncia {report.report_code}</div>
+                <Link href={route('reports.show', report.id)} className="font-bold hover:underline">Denuncia {report.report_code}</Link>
                 <div>Unidad: {REPORT_TYPES[report.report_class].type.toUpperCase()}</div>
                 <div>Naturaleza: {report.complement.nature}</div>
                 <div>Fecha: {formatDateTime(report.event_datetime)}</div>

@@ -13,10 +13,11 @@ const Label = ({ htmlFor, children, className }: { htmlFor: string; children: Re
     );
 };
 
-const Box = ({ id, className, onChange, name, defaultChecked }: { id?: string, defaultChecked?: boolean, className?: string, name?: string, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
+const Box = ({ id, className, onChange, name, defaultValue, value }: { id?: string, defaultValue?: boolean, value?: boolean, className?: string, name?: string, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
     return <Checkbox
         id={id}
-        defaultChecked={defaultChecked}
+        defaultChecked={defaultValue}
+        checked={value}
         className={cn(className, 'cursor-pointer')}
         onCheckedChange={(checked) => {
             if (onChange) {

@@ -5,7 +5,6 @@ namespace App\Http\Services;
 use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Utils\Report\CreateUtils as ReportCreate;
 use App\Utils\Report\UpdateUtils as ReportUpdate;
 use App\Utils\Report\ReadUtils as ReportRead;

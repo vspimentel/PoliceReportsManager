@@ -7,7 +7,6 @@ export default function ComplementForm() {
     return (
         <>
             {report.report_class === 'felcc' && <ComplementFELCCForm />}
-
             {report.report_class === 'felcv' && <ComplementFELCVForm />}
         </>
     );

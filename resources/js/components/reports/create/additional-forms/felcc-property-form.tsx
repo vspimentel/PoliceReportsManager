@@ -4,7 +4,7 @@ import Select from "@/components/ui/select";
 import { usePageContext } from "@/lib/hooks/use-page-context";
 import { useReportContext } from "@/lib/hooks/use-report-context";
 import { extractValueFromEvent } from "@/lib/utils/common";
-import { getFELCCPropertyForm } from "@/lib/utils/typing-aditional";
+import { getFELCCPropertyForm } from "@/lib/utils/typing-additional";
 import { FELCCPropertyForm } from "@/types/modules/reports/additional";
 import { FELCCComplementForm } from "@/types/modules/reports/complements";
 import { ReportForm } from "@/types/modules/reports/reports";
