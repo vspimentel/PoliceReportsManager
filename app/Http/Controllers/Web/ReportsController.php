@@ -14,7 +14,7 @@ use Exception;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 
-class ReportController extends Controller
+class ReportsController extends Controller
 {
     public function index(Request $request)
     {
@@ -99,6 +99,8 @@ class ReportController extends Controller
         }
         return redirect()->route('reports.index')->with('success', 'Denuncia eliminada correctamente.');
     }
+
+    //TODO: Create a different controller for this
 
     public function import(Request $request)
     {

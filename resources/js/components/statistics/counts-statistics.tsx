@@ -1,10 +1,10 @@
 import { ReportsCount as ReportsCountType } from "@/types/modules/statistics/counts";
-import { Icon } from "../ui/icon";
 import InputLabel from "../ui/input-label";
 import { REPORT_TYPES } from "@/lib/constants";
 import useLoader from "@/lib/hooks/use-loader";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
+import ReportsCount from "./reports-count";
 
 const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
 
@@ -38,13 +38,13 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
         }));
     }, []);
 
-    counts = Object.keys(REPORT_TYPES).map((key) => {
+    const list = useMemo(() => Object.keys(REPORT_TYPES).map((key) => {
         const count = counts.find(c => c.report_class === key);
         return {
             report_class: key,
             count: count ? count.count : 0,
         }
-    });
+    }), [counts]);
 
     return (
         <div className="w-full border border-black rounded-xs bg-primary-500 flex flex-col">
@@ -62,7 +62,7 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
                 </div>
             </div>
             <div className="p-3 grid grid-cols-8 gap-1">
-                {counts.map((count) => (
+                {list.map((count) => (
                     <ReportsCount key={count.report_class} count={count} />
                 ))}
             </div>
@@ -70,16 +70,6 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
     );
 }
 
-const ReportsCount = ({ count }: { count: ReportsCountType }) => {
-    return (
-        <div className="w-full bg-white border rounded-xs p-3 h-25 flex flex-col gap-1 justify-center">
-            <div className="flex items-center gap-1">
-                <Icon iconNode={REPORT_TYPES[count.report_class].icon} className="w-8 h-8 leading-none" />
-                <div className="text-3xl">{count.count}</div>
-            </div>
-            <div className="text-xs">{REPORT_TYPES[count.report_class].plural}</div>
-        </div>
-    )
-}
+
 
 export default CountsStatistics;

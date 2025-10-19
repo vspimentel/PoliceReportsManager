@@ -1,0 +1,30 @@
+import { PlusCircle } from "lucide-react";
+import Button from "../ui/button";
+import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
+import { getGraphsFilters } from "@/lib/utils/typing-graphs";
+import { ReportsCount } from "@/types/modules/statistics/counts";
+import MainGraphs from "./main-graphs";
+
+const GraphsStatistics = ({ counts }: { counts: ReportsCount[] }) => {
+
+    const { setFilters } = useStatisticsContext();
+
+    const handleAddGraph = () => {
+        setFilters((data) => ({
+            ...data,
+            graphs: [...(data.graphs || []), getGraphsFilters()]
+        }));
+    }
+
+    return (
+        <div className="w-full border rounded-xs bg-primary-500 flex flex-col">
+            <div className="w-full flex justify-between p-3 items-center border-b">
+                <div className="font-inria text-xl">Estadísticas temporales</div>
+                <Button onClick={handleAddGraph} icon={PlusCircle} className="border border-primary-700 text-primary-700 px-2 py-1 bg-white">Agregar gráfico</Button>
+            </div>
+            <MainGraphs counts={counts} />
+        </div>
+    )
+}
+
+export default GraphsStatistics;

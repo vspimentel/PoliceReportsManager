@@ -66,6 +66,14 @@ class ReportService
             ->distinct()
             ->limit(5);
 
+        $complements = array_reduce(
+            $fields,
+            fn($carry, $item) => explode('.', $item)[0] === 'complements' ? [...$carry, explode('.', $item)[1]] : $carry,
+            []
+        );
+
+        if (count($complements) > 0) $reports = ReportRead::joinWithComplements($reports, $complements);
+
         return $reports->get();
     }
 

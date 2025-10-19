@@ -73,7 +73,7 @@ export default function FELCCSubjectsForm() {
                                             handleChange(e, person.id);
                                         }}
                                         name="is_military"
-                                        defaultChecked={person.is_military}
+                                        value={person.is_military}
                                     />
                                     <CheckboxLabel.Label htmlFor={`military_data_${person.id}`}>
                                         Perteneciente a la policía o fuerzas armadas
@@ -149,7 +149,7 @@ export default function FELCCSubjectsForm() {
                                             handleChange(event, person.id);
                                         }}
                                         name="is_anonymous"
-                                        defaultChecked={person.is_anonymous}
+                                        value={person.is_anonymous}
                                     />
                                     <CheckboxLabel.Label htmlFor={`is_anonymous_${person.id}`}>
                                         Víctima protegida bajo anonimato (No se mostrará en la lista de perfiles)

@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Utils\Report\ReadUtils as ReportRead;
 use App\Utils\Statistics\HeatmapUtils;
+use App\Utils\Statistics\ReportsGraphicUtils as ReportsGraphic;
 
 class StatisticsService
 {
@@ -56,4 +57,60 @@ class StatisticsService
 
         return $coords->get();
     }
+
+    public static function getFiltersRanges(Request $request)
+    {
+        $filters = [];
+
+        $years = Report::query()
+            ->select(DB::raw('DISTINCT EXTRACT(YEAR FROM event_datetime) as year'))
+            ->orderBy('year', 'desc');
+
+        if ($request->filled('type')) $years->where('report_class', $request->type);
+        $years = $years->pluck('year');
+
+        $year = $request->filled('year') ? $request->year : $years->first();
+
+        $months = Report::query()
+            ->select(DB::raw('DISTINCT EXTRACT(MONTH FROM event_datetime) as month'))
+            ->where(DB::raw('EXTRACT(YEAR FROM event_datetime)'), $year)
+            ->orderBy('month', 'asc');
+
+        if ($request->filled('type')) $months->where('report_class', $request->type);
+        $months = $months->pluck('month');
+
+        if ($request->distribution == 'yearly') {
+            $filters['natures']['years'] = $years;
+        }
+        if ($request->distribution == 'monthly') {
+            $filters['reports']['years'] = $years;
+            $filters['natures']['months'] = $months;
+        }
+        if ($request->distribution == 'daily') {
+            $filters['reports']['years'] = $years;
+            $filters['reports']['months'] = $months;
+        }
+
+        return $filters;
+    }
+
+    public static function getGraphStatistics(Request $request)
+    {
+        return [
+            'reports' => self::getReportsGraphic($request),
+            'natures' => self::getNaturesGraphic($request),
+        ];
+    }
+
+    public static function getReportsGraphic(Request $request)
+    {
+        $distribution = $request->filled('distribution') ? $request->distribution : 'yearly';
+        return match ($distribution) {
+            'yearly' => ReportsGraphic::getYearlyData($request),
+            'monthly' => ReportsGraphic::getMonthlyData($request),
+            default => [],
+        };
+    }
+
+    public static function getNaturesGraphic(Request $request) {}
 }

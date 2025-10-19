@@ -9,30 +9,30 @@ class HeatmapUtils
 {
     public static function filterCoords(Builder $coords, Request $request)
     {
-        $filters = $request->input('heatmap', []);
+        $filters = collect($request->input('heatmap', []));
 
         if ($request->filled('heatmap.sinceDate')) {
-            $coords->whereDate('event_datetime', '>=', $filters['sinceDate']);
+            $coords->whereDate('event_datetime', '>=', $filters->get('sinceDate'));
         }
 
         if ($request->filled('heatmap.untilDate')) {
-            $coords->whereDate('event_datetime', '<=', $filters['untilDate']);
+            $coords->whereDate('event_datetime', '<=', $filters->get('untilDate'));
         }
 
         if ($request->filled('heatmap.sinceTime')) {
-            $coords->whereTime('event_datetime', '>=', $filters['sinceTime']);
+            $coords->whereTime('event_datetime', '>=', $filters->get('sinceTime'));
         }
 
         if ($request->filled('heatmap.untilTime')) {
-            $coords->whereTime('event_datetime', '<=', $filters['untilTime']);
+            $coords->whereTime('event_datetime', '<=', $filters->get('untilTime'));
         }
 
-        if ($request->filled('heatmap.types') && count($filters['types']) > 0) {
-            $coords->whereIn('report_class', $filters['types']);
+        if ($request->filled('heatmap.types') && count($filters->get('types', [])) > 0) {
+            $coords->whereIn('report_class', $filters->get('types'));
         }
 
-        if ($request->filled('heatmap.natures') && count($filters['natures']) > 0) {
-            $coords->whereIn('nature', $filters['natures']);
+        if ($request->filled('heatmap.natures') && count($filters->get('natures', [])) > 0) {
+            $coords->whereIn('nature', $filters->get('natures'));
         }
 
         return $coords;

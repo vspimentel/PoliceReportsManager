@@ -19,6 +19,7 @@ class StatisticsController extends Controller
             'filters' => [
                 'counts' => $request->input('counts', []),
                 'heatmap' => $request->input('heatmap', []),
+                'graph' => $request->input('graph', [])
             ],
         ]);
     }

@@ -16,7 +16,7 @@ export default function RelatedReportsForm({ reports = null }: { reports?: Repor
     const searchFunction = useCallback((prompt: string) => {
         return searchRecordsField(
             prompt,
-            ['reports.id', 'report_code', 'event_datetime', 'municipality', 'street', 'nature'],
+            ['reports.id', 'report_code', 'event_datetime', 'municipality', 'street', 'complements.nature'],
             ['report_code'],
             'reports'
         );

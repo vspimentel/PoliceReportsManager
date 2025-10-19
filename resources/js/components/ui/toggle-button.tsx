@@ -44,9 +44,9 @@ const Option = ({ text, value }: { text: string, value: string | boolean }) => {
     return (
         <div
             className={type === 'INPUT' ?
-                cn('text-xs rounded-xs flex flex-1 justify-center items-center select-none cursor-pointer transition-colors duration-200',
+                cn('text-xs px-2 py-1 rounded-xs flex flex-1 justify-center items-center select-none cursor-pointer transition-colors duration-200',
                     selected === value ? 'bg-primary-500' : 'text-gray-500 bg-gray-200 hover:bg-primary-100', disabled && 'cursor-default pointer-events-none') :
-                cn('text-xs flex flex-1 justify-center items-center select-none border border-primary-900 border-l-0 first:border-l first:rounded-l-xs last:rounded-r-xs cursor-pointer transition-colors duration-200',
+                cn('text-xs px-2 py-1 flex flex-1 justify-center items-center select-none border border-primary-900 border-l-0 first:border-l first:rounded-l-xs last:rounded-r-xs cursor-pointer transition-colors duration-200',
                     selected === value ? 'bg-primary-600 text-white' : 'bg-white text-black hover:bg-primary-100'
                 )
             }

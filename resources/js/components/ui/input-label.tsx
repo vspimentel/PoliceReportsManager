@@ -4,7 +4,7 @@ import { Input } from './input';
 import { cn } from '@/lib/utils/common';
 
 const InputLabel = ({ children, className, horizontal = false }: { children: React.ReactNode; className?: string; horizontal?: boolean }) => {
-    return <div className={cn("flex", className, horizontal ? "gap-3 items-center" : "flex-col gap-1")}>{children}</div>;
+    return <div className={cn("flex", horizontal ? "gap-1.5 items-center" : "flex-col gap-1", className)}>{children}</div>;
 };
 
 const Label = ({ htmlFor, children, className }: { htmlFor: string; children: React.ReactNode; className?: string }) => {

@@ -53,3 +53,13 @@ export async function importExcel(data: FormData) {
     });
     return res.data;
 }
+
+export async function getGraphStatisticsFilters(data: URLSearchParams) {
+    const res = await axios.get(`${API_URL}/ranges`, { params: data });
+    return res.data;
+}
+
+export async function getGraphStatistics(data: URLSearchParams) {
+    const res = await axios.get(`${API_URL}/statistics`, { params: data });
+    return res.data;
+}

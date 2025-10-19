@@ -1,0 +1,181 @@
+import { FilterRanges, GraphFilters, GraphsData } from "@/types/modules/statistics/graphs";
+import InputLabel from "../ui/input-label";
+import Select from "../ui/select";
+import ToggleButton from "../ui/toggle-button";
+import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
+import { useCallback, useMemo } from "react";
+import { MONTHS, REPORT_TYPES } from "@/lib/constants";
+import { Line } from 'react-chartjs-2';
+import { Chart, CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend, ChartDataset } from 'chart.js';
+
+Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend);
+
+const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: GraphsData, filters: GraphFilters, ranges: FilterRanges, isLoading: boolean, isMain: boolean }) => {
+
+    const graph = isLoading ? null : graphs.reports;
+
+    const { setFilters } = useStatisticsContext();
+
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>) => {
+        const { name, value } = e.target;
+        if (isMain) {
+            setFilters((data) => ({
+                ...data,
+                graph: {
+                    ...data.graph,
+                    reports: {
+                        ...data.graph?.reports,
+                        [name]: value,
+                    },
+                },
+            }));
+        } else {
+            setFilters((data) => ({
+                ...data,
+                graphs: data.graphs?.map(graph => graph.id === filters.id ? {
+                    ...graph,
+                    reports: { ...graph.reports, [name]: value }
+                } : graph)
+            }));
+        }
+    }, [setFilters]);
+
+    const types = useMemo(() => {
+        if (!graph || graph.length === 0) return [];
+        const set = new Set<string>();
+        graph.forEach(item => set.add(item.type));
+        return Array.from(set);
+    }, [graph]);
+
+    const labels = useMemo(() => {
+        if (!graph || graph.length === 0 || !ranges) return [];
+        if (filters.distribution === 'yearly') {
+            const max = ranges.natures.years?.[0];
+            const min = ranges.natures.years?.[ranges.natures.years.length - 1];
+            if (!min || !max) return [];
+            const years = [];
+            for (let year = min; year <= max; year++) {
+                years.push(year.toString());
+            }
+            return years;
+        }
+        if (filters.distribution === 'monthly') {
+            const max = ranges.natures.months?.[0];
+            if (!max) return [];
+            const months = [];
+            for (let month = 1; month <= max; month++) {
+                months.push(MONTHS[month - 1]);
+            }
+            return months;
+        }
+    }, [graph, ranges]);
+
+    const datasets = useMemo(() => {
+        if (!graph || graph.length === 0 || !ranges) return [];
+        return types.reduce((acc, type) => {
+            const raw = graph.filter(item => item.type === type).map(item => ({ data: item.data, label: item.label }));
+            let data;
+            if (filters.distribution === 'yearly') {
+                data = labels?.map(label => {
+                    const item = raw.find(r => r.label === label);
+                    return item ? item.data : 0;
+                });
+            }
+            if (filters.distribution === 'monthly') {
+                data = labels?.map(label => {
+                    const month = MONTHS.indexOf(label) + 1;
+                    const item = raw.find(r => r.label === month.toString());
+                    return item ? item.data : 0;
+                });
+            }
+            acc.push({
+                label: REPORT_TYPES[type].plural,
+                data: data || [],
+            })
+            return acc;
+        }, [] as ChartDataset<'line', number[]>[]);
+    }, [graph, ranges]);
+
+    const options = {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom' as const,
+            }
+        }
+    }
+
+    return (
+        <div className="flex-1 flex flex-col border rounded-xs bg-white">
+            {isLoading
+                ? <div className="w-full p-3 text-center border-b bg-gray-100 text-base">
+                    Cargando filtros...
+                </div>
+                : <div className="w-full p-3 flex justify-between border-b bg-gray-100">
+                    <ToggleButton defaultSelected={filters.reports?.type} onChange={handleChange} type='FILTER' name="type" className="w-fit">
+                        <ToggleButton.Option text="Lineal" value="line" />
+                        <ToggleButton.Option text="Barras" value="bar" />
+                    </ToggleButton>
+                    <div className="flex gap-2">
+                        {filters.distribution == 'monthly' &&
+                            <>
+                                <InputLabel horizontal={true}>
+                                    <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>
+                                    <Select name="year" value={filters.reports?.year} onChange={handleChange}>
+                                        {ranges && ranges.reports.years?.map(year => (
+                                            <Select.Option key={year} value={year.toString()}>{year}</Select.Option>
+                                        ))}
+                                    </Select>
+                                </InputLabel>
+                            </>
+                        }
+                        {filters.distribution == 'daily' &&
+                            <>
+                                <InputLabel horizontal={true}>
+                                    <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>
+                                    <Select name="year" value={filters.reports?.year} onChange={handleChange}>
+                                        {ranges && ranges.reports.years?.map(year => (
+                                            <Select.Option key={year} value={year.toString()}>{year}</Select.Option>
+                                        ))}
+                                    </Select>
+                                </InputLabel>
+                                <InputLabel horizontal={true}>
+                                    <InputLabel.Label htmlFor="month">Mes:</InputLabel.Label>
+                                    <Select name="month" value={filters.reports?.month} onChange={handleChange}>
+                                        {ranges && ranges.reports.months?.map(month => (
+                                            <Select.Option key={month} value={month.toString()}>{MONTHS[month - 1]}</Select.Option>
+                                        ))}
+                                    </Select>
+                                </InputLabel>
+                            </>
+                        }
+                        {(filters.distribution == 'weekly' || filters.distribution == 'hourly') &&
+                            <>
+                                <InputLabel horizontal={true}>
+                                    <InputLabel.Label htmlFor="year">Del:</InputLabel.Label>
+                                    <InputLabel.Field type="date" name="since" value={filters.reports?.since} onChange={handleChange} />
+                                </InputLabel>
+                                <InputLabel horizontal={true}>
+                                    <InputLabel.Label htmlFor="month">Al:</InputLabel.Label>
+                                    <InputLabel.Field type="date" name="until" value={filters.reports?.until} onChange={handleChange} />
+                                </InputLabel>
+                            </>
+                        }
+                    </div>
+                </div>
+            }
+            <div className="flex w-full justify-center items-center flex-1 p-3">
+                {isLoading ? (
+                    <div className="w-full h-full flex justify-center items-center bg-gray-100 text-base">
+                        Cargando...
+                    </div>
+                ) : (
+                    <Line options={options} data={{ labels, datasets }} />
+                )}
+            </div>
+        </div>
+
+    )
+}
+
+export default ReportsGraph;

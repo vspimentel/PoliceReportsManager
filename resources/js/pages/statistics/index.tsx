@@ -1,4 +1,5 @@
 import CountsStatistics from "@/components/statistics/counts-statistics";
+import GraphsStatistics from "@/components/statistics/graph-statistics";
 import HeatmapStatistics from "@/components/statistics/heatmap-statisctics";
 import AppLayout from "@/layouts/app-layout";
 import { StatisticsContextProvider } from "@/lib/contexts/statistics-context";
@@ -15,6 +16,7 @@ export default function Index({ counts, coords, natures, filters }: { counts: Re
                     <div className="flex flex-col gap-4 w-full">
                         <CountsStatistics counts={counts} />
                         <HeatmapStatistics coords={coords} natures={natures} />
+                        <GraphsStatistics counts={counts} />
                     </div>
                 </StatisticsContextProvider>
             </AppLayout.Content>

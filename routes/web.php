@@ -1,15 +1,13 @@
 <?php
 
 use App\Http\Controllers\Web\PeopleController;
-use App\Http\Controllers\Web\ReportController;
+use App\Http\Controllers\Web\ReportsController;
 use App\Http\Controllers\Web\StatisticsController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect()->route('reports.index');
-});
+Route::get('/', fn() => redirect()->route('reports.index'));
 
-Route::controller(ReportController::class)->group(function () {
+Route::controller(ReportsController::class)->group(function () {
     Route::get('/reports', 'index')->name('reports.index');
     Route::get('/report/create/{type}', 'create')->name('reports.create');
     Route::get('/report/{report}', 'show')->name('reports.show');
@@ -31,6 +29,4 @@ Route::controller(StatisticsController::class)->group(function () {
 });
 
 //CSRF Token (Delete later)
-Route::get("/token", function () {
-    return csrf_token();
-});
+Route::get("/token", fn() => csrf_token());

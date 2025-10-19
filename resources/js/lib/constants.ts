@@ -61,3 +61,17 @@ export const REPORT_TYPES: Record<string, ReportLabels> = {
         icon: Flame,
     },
 };
+
+type Distribution = {
+    label: string;
+};
+
+export const GRAPH_DISTRIBUTIONS: Record<string, Distribution> = {
+    yearly: { label: 'Anual' },
+    monthly: { label: 'Mensual' },
+    weekly: { label: 'Semanal' },
+    daily: { label: 'Diario' },
+    hourly: { label: 'Por Hora' },
+};
+
+export const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];

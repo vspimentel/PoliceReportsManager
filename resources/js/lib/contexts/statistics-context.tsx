@@ -2,6 +2,7 @@ import { StatisticsFilters } from "@/types/modules/statistics/general"
 import { VisitOptions } from "@inertiajs/core"
 import { SetDataAction, useForm } from "@inertiajs/react";
 import { createContext, ReactNode } from "react";
+import { v4 as getId } from 'uuid';
 
 export type StatisticsContextType = {
     filters: StatisticsFilters,
@@ -27,6 +28,16 @@ export const StatisticsContextProvider = ({ children, filters }: { children: Rea
             sinceTime: '',
             untilTime: '',
         },
+        graph: {
+            id: getId(),
+            distribution: 'yearly',
+            type: 'all',
+            reports: {
+                type: 'line',
+            },
+            natures: {},
+        },
+        graphs: [],
     } as StatisticsFilters);
 
     return (

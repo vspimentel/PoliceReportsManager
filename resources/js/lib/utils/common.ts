@@ -89,6 +89,17 @@ export function extractValueFromEvent(
     return event.target.value;
 }
 
+export function convertToParams(params: URLSearchParams, obj: any, prefix: string) {
+    Object.entries(obj).forEach(([key, value]) => {
+        if (value && typeof value === 'object' && !Array.isArray(value)) {
+            convertToParams(params, value, `${prefix}[${key}]`);
+        } else if (value !== null && value !== undefined && value !== '') {
+            params.append(`${prefix}[${key}]`, value.toString());
+        }
+    });
+    return params;
+}
+
 export async function getCurrentCurrencyRates() {
     const res = await axios.get(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/bob.json`);
     return res.data;
