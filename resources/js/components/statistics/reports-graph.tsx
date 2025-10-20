@@ -4,11 +4,12 @@ import Select from "../ui/select";
 import ToggleButton from "../ui/toggle-button";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useMemo } from "react";
-import { MONTHS, REPORT_TYPES } from "@/lib/constants";
-import { Line } from 'react-chartjs-2';
-import { Chart, CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend, ChartDataset } from 'chart.js';
+import { MONTHS, REPORT_TYPES, WEEKDAYS } from "@/lib/constants";
+import { Bar, Line } from 'react-chartjs-2';
+import { Chart, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Tooltip, Legend } from 'chart.js';
+import { getDaysInMonth } from "@/lib/utils/common";
 
-Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend);
+Chart.register(CategoryScale, BarElement, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
 const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: GraphsData, filters: GraphFilters, ranges: FilterRanges, isLoading: boolean, isMain: boolean }) => {
 
@@ -47,6 +48,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
         return Array.from(set);
     }, [graph]);
 
+
     const labels = useMemo(() => {
         if (!graph || graph.length === 0 || !ranges) return [];
         if (filters.distribution === 'yearly') {
@@ -68,6 +70,27 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
             }
             return months;
         }
+        if (filters.distribution === 'weekly') {
+            return WEEKDAYS;
+        }
+        if (filters.distribution === 'daily') {
+            const year = filters.reports?.year;
+            const month = filters.reports?.month;
+            if (!year || !month) return [];
+            const days = [];
+            for (let day = 1; day <= getDaysInMonth(year, month); day++) {
+                days.push(day.toString());
+            }
+            return days;
+        }
+        if (filters.distribution === 'hourly') {
+            const hours = [];
+            for (let hour = 0; hour < 24; hour++) {
+                hours.push(hour.toString());
+            }
+            return hours;
+        }
+        return [];
     }, [graph, ranges]);
 
     const datasets = useMemo(() => {
@@ -88,16 +111,37 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                     return item ? item.data : 0;
                 });
             }
+            if (filters.distribution === 'weekly') {
+                data = labels?.map(label => {
+                    const weekday = WEEKDAYS.indexOf(label);
+                    const item = raw.find(r => r.label === weekday.toString());
+                    return item ? item.data : 0;
+                });
+            }
+            if (filters.distribution === 'daily') {
+                data = labels?.map(label => {
+                    const item = raw.find(r => r.label === label);
+                    return item ? item.data : 0;
+                });
+            }
+            if (filters.distribution === 'hourly') {
+                data = labels?.map(label => {
+                    const item = raw.find(r => r.label === label);
+                    return item ? item.data : 0;
+                });
+            }
             acc.push({
                 label: REPORT_TYPES[type].plural,
                 data: data || [],
             })
             return acc;
-        }, [] as ChartDataset<'line', number[]>[]);
+        }, [] as { label: string; data: number[] }[]);
     }, [graph, ranges]);
+
 
     const options = {
         responsive: true,
+        maintainAspectRatio: true,
         plugins: {
             legend: {
                 position: 'bottom' as const,
@@ -106,7 +150,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
     }
 
     return (
-        <div className="flex-1 flex flex-col border rounded-xs bg-white">
+        <div className="flex col-span-5 flex-col border rounded-xs bg-white">
             {isLoading
                 ? <div className="w-full p-3 text-center border-b bg-gray-100 text-base">
                     Cargando filtros...
@@ -164,13 +208,18 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                     </div>
                 </div>
             }
-            <div className="flex w-full justify-center items-center flex-1 p-3">
+            <div className="flex w-full justify-center items-center h-full p-3 relative">
                 {isLoading ? (
                     <div className="w-full h-full flex justify-center items-center bg-gray-100 text-base">
                         Cargando...
                     </div>
                 ) : (
-                    <Line options={options} data={{ labels, datasets }} />
+                    filters.reports?.type === 'line' ? (
+                        <Line options={options} data={{ labels, datasets }} />
+                    ) : (
+                        <Bar options={options} data={{ labels, datasets }} />
+                    )
+
                 )}
             </div>
         </div>

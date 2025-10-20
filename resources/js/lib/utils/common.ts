@@ -2,6 +2,7 @@ import axios from 'axios';
 import { type ClassValue, clsx } from 'clsx';
 import { toast } from 'react-toastify';
 import { twMerge } from 'tailwind-merge';
+import { DAYS_MONTH } from '../constants';
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
@@ -99,6 +100,10 @@ export function convertToParams(params: URLSearchParams, obj: any, prefix: strin
     });
     return params;
 }
+
+export const getDaysInMonth = (year: number, month: number): number => {
+    return month === 2 ? (year % 4 === 0 ? 29 : 28) : DAYS_MONTH[month - 1];
+};
 
 export async function getCurrentCurrencyRates() {
     const res = await axios.get(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/bob.json`);

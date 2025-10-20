@@ -3,17 +3,24 @@ import InputLabel from "../ui/input-label";
 import Select from "../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useEffect } from "react";
-import { convertToParams } from "@/lib/utils/common";
 import ReportsGraph from "./reports-graph";
 import NaturesGraph from "./nature-graph";
 import { useQuery } from "@tanstack/react-query";
 import { ReportsCount } from "@/types/modules/statistics/counts";
-import { getGraphStatistics, getGraphStatisticsFilters } from "@/lib/utils/api";
+import { getGraphStatisticsFilters } from "@/lib/utils/api";
 import { GraphsData } from "@/types/modules/statistics/graphs";
 
-const MainGraphs = ({ counts }: { counts: ReportsCount[] }) => {
+const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsData }) => {
+    const { filters, setFilters, action, processing } = useStatisticsContext();
 
-    const { filters, setFilters } = useStatisticsContext();
+    useEffect(() => {
+        action(route('statistics.index'), {
+            only: ['graph', 'filters'],
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        });
+    }, [filters.graph]);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -42,22 +49,8 @@ const MainGraphs = ({ counts }: { counts: ReportsCount[] }) => {
         refetchOnMount: false,
     });
 
-    const { data: graphs, isLoading: graphLoading } = useQuery<GraphsData>({
-        queryKey: ['graphs', filters],
-        queryFn: async () => {
-            let params = new URLSearchParams();
-            params = convertToParams(params, filters, 'graph');
-            return getGraphStatistics(params)
-        },
-        enabled: !!filters,
-        staleTime: Infinity,
-        refetchOnWindowFocus: false,
-        refetchOnMount: false,
-    });
-
     useEffect(() => {
         if (!ranges) return;
-
         setFilters((data) => ({
             ...data,
             graph: {
@@ -65,11 +58,11 @@ const MainGraphs = ({ counts }: { counts: ReportsCount[] }) => {
                 reports: {
                     ...data.graph?.reports,
                     year: data.graph?.reports?.year || (ranges.reports?.years ? ranges.reports.years[0] : ''),
-                    month: data.graph?.reports?.month || (ranges.reports?.months ? ranges.reports.months[0] : ''),
+                    month: ranges.reports?.months ? ranges.reports.months[0] : '',
                 },
                 natures: {
                     ...data.graph?.natures,
-                    month: data.graph?.natures?.month || (ranges.natures?.months ? ranges.natures.months[0] : ''),
+                    month: ranges.natures?.months ? ranges.natures.months[0] : '',
                 },
             }
         }));
@@ -101,9 +94,9 @@ const MainGraphs = ({ counts }: { counts: ReportsCount[] }) => {
                 </div>
             </div>
             {filters.graph &&
-                <div className="w-full flex gap-3">
-                    <ReportsGraph graphs={graphs!} filters={filters.graph} ranges={ranges} isLoading={rangesLoading || graphLoading} isMain={true} />
-                    <NaturesGraph graphs={graphs!} filters={filters.graph} ranges={ranges} isLoading={rangesLoading || graphLoading} isMain={true} />
+                <div className="grid w-full gap-3 grid-cols-8">
+                    <ReportsGraph graphs={graph!} filters={filters.graph} ranges={ranges} isLoading={rangesLoading || processing} isMain={true} />
+                    <NaturesGraph graphs={graph!} filters={filters.graph} ranges={ranges} isLoading={rangesLoading || processing} isMain={true} />
                 </div>
             }
         </div>

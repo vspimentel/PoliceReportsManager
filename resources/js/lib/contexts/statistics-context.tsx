@@ -14,28 +14,39 @@ export type StatisticsContextType = {
 export const StatisticsContext = createContext<StatisticsContextType | undefined>(undefined);
 
 export const StatisticsContextProvider = ({ children, filters }: { children: ReactNode, filters: StatisticsFilters }) => {
-
     const { data, setData, get, processing } = useForm({
-        counts: filters?.counts || {
-            since: '',
-            until: '',
+        counts: {
+            since: filters.counts?.since || '',
+            until: filters.counts?.until || '',
         },
-        heatmap: filters?.heatmap || {
-            types: [],
-            natures: [],
-            sinceDate: '',
-            untilDate: '',
-            sinceTime: '',
-            untilTime: '',
+        heatmap: {
+            types: filters.heatmap?.types || [],
+            natures: filters.heatmap?.natures || [],
+            sinceDate: filters.heatmap?.sinceDate || '',
+            untilDate: filters.heatmap?.untilDate || '',
+            sinceTime: filters.heatmap?.sinceTime || '',
+            untilTime: filters.heatmap?.untilTime || '',
         },
         graph: {
-            id: getId(),
-            distribution: 'yearly',
-            type: 'all',
+            id: filters.graph?.id || getId(),
+            distribution: filters.graph?.distribution || 'yearly',
+            type: filters.graph?.type || 'all',
             reports: {
-                type: 'line',
+                type: filters.graph?.reports?.type || 'line',
+                year: filters.graph?.reports?.year || '',
+                month: filters.graph?.reports?.month || '',
+                since: filters.graph?.reports?.since || '',
+                until: filters.graph?.reports?.until || '',
             },
-            natures: {},
+            natures: {
+                year: filters.graph?.natures?.year || '',
+                month: filters.graph?.natures?.month || '',
+                weekday: filters.graph?.natures?.weekday || '',
+                sinceDay: filters.graph?.natures?.sinceDay || '',
+                untilDay: filters.graph?.natures?.untilDay || '',
+                sinceTime: filters.graph?.natures?.sinceTime || '',
+                untilTime: filters.graph?.natures?.untilTime || '',
+            },
         },
         graphs: [],
     } as StatisticsFilters);

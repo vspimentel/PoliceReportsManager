@@ -2,10 +2,16 @@ import { FilterRanges, GraphFilters, GraphsData } from "@/types/modules/statisti
 import InputLabel from "../ui/input-label";
 import Select from "../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { MONTHS } from "@/lib/constants";
+import { Chart, ArcElement, Tooltip, Legend, ChartDataset } from 'chart.js';
+import { Doughnut } from 'react-chartjs-2';
+
+Chart.register(ArcElement, Tooltip, Legend);
 
 const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: GraphsData, filters: GraphFilters, ranges: FilterRanges, isLoading: boolean, isMain: boolean }) => {
+
+    const graph = isLoading ? null : graphs.natures;
 
     const { setFilters } = useStatisticsContext();
 
@@ -33,8 +39,50 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
         }
     }, [setFilters]);
 
+    const labels = useMemo(() => {
+        if (!graph || graph.length === 0) return [];
+        const set = new Set<string>();
+        graph.forEach(item => {
+            set.add(item.label);
+        });
+        return Array.from(set);
+    }, [graph]);
+
+    const data = useMemo(() => {
+        if (!graph || graph.length === 0) return { labels: [''], datasets: [{ data: [1] }] };
+        let other = 0;
+        let filtered = [...labels];
+        const values = labels.map(label => {
+            const item = graph.find(g => g.label === label);
+            if (item && item.data < graph.length * 0.1) {
+                other += item.data;
+                filtered = filtered.filter(f => f !== label);
+                return 0;
+            } else {
+                return item ? item.data : 0;
+            }
+        });
+        return {
+            labels: other > 0 ? [...filtered, 'OTROS'] : filtered,
+            datasets: [{ data: other > 0 ? [...values.filter(d => d !== 0), other] : values }] as ChartDataset<'doughnut', number[]>[]
+        };
+    }, [graph, labels]);
+
+    const options = {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                display: false,
+            },
+            tooltip: {
+                enabled: Boolean(graph && graph.length > 0),
+            }
+        },
+    }
+
     return (
-        <div className="w-3/8 aspect-square flex flex-col border rounded-xs bg-white">
+        <div className="col-span-3 aspect-square flex flex-col border rounded-xs bg-white">
             {isLoading
                 ? <div className="w-full p-3 text-center border-b bg-gray-100 text-base">
                     Cargando filtros...
@@ -95,14 +143,14 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="month">Día:</InputLabel.Label>
-                                <Select name="month" value={filters.natures?.weekday} onChange={handleChange}>
+                                <Select name="weekday" value={filters.natures?.weekday} onChange={handleChange}>
+                                    <Select.Option value="0">Domingo</Select.Option>
                                     <Select.Option value="1">Lunes</Select.Option>
                                     <Select.Option value="2">Martes</Select.Option>
                                     <Select.Option value="3">Miércoles</Select.Option>
                                     <Select.Option value="4">Jueves</Select.Option>
                                     <Select.Option value="5">Viernes</Select.Option>
                                     <Select.Option value="6">Sábado</Select.Option>
-                                    <Select.Option value="0">Domingo</Select.Option>
                                 </Select>
                             </InputLabel>
                         </>
@@ -111,15 +159,35 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="sinceTime">Desde:</InputLabel.Label>
-                                <InputLabel.Field type="date" name="sinceTime" value={filters.natures?.sinceTime} onChange={handleChange} />
+                                <InputLabel.Field type="time" name="sinceTime" value={filters.natures?.sinceTime} onChange={handleChange} />
                             </InputLabel>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="untilTime">Hasta:</InputLabel.Label>
-                                <InputLabel.Field type="date" name="untilTime" value={filters.natures?.untilTime} onChange={handleChange} />
+                                <InputLabel.Field type="time" name="untilTime" value={filters.natures?.untilTime} onChange={handleChange} />
                             </InputLabel>
                         </>
                     }
-                </div>}
+                </div>
+            }
+            <div className="flex w-full justify-center items-center h-full p-3 relative">
+                {isLoading ? (
+                    <div className="w-full h-full flex justify-center items-center bg-gray-100 text-base">
+                        Cargando...
+                    </div>
+                ) : (
+                    <>
+                        <div className="flex flex-col items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                            <div className="text-5xl font-semibold">
+                                {graph?.reduce((acc, item) => acc + item.data, 0) || 0}
+                            </div>
+                            <div className="text-2xl">
+                                Denuncias
+                            </div>
+                        </div>
+                        <Doughnut data={data} options={options} />
+                    </>
+                )}
+            </div>
         </div>
     )
 }

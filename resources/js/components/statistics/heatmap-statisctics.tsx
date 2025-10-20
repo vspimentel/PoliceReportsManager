@@ -100,7 +100,7 @@ const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures
 
     return (
         <>
-            <div className="w-full flex gap-5 h-[390px]">
+            <div className="w-full flex gap-5 h-[390px] 2xl:h-[490px]">
                 <div className="w-3/8 flex flex-col border rounded-xs bg-primary-500 h-full">
                     <div className="w-full p-3 font-inria text-xl border-b">
                         Mapa de calor
@@ -112,7 +112,7 @@ const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures
                                 {natureTree}
                             </div>
                         </div>
-                        <div className="flex flex-col gap-2 flex-1 justify-between">
+                        <div className="flex flex-col gap-2 flex-1">
                             <div>Fecha</div>
                             <div className="flex flex-col gap-1">
                                 <InputLabel >

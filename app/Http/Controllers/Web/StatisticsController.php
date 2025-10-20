@@ -16,6 +16,7 @@ class StatisticsController extends Controller
             'counts' => fn() => StatisticsService::getCountStatistics($request),
             'coords' => fn() => StatisticsService::getCoordsStatistics($request),
             'natures' => fn() => StatisticsService::getNatureStatistics($request),
+            'graph' => fn() => StatisticsService::getGraphStatistics($request),
             'filters' => [
                 'counts' => $request->input('counts', []),
                 'heatmap' => $request->input('heatmap', []),

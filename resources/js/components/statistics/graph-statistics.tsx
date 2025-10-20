@@ -4,8 +4,9 @@ import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { getGraphsFilters } from "@/lib/utils/typing-graphs";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import MainGraphs from "./main-graphs";
+import { GraphsData } from "@/types/modules/statistics/graphs";
 
-const GraphsStatistics = ({ counts }: { counts: ReportsCount[] }) => {
+const GraphsStatistics = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsData }) => {
 
     const { setFilters } = useStatisticsContext();
 
@@ -22,7 +23,7 @@ const GraphsStatistics = ({ counts }: { counts: ReportsCount[] }) => {
                 <div className="font-inria text-xl">Estadísticas temporales</div>
                 <Button onClick={handleAddGraph} icon={PlusCircle} className="border border-primary-700 text-primary-700 px-2 py-1 bg-white">Agregar gráfico</Button>
             </div>
-            <MainGraphs counts={counts} />
+            <MainGraphs counts={counts} graph={graph} />
         </div>
     )
 }

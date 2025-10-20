@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use App\Utils\Report\ReadUtils as ReportRead;
 use App\Utils\Statistics\HeatmapUtils;
 use App\Utils\Statistics\ReportsGraphicUtils as ReportsGraphic;
+use App\Utils\Statistics\NaturesGraphicUtils as NaturesGraphic;
 
 class StatisticsService
 {
@@ -74,7 +75,7 @@ class StatisticsService
         $months = Report::query()
             ->select(DB::raw('DISTINCT EXTRACT(MONTH FROM event_datetime) as month'))
             ->where(DB::raw('EXTRACT(YEAR FROM event_datetime)'), $year)
-            ->orderBy('month', 'asc');
+            ->orderBy('month', 'desc');
 
         if ($request->filled('type')) $months->where('report_class', $request->type);
         $months = $months->pluck('month');
@@ -104,13 +105,27 @@ class StatisticsService
 
     public static function getReportsGraphic(Request $request)
     {
-        $distribution = $request->filled('distribution') ? $request->distribution : 'yearly';
-        return match ($distribution) {
-            'yearly' => ReportsGraphic::getYearlyData($request),
-            'monthly' => ReportsGraphic::getMonthlyData($request),
+        $filters = collect($request->get('graph', []));
+        return match ($filters->get('distribution')) {
+            'yearly' => ReportsGraphic::getYearlyData($filters),
+            'monthly' => ReportsGraphic::getMonthlyData($filters),
+            'weekly' => ReportsGraphic::getWeeklyData($filters),
+            'daily' => ReportsGraphic::getDailyData($filters),
+            'hourly' => ReportsGraphic::getHourlyData($filters),
             default => [],
         };
     }
 
-    public static function getNaturesGraphic(Request $request) {}
+    public static function getNaturesGraphic(Request $request)
+    {
+        $filters = collect($request->get('graph', []));
+        return match ($filters->get('distribution')) {
+            'yearly' => NaturesGraphic::getYearlyData($filters),
+            'monthly' => NaturesGraphic::getMonthlyData($filters),
+            'weekly' => NaturesGraphic::getWeeklyData($filters),
+            'daily' => NaturesGraphic::getDailyData($filters),
+            'hourly' => NaturesGraphic::getHourlyData($filters),
+            default => [],
+        };
+    }
 }
