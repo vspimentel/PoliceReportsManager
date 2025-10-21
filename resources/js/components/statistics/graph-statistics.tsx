@@ -5,10 +5,12 @@ import { getGraphsFilters } from "@/lib/utils/typing-graphs";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import MainGraphs from "./main-graphs";
 import { GraphsData } from "@/types/modules/statistics/graphs";
+import ComparisonGraphs from "./comparison-graphs";
+import { GraphsContextProvider } from "@/lib/contexts/graphs-context";
 
 const GraphsStatistics = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsData }) => {
 
-    const { setFilters } = useStatisticsContext();
+    const { filters, setFilters } = useStatisticsContext();
 
     const handleAddGraph = () => {
         setFilters((data) => ({
@@ -23,7 +25,12 @@ const GraphsStatistics = ({ counts, graph }: { counts: ReportsCount[], graph: Gr
                 <div className="font-inria text-xl">Estadísticas temporales</div>
                 <Button onClick={handleAddGraph} icon={PlusCircle} className="border border-primary-700 text-primary-700 px-2 py-1 bg-white">Agregar gráfico</Button>
             </div>
-            <MainGraphs counts={counts} graph={graph} />
+            <GraphsContextProvider>
+                <MainGraphs counts={counts} graph={graph} />
+                {filters.graphs?.map((filters) => (
+                    <ComparisonGraphs key={filters.id} filters={filters} counts={counts} />
+                ))}
+            </GraphsContextProvider>
         </div>
     )
 }

@@ -1,3 +1,4 @@
+import colorLib from '@kurkle/color';
 import axios from 'axios';
 import { type ClassValue, clsx } from 'clsx';
 import { toast } from 'react-toastify';
@@ -99,6 +100,12 @@ export function convertToParams(params: URLSearchParams, obj: any, prefix: strin
         }
     });
     return params;
+}
+
+export function transparentize(value: string, opacity: number = 0.5): string {
+    return colorLib(value)
+        .alpha(1 - opacity)
+        .rgbString();
 }
 
 export const getDaysInMonth = (year: number, month: number): number => {

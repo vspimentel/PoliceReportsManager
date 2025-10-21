@@ -3,11 +3,12 @@ import InputLabel from "../ui/input-label";
 import Select from "../ui/select";
 import ToggleButton from "../ui/toggle-button";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { MONTHS, REPORT_TYPES, WEEKDAYS } from "@/lib/constants";
 import { Bar, Line } from 'react-chartjs-2';
 import { Chart, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Tooltip, Legend } from 'chart.js';
 import { getDaysInMonth } from "@/lib/utils/common";
+import { useGraphsContext } from "@/lib/hooks/use-graphs-context";
 
 Chart.register(CategoryScale, BarElement, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
@@ -131,23 +132,65 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                 });
             }
             acc.push({
+                backgroundColor: REPORT_TYPES[type].soft,
+                borderColor: REPORT_TYPES[type].color,
                 label: REPORT_TYPES[type].plural,
                 data: data || [],
             })
             return acc;
-        }, [] as { label: string; data: number[] }[]);
+        }, [] as { label: string; data: number[]; backgroundColor: string; borderColor: string }[]);
     }, [graph, ranges]);
 
+    const { scaleLimits, setScaleLimits } = useGraphsContext();
 
-    const options = {
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-            legend: {
-                position: 'bottom' as const,
-            }
+    useEffect(() => {
+        setScaleLimits((data) => data.filter(item => item.distribution !== filters.distribution))
+        return () => setScaleLimits((data) => data.filter(item => item.distribution !== filters.distribution));
+    }, [filters])
+
+    const updatePlugin = {
+        id: 'onUpdate',
+        afterLayout: (chart: any) => {
+            if (!chart) return;
+
+            const scale = chart.scales?.y;
+
+            if (!scale || !filters?.id) return;
+
+            const max = scale.max;
+
+            setScaleLimits((data) => {
+                const existing = data.find(item => item.id === filters.id);
+                if (existing && existing.max === max && existing.distribution === filters.distribution) return data;
+                else if (existing) return data.map(item => item.id === filters.id ? { ...item, max, distribution: filters.distribution as string } : item);
+                else return [...data, { id: filters.id as string, max, distribution: filters.distribution as string }];
+            });
         }
     }
+
+    const options = useMemo(() => {
+        const calculated = !!scaleLimits?.find(item => item.id === filters.id);
+        const other = scaleLimits?.filter(item => item.distribution === filters.distribution);
+        const limit = calculated ? Math.max(...other.map(item => item.max)) : undefined;
+        return {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom' as const,
+                },
+            },
+            scales: {
+                y: {
+                    min: 0,
+                    max: limit,
+                    ticks: {
+                        stepSize: 5,
+                    }
+                }
+            }
+        };
+    }, [scaleLimits]);
 
     return (
         <div className="flex col-span-5 flex-col border rounded-xs bg-white">
@@ -215,9 +258,9 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                     </div>
                 ) : (
                     filters.reports?.type === 'line' ? (
-                        <Line options={options} data={{ labels, datasets }} />
+                        <Line options={options} data={{ labels, datasets }} plugins={[updatePlugin]} />
                     ) : (
-                        <Bar options={options} data={{ labels, datasets }} />
+                        <Bar options={options} data={{ labels, datasets }} plugins={[updatePlugin]} />
                     )
 
                 )}

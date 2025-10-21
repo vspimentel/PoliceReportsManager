@@ -3,9 +3,10 @@ import InputLabel from "../ui/input-label";
 import Select from "../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useMemo } from "react";
-import { MONTHS } from "@/lib/constants";
+import { MONTHS, PALLETTE } from "@/lib/constants";
 import { Chart, ArcElement, Tooltip, Legend, ChartDataset } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { transparentize } from "@/lib/utils/common";
 
 Chart.register(ArcElement, Tooltip, Legend);
 
@@ -33,7 +34,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                 ...data,
                 graphs: data.graphs?.map(graph => graph.id === filters.id ? {
                     ...graph,
-                    reports: { ...graph.reports, [name]: value }
+                    natures: { ...graph.natures, [name]: value }
                 } : graph)
             }));
         }
@@ -64,7 +65,11 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
         });
         return {
             labels: other > 0 ? [...filtered, 'OTROS'] : filtered,
-            datasets: [{ data: other > 0 ? [...values.filter(d => d !== 0), other] : values }] as ChartDataset<'doughnut', number[]>[]
+            datasets: [{
+                data: other > 0 ? [...values.filter(d => d !== 0), other] : values,
+                backgroundColor: other > 0 ? [...filtered.map((_, i) => transparentize(PALLETTE[i % PALLETTE.length])), '#F3F4F6'] : labels.map((_, i) => transparentize(PALLETTE[i % PALLETTE.length])),
+                borderColor: other > 0 ? [...filtered.map((_, i) => PALLETTE[i % PALLETTE.length]), '#9CA3AF'] : labels.map((_, i) => PALLETTE[i % PALLETTE.length]),
+            }] as ChartDataset<'doughnut', number[]>[]
         };
     }, [graph, labels]);
 
