@@ -7,8 +7,8 @@ export default function PivotForm({ index, person }: { index: number | string, p
     const { report } = useReportContext();
     return (
         <>
-            {report.report_class === 'felcc' && (<PivotFELCCForm index={index} person={person as PersonForm<FELCCPivot>} />)}
-            {report.report_class === 'felcv' && (<PivotFELCVForm index={index} person={person as PersonForm<FELCVPivot>} />)}
+            {report.report_unit === 'felcc' && (<PivotFELCCForm index={index} person={person as PersonForm<FELCCPivot>} />)}
+            {report.report_unit === 'felcv' && (<PivotFELCVForm index={index} person={person as PersonForm<FELCVPivot>} />)}
         </>
     )
 }

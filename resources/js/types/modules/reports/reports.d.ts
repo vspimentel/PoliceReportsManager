@@ -22,7 +22,7 @@ export type Report<T> = {
     referral: string;
     register_datetime: string;
     related_reports: Report<T>[];
-    report_class: string;
+    report_unit: string;
     report_code: string;
     report_datetime: string;
     report_type: string;
@@ -40,7 +40,7 @@ export type ReportForm<T> = {
     report_code: string;
     register_datetime: string;
     report_datetime: string;
-    report_class: string;
+    report_unit: string;
     event_datetime: string;
     lng: string;
     lat: string;

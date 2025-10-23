@@ -1,51 +1,110 @@
+import Can from '@/components/ui/can';
+import { Icon } from '@/components/ui/icon';
 import Logo from '@/components/ui/logo';
-import { Link } from '@inertiajs/react';
+import { useAuth } from '@/lib/hooks/use-auth';
+import { Link, router } from '@inertiajs/react';
+import { ChevronDown, LogOut, User, User2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function Navbar({ page }: { page: string }) {
+
+    const { user } = useAuth();
+
+    const [showMenu, setShowMenu] = useState(false);
+
+    const menuRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (menuRef.current && !menuRef.current.contains(event.target as Node)) setShowMenu(false);
+        };
+        if (showMenu) document.addEventListener('click', handleClickOutside);
+        return () => document.removeEventListener('click', handleClickOutside);
+    }, [showMenu]);
+
+    const handleShowMenu = () => {
+        setShowMenu(!showMenu);
+    }
+
+    const handleLogout = () => {
+        router.post(route('logout'));
+    }
+
     return (
         <div className="bg-primary-500 border-primary-900 fixed top-0 left-0 z-20 flex w-[calc(100vw-15px)] border-b">
             <div className="border-primary-900 flex w-2/9 cursor-pointer items-center justify-center border-r">
                 <Logo />
             </div>
             <div className="flex w-4/9">
-                <Link
-                    href={route('reports.index')}
-                    className={
-                        'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
-                        (page == 'reports' ? 'underline' : 'text-gray-500')
-                    }
-                >
-                    Denuncias
-                </Link>
-                <Link
-                    href={route('people.index')}
-                    className={
-                        'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
-                        (page == 'people' ? 'underline' : 'text-gray-500')
-                    }
-                >
-                    Perfiles
-                </Link>
-                <Link
-                    href={route('statistics.index')}
-                    className={
-                        'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
-                        (page == 'statistics' ? 'underline' : 'text-gray-500')
-                    }
-                >
-                    Estadísticas
-                </Link>
-                <Link
-                    href={''}
-                    className={
-                        'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
-                        (page == 'users' ? 'underline' : 'text-gray-500')
-                    }
-                >
-                    Usuarios
-                </Link>
+                <Can permission='reports.view'>
+                    <Link
+                        href={route('reports.index')}
+                        className={
+                            'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
+                            (page == 'reports' ? 'underline' : 'text-gray-500')
+                        }
+                    >
+                        Denuncias
+                    </Link>
+                </Can>
+                <Can permission='people.view'>
+                    <Link
+                        href={route('people.index')}
+                        className={
+                            'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
+                            (page == 'people' ? 'underline' : 'text-gray-500')
+                        }
+                    >
+                        Perfiles
+                    </Link>
+                </Can>
+                <Can permission='statistics.view'>
+                    <Link
+                        href={route('statistics.index')}
+                        className={
+                            'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
+                            (page == 'statistics' ? 'underline' : 'text-gray-500')
+                        }
+                    >
+                        Estadísticas
+                    </Link>
+                </Can>
+                <Can permission='users.view'>
+                    <Link
+                        href={''}
+                        className={
+                            'border-primary-900 font-inria w-1/4 cursor-pointer border-r p-4 py-5 text-center hover:text-black hover:underline ' +
+                            (page == 'users' ? 'underline' : 'text-gray-500')
+                        }
+                    >
+                        Usuarios
+                    </Link>
+                </Can>
             </div>
-            <div className="w-2/9"></div>
+            <div ref={menuRef} className="w-3/9 flex justify-end items-center relative">
+                <div className='flex items-center mr-4 gap-2 font-inria'>
+                    <div className='flex flex-col items-end'>
+                        <div className='text-sm font-semibold'>{user?.rank} {user?.name}</div>
+                        <div className='text-xs'>{user?.roles[0].name}</div>
+                    </div>
+                    <div className='aspect-square rounded-full border-primary-900 bg-gray-300 text-gray-600 h-10 flex items-center justify-center border'>
+                        <Icon iconNode={User2} className=" h-6 w-6 text-gray-600" />
+                    </div>
+                    <Icon iconNode={ChevronDown} onClick={handleShowMenu} className="h-5 w-5 text-black cursor-pointer" strokeWidth={2} />
+                </div>
+                {showMenu && (
+                    <div className='absolute w-40 shadow-lg top-17 right-5 bg-white border border-primary-900 flex flex-col rounded-xs overflow-hidden'>
+                        <div className='w-full p-2 flex items-center gap-2 cursor-pointer hover:bg-gray-100'>
+                            <Icon iconNode={User} className='w-4 h-4' />
+                            <div>Mi perfil</div>
+                        </div>
+                        <div onClick={handleLogout} className='w-full p-2 flex items-center gap-2 cursor-pointer hover:bg-gray-100'>
+                            <Icon iconNode={LogOut} className='w-4 h-4' />
+                            <div>Cerrar sesión</div>
+                        </div>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

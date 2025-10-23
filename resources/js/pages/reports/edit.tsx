@@ -62,7 +62,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
         _method: 'put',
         id: _report.id,
         report_code: _report.report_code,
-        report_class: _report.report_class,
+        report_unit: _report.report_unit,
         register_datetime: _report.register_datetime,
         report_datetime: _report.report_datetime,
         event_datetime: _report.event_datetime,
@@ -88,7 +88,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
             ...img,
             type: 'existing'
         })),
-        complement: getComplementForm(_report.report_class, _report.complement),
+        complement: getComplementForm(_report.report_unit, _report.complement),
     } as ReportForm<AnyComplementForm>);
 
     const onSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
@@ -157,7 +157,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                     </div>
                     <div className="flex flex-col gap-1">
                         <div className="font-inria text-3xl leading-none">Editar denuncia</div>
-                        <div className="text-sm">{REPORT_TYPES[report.report_class].type}</div>
+                        <div className="text-sm">{REPORT_TYPES[report.report_unit].type}</div>
                     </div>
                     <div className="flex flex-col gap-1">
                         <div className="font-inria text-xl leading-none">Registrado por:</div>

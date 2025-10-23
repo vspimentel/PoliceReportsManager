@@ -185,7 +185,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                     min: 0,
                     max: limit,
                     ticks: {
-                        stepSize: 5,
+                        stepSize: 10,
                     }
                 }
             }

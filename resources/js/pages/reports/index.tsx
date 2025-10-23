@@ -1,5 +1,6 @@
 import GoogleMap from '@/components/maps/google-map';
 import Button from '@/components/ui/button';
+import Can from '@/components/ui/can';
 import CheckboxLabel from '@/components/ui/checkbox-label';
 import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
@@ -152,11 +153,13 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                 <div className="flex flex-col gap-4">
                     <div className="flex justify-between">
                         <div className="font-inria text-3xl">Lista de denuncias</div>
-                        <Link href={route('reports.create', { type: 'felcc' })}>
-                            <Button className="border-primary-700 text-primary-700 border bg-white px-2" icon={File}>
-                                Formulario de denuncias
-                            </Button>
-                        </Link>
+                        <Can permission="reports.create">
+                            <Link href={route('reports.create', { type: 'felcc' })}>
+                                <Button className="border-primary-700 text-primary-700 border bg-white px-2" icon={File}>
+                                    Formulario de denuncias
+                                </Button>
+                            </Link>
+                        </Can>
                     </div>
                     <Table>
                         <Table.Header

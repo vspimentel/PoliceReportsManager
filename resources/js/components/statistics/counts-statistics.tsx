@@ -39,9 +39,9 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
     }, []);
 
     const list = useMemo(() => Object.keys(REPORT_TYPES).map((key) => {
-        const count = counts.find(c => c.report_class === key);
+        const count = counts.find(c => c.report_unit === key);
         return {
-            report_class: key,
+            report_unit: key,
             count: count ? count.count : 0,
         }
     }), [counts]);
@@ -63,7 +63,7 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
             </div>
             <div className="p-3 grid grid-cols-8 gap-1">
                 {list.map((count) => (
-                    <ReportsCount key={count.report_class} count={count} />
+                    <ReportsCount key={count.report_unit} count={count} />
                 ))}
             </div>
         </div>

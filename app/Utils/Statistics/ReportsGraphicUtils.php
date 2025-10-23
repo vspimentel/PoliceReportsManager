@@ -12,14 +12,14 @@ class ReportsGraphicUtils
     {
         $reports = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 DB::raw('EXTRACT(YEAR FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
             ->groupBy('type', 'label');
 
         if ($filters->get('type') != 'all') {
-            $reports->where('report_class', $filters->get('type'));
+            $reports->where('report_unit', $filters->get('type'));
         }
 
         return $reports->get();
@@ -30,7 +30,7 @@ class ReportsGraphicUtils
         $graphFilters = collect($filters->get('reports', []));
         $reports = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 DB::raw('EXTRACT(MONTH FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
@@ -46,7 +46,7 @@ class ReportsGraphicUtils
         }
 
         if ($filters->get('type') != 'all') {
-            $reports->where('report_class', $filters->get('type'));
+            $reports->where('report_unit', $filters->get('type'));
         }
 
         return $reports->get();
@@ -58,7 +58,7 @@ class ReportsGraphicUtils
 
         $reports = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 DB::raw('EXTRACT(DOW FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
@@ -73,7 +73,7 @@ class ReportsGraphicUtils
         }
 
         if ($filters->get('type') != 'all') {
-            $reports->where('report_class', $filters->get('type'));
+            $reports->where('report_unit', $filters->get('type'));
         }
 
         return $reports->get();
@@ -85,7 +85,7 @@ class ReportsGraphicUtils
 
         $reports = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 DB::raw('EXTRACT(DAY FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
@@ -112,7 +112,7 @@ class ReportsGraphicUtils
         }
 
         if ($filters->get('type') != 'all') {
-            $reports->where('report_class', $filters->get('type'));
+            $reports->where('report_unit', $filters->get('type'));
         }
 
         return $reports->get();
@@ -124,7 +124,7 @@ class ReportsGraphicUtils
 
         $reports = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 DB::raw('EXTRACT(HOUR FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
@@ -139,7 +139,7 @@ class ReportsGraphicUtils
         }
 
         if ($filters->get('type') != 'all') {
-            $reports->where('report_class', $filters->get('type'));
+            $reports->where('report_unit', $filters->get('type'));
         }
 
         return $reports->get();

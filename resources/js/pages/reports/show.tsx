@@ -99,7 +99,7 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-3xl leading-none">Denuncia</div>
-                            <div className="text-sm">{REPORT_TYPES[report.report_class].type}</div>
+                            <div className="text-sm">{REPORT_TYPES[report.report_unit].type}</div>
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Registrado por:</div>

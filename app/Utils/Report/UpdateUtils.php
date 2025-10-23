@@ -59,7 +59,7 @@ class UpdateUtils
     public static function updateComplement(Report $report, Collection $complement)
     {
         try {
-            match ($report->report_class) {
+            match ($report->report_unit) {
                 'felcc' => FELCCComplementService::updateFELCCComplement($report, $complement),
                 'felcv' => FELCVComplementService::updateFELCVComplement($report, $complement),
                 default => throw new Exception('Tipo de denuncia no existente.')

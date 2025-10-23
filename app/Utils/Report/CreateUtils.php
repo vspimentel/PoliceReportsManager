@@ -6,6 +6,7 @@ use App\Http\Services\FELCCComplementService;
 use App\Http\Services\FELCVComplementService;
 use App\Utils\CommonUtils;
 use App\Models\Report;
+use App\Models\Unit;
 use Exception;
 use Illuminate\Support\Collection;
 
@@ -47,7 +48,7 @@ class CreateUtils
     public static function createComplement(Report $report, Collection $complement)
     {
         try {
-            $complement = match ($report->report_class) {
+            $complement = match ($report->report_unit) {
                 'felcc' => FELCCComplementService::createFELCCComplement($report, $complement),
                 'felcv' => FELCVComplementService::createFELCVComplement($report, $complement),
                 default => throw new Exception('Tipo de denuncia no existente.'),

@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId("user_id")->nullable()->constrained("users")->onDelete("set null");
             $table->morphs("complement");
-            $table->string("report_class", 50);
+            $table->string("report_unit", 50);
             $table->string("report_code", 50)->unique();
             $table->dateTime("register_datetime");
             $table->dateTime("report_datetime");

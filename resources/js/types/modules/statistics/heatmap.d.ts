@@ -1,5 +1,5 @@
 export type NaturesCount = {
-    report_class: string;
+    report_unit: string;
     nature: string;
     count: number;
 };

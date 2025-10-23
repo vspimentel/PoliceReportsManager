@@ -109,7 +109,7 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
                         <Select name="type" value={filters.type} onChange={handleChange}>
                             <Select.Option key="all" value="all">Todos</Select.Option>
                             {Object.entries(REPORT_TYPES).map(([key, value]) => {
-                                if (!counts.some(count => count.report_class === key)) return null;
+                                if (!counts.some(count => count.report_unit === key)) return null;
                                 return (<Select.Option key={key} value={key}>{value.plural}</Select.Option>)
                             })}
                         </Select>

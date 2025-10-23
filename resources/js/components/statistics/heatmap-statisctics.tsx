@@ -12,9 +12,9 @@ const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures
 
     const list = useMemo(() => natures.reduce((acc, nature) => ({
         ...acc,
-        [nature.report_class]: {
-            count: (acc[nature.report_class]?.count || 0) + nature.count,
-            natures: [...(acc[nature.report_class]?.natures || []), { nature: nature.nature, count: nature.count }]
+        [nature.report_unit]: {
+            count: (acc[nature.report_unit]?.count || 0) + nature.count,
+            natures: [...(acc[nature.report_unit]?.natures || []), { nature: nature.nature, count: nature.count }]
         }
     }), {} as Record<string, TypeNatures>), [natures]);
 

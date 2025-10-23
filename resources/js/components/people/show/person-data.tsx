@@ -88,7 +88,7 @@ export default function PersonData({ person, showMilitaryData = false, report }:
             </div>
             {report && (
                 <div className='flex flex-col gap-2'>
-                    <PivotData person={person} type={report.report_class} />
+                    <PivotData person={person} type={report.report_unit} />
                 </div>
             )}
             {showMilitaryData && person.is_military && (

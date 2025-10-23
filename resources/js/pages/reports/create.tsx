@@ -53,7 +53,7 @@ export default function Create({ type, errors, success }: { type: string, errors
 
     const { data: report, setData: setReport, post, processing } = useForm({
         report_code: '',
-        report_class: type,
+        report_unit: type,
         register_datetime: '',
         report_datetime: '',
         event_datetime: '',
@@ -207,7 +207,6 @@ export default function Create({ type, errors, success }: { type: string, errors
                 </AppLayout.Sidebar>
                 <AppLayout.Content>
                     <ReportContextProvider report={report} setReport={setReport} post={post} processing={processing}>
-
                         <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
                             <div className="flex w-full items-center justify-between">
                                 <div className="font-inria text-2xl">Denuncia: {REPORT_TYPES[type].type}</div>

@@ -17,10 +17,10 @@ class StatisticsService
     {
         $counts = Report::query()
             ->select(
-                'report_class',
+                'report_unit',
                 DB::raw('COUNT(*) as count')
             )
-            ->groupBy('report_class');
+            ->groupBy('report_unit');
 
         $counts = CountUtils::filterCounts($counts, $request);
 
@@ -31,11 +31,11 @@ class StatisticsService
     {
         $natures = Report::query()
             ->select(
-                'report_class',
+                'report_unit',
                 'nature',
                 DB::raw('COUNT(*) as count')
             )
-            ->groupBy('report_class', 'nature')
+            ->groupBy('report_unit', 'nature')
             ->orderBy('count', 'desc');
 
         $natures = ReportRead::joinWithComplements($natures, ['nature']);
@@ -47,7 +47,7 @@ class StatisticsService
     {
         $coords = Report::query()
             ->select(
-                'report_class',
+                'report_unit',
                 'nature',
                 'lat',
                 'lng',
@@ -67,7 +67,7 @@ class StatisticsService
             ->select(DB::raw('DISTINCT EXTRACT(YEAR FROM event_datetime) as year'))
             ->orderBy('year', 'desc');
 
-        if ($request->filled('type')) $years->where('report_class', $request->type);
+        if ($request->filled('type')) $years->where('report_unit', $request->type);
         $years = $years->pluck('year');
 
         $year = $request->filled('year') ? $request->year : $years->first();
@@ -77,7 +77,7 @@ class StatisticsService
             ->where(DB::raw('EXTRACT(YEAR FROM event_datetime)'), $year)
             ->orderBy('month', 'desc');
 
-        if ($request->filled('type')) $months->where('report_class', $request->type);
+        if ($request->filled('type')) $months->where('report_unit', $request->type);
         $months = $months->pluck('month');
 
         if ($request->distribution == 'yearly') {

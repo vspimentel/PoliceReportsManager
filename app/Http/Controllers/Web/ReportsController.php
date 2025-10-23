@@ -5,14 +5,12 @@ namespace App\Http\Controllers\Web;
 use App\Helpers\FileTracker;
 use App\Http\Controllers\Controller;
 use App\Http\Services\ReportService;
-use App\Imports\Imports;
 use App\Models\Report;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\DB;
 use Exception;
 use Illuminate\Validation\ValidationException;
-use Maatwebsite\Excel\Facades\Excel;
 
 class ReportsController extends Controller
 {
@@ -98,28 +96,5 @@ class ReportsController extends Controller
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
         return redirect()->route('reports.index')->with('success', 'Denuncia eliminada correctamente.');
-    }
-
-    //TODO: Create a different controller for this
-
-    public function import(Request $request)
-    {
-        try {
-            $type = $request->input('type');
-            $import = new (Imports::CLASSES[$type])();
-            Excel::import($import, request()->file('file'));
-            $errors = $import->getErrors();
-            return json_encode([
-                'success' => true,
-                'message' => 'Importación de denuncias finalizada',
-                'errors' => $errors
-            ]);
-        } catch (Exception $e) {
-            return json_encode([
-                'success' => false,
-                'message' => $e->getMessage(),
-                'errors' => []
-            ]);
-        }
     }
 }

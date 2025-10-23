@@ -36,7 +36,7 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
             lng: parseFloat(report.lng),
             infoWindow: (<>
                 <Link href={route('reports.show', report.id)} className="font-bold hover:underline">Denuncia {report.report_code}</Link>
-                <div>Unidad: {REPORT_TYPES[report.report_class].type.toUpperCase()}</div>
+                <div>Unidad: {REPORT_TYPES[report.report_unit].type.toUpperCase()}</div>
                 <div>Naturaleza: {report.complement.nature}</div>
                 <div>Fecha: {formatDateTime(report.event_datetime)}</div>
             </>)
@@ -116,7 +116,7 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
                             </div>
                         </Section>
                         {Object.keys(REPORT_TYPES).map((type) => {
-                            const reports = person.reports?.filter(report => report.report_class === type);
+                            const reports = person.reports?.filter(report => report.report_unit === type);
                             if (reports?.length === 0) return null;
                             return (
                                 <Section title={REPORT_TYPES[type].plural} key={type}>

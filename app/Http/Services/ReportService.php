@@ -79,7 +79,7 @@ class ReportService
 
     public static function getReport(Report $report)
     {
-        $report = match ($report->report_class) {
+        $report = match ($report->report_unit) {
             'felcc' => FELCCComplementService::getFELCCReport($report),
             'felcv' => FELCVComplementService::getFELCVReport($report),
             default => $report,

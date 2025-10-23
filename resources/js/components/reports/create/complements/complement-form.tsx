@@ -6,8 +6,8 @@ export default function ComplementForm() {
     const { report } = useReportContext();
     return (
         <>
-            {report.report_class === 'felcc' && <ComplementFELCCForm />}
-            {report.report_class === 'felcv' && <ComplementFELCVForm />}
+            {report.report_unit === 'felcc' && <ComplementFELCCForm />}
+            {report.report_unit === 'felcv' && <ComplementFELCVForm />}
         </>
     );
 }

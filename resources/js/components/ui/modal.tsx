@@ -32,9 +32,7 @@ export default function Modal({
             <Dialog
                 as="div"
                 className="fixed inset-0 z-40 flex transform items-center px-4 py-6 transition-all sm:px-0 "
-                onClose={() => {
-                    if (closeOnClickOutside) onClose();
-                }}
+                onClose={() => { if (closeOnClickOutside) onClose(); }}
             >
                 <TransitionChild
                     enter="ease-out duration-300"

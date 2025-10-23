@@ -1,5 +1,5 @@
 export type ReportsCount = {
-    report_class: string;
+    report_unit: string;
     count: number;
 };
 

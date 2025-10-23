@@ -43,7 +43,7 @@ class ReadUtils
         }
 
         if ($request->filled('types')) {
-            $reports->whereIn('report_class', $request->types);
+            $reports->whereIn('report_unit', $request->types);
         }
 
         return $reports;

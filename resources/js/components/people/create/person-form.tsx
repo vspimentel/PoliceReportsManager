@@ -5,7 +5,7 @@ import { getPersonByCI } from '@/lib/utils/api';
 import { cn, extractValueFromEvent } from '@/lib/utils/common';
 import { AnyPivot, PersonForm as PersonFormType } from '@/types/modules/people/people';
 import { useQuery } from '@tanstack/react-query';
-import { IdCard, User2Icon, X } from 'lucide-react';
+import { IdCard, User2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { MoonLoader } from 'react-spinners';
@@ -154,7 +154,7 @@ export default function PersonForm({ children, index, person }: { children?: Rea
                                 </div>
                             </>
                         ) : (
-                            <Icon iconNode={User2Icon} className="h-20 w-20 text-gray-600" strokeWidth={1.5} />
+                            <Icon iconNode={User2} className="h-20 w-20 text-gray-600" strokeWidth={1.5} />
                         )}
                     </div>
                     <FileButton

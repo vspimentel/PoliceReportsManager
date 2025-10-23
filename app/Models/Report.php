@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Report extends Model
 {
     protected $fillable = [
-        "report_class",
+        "report_unit",
         "report_code",
         "register_datetime",
         "report_datetime",
@@ -52,7 +52,7 @@ class Report extends Model
     public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'report_class' => 'required|string|max:50',
+            'report_unit' => 'required|string|max:50',
             'report_code' => 'required|string|max:50|unique:reports,report_code' . ($update ? ",{$data['id']}" : ''),
             'register_datetime' => 'required|date',
             'report_datetime' => 'required|date',
@@ -82,8 +82,8 @@ class Report extends Model
         ];
 
         $attributes = [
-            'report_class' => 'Clase de reporte',
-            'report_code' => 'N° de reporte',
+            'report_unit' => 'Unidad de la denuncia',
+            'report_code' => 'N° de denuncia',
             'register_datetime' => 'Fecha y hora de registro',
             'report_datetime' => 'Fecha y hora de la denuncia',
             'event_datetime' => 'Fecha y hora del evento',
@@ -166,5 +166,15 @@ class Report extends Model
     public function complement()
     {
         return $this->morphTo('complement');
+    }
+
+    public function temporaryPermission()
+    {
+        return $this->morphMany(TemporaryPermission::class, 'target')->where('expires_at', '>', now());
+    }
+
+    public function getUnits(): array
+    {
+        return [$this->complement->report_unit];
     }
 };

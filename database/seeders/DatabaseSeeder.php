@@ -2,29 +2,30 @@
 
 namespace Database\Seeders;
 
+use App\Models\Unit;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
+        $this->call(RolePermissionSeeder::class);
 
-        User::create([
-            'name' => 'Administrador',
-            'email' => 'admin@gmail.com',
+        $user = User::create([
+            'name' => 'Vito Pimentel',
+            'email' => 'vito.santiago.pimentel@gmail.com',
             'password' => bcrypt('12345678'),
             'photo' => null,
             'phone' => '75432812',
             'ci' => '13721137',
-            'rank' => 'Mayor',
-            'unit' => 'Central',
+            'rank' => 'Univ.',
+            'unit' => 'central',
             'status' => true,
             'last_login' => now(),
         ]);
+
+        $user->assignUnitRole('Operador', 'felcc');
+        $user->assignTemporaryPermission('statistics.view', 'central', now()->addDays(1));
     }
 }

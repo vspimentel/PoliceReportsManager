@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('phone', 20);
             $table->string('ci', 20)->unique();
             $table->string('rank', 20);
-            $table->string('unit', 20);
+            $table->string('unit', 20)->nullable();
             $table->boolean('status')->default(true);
             $table->dateTime('last_login')->default(now());
             $table->rememberToken();

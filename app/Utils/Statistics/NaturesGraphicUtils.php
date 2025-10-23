@@ -15,7 +15,7 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
@@ -29,7 +29,7 @@ class NaturesGraphicUtils
         }
 
         if ($filters->get('type') != 'all') {
-            $natures->where('report_class', $filters->get('type'));
+            $natures->where('report_unit', $filters->get('type'));
         }
 
         return $natures->get();
@@ -42,7 +42,7 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
@@ -72,7 +72,7 @@ class NaturesGraphicUtils
         }
 
         if ($filters->get('type') != 'all') {
-            $natures->where('report_class', $filters->get('type'));
+            $natures->where('report_unit', $filters->get('type'));
         }
 
         return $natures->get();
@@ -85,7 +85,7 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
@@ -105,7 +105,7 @@ class NaturesGraphicUtils
         $natures->whereRaw('EXTRACT(DOW FROM event_datetime) = ?', [$graphFilters->get('weekday') ?? 0]);
 
         if ($filters->get('type') != 'all') {
-            $natures->where('report_class', $filters->get('type'));
+            $natures->where('report_unit', $filters->get('type'));
         }
 
         return $natures->get();
@@ -118,7 +118,7 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
@@ -156,7 +156,7 @@ class NaturesGraphicUtils
         }
 
         if ($filters->get('type') != 'all') {
-            $natures->where('report_class', $filters->get('type'));
+            $natures->where('report_unit', $filters->get('type'));
         }
 
         return $natures->get();
@@ -169,7 +169,7 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_class as type',
+                'report_unit as type',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
@@ -195,7 +195,7 @@ class NaturesGraphicUtils
         }
 
         if ($filters->get('type') != 'all') {
-            $natures->where('report_class', $filters->get('type'));
+            $natures->where('report_unit', $filters->get('type'));
         }
 
         return $natures->get();

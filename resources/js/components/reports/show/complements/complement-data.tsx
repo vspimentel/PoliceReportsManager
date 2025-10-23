@@ -6,10 +6,8 @@ import FELCVComplementData from "./felcv-complement-data";
 export default function ComplementData({ report }: { report: Report<AnyComplement> }) {
     return (
         <>
-            {report.report_class === 'felcc' &&
-                (<FELCCComplementData report={report as Report<FELCCComplement>} />)}
-            {report.report_class === 'felcv' &&
-                (<FELCVComplementData report={report as Report<FELCVComplement>} />)}
+            {report.report_unit === 'felcc' && <FELCCComplementData report={report as Report<FELCCComplement>} />}
+            {report.report_unit === 'felcv' && <FELCVComplementData report={report as Report<FELCVComplement>} />}
         </>
     )
 }

@@ -115,10 +115,10 @@ class Person extends Model
         }
     }
 
-    // protected static function booted()
-    // {
-    //     static::updating(fn($person) => $person->updated_at = now());
-    // }
+    public function temporaryPermission()
+    {
+        return $this->morphMany(TemporaryPermission::class, 'target')->where('expires_at', '>', now());
+    }
 
     public function felcvComplements()
     {
@@ -143,5 +143,10 @@ class Person extends Model
     {
         $reports = $this->complements()->map(fn($complement) => $complement->report);
         return collect($reports);
+    }
+
+    public function getUnits(): array
+    {
+        return $this->reports()->pluck('report_unit')->unique()->values()->all();
     }
 }

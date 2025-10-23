@@ -3,7 +3,7 @@
 namespace App\Imports\FELCC;
 
 use App\Models\Report;
-
+use App\Models\Unit;
 use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
 
 class ReportImport
@@ -16,7 +16,7 @@ class ReportImport
 
         $report = [
             "report_code" => $row[2],
-            "report_class" => 'felcc',
+            "report_unit" => 'felcc',
             "register_datetime" => now()->format('Y-m-d H:i:s'),
             "report_datetime" => ExcelDate::excelToDateTimeObject($row[5])->format('Y-m-d H:i:s'),
             "event_datetime" => $eventDateTime,

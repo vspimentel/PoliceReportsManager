@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Unit;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
@@ -36,13 +37,20 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user()?->load([
+            'allPermissions',
+            'allRoles.allPermissions',
+            'allRoles.unit',
+            'temporaryPermissions.permission',
+            'temporaryPermissions.unit'
+        ]);
 
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'csrf' => csrf_token(),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user
             ],
             'ziggy' => fn(): array => [
                 ...(new Ziggy)->toArray(),

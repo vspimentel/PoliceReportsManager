@@ -28,7 +28,7 @@ class HeatmapUtils
         }
 
         if ($request->filled('heatmap.types') && count($filters->get('types', [])) > 0) {
-            $coords->whereIn('report_class', $filters->get('types'));
+            $coords->whereIn('report_unit', $filters->get('types'));
         }
 
         if ($request->filled('heatmap.natures') && count($filters->get('natures', [])) > 0) {
