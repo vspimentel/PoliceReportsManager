@@ -27,6 +27,7 @@ export type Person<T> = {
     created_at: string;
     updated_at: string;
     reports?: Report<AnyComplement>[];
+    units?: string[];
 };
 
 export type PersonForm<T> = {

@@ -1,6 +1,6 @@
 import GoogleMap from '@/components/maps/google-map';
 import Button from '@/components/ui/button';
-import Can from '@/components/ui/can';
+import CanDo from '@/components/ui/can-do';
 import CheckboxLabel from '@/components/ui/checkbox-label';
 import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
@@ -8,6 +8,7 @@ import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
+import { REPORT_TYPES } from '@/lib/constants';
 import useLoader from '@/lib/hooks/use-loader';
 import { formatDateTime, showToast } from '@/lib/utils/common';
 import { Bounds, HeatmapData } from '@/types/components/map';
@@ -131,35 +132,31 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                 </div>
                 <div className="text-lg">Tipos de denuncia</div>
                 <div className="flex flex-col gap-1">
-                    <CheckboxLabel>
-                        <CheckboxLabel.Box
-                            id="felcc"
-                            onChange={(event) => handleCheckbox(event.target.checked, 'felcc')}
-                            defaultValue={data.types.includes('felcc')}
-                        />
-                        <CheckboxLabel.Label htmlFor="felcc">Casos de la FELCC</CheckboxLabel.Label>
-                    </CheckboxLabel>
-                    <CheckboxLabel>
-                        <CheckboxLabel.Box
-                            id="felcv"
-                            onChange={(event) => handleCheckbox(event.target.checked, 'felcv')}
-                            defaultValue={data.types.includes('felcv')}
-                        />
-                        <CheckboxLabel.Label htmlFor="felcv">Casos de la FELCV</CheckboxLabel.Label>
-                    </CheckboxLabel>
+                    {Object.entries(REPORT_TYPES).map(([key, value]) => (
+                        <CanDo key={key} permission={`reports.view`} unit={key}>
+                            <CheckboxLabel>
+                                <CheckboxLabel.Box
+                                    id={key}
+                                    onChange={(event) => handleCheckbox(event.target.checked, key)}
+                                    defaultValue={data.types.includes(key)}
+                                />
+                                <CheckboxLabel.Label htmlFor={key}>{value.plural}</CheckboxLabel.Label>
+                            </CheckboxLabel>
+                        </CanDo>
+                    ))}
                 </div>
             </AppLayout.Sidebar>
             <AppLayout.Content>
                 <div className="flex flex-col gap-4">
                     <div className="flex justify-between">
                         <div className="font-inria text-3xl">Lista de denuncias</div>
-                        <Can permission="reports.create">
+                        <CanDo permission="reports.create">
                             <Link href={route('reports.create', { type: 'felcc' })}>
                                 <Button className="border-primary-700 text-primary-700 border bg-white px-2" icon={File}>
                                     Formulario de denuncias
                                 </Button>
                             </Link>
-                        </Can>
+                        </CanDo>
                     </div>
                     <Table>
                         <Table.Header

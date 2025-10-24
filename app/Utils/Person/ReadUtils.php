@@ -3,32 +3,48 @@
 namespace App\Utils\Person;
 
 use App\Models\Report;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ReadUtils
 {
-    public static function filterPeople($reports, Request $request)
+    public static function filterPeople($people, Request $request)
     {
         if ($request->filled('prompt'))
-            $reports->where('name', 'like', "%{$request->prompt}%")
+            $people->where('name', 'like', "%{$request->prompt}%")
                 ->orWhere('ci', 'like', "%{$request->prompt}%")
                 ->orWhere('occupation', 'like', "%{$request->prompt}%")
                 ->orWhere('nationality', 'like', "%{$request->prompt}%");
 
 
         if ($request->filled('age')) {
-            $reports->whereRaw('EXTRACT(YEAR FROM AGE(CURRENT_DATE, birthday)) >= ?', [$request->age[0]]);
-            $reports->whereRaw('EXTRACT(YEAR FROM AGE(CURRENT_DATE, birthday)) <= ?', [$request->age[1]]);
+            $people->whereRaw('EXTRACT(YEAR FROM AGE(CURRENT_DATE, birthday)) >= ?', [$request->age[0]]);
+            $people->whereRaw('EXTRACT(YEAR FROM AGE(CURRENT_DATE, birthday)) <= ?', [$request->age[1]]);
         }
 
         if ($request->filled('sex') && $request->sex !== 'AMBOS')
-            $reports->where('sex', $request->sex);
+            $people->where('sex', $request->sex);
 
 
-        return $reports;
+        return $people;
     }
+
+    public static function filterAuthorizedPeople(Builder $people)
+    {
+        $allowedUnits = Auth::user()->hasPermissionToIn('people.view');
+
+        if (!in_array('central', $allowedUnits)) {
+            $people->join('person_units', 'people.id', '=', 'person_units.person_id')
+                ->whereIn('person_units.unit', $allowedUnits)
+                ->distinct();
+        }
+
+        return $people;
+    }
+
 
     public static function joinWithCount($people)
     {

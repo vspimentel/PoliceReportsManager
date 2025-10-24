@@ -25,6 +25,7 @@ class ReportService
             );
 
         $reports = ReportRead::joinWithComplements($reports, ['nature']);
+        $reports = ReportRead::filterAuthorizedReports($reports);
         $reports = ReportRead::filterReports($reports, $request);
 
         if ($request->filled('bounds.sw') && $request->filled('bounds.ne')) {

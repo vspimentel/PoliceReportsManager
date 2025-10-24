@@ -32,6 +32,20 @@ type ReportLabels = {
     soft: string;
 };
 
+type UnitLabels = {
+    name: string;
+};
+
+export const UNITS: Record<string, UnitLabels> = {
+    central: { name: 'Central' },
+    felcc: { name: 'FELCC' },
+    felcv: { name: 'FELCV' },
+    transit: { name: 'Tránsito' },
+    diprove: { name: 'DIPROVE' },
+    pofoma: { name: 'POFOMA' },
+    firefighters: { name: 'Bomberos' },
+};
+
 export const REPORT_TYPES: Record<string, ReportLabels> = {
     felcc: {
         name: 'FELCC',

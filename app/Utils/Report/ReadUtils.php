@@ -3,21 +3,34 @@
 namespace App\Utils\Report;
 
 use App\Models\Report;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ReadUtils
 {
-    public static function joinWithComplements($reports, array $cols)
+    public static function joinWithComplements(Builder $reports, array $cols)
     {
         $complements = array_reduce(Report::REPORT_COMPLEMENTS, function ($acc, $complement) use ($cols) {
-            $complement = $complement['class']::query()->select('id', ...$cols);
+            $complement = $complement['class']::query()->select('id', ...$cols)->addSelect(DB::raw("'{$complement['class']}' as type"));
             return $acc ? $acc->union($complement) : $complement;
         }, null);
 
         $reports->joinSub($complements, 'complements', function (JoinClause $join) {
-            $join->on('reports.complement_id', '=', 'complements.id');
+            $join->on('reports.complement_id', '=', 'complements.id')
+                ->on('reports.complement_type', '=', 'complements.type');
         });
+
+        return $reports;
+    }
+
+    public static function filterAuthorizedReports(Builder $reports)
+    {
+        $allowedUnits = Auth::user()->hasPermissionToIn('reports.view');
+
+        if (!in_array('central', $allowedUnits)) $reports->whereIn('report_unit', $allowedUnits);
 
         return $reports;
     }

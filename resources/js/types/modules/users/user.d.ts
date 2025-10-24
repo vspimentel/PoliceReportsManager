@@ -20,6 +20,13 @@ export type User = {
     temporary_permissions: TemporaryPermission[];
 };
 
+export type Unit = {
+    id: number;
+    name: string;
+    created_at: string;
+    updated_at: string;
+};
+
 export type Role = {
     id: number;
     unit_id: number;
@@ -31,23 +38,16 @@ export type Role = {
     unit: Unit;
 };
 
-export type Unit = {
-    id: number;
-    name: string;
-    created_at: string;
-    updated_at: string;
-};
-
 export type Permission = {
     id: number;
     name: string;
+    unit: Unit;
 };
 
 export type TemporaryPermission = {
     id: number;
     expires_at: string;
     permission: Permission;
-    unit: Unit;
     target_type: string;
     target_id: number;
 };

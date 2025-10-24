@@ -2,18 +2,14 @@
 
 namespace Database\Seeders;
 
+use App\Models\Permission;
 use App\Models\Unit;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\PermissionRegistrar;
 
 class RolePermissionSeeder extends Seeder
 {
     public function run()
     {
-        app()[PermissionRegistrar::class]->forgetCachedPermissions();
-
         $permissions = [
             'reports.view',
             'reports.create',
@@ -47,26 +43,24 @@ class RolePermissionSeeder extends Seeder
             Unit::create(['name' => $unit]);
         }
 
-        foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
-        }
-
         $units = Unit::all();
 
         foreach ($units as $unit) {
 
-            $operator = Role::create([
+            foreach ($permissions as $permission) {
+                $unit->permissions()->create(['name' => $permission]);
+            }
+
+            $operator = $unit->roles()->create([
                 'name' => 'Operador',
-                'unit_id' => $unit->id,
             ]);
             $operator->givePermissionTo([
                 'reports.view',
                 'people.view',
-            ]);
+            ], $unit->name);
 
-            $oficial = Role::create([
+            $oficial = $unit->roles()->create([
                 'name' => 'Oficial',
-                'unit_id' => $unit->id,
             ]);
             $oficial->givePermissionTo([
                 'reports.view',
@@ -76,24 +70,29 @@ class RolePermissionSeeder extends Seeder
                 'people.view',
                 'people.create',
                 'people.edit',
-            ]);
+            ], $unit->name);
 
-            $commander = Role::create([
+            $commander = $unit->roles()->create([
                 'name' => 'Comandante',
-                'unit_id' => $unit->id,
             ]);
             $commander->givePermissionTo([
                 'reports.view',
                 'people.view',
                 'statistics.view',
                 'users.view',
-            ]);
+            ], $unit->name);
 
-            $admin = Role::create([
+            $admin = $unit->roles()->create([
                 'name' => 'Administrador',
-                'unit_id' => $unit->id,
             ]);
-            $admin->givePermissionTo(Permission::all());
+            $admin->givePermissionTo(
+                Permission::all()->unique('name')->pluck('name')->toArray(),
+                $unit->name
+            );
+
+            $unit->roles()->create([
+                'name' => 'Personalizado',
+            ]);
         }
     }
 }

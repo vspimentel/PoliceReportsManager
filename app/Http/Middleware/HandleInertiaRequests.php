@@ -37,20 +37,17 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        $user = $request->user()?->load([
-            'allPermissions',
-            'allRoles.allPermissions',
-            'allRoles.unit',
-            'temporaryPermissions.permission',
-            'temporaryPermissions.unit'
-        ]);
-
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'csrf' => csrf_token(),
             'auth' => [
-                'user' => $user
+                'user' => $request->user()?->load([
+                    'roles.unit',
+                    'permissions.unit',
+                    'roles.permissions.unit',
+                    'temporaryPermissions.permission.unit',
+                ]),
             ],
             'ziggy' => fn(): array => [
                 ...(new Ziggy)->toArray(),

@@ -21,6 +21,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import JSZip from 'jszip';
 import useLoader from '@/lib/hooks/use-loader';
+import CanAccess from '@/components/ui/can-access';
 
 export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
 
@@ -109,18 +110,22 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
                             <div className="text-sm">{formatDateLiteral(report.register_datetime)}</div>
                         </div>
-                        <Link href={route('reports.edit', report.id)}>
-                            <Button className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
-                                Editar denuncia
+                        <CanAccess permission="reports.edit" resource={report}>
+                            <Link href={route('reports.edit', report.id)}>
+                                <Button className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
+                                    Editar denuncia
+                                </Button>
+                            </Link>
+                        </CanAccess>
+                        <CanAccess permission="reports.delete" resource={report}>
+                            <Button
+                                className="w-full border border-red-500 bg-white text-red-500"
+                                icon={Delete}
+                                onClick={handleDelete}
+                            >
+                                Eliminar denuncia
                             </Button>
-                        </Link>
-                        <Button
-                            className="w-full border border-red-500 bg-white text-red-500"
-                            icon={Delete}
-                            onClick={handleDelete}
-                        >
-                            Eliminar denuncia
-                        </Button>
+                        </CanAccess>
                     </div>
                 </AppLayout.Sidebar>
                 <AppLayout.Content>

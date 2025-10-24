@@ -170,7 +170,7 @@ class Report extends Model
 
     public function temporaryPermission()
     {
-        return $this->morphMany(TemporaryPermission::class, 'target')->where('expires_at', '>', now());
+        return $this->morphMany(TemporaryPermission::class, 'target');
     }
 
     public function getUnits(): array

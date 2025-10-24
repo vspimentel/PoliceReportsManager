@@ -20,18 +20,17 @@ return new class extends Migration
             $table->string('phone', 20);
             $table->string('ci', 20)->unique();
             $table->string('rank', 20);
-            $table->string('unit', 20)->nullable();
             $table->boolean('status')->default(true);
             $table->dateTime('last_login')->default(now());
             $table->rememberToken();
             $table->timestamps();
         });
 
-        Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
-        });
+        // Schema::create('password_reset_tokens', function (Blueprint $table) {
+        //     $table->string('email')->primary();
+        //     $table->string('token');
+        //     $table->timestamp('created_at')->nullable();
+        // });
 
         Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->primary();

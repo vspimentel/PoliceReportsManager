@@ -117,7 +117,12 @@ class Person extends Model
 
     public function temporaryPermission()
     {
-        return $this->morphMany(TemporaryPermission::class, 'target')->where('expires_at', '>', now());
+        return $this->morphMany(TemporaryPermission::class, 'target');
+    }
+
+    public function units()
+    {
+        return $this->hasMany(PersonUnit::class);
     }
 
     public function felcvComplements()
@@ -134,19 +139,12 @@ class Person extends Model
 
     public function complements()
     {
-        $felcv = $this->felcvComplements()->get();
-        $felcc = $this->felccComplements()->get();
-        return collect($felcv->merge($felcc));
+        return $this->felcvComplements()->get()->merge($this->felccComplements()->get());
     }
 
     public function reports()
     {
         $reports = $this->complements()->map(fn($complement) => $complement->report);
         return collect($reports);
-    }
-
-    public function getUnits(): array
-    {
-        return $this->reports()->pluck('report_unit')->unique()->values()->all();
     }
 }

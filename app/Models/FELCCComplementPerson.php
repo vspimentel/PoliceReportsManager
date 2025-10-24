@@ -52,8 +52,25 @@ class FELCCComplementPerson extends Pivot
         return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
+    protected static function booted()
+    {
+        static::created(function ($pivot) {
+            $pivot->person->units()->firstOrCreate(['unit' => 'felcc']);
+        });
+    }
+
     public function snapshot()
     {
         return $this->morphOne(PersonSnapshot::class, 'complement_person');
+    }
+
+    public function felccComplement()
+    {
+        return $this->belongsTo(FELCCComplement::class, 'felcc_complement_id');
+    }
+
+    public function person()
+    {
+        return $this->belongsTo(Person::class);
     }
 }

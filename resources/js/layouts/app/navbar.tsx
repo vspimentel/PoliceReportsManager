@@ -1,6 +1,7 @@
-import Can from '@/components/ui/can';
+import CanDo from '@/components/ui/can-do';
 import { Icon } from '@/components/ui/icon';
 import Logo from '@/components/ui/logo';
+import { UNITS } from '@/lib/constants';
 import { useAuth } from '@/lib/hooks/use-auth';
 import { Link, router } from '@inertiajs/react';
 import { ChevronDown, LogOut, User, User2 } from 'lucide-react';
@@ -9,7 +10,6 @@ import { useEffect, useRef, useState } from 'react';
 export default function Navbar({ page }: { page: string }) {
 
     const { user } = useAuth();
-
     const [showMenu, setShowMenu] = useState(false);
 
     const menuRef = useRef<HTMLDivElement>(null);
@@ -36,7 +36,7 @@ export default function Navbar({ page }: { page: string }) {
                 <Logo />
             </div>
             <div className="flex w-4/9">
-                <Can permission='reports.view'>
+                <CanDo permission='reports.view'>
                     <Link
                         href={route('reports.index')}
                         className={
@@ -46,8 +46,8 @@ export default function Navbar({ page }: { page: string }) {
                     >
                         Denuncias
                     </Link>
-                </Can>
-                <Can permission='people.view'>
+                </CanDo>
+                <CanDo permission='people.view'>
                     <Link
                         href={route('people.index')}
                         className={
@@ -57,8 +57,8 @@ export default function Navbar({ page }: { page: string }) {
                     >
                         Perfiles
                     </Link>
-                </Can>
-                <Can permission='statistics.view'>
+                </CanDo>
+                <CanDo permission='statistics.view'>
                     <Link
                         href={route('statistics.index')}
                         className={
@@ -68,8 +68,8 @@ export default function Navbar({ page }: { page: string }) {
                     >
                         Estadísticas
                     </Link>
-                </Can>
-                <Can permission='users.view'>
+                </CanDo>
+                <CanDo permission='users.view'>
                     <Link
                         href={''}
                         className={
@@ -79,13 +79,13 @@ export default function Navbar({ page }: { page: string }) {
                     >
                         Usuarios
                     </Link>
-                </Can>
+                </CanDo>
             </div>
             <div ref={menuRef} className="w-3/9 flex justify-end items-center relative">
                 <div className='flex items-center mr-4 gap-2 font-inria'>
                     <div className='flex flex-col items-end'>
                         <div className='text-sm font-semibold'>{user?.rank} {user?.name}</div>
-                        <div className='text-xs'>{user?.roles[0].name}</div>
+                        <div className='text-xs'>{user?.roles[0].name} ({user?.roles?.[0]?.unit?.name ? UNITS[user?.roles?.[0]?.unit?.name].name : 'Sin Unidad'})</div>
                     </div>
                     <div className='aspect-square rounded-full border-primary-900 bg-gray-300 text-gray-600 h-10 flex items-center justify-center border'>
                         <Icon iconNode={User2} className=" h-6 w-6 text-gray-600" />

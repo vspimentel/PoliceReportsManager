@@ -2,41 +2,28 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Spatie\Permission\Models\Role as SpatieRole;
-use Spatie\Permission\PermissionRegistrar;
+use Illuminate\Database\Eloquent\Model;
 
-class Role extends SpatieRole
+class Role extends Model
 {
-    protected $appends = [
-        'permissions',
-    ];
-
-    protected static function boot()
-    {
-        parent::boot();
-        static::retrieved(function ($role) {
-            $role->makeHidden('allPermissions');
-        });
-    }
-
-    public function getPermissionsAttribute()
-    {
-        return $this->allPermissions;
-    }
-
     public function unit()
     {
         return $this->belongsTo(Unit::class, 'unit_id');
     }
 
-    public function allPermissions(): BelongsToMany
+    public function permissions()
     {
-        return $this->belongsToMany(
-            config('permission.models.permission'),
-            config('permission.table_names.role_has_permissions'),
-            app(PermissionRegistrar::class)->pivotRole,
-            app(PermissionRegistrar::class)->pivotPermission
-        );
+        return $this->belongsToMany(Permission::class, 'role_has_permissions');
+    }
+
+    public function givePermissionTo(array $permissions, string $unit)
+    {
+        foreach ($permissions as $name) {
+            $permission = Unit::where('name', $unit)
+                ->first()->permissions()
+                ->where('name', $name)->first();
+
+            if ($permission) $this->permissions()->attach($permission->id);
+        }
     }
 }

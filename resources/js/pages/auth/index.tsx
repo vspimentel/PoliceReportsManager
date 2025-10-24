@@ -41,7 +41,7 @@ export default function Index({ errors }: { errors: Record<string, string> }) {
 
     const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Enter') onSubmit(e as unknown as React.FormEvent<HTMLButtonElement>);
-    }, []);
+    }, [onSubmit]);
 
     return (
         <>

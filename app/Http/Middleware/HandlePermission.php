@@ -15,7 +15,7 @@ class HandlePermission
 
         $user = Auth::user();
 
-        //if (!$user->hasAnyPermissionTo($permission)) abort(403, 'Unauthorized action.');
+        if (!$user->hasAnyPermissionTo($permission)) abort(403, 'Unauthorized action.');
 
         return $next($request);
     }

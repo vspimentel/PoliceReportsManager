@@ -19,7 +19,7 @@ class PersonService
     {
         $people = Person::query()
             ->select(
-                'id',
+                'people.id',
                 'photo',
                 'name',
                 'ci',
@@ -31,8 +31,9 @@ class PersonService
                 'reports'
             );
 
-        $people = PersonRead::filterPeople($people, $request);
         $people = PersonRead::joinWithCount($people);
+        $people = PersonRead::filterAuthorizedPeople($people);
+        $people = PersonRead::filterPeople($people, $request);
 
         $people->orderBy($request->sortBy ?? 'name', $request->order ?? 'asc');
         return $people->paginate(20)->withQueryString()->onEachSide(1);
@@ -71,7 +72,7 @@ class PersonService
         try {
             $data = Person::validate($data->all());
             $person = Person::create($data->except("photo")->toArray());
-            $person = $data->has('photo') ? PersonCreate::savePhoto($person, $data->get("photo")) : $person;
+            $person = $data->get('photo') ? PersonCreate::savePhoto($person, $data->get("photo")) : $person;
             return $person;
         } catch (ValidationException $e) {
             throw CommonUtils::addIndexToException($e, $i);

@@ -4,17 +4,12 @@ namespace App\Models;
 
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\PermissionRegistrar;
-use Spatie\Permission\Traits\HasPermissions;
-use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, HasRoles, HasPermissions;
+    use HasFactory, Notifiable;
 
     protected $fillable = [
         'name',
@@ -23,7 +18,6 @@ class User extends Authenticatable
         'photo',
         'phone',
         'ci',
-        'unit',
         'rank',
         'status',
         'last_login',
@@ -32,61 +26,28 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
-        'all_roles',
     ];
 
-    protected $appends = [
-        'roles',
-        'permissions',
-    ];
-
-    protected static function boot()
+    public function roles()
     {
-        parent::boot();
-        static::retrieved(function ($user) {
-            $user->makeHidden('allRoles');
-            $user->makeHidden('allPermissions');
-        });
+        return $this->morphToMany(Role::class, 'model', 'model_has_roles');
     }
 
-    public function getRolesAttribute()
+    public function permissions()
     {
-        return $this->allRoles;
-    }
-
-    public function getPermissionsAttribute()
-    {
-        return $this->allPermissions;
-    }
-
-    public function allRoles()
-    {
-        return $this->morphToMany(
-            config('permission.models.role'),
-            'model',
-            config('permission.table_names.model_has_roles'),
-            config('permission.column_names.model_morph_key'),
-            app(PermissionRegistrar::class)->pivotRole
-        );
+        return $this->morphToMany(Permission::class, 'model', 'model_has_permissions');
     }
 
     public function allPermissions()
     {
-        return $this->morphToMany(
-            config('permission.models.permission'),
-            'model',
-            config('permission.table_names.model_has_permissions'),
-            config('permission.column_names.model_morph_key'),
-            app(PermissionRegistrar::class)->pivotPermission
-        );
+        $directPermissions = $this->permissions()->get();
+        $rolePermissions = $this->roles()->get()->flatMap(fn($role) => $role->permissions()->get());
+        return $directPermissions->merge($rolePermissions)->unique('id');
     }
 
     public function temporaryPermissions()
     {
-        return $this->morphMany(
-            TemporaryPermission::class,
-            'model'
-        );
+        return $this->morphMany(TemporaryPermission::class, 'model');
     }
 
     public function activeTemporaryPermissions()
@@ -94,76 +55,92 @@ class User extends Authenticatable
         return $this->temporaryPermissions()->where('expires_at', '>', now());
     }
 
-    public function assignUnitRole(string $role, string $unit)
+    public function assignRole(string $role, string $unit)
     {
-        $unit = Unit::where('name', $unit)->first();
-        $teamId = getPermissionsTeamId();
-        setPermissionsTeamId($unit->id);
-        $this->unsetRelation('roles')->unsetRelation('permissions');
-        $this->assignRole($role);
-        setPermissionsTeamId($teamId);
+        $role = Unit::where('name', $unit)
+            ->first()->roles()
+            ->where('name', $role)->first();
+
+        if ($role) $this->roles()->attach($role->id);
     }
 
-    public function hasUnitPermissionTo(string $permission, string $unit)
+    public function hasPermissionTo(string $permission, string | null $unit = null)
     {
-        $unit = Unit::where('name', $unit)->first();
-        $teamId = getPermissionsTeamId();
-        setPermissionsTeamId($unit->id);
-        $this->unsetRelation('roles')->unsetRelation('permissions');
-        $hasPermissionTo = $this->hasPermissionTo($permission);
-        setPermissionsTeamId($teamId);
-        return $hasPermissionTo;
+        $unit = $unit ? Unit::where('name', $unit)->first() : null;
+        $permissions = $unit ? $this->allPermissions()->where('unit_id', $unit->id) : $this->allPermissions();
+        return $permissions->contains('name', $permission);
     }
 
     public function assignTemporaryPermission(string $permission, string $unit, string $expiresAt, Report | Person | null $target = null)
     {
-        if ($this->hasUnitPermissionTo($permission, $unit))
+        if ($this->hasPermissionTo($permission, $unit))
             throw new Exception('El usuario ya cuenta con este permiso.');
 
-        $unit = Unit::where('name', $unit)->first();
-        $permission = Permission::where('name', $permission)->first();
+        $permission = Unit::where('name', $unit)
+            ->first()->permissions()
+            ->where('name', $permission)->first();
 
-        $tempPermission = new TemporaryPermission(['expires_at' => $expiresAt]);
+        $tempPermission = new TemporaryPermission(['permission_id' => $permission->id, 'expires_at' => $expiresAt]);
         $tempPermission->permission()->associate($permission);
-        $tempPermission->unit()->associate($unit);
         if ($target) $tempPermission->target()->associate($target);
+
         $this->temporaryPermissions()->save($tempPermission);
     }
 
     public function hasTemporaryPermissionTo(string $permission, string $unit, Report | Person | null $target = null)
     {
-        $hasTempPermission = $this->activeTemporaryPermissions()
-            ->whereHas('permission', function ($query) use ($permission) {
-                $query->where('name', $permission);
-            })
-            ->whereHas('unit', function ($query) use ($unit) {
-                $query->where('name', $unit);
-            });
+        $unit = Unit::where('name', $unit)->first();
+        $permissions = $this->activeTemporaryPermissions()
+            ->whereHas('permission', fn($query) => $query->where('name', $permission)->where('unit_id', $unit->id));
 
-        if ($target) $hasTempPermission->where('target_type', get_class($target))
+        if ($target) $permissions->where('target_type', get_class($target))
             ->where('target_id', $target->id);
 
-        return $hasTempPermission->exists();
+        return $permissions->exists();
     }
 
     public function canDo(string $permission, string $unit, Report | Person | null $target = null)
     {
-        $hasPermissionForAllUnits = $this->hasUnitPermissionTo($permission, 'central')
+        $hasPermissionForAllUnits = $this->hasPermissionTo($permission, 'central')
             || $this->hasTemporaryPermissionTo($permission, 'central');
         if ($hasPermissionForAllUnits) return true;
-        else return $this->hasUnitPermissionTo($permission, $unit)
+        else return $this->hasPermissionTo($permission, $unit)
             || $this->hasTemporaryPermissionTo($permission, $unit, $target);
     }
 
     public function canAccessResource(string $permission, Person | Report $resource)
     {
-        return collect($resource->getUnits())
-            ->contains(fn($unit) => $this->canDo($permission, $unit, $resource));
+        return $resource->units()->contains(fn($unit) => $this->canDo($permission, $unit, $resource));
     }
 
     public function hasAnyPermissionTo(string $permission)
     {
-        return Unit::all()
-            ->some(fn($unit) => $this->canDo($permission, $unit->name));
+        return Unit::all()->some(fn($unit) => $this->canDo($permission, $unit->name));
+    }
+
+    public function hasPermissionToIn(string $permission)
+    {
+        $permissions = $this->allPermissions()->where('name', $permission);
+
+        $temporaryPermissions = $this->activeTemporaryPermissions()->get()
+            ->map(fn($tempPerm) => $tempPerm->permission)
+            ->where('name', $permission)->whereNull('target_id');
+
+        $allPermissions = $permissions->merge($temporaryPermissions);
+
+        $units = $allPermissions->map(fn($perm) => $perm->unit->name)->unique();
+        return $units->toArray();
+    }
+
+    public function hasAccessToResources(string $permission, string $class)
+    {
+        $temporaryPermissions = $this->activeTemporaryPermissions()->get()
+            ->map(fn($tempPerm) => $tempPerm->permission)
+            ->where('name', $permission)
+            ->where('target_type', $class);
+
+        $resources = $temporaryPermissions->map(fn($perm) => $perm->target->id);
+
+        return $resources->toArray();
     }
 }

@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
-
 class PeopleController extends Controller
 {
     public function index(Request $request)
@@ -29,7 +28,8 @@ class PeopleController extends Controller
         $reports = $person->reports();
         $reports = $reports->filter(fn($report) => !$report->deleted);
         $reports = $reports->map(fn($report) => $report->load('complement.people'));
-        $person['reports'] = $reports->values();
+        $person['reports'] = $reports;
+        $person['units'] = $person->units();
         return Inertia::render('people/show', [
             'person' => $person,
         ]);

@@ -4,13 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Permission\Traits\HasRoles;
 
 class Unit extends Model
 {
-    use HasFactory, HasRoles;
-
-    protected $guard_name = 'web';
+    use HasFactory;
 
     protected $fillable = [
         'id',
@@ -20,5 +17,10 @@ class Unit extends Model
     public function roles()
     {
         return $this->hasMany(Role::class);
+    }
+
+    public function permissions()
+    {
+        return $this->hasMany(Permission::class);
     }
 }

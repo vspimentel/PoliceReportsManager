@@ -8,97 +8,60 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $teams = config('permission.teams');
-        $tableNames = config('permission.table_names');
-        $columnNames = config('permission.column_names');
-        $pivotRole = $columnNames['role_pivot_key'] ?? 'role_id';
-        $pivotPermission = $columnNames['permission_pivot_key'] ?? 'permission_id';
-
-        throw_if(empty($tableNames), new Exception('Error: config/permission.php not loaded. Run [php artisan config:clear] and try again.'));
-        throw_if($teams && empty($columnNames['team_foreign_key'] ?? null), new Exception('Error: team_foreign_key on config/permission.php not loaded. Run [php artisan config:clear] and try again.'));
-
-        Schema::create($tableNames['permissions'], static function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('guard_name');
-            $table->timestamps();
-            $table->unique(['name', 'guard_name']);
-        });
-
-        Schema::create($tableNames['teams'], static function (Blueprint $table) {
+        Schema::create('units', static function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->timestamps();
+            $table->unique(['name']);
         });
 
-        Schema::create($tableNames['roles'], static function (Blueprint $table) use ($teams, $tableNames, $columnNames) {
+        Schema::create('permissions', static function (Blueprint $table) {
             $table->id();
-            if ($teams) {
-                $table->foreignId($columnNames['team_foreign_key'])->constrained($tableNames['teams'])->onDelete('cascade');
-                $table->index($columnNames['team_foreign_key'], 'roles_team_foreign_key_index');
-            }
+            $table->foreignId('unit_id')->constrained('units')->onDelete('cascade');
             $table->string('name');
-            $table->string('guard_name');
             $table->timestamps();
-            if ($teams) {
-                $table->unique([$columnNames['team_foreign_key'], 'name', 'guard_name']);
-            } else {
-                $table->unique(['name', 'guard_name']);
-            }
+            $table->unique(['unit_id', 'name']);
         });
 
-        Schema::create($tableNames['model_has_permissions'], static function (Blueprint $table) use ($tableNames, $columnNames, $pivotPermission, $teams) {
-            $table->foreignId($pivotPermission)->constrained($tableNames['permissions'])->onDelete('cascade');
+        Schema::create('roles', static function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('unit_id')->constrained('units')->onDelete('cascade');
+            $table->string('name');
+            $table->timestamps();
+            $table->unique(['unit_id', 'name']);
+            $table->index('unit_id', 'roles_unit_foreign_key_index');
+        });
+
+        Schema::create('temporary_permissions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('permission_id')->constrained('permissions')->onDelete('cascade');
             $table->morphs('model');
-            $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_permissions_model_id_model_type_index');
-            if ($teams) {
-                $table->foreignId($columnNames['team_foreign_key'])->constrained($tableNames['teams'])->onDelete('cascade');
-                $table->index($columnNames['team_foreign_key'], 'model_has_permissions_team_foreign_key_index');
-                $table->primary([$columnNames['team_foreign_key'], $pivotPermission, $columnNames['model_morph_key'], 'model_type'], 'model_has_permissions_permission_model_type_primary');
-            } else {
-                $table->primary([$pivotPermission, $columnNames['model_morph_key'], 'model_type'], 'model_has_permissions_permission_model_type_primary');
-            }
-        });
-
-        Schema::create('temporary_permissions', function (Blueprint $table) use ($teams, $columnNames, $tableNames, $pivotPermission) {
-            $table->id();
-            $table->foreignId($pivotPermission)->constrained($tableNames['permissions'])->onDelete('cascade');
-            $table->morphs('model');
+            $table->index(['model_id', 'model_type'], 'temporary_permissions_model_id_model_type_index');
             $table->nullableMorphs('target');
+            $table->index(['target_id', 'target_type'], 'temporary_permissions_target_id_target_type_index');
+            $table->timestamp('granted_at')->useCurrent();
             $table->timestamp('expires_at');
-            $table->timestamps();
-            $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_temporary_permissions_model_id_model_type_index');
-            if ($teams) {
-                $table->foreignId($columnNames['team_foreign_key'])->constrained($tableNames['teams'])->onDelete('cascade');
-                $table->index($columnNames['team_foreign_key'], 'model_has_temporary_permissions_team_foreign_key_index');
-                $table->primary([$columnNames['team_foreign_key'], $pivotPermission, $columnNames['model_morph_key'], 'model_type'], 'model_has_temporary_permissions_permission_model_type_primary');
-            } else {
-                $table->primary([$pivotPermission, $columnNames['model_morph_key'], 'model_type'], 'model_has_temporary_permissions_permission_model_type_primary');
-            }
         });
 
-        Schema::create($tableNames['model_has_roles'], static function (Blueprint $table) use ($tableNames, $columnNames, $pivotRole, $teams) {
-            $table->foreignId($pivotRole)->constrained($tableNames['roles'])->onDelete('cascade');
+        Schema::create('model_has_permissions', static function (Blueprint $table) {
+            $table->foreignId('permission_id')->constrained('permissions')->onDelete('cascade');
             $table->morphs('model');
-            $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_roles_model_id_model_type_index');
-            if ($teams) {
-                $table->foreignId($columnNames['team_foreign_key'])->constrained($tableNames['teams'])->onDelete('cascade');
-                $table->index($columnNames['team_foreign_key'], 'model_has_roles_team_foreign_key_index');
-                $table->primary([$columnNames['team_foreign_key'], $pivotRole, $columnNames['model_morph_key'], 'model_type'], 'model_has_roles_role_model_type_primary');
-            } else {
-                $table->primary([$pivotRole, $columnNames['model_morph_key'], 'model_type'], 'model_has_roles_role_model_type_primary');
-            }
+            $table->index(['model_id', 'model_type'], 'model_has_permissions_model_id_model_type_index');
         });
 
-        Schema::create($tableNames['role_has_permissions'], static function (Blueprint $table) use ($tableNames, $pivotRole, $pivotPermission) {
-            $table->foreignId($pivotPermission)->constrained($tableNames['permissions'])->onDelete('cascade');
-            $table->foreignId($pivotRole)->constrained($tableNames['roles'])->onDelete('cascade');
-            $table->primary([$pivotPermission, $pivotRole], 'role_has_permissions_permission_id_role_id_primary');
+
+
+        Schema::create('model_has_roles', static function (Blueprint $table) {
+            $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
+            $table->morphs('model');
+            $table->index(['model_id', 'model_type'], 'model_has_roles_model_id_model_type_index');
         });
 
-        app('cache')
-            ->store(config('permission.cache.store') != 'default' ? config('permission.cache.store') : null)
-            ->forget(config('permission.cache.key'));
+        Schema::create('role_has_permissions', static function (Blueprint $table) {
+            $table->foreignId('permission_id')->constrained('permissions')->onDelete('cascade');
+            $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
+            $table->primary(['permission_id', 'role_id'], 'role_has_permissions_permission_id_role_id_primary');
+        });
     }
 
     /**
@@ -106,16 +69,12 @@ return new class extends Migration
      */
     public function down(): void
     {
-        $tableNames = config('permission.table_names');
-
-        if (empty($tableNames)) throw new Exception('Error: config/permission.php not found and defaults could not be merged. Please publish the package configuration before proceeding, or drop the tables manually.');
-
-        Schema::drop($tableNames['role_has_permissions']);
-        Schema::drop($tableNames['model_has_roles']);
-        Schema::drop($tableNames['model_has_permissions']);
-        Schema::drop($tableNames['temporary_permissions']);
-        Schema::drop($tableNames['teams']);
-        Schema::drop($tableNames['roles']);
-        Schema::drop($tableNames['permissions']);
+        Schema::drop('role_has_permissions');
+        Schema::drop('model_has_roles');
+        Schema::drop('model_has_permissions');
+        Schema::drop('temporary_permissions');
+        Schema::drop('roles');
+        Schema::drop('permissions');
+        Schema::drop('units');
     }
 };

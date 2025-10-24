@@ -3,18 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Permission\Models\Permission;
 
 class TemporaryPermission extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
         'granted_at',
         'expires_at',
-    ];
-
-    protected $casts = [
-        'granted_at' => 'datetime',
-        'expires_at' => 'datetime',
     ];
 
     public function permission()
