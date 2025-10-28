@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 class ReadUtils
@@ -43,6 +44,17 @@ class ReadUtils
         }
 
         return $people;
+    }
+
+    public static function filterAuthorizedReports(Collection $reports)
+    {
+        $allowedUnits = Auth::user()->hasPermissionToIn('reports.view');
+
+        if (!in_array('central', $allowedUnits)) {
+            $reports->whereIn('report_unit', $allowedUnits);
+        }
+
+        return $reports;
     }
 
 

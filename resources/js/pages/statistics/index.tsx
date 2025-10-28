@@ -9,6 +9,10 @@ import { StatisticsFilters } from "@/types/modules/statistics/general";
 import { GraphsData } from "@/types/modules/statistics/graphs";
 import { NaturesCount } from "@/types/modules/statistics/heatmap";
 
+//TODO: Agregar el filtro por naturaleza a las estadísticas
+//TODO: Buscar una solución a las cargas innecesarias de los gráficos
+//TODO: Poner función de cambiar los mapas de calor a marcadores
+
 export default function Index({ counts, coords, natures, graph, filters }: { counts: ReportsCount[]; coords: HeatmapData[]; natures: NaturesCount[]; graph: GraphsData; filters: StatisticsFilters }) {
     return (
         <AppLayout title="Denuncias" page="statistics">

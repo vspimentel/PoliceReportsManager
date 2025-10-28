@@ -1,8 +1,8 @@
 import { REPORT_TYPES } from "@/lib/constants";
 import { Icon } from "../ui/icon";
-import type { ReportsCount } from "@/types/modules/statistics/counts";
+import { ReportsCount as ReportsCountType } from "@/types/modules/statistics/counts";
 
-const ReportsCount = ({ count }: { count: ReportsCount }) => {
+const ReportsCount = ({ count }: { count: ReportsCountType }) => {
     return (
         <div className="w-full bg-white border rounded-xs p-3 h-25 flex flex-col gap-1 justify-center">
             <div className="flex items-center gap-1">
@@ -13,5 +13,16 @@ const ReportsCount = ({ count }: { count: ReportsCount }) => {
         </div>
     )
 }
+
+const Fallback = ({ count }: { count: ReportsCountType }) => {
+    return (
+        <div className="w-full bg-gray-300 border rounded-xs p-3 h-25 flex flex-col gap-1 justify-center items-center">
+            <div className="text-xs">{REPORT_TYPES[count.report_unit].plural}</div>
+            <div className="text-xs font-semibold">Sin acceso</div>
+        </div>
+    )
+}
+
+ReportsCount.Fallback = Fallback;
 
 export default ReportsCount;

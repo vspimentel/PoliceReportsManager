@@ -22,12 +22,13 @@ class StatisticsService
             )
             ->groupBy('report_unit');
 
+        $counts = ReportRead::filterAuthorizedReports($counts);
         $counts = CountUtils::filterCounts($counts, $request);
 
         return $counts->get();
     }
 
-    public static function getNatureStatistics(Request $request)
+    public static function getNatureStatistics()
     {
         $natures = Report::query()
             ->select(
@@ -39,6 +40,7 @@ class StatisticsService
             ->orderBy('count', 'desc');
 
         $natures = ReportRead::joinWithComplements($natures, ['nature']);
+        $natures = ReportRead::filterAuthorizedReports($natures);
 
         return $natures->get();
     }
@@ -54,6 +56,7 @@ class StatisticsService
             );
 
         $coords = ReportRead::joinWithComplements($coords, ['nature']);
+        $coords = ReportRead::filterAuthorizedReports($coords);
         $coords = HeatmapUtils::filterCoords($coords, $request);
 
         return $coords->get();
@@ -106,26 +109,30 @@ class StatisticsService
     public static function getReportsGraphic(Request $request)
     {
         $filters = collect($request->get('graph', []));
-        return match ($filters->get('distribution')) {
+        $reports = match ($filters->get('distribution')) {
             'yearly' => ReportsGraphic::getYearlyData($filters),
             'monthly' => ReportsGraphic::getMonthlyData($filters),
             'weekly' => ReportsGraphic::getWeeklyData($filters),
             'daily' => ReportsGraphic::getDailyData($filters),
             'hourly' => ReportsGraphic::getHourlyData($filters),
-            default => [],
+            default => ReportsGraphic::getYearlyData($filters),
         };
+        $reports = ReportRead::filterAuthorizedReports($reports);
+        return $reports->get();
     }
 
     public static function getNaturesGraphic(Request $request)
     {
         $filters = collect($request->get('graph', []));
-        return match ($filters->get('distribution')) {
+        $natures = match ($filters->get('distribution')) {
             'yearly' => NaturesGraphic::getYearlyData($filters),
             'monthly' => NaturesGraphic::getMonthlyData($filters),
             'weekly' => NaturesGraphic::getWeeklyData($filters),
             'daily' => NaturesGraphic::getDailyData($filters),
             'hourly' => NaturesGraphic::getHourlyData($filters),
-            default => [],
+            default => NaturesGraphic::getYearlyData($filters),
         };
+        $natures = ReportRead::filterAuthorizedReports($natures);
+        return $natures->get();
     }
 }

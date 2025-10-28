@@ -15,11 +15,11 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label')
+            ->groupBy('report_unit', 'label')
             ->orderBy('data', 'desc');
 
         $natures = ReportRead::joinWithComplements($natures, ['nature']);
@@ -28,11 +28,11 @@ class NaturesGraphicUtils
             $natures->whereYear('event_datetime', $graphFilters->get('year'));
         }
 
-        if ($filters->get('type') != 'all') {
-            $natures->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $natures->where('report_unit', $filters->get('unit'));
         }
 
-        return $natures->get();
+        return $natures;
     }
 
     public static function getMonthlyData(Collection $filters)
@@ -42,11 +42,11 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label')
+            ->groupBy('report_unit', 'label')
             ->orderBy('data', 'desc');
 
         $natures = ReportRead::joinWithComplements($natures, ['nature']);
@@ -71,11 +71,11 @@ class NaturesGraphicUtils
             $natures->whereMonth('event_datetime', $month);
         }
 
-        if ($filters->get('type') != 'all') {
-            $natures->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $natures->where('report_unit', $filters->get('unit'));
         }
 
-        return $natures->get();
+        return $natures;
     }
 
     public static function getWeeklyData(Collection $filters)
@@ -85,11 +85,11 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label')
+            ->groupBy('report_unit', 'label')
             ->orderBy('data', 'desc');
 
         $natures = ReportRead::joinWithComplements($natures, ['nature']);
@@ -104,11 +104,11 @@ class NaturesGraphicUtils
 
         $natures->whereRaw('EXTRACT(DOW FROM event_datetime) = ?', [$graphFilters->get('weekday') ?? 0]);
 
-        if ($filters->get('type') != 'all') {
-            $natures->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $natures->where('report_unit', $filters->get('unit'));
         }
 
-        return $natures->get();
+        return $natures;
     }
 
     public static function getDailyData(Collection $filters)
@@ -116,13 +116,14 @@ class NaturesGraphicUtils
         $graphFilters = collect($filters->get('natures', []));
         $reportsFilters = collect($filters->get('reports', []));
 
+
         $natures = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label')
+            ->groupBy('report_unit', 'label')
             ->orderBy('data', 'desc');
 
         $natures = ReportRead::joinWithComplements($natures, ['nature']);
@@ -155,11 +156,11 @@ class NaturesGraphicUtils
             $natures->whereDate('event_datetime', '<=', $graphFilters->get('untilDay'));
         }
 
-        if ($filters->get('type') != 'all') {
-            $natures->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $natures->where('report_unit', $filters->get('unit'));
         }
 
-        return $natures->get();
+        return $natures;
     }
 
     public static function getHourlyData(Collection $filters)
@@ -169,11 +170,11 @@ class NaturesGraphicUtils
 
         $natures = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 'nature as label',
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label')
+            ->groupBy('report_unit', 'label')
             ->orderBy('data', 'desc');
 
         $natures = ReportRead::joinWithComplements($natures, ['nature']);
@@ -194,10 +195,10 @@ class NaturesGraphicUtils
             $natures->whereTime('event_datetime', '<=', $graphFilters->get('untilTime'));
         }
 
-        if ($filters->get('type') != 'all') {
-            $natures->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $natures->where('report_unit', $filters->get('unit'));
         }
 
-        return $natures->get();
+        return $natures;
     }
 }

@@ -2,25 +2,31 @@ import { GRAPH_DISTRIBUTIONS, REPORT_TYPES } from "@/lib/constants";
 import InputLabel from "../ui/input-label";
 import Select from "../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ReportsGraph from "./reports-graph";
 import NaturesGraph from "./nature-graph";
 import { useQuery } from "@tanstack/react-query";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import { getGraphStatisticsFilters } from "@/lib/utils/api";
 import { GraphsData } from "@/types/modules/statistics/graphs";
+import { GraphContextProvider } from "@/lib/contexts/graph-context";
 
 const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsData }) => {
+
     const { filters, setFilters, action, processing } = useStatisticsContext();
 
+    const [filterChanged, setFilterChanged] = useState(false);
+
     useEffect(() => {
+        if (!filterChanged) return;
         action(route('statistics.index'), {
             only: ['graph', 'filters'],
             preserveState: true,
             preserveScroll: true,
             replace: true,
         });
-    }, [filters.graph]);
+        setFilterChanged(false);
+    }, [filters.graph, filterChanged]);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -34,16 +40,16 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
     }, [setFilters]);
 
     const { data: ranges, isLoading: rangesLoading } = useQuery({
-        queryKey: ['ranges', filters.graph?.distribution, filters.graph?.reports?.year, filters.graph?.type],
+        queryKey: ['ranges', filters.graph?.distribution, filters.graph?.reports?.year, filters.graph?.unit],
         queryFn: async () => {
             const params = new URLSearchParams();
             params.append('distribution', filters.graph?.distribution || '');
             if (filters.graph?.distribution === 'monthly' || filters.graph?.distribution === 'daily')
                 params.append('year', filters.graph?.reports?.year?.toString() || '');
-            if (filters.graph?.type !== 'all') params.append('type', filters.graph?.type || '');
+            if (filters.graph?.unit !== 'all') params.append('unit', filters.graph?.unit || '');
             return getGraphStatisticsFilters(params)
         },
-        enabled: !!filters.graph?.distribution && !!filters.graph?.type,
+        enabled: !!filters.graph?.distribution && !!filters.graph?.unit,
         staleTime: Infinity,
         refetchOnWindowFocus: false,
         refetchOnMount: false,
@@ -66,6 +72,7 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
                 },
             }
         }));
+        setFilterChanged(true);
     }, [ranges]);
 
     return (
@@ -82,8 +89,8 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
                         </Select>
                     </InputLabel>
                     <InputLabel horizontal={true}>
-                        <InputLabel.Label htmlFor="type">Tipo de denuncia:</InputLabel.Label>
-                        <Select name="type" value={filters.graph?.type} onChange={handleChange}>
+                        <InputLabel.Label htmlFor="unit">Tipo de denuncia:</InputLabel.Label>
+                        <Select name="unit" value={filters.graph?.unit} onChange={handleChange}>
                             <Select.Option key="all" value="all">Todos</Select.Option>
                             {Object.entries(REPORT_TYPES).map(([key, value]) => {
                                 if (!counts.some(count => count.report_unit === key)) return null;
@@ -94,10 +101,12 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
                 </div>
             </div>
             {filters.graph &&
-                <div className="grid w-full gap-3 grid-cols-8">
-                    <ReportsGraph graphs={graph!} filters={filters.graph} ranges={ranges} isLoading={rangesLoading || processing} isMain={true} />
-                    <NaturesGraph graphs={graph!} filters={filters.graph} ranges={ranges} isLoading={rangesLoading || processing} isMain={true} />
-                </div>
+                <GraphContextProvider filterChanged={filterChanged} setFilterChanged={setFilterChanged}>
+                    <div className="grid w-full gap-3 grid-cols-8">
+                        <ReportsGraph graphs={graph!} filters={filters.graph} ranges={ranges} isLoading={rangesLoading || processing} isMain={true} />
+                        <NaturesGraph graphs={graph!} filters={filters.graph} ranges={ranges} isLoading={rangesLoading || processing} isMain={true} />
+                    </div>
+                </GraphContextProvider>
             }
         </div>
     );

@@ -2,8 +2,6 @@
 
 use App\Http\Middleware\HandleAuthentication;
 use App\Http\Middleware\HandleInertiaRequests;
-use App\Http\Middleware\HandlePermission;
-use App\Http\Middleware\HandleUnitSession;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -24,7 +22,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'auth' => HandleAuthentication::class,
-            'hasPermissionTo' => HandlePermission::class,
         ]);
 
         $middleware->web([
@@ -34,17 +31,20 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
+
+            if ($request->expectsJson()) {
+                return match ($response->getStatusCode()) {
+                    403 => response()->json(['message' => 'No tienes permiso para realizar esta acción.'], 403),
+                    404 => response()->json(['message' => 'Recurso no encontrado.'], 404),
+                    500 => response()->json(['message' => 'Error interno del servidor.'], 500),
+                    default => response()->json(['message' => 'Error desconocido.'], $response->getStatusCode()),
+                };
+            }
             if (!app()->environment('local') && in_array($response->getStatusCode(), [500, 503, 404, 403])) {
                 //if (in_array($response->getStatusCode(), [500, 503, 404, 403])) {
-                if ($request->header('X-Inertia')) {
-                    return Inertia::render('auth/error', [
-                        'status' => $response->getStatusCode()
-                    ])->toResponse($request)->setStatusCode($response->getStatusCode());
-                }
-            } elseif ($response->getStatusCode() === 419) {
-                return back()->withErrors(['error' => 'La página expiró, por favor intenta de nuevo.']);
+                return Inertia::render('auth/error', ['status' => $response->getStatusCode()])
+                    ->toResponse($request)->setStatusCode($response->getStatusCode());
             }
-
             return $response;
         });
     })->create();

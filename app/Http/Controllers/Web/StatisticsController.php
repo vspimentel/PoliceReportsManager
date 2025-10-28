@@ -4,18 +4,22 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Http\Services\StatisticsService;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 
 class StatisticsController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
+        $this->authorize('viewStatistics');
         return Inertia::render('statistics/index', [
             'counts' => fn() => StatisticsService::getCountStatistics($request),
             'coords' => fn() => StatisticsService::getCoordsStatistics($request),
-            'natures' => fn() => StatisticsService::getNatureStatistics($request),
+            'natures' => fn() => StatisticsService::getNatureStatistics(),
             'graph' => fn() => StatisticsService::getGraphStatistics($request),
             'filters' => [
                 'counts' => $request->input('counts', []),

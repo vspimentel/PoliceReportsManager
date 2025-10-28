@@ -30,9 +30,10 @@ export const StatisticsContextProvider = ({ children, filters }: { children: Rea
         graph: {
             id: filters.graph?.id || getId(),
             distribution: filters.graph?.distribution || 'yearly',
-            type: filters.graph?.type || 'all',
+            unit: filters.graph?.unit || 'all',
             reports: {
                 type: filters.graph?.reports?.type || 'line',
+                nature: filters.graph?.reports?.nature || '',
                 year: filters.graph?.reports?.year || '',
                 month: filters.graph?.reports?.month || '',
                 since: filters.graph?.reports?.since || '',

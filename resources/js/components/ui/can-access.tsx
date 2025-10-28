@@ -8,14 +8,15 @@ interface CanAccessProps {
     permission: string;
     resource: Report<AnyComplement> | Person<AnyPivot>;
     children: ReactNode;
+    fallback?: ReactNode;
 }
 
-const CanAccess = ({ permission, resource, children }: CanAccessProps) => {
+const CanAccess = ({ permission, resource, children, fallback }: CanAccessProps) => {
     const { canAccess } = useAuth();
 
     const hasAccess = canAccess(permission, resource);
 
-    return hasAccess ? <>{children}</> : null;
+    return hasAccess ? <>{children}</> : <>{fallback}</>;
 }
 
 

@@ -6,7 +6,7 @@ use App\Imports\FELCC\FELCCReportImport;
 
 class Imports
 {
-    public const CLASSES = [
+    public const UNITS = [
         'felcc' => FELCCReportImport::class,
     ];
 }

@@ -46,7 +46,6 @@ export async function getPersonByCI(ci: string): Promise<PersonForm<AnyPivot> | 
 }
 
 export async function importExcel(data: FormData) {
-    console.log(route('reports.import'));
     const res = await axios.post(route('reports.import'), data, {
         headers: {
             'Content-Type': 'multipart/form-data',

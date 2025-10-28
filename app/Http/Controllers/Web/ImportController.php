@@ -5,25 +5,31 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Imports\Imports;
 use Exception;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
+//TODO: Ver si es posible que la importación de reportes se haga en paralelo
+
 class ImportController extends Controller
 {
+    use AuthorizesRequests;
+
     public function store(Request $request)
     {
+        $this->authorize('importReports', $request->input('unit'));
         try {
-            $type = $request->input('type');
-            $import = new (Imports::CLASSES[$type])();
+            $unit = $request->input('unit');
+            $import = new (Imports::UNITS[$unit])();
             Excel::import($import, request()->file('file'));
             $errors = $import->getErrors();
-            return json_encode([
+            return response()->json([
                 'success' => true,
                 'message' => 'Importación de denuncias finalizada',
                 'errors' => $errors
             ]);
         } catch (Exception $e) {
-            return json_encode([
+            return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),
                 'errors' => []

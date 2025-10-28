@@ -108,7 +108,8 @@ export function transparentize(value: string, opacity: number = 0.5): string {
         .rgbString();
 }
 
-export const getDaysInMonth = (year: number, month: number): number => {
+export const getDaysInMonth = (year?: number, month?: number): number => {
+    if (!year || !month) return 30;
     return month === 2 ? (year % 4 === 0 ? 29 : 28) : DAYS_MONTH[month - 1];
 };
 

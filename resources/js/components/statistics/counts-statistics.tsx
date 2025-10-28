@@ -5,6 +5,7 @@ import useLoader from "@/lib/hooks/use-loader";
 import { useCallback, useEffect, useMemo } from "react";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import ReportsCount from "./reports-count";
+import CanDo from "../ui/can-do";
 
 const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
 
@@ -63,7 +64,9 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
             </div>
             <div className="p-3 grid grid-cols-8 gap-1">
                 {list.map((count) => (
-                    <ReportsCount key={count.report_unit} count={count} />
+                    <CanDo permission={`statistics.view`} unit={count.report_unit} key={count.report_unit} fallback={<ReportsCount.Fallback count={count} />}>
+                        <ReportsCount key={count.report_unit} count={count} />
+                    </CanDo>
                 ))}
             </div>
         </div>

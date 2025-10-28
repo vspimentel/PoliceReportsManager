@@ -26,27 +26,27 @@ Route::controller(SessionController::class)->group(function () {
 Route::middleware('auth')->group(
     function () {
         Route::controller(ReportsController::class)->group(function () {
-            Route::get('/reports', 'index')->name('reports.index')->middleware('hasPermissionTo:reports.view');
-            Route::get('/report/create/{type}', 'create')->name('reports.create')->middleware('hasPermissionTo:reports.create');
-            Route::get('/report/{report}', 'show')->name('reports.show')->middleware('hasPermissionTo:reports.view');
-            Route::post('/report', 'store')->name('reports.store')->middleware('hasPermissionTo:reports.create');
-            Route::get('/report/{report}/edit', 'edit')->name('reports.edit')->middleware('hasPermissionTo:reports.edit');
-            Route::put('/report/{report}', 'update')->name('reports.update')->middleware('hasPermissionTo:reports.edit');
-            Route::delete('/report/{report}', 'destroy')->name('reports.destroy')->middleware('hasPermissionTo:reports.delete');
+            Route::get('/reports', 'index')->name('reports.index');
+            Route::get('/report/create/{type}', 'create')->name('reports.create');
+            Route::get('/report/{report}', 'show')->name('reports.show');
+            Route::post('/report', 'store')->name('reports.store');
+            Route::get('/report/{report}/edit', 'edit')->name('reports.edit');
+            Route::put('/report/{report}', 'update')->name('reports.update');
+            Route::delete('/report/{report}', 'destroy')->name('reports.destroy');
         });
 
         Route::controller(PeopleController::class)->group(function () {
-            Route::get('/people', 'index')->name('people.index')->middleware('hasPermissionTo:people.view');
-            Route::get('/person/{person}', 'show')->name('people.show')->middleware('hasPermissionTo:people.view');
-            Route::put('/person/{person}', 'update')->name('people.update')->middleware('hasPermissionTo:people.edit');
+            Route::get('/people', 'index')->name('people.index');
+            Route::get('/person/{person}', 'show')->name('people.show');
+            Route::put('/person/{person}', 'update')->name('people.update');
         });
 
         Route::controller(StatisticsController::class)->group(function () {
-            Route::get('/statistics', 'index')->name('statistics.index')->middleware('hasPermissionTo:statistics.view');
+            Route::get('/statistics', 'index')->name('statistics.index');
         });
 
         Route::controller(ImportController::class)->group(function () {
-            Route::post('/import', 'store')->name('reports.import')->middleware('hasPermissionTo:reports.create');
+            Route::post('/import', 'store')->name('reports.import');
         });
     }
 );

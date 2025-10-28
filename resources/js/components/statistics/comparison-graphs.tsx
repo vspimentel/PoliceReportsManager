@@ -3,7 +3,7 @@ import InputLabel from "../ui/input-label";
 import Select from "../ui/select";
 import { GraphFilters } from "@/types/modules/statistics/graphs";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Icon } from "../ui/icon";
 import { XCircle } from "lucide-react";
 import { cn, convertToParams } from "@/lib/utils/common";
@@ -12,10 +12,13 @@ import NaturesGraph from "./nature-graph";
 import { useQuery } from "@tanstack/react-query";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import { getGraphStatistics, getGraphStatisticsFilters } from "@/lib/utils/api";
+import { GraphContextProvider } from "@/lib/contexts/graph-context";
 
 const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: ReportsCount[] }) => {
 
     const { filters: allFilters, setFilters } = useStatisticsContext();
+
+    const [filterChanged, setFilterChanged] = useState(false);
 
     const others = allFilters.graphs?.filter(graph => graph.distribution === filters.distribution) || [];
     const index = others.findIndex(g => g.id === filters.id) + (allFilters.graph?.distribution === filters.distribution ? 1 : 0);
@@ -24,7 +27,10 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
         const { name, value } = e.target;
         setFilters((data) => ({
             ...data,
-            graphs: data.graphs?.map(graph => graph.id === filters.id ? { ...graph, [name]: value } : graph)
+            graphs: data.graphs?.map(graph => graph.id === filters.id ? {
+                ...graph,
+                [name]: value
+            } : graph)
         }));
     }, [setFilters, filters.id]);
 
@@ -35,38 +41,43 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
         }));
     }, [setFilters, allFilters.graphs, filters.id]);
 
-    const { data: ranges, isLoading: rangesLoading } = useQuery({
-        queryKey: ['ranges', filters.distribution, filters.reports?.year, filters.type],
-        queryFn: async () => {
-            const params = new URLSearchParams();
-            params.append('distribution', filters.distribution || '');
-            if (filters.distribution === 'monthly' || filters.distribution === 'daily')
-                params.append('year', filters.reports?.year?.toString() || '');
-            if (filters.type !== 'all') params.append('type', filters.type || '');
-            return getGraphStatisticsFilters(params)
-        },
-        enabled: !!filters.distribution && !!filters.type,
-        staleTime: Infinity,
-        refetchOnWindowFocus: false,
-        refetchOnMount: false,
-    });
 
     const { data: graph, isLoading: graphLoading } = useQuery({
         queryKey: ['graphs', filters],
         queryFn: async () => {
             let params = new URLSearchParams();
             params = convertToParams(params, filters, 'graph');
-            return getGraphStatistics(params)
+            return getGraphStatistics(params);
         },
-        enabled: !!filters,
+        enabled: !!filters && filterChanged,
+        staleTime: Infinity,
+        refetchOnWindowFocus: false,
+        refetchOnMount: false,
+        placeholderData: (prev) => prev
+    });
+
+    const { data: ranges, isLoading: rangesLoading } = useQuery({
+        queryKey: ['ranges', filters.distribution, filters.reports?.year, filters.unit],
+        queryFn: async () => {
+            const params = new URLSearchParams();
+            params.append('distribution', filters.distribution || '');
+            if (filters.distribution === 'monthly' || filters.distribution === 'daily')
+                params.append('year', filters.reports?.year?.toString() || '');
+            if (filters.unit !== 'all') params.append('unit', filters.unit || '');
+            return getGraphStatisticsFilters(params)
+        },
+        enabled: !!filters.distribution && !!filters.unit,
         staleTime: Infinity,
         refetchOnWindowFocus: false,
         refetchOnMount: false,
     });
 
     useEffect(() => {
-        if (!ranges) return;
+        if (graph) setFilterChanged(false);
+    }, [graph, filterChanged]);
 
+    useEffect(() => {
+        if (!ranges) return;
         setFilters((data) => ({
             ...data,
             graphs: data.graphs?.map(graph => graph.id === filters.id ? {
@@ -74,14 +85,15 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
                 reports: {
                     ...graph.reports,
                     year: graph.reports?.year || (ranges.reports?.years ? ranges.reports.years[0] : ''),
-                    month: graph.reports?.month || (ranges.reports?.months ? ranges.reports.months[0] : ''),
+                    month: ranges.reports?.months ? ranges.reports.months[0] : '',
                 },
                 natures: {
                     ...graph.natures,
-                    month: graph.natures?.month || (ranges.natures?.months ? ranges.natures.months[0] : ''),
+                    month: ranges.natures?.months ? ranges.natures.months[0] : '',
                 },
             } : graph)
         }));
+        setFilterChanged(true);
     }, [ranges]);
 
     return (
@@ -105,8 +117,8 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
                         </Select>
                     </InputLabel>
                     <InputLabel horizontal={true}>
-                        <InputLabel.Label htmlFor="type">Tipo de denuncia:</InputLabel.Label>
-                        <Select name="type" value={filters.type} onChange={handleChange}>
+                        <InputLabel.Label htmlFor="unit">Tipo de denuncia:</InputLabel.Label>
+                        <Select name="unit" value={filters.unit} onChange={handleChange}>
                             <Select.Option key="all" value="all">Todos</Select.Option>
                             {Object.entries(REPORT_TYPES).map(([key, value]) => {
                                 if (!counts.some(count => count.report_unit === key)) return null;
@@ -117,12 +129,13 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
                 </div>
             </div>
             {filters &&
-                <div className="grid w-full gap-3 grid-cols-8">
-                    <ReportsGraph graphs={graph} filters={filters} ranges={ranges} isLoading={rangesLoading || graphLoading} isMain={false} />
-                    <NaturesGraph graphs={graph} filters={filters} ranges={ranges} isLoading={rangesLoading || graphLoading} isMain={false} />
-                </div>
+                <GraphContextProvider filterChanged={filterChanged} setFilterChanged={setFilterChanged}>
+                    <div className="grid w-full gap-3 grid-cols-8">
+                        <ReportsGraph graphs={graph} filters={filters} ranges={ranges} isLoading={rangesLoading || graphLoading} isMain={false} />
+                        <NaturesGraph graphs={graph} filters={filters} ranges={ranges} isLoading={rangesLoading || graphLoading} isMain={false} />
+                    </div>
+                </GraphContextProvider>
             }
-
         </div>
     );
 }

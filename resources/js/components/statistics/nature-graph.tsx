@@ -2,19 +2,21 @@ import { FilterRanges, GraphFilters, GraphsData } from "@/types/modules/statisti
 import InputLabel from "../ui/input-label";
 import Select from "../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { MONTHS, PALLETTE } from "@/lib/constants";
 import { Chart, ArcElement, Tooltip, Legend, ChartDataset } from 'chart.js';
-import { Doughnut } from 'react-chartjs-2';
-import { transparentize } from "@/lib/utils/common";
+import { Doughnut, getElementAtEvent } from 'react-chartjs-2';
+import { getDaysInMonth, transparentize } from "@/lib/utils/common";
+import { useGraphContext } from "@/lib/hooks/use-graph-context";
 
 Chart.register(ArcElement, Tooltip, Legend);
 
 const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: GraphsData, filters: GraphFilters, ranges: FilterRanges, isLoading: boolean, isMain: boolean }) => {
 
-    const graph = isLoading ? null : graphs.natures;
+    const graph = isLoading || !graphs ? null : graphs.natures;
 
     const { setFilters } = useStatisticsContext();
+    const { setFilterChanged } = useGraphContext();
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -24,8 +26,41 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                 graph: {
                     ...data.graph,
                     natures: {
-                        ...data.graph?.natures,
+                        ...data.graph.natures,
                         [name]: value,
+                    },
+                },
+            }));
+        } else {
+            setFilters((data) => ({
+                ...data,
+                graphs: data.graphs.map(graph => graph.id === filters.id ? {
+                    ...graph,
+                    natures: { ...graph.natures, [name]: value }
+                } : graph)
+            }));
+        }
+        setFilterChanged(true);
+    }, [setFilters]);
+
+    const chartRef = useRef(null);
+
+    const handleSectionClick = (event: React.MouseEvent<HTMLCanvasElement, MouseEvent>) => {
+        const { current: chart } = chartRef;
+        if (!chart) return;
+
+        const element = getElementAtEvent(chart, event);
+        const { index } = element[0];
+        const nature = data.labels[index];
+
+        if (isMain) {
+            setFilters((data) => ({
+                ...data,
+                graph: {
+                    ...data.graph,
+                    reports: {
+                        ...data.graph?.reports,
+                        nature: nature === 'OTROS' ? '' : nature,
                     },
                 },
             }));
@@ -34,11 +69,11 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                 ...data,
                 graphs: data.graphs?.map(graph => graph.id === filters.id ? {
                     ...graph,
-                    natures: { ...graph.natures, [name]: value }
+                    reports: { ...graph.reports, nature: nature === 'OTROS' ? '' : nature }
                 } : graph)
             }));
         }
-    }, [setFilters]);
+    };
 
     const labels = useMemo(() => {
         if (!graph || graph.length === 0) return [];
@@ -82,18 +117,25 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
             },
             tooltip: {
                 enabled: Boolean(graph && graph.length > 0),
+                callbacks: {
+                    label: function (context: any) {
+                        const value = context.parsed;
+                        return `${value} DENUNCIAS`;
+                    }
+                }
             }
         },
     }
 
     return (
         <div className="col-span-3 aspect-square flex flex-col border rounded-xs bg-white">
-            {isLoading
-                ? <div className="w-full p-3 text-center border-b bg-gray-100 text-base">
-                    Cargando filtros...
-                </div>
-                : <div className="w-full p-3 gap-2 flex justify-end border-b bg-gray-100">
-                    {filters.distribution == 'yearly' &&
+            {isLoading ?
+                (
+                    <div className="w-full p-3 text-center border-b bg-gray-100 text-base">
+                        Cargando filtros...
+                    </div>
+                ) : (<div className="w-full p-3 gap-2 flex justify-end border-b bg-gray-100">
+                    {filters.distribution == 'yearly' && ranges.natures &&
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>
@@ -106,7 +148,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                             </InputLabel>
                         </>
                     }
-                    {filters.distribution == 'monthly' &&
+                    {filters.distribution == 'monthly' && ranges.natures &&
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="month">Mes:</InputLabel.Label>
@@ -128,7 +170,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                                     value={filters.natures?.sinceDay}
                                     onChange={handleChange}
                                     min={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-01`}
-                                    max={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-31`}
+                                    max={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-${getDaysInMonth(filters.reports?.year, filters.reports?.month)}`}
                                 />
                             </InputLabel>
                             <InputLabel horizontal={true}>
@@ -139,7 +181,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                                     value={filters.natures?.untilDay}
                                     onChange={handleChange}
                                     min={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-01`}
-                                    max={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-31`}
+                                    max={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-${getDaysInMonth(filters.reports?.year, filters.reports?.month)}`}
                                 />
                             </InputLabel>
                         </>
@@ -173,6 +215,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                         </>
                     }
                 </div>
+                )
             }
             <div className="flex w-full justify-center items-center h-full p-3 relative">
                 {isLoading ? (
@@ -181,7 +224,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                     </div>
                 ) : (
                     <>
-                        <div className="flex flex-col items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                        <div className="flex flex-col items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
                             <div className="text-5xl font-semibold">
                                 {graph?.reduce((acc, item) => acc + item.data, 0) || 0}
                             </div>
@@ -189,7 +232,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                                 Denuncias
                             </div>
                         </div>
-                        <Doughnut data={data} options={options} />
+                        <Doughnut data={data} options={options} ref={chartRef} onClick={handleSectionClick} />
                     </>
                 )}
             </div>

@@ -173,8 +173,8 @@ class Report extends Model
         return $this->morphMany(TemporaryPermission::class, 'target');
     }
 
-    public function getUnits(): array
+    public function getUnits()
     {
-        return [$this->complement->report_unit];
+        return collect([$this->report_unit]);
     }
 };

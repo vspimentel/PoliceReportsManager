@@ -28,9 +28,12 @@ class ReadUtils
 
     public static function filterAuthorizedReports(Builder $reports)
     {
-        $allowedUnits = Auth::user()->hasPermissionToIn('reports.view');
+        $user = Auth::user();
+        $allowedUnits = $user ? $user->hasPermissionToIn('reports.view') : [];
 
-        if (!in_array('central', $allowedUnits)) $reports->whereIn('report_unit', $allowedUnits);
+        if (!empty($allowedUnits) && !in_array('central', $allowedUnits)) {
+            $reports->whereIn('report_unit', $allowedUnits);
+        }
 
         return $reports;
     }

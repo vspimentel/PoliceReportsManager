@@ -110,7 +110,7 @@ class User extends Authenticatable
 
     public function canAccessResource(string $permission, Person | Report $resource)
     {
-        return $resource->units()->contains(fn($unit) => $this->canDo($permission, $unit, $resource));
+        return $resource->getUnits()->contains(fn($unit) => $this->canDo($permission, $unit, $resource));
     }
 
     public function hasAnyPermissionTo(string $permission)

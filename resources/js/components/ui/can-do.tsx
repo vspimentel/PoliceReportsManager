@@ -5,13 +5,14 @@ interface CanDoProps {
     permission: string;
     unit?: string;
     children: ReactNode;
+    fallback?: ReactNode;
 }
 
-const CanDo = ({ permission, unit, children }: CanDoProps) => {
+const CanDo = ({ permission, unit, children, fallback }: CanDoProps) => {
     const { canDo, hasAnyPermissionTo } = useAuth();
 
     const hasAccess = unit ? canDo(permission, unit) : hasAnyPermissionTo(permission);
 
-    return hasAccess ? <>{children}</> : null;
+    return hasAccess ? <>{children}</> : <>{fallback}</>;
 }
 export default CanDo;

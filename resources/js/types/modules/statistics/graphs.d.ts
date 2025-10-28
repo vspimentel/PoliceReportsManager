@@ -1,14 +1,15 @@
 export type ReportsGraphFilters = {
     type?: 'line' | 'bar';
-    year?: number;
-    month?: number;
+    nature?: string;
+    year?: number | string;
+    month?: number | string;
     since?: string;
     until?: string;
 };
 
 export type NaturesGraphFilters = {
-    year?: number;
-    month?: number;
+    year?: number | string;
+    month?: number | string;
     weekday?: string;
     sinceDay?: string;
     untilDay?: string;
@@ -19,7 +20,7 @@ export type NaturesGraphFilters = {
 export type GraphFilters = {
     id?: string;
     distribution?: 'yearly' | 'monthly' | 'weekly' | 'daily' | 'hourly';
-    type?: string;
+    unit?: string;
     reports?: ReportsGraphFilters;
     natures?: NaturesGraphFilters;
 };
@@ -35,23 +36,19 @@ export type FilterRanges = {
     };
 };
 
-export type GraphsData = {
-    reports: ReportsGraphData[];
-    natures: NaturesGraphData[];
-};
-
 export type ReportsGraphData = {
-    type: string;
-    label: string;
-    data: number;
-};
-
-export type NaturesGraphFilters = {
+    unit: string;
     label: string;
     data: number;
 };
 
 export type NaturesGraphData = {
+    unit: string;
     label: string;
     data: number;
+};
+
+export type GraphsData = {
+    reports: ReportsGraphData[];
+    natures: NaturesGraphData[];
 };

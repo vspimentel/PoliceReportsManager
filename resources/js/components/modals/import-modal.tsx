@@ -15,13 +15,13 @@ export default function ImportModal({
     onClose,
     file,
     setFile,
-    type,
+    unit,
 }: {
     show: boolean;
     onClose: () => void;
     file: { bin: File, name: string, rows: number } | null;
     setFile: (file: { bin: File, name: string, rows: number } | null) => void;
-    type: string;
+    unit: string;
 }) {
     const token = usePage().props.csrf as string;
 
@@ -30,7 +30,8 @@ export default function ImportModal({
 
     const onSubmitFile = useMutation({
         mutationFn: async (data: FormData) => importExcel(data),
-        onSuccess: (data) => {
+        onSuccess: (data: any) => {
+            console.log(data);
             if (!data.success) {
                 showToast(data.message, 'error')
                 return;
@@ -39,6 +40,9 @@ export default function ImportModal({
             const imported = (file?.rows ?? 0) - data.errors.length;
             setImported(imported);
             showToast(data.message, 'success');
+        },
+        onError: (error: any) => {
+            showToast(`Error ${error.response?.status}: ${error.response?.data.message}`, 'error');
         }
     })
 
@@ -47,7 +51,7 @@ export default function ImportModal({
 
         const data = new FormData();
         data.append('file', file.bin);
-        data.append('type', type);
+        data.append('unit', unit);
         data.append('_token', token);
 
         onSubmitFile.mutate(data);
@@ -66,7 +70,7 @@ export default function ImportModal({
     return (
         <Modal show={show} onClose={handleClose} maxWidth='xl' closeOnClickOutside={false}>
             <div className='bg-primary-500 w-full p-7 flex gap-3 flex-col'>
-                <div className='font-inria text-xl'>Importar denuncias ({REPORT_TYPES[type].type})</div>
+                <div className='font-inria text-xl'>Importar denuncias ({REPORT_TYPES[unit].type})</div>
                 <div className='flex gap-2 flex-col'>
                     <div className='text-sm'>Archivo subido</div>
                     <div className='w-full p-5 border-primary-900 border flex gap-3'>

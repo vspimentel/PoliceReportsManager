@@ -58,12 +58,20 @@ class PersonService
         return $reports->get();
     }
 
+    public static function getPerson(Person $person)
+    {
+        $reports = PersonRead::filterAuthorizedReports($person->reports())
+            ->filter(fn($report) => !$report->deleted)
+            ->map(fn($report) => $report->load('complement.people'));
+        $person['reports'] = $reports;
+        $person['units'] = $person->units();
+        return $person;
+    }
+
     public static function getPersonByCI($ci)
     {
         $person = Person::where('ci', $ci)->first();
-        if ($person) {
-            return $person;
-        }
+        if ($person) return $person;
         return null;
     }
 

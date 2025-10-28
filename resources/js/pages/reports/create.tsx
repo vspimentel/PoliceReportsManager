@@ -32,7 +32,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 import * as XLSX from 'xlsx';
 
-export default function Create({ type, errors, success }: { type: string, errors: Record<string, string>, success: string | null }) {
+export default function Create({ unit, errors, success }: { unit: string, errors: Record<string, string>, success: string | null }) {
     useEffect(() => {
         if (success) {
             showToast(success, 'success');
@@ -53,7 +53,7 @@ export default function Create({ type, errors, success }: { type: string, errors
 
     const { data: report, setData: setReport, post, processing } = useForm({
         report_code: '',
-        report_unit: type,
+        report_unit: unit,
         register_datetime: '',
         report_datetime: '',
         event_datetime: '',
@@ -76,7 +76,7 @@ export default function Create({ type, errors, success }: { type: string, errors
         observation: '',
         related_reports: [],
         images: [],
-        complement: getComplementForm(type),
+        complement: getComplementForm(unit),
     } as ReportForm<AnyComplementForm>);
 
     const onSubmit = useCallback(async (e: React.FormEvent<HTMLButtonElement>) => {
@@ -189,9 +189,9 @@ export default function Create({ type, errors, success }: { type: string, errors
                             <Link href={route('reports.create', { type: key })} key={key}>
                                 <div className='flex gap-3 items-center group cursor-pointer'>
                                     <div className='border border-primary-700 rounded-full w-4.5 h-4.5 flex justify-center items-center'>
-                                        {type === key && <div className='rounded-full w-3 h-3 bg-primary-700' />}
+                                        {unit === key && <div className='rounded-full w-3 h-3 bg-primary-700' />}
                                     </div>
-                                    <div className={cn(type === key ? 'text-black' : 'text-gray-500 group-hover:text-black')}>{report.type}</div>
+                                    <div className={cn(unit === key ? 'text-black' : 'text-gray-500 group-hover:text-black')}>{report.type}</div>
                                 </div>
                             </Link>
                         ))}
@@ -209,7 +209,7 @@ export default function Create({ type, errors, success }: { type: string, errors
                     <ReportContextProvider report={report} setReport={setReport} post={post} processing={processing}>
                         <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
                             <div className="flex w-full items-center justify-between">
-                                <div className="font-inria text-2xl">Denuncia: {REPORT_TYPES[type].type}</div>
+                                <div className="font-inria text-2xl">Denuncia: {REPORT_TYPES[unit].type}</div>
                                 <InputLabel className='w-95' horizontal={true}>
                                     <InputLabel.Label htmlFor='report_code' className="font-inria text-xl">Cod. de la denuncia:</InputLabel.Label>
                                     <InputLabel.Field name='report_code' error={!!errors.report_code} value={report.report_code} onChange={handleChange} />
@@ -374,7 +374,8 @@ export default function Create({ type, errors, success }: { type: string, errors
                     onClose={handleCloseImport}
                     file={file}
                     setFile={setFile}
-                    type={type} />
+                    unit={unit}
+                />
             </AppLayout>
         </>
     );

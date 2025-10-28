@@ -10,19 +10,20 @@ class ReportsGraphicUtils
 {
     public static function getYearlyData(Collection $filters)
     {
+        //dd($filters);
         $reports = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 DB::raw('EXTRACT(YEAR FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label');
+            ->groupBy('report_unit', 'label');
 
-        if ($filters->get('type') != 'all') {
-            $reports->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $reports->where('report_unit', $filters->get('unit'));
         }
 
-        return $reports->get();
+        return $reports;
     }
 
     public static function getMonthlyData(Collection $filters)
@@ -30,11 +31,11 @@ class ReportsGraphicUtils
         $graphFilters = collect($filters->get('reports', []));
         $reports = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 DB::raw('EXTRACT(MONTH FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label');
+            ->groupBy('report_unit', 'label');
 
         if ($graphFilters->get('year')) {
             $reports->whereYear('event_datetime', $graphFilters->get('year'));
@@ -45,11 +46,11 @@ class ReportsGraphicUtils
             $reports->whereYear('event_datetime', $year);
         }
 
-        if ($filters->get('type') != 'all') {
-            $reports->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $reports->where('report_unit', $filters->get('unit'));
         }
 
-        return $reports->get();
+        return $reports;
     }
 
     public static function getWeeklyData(Collection $filters)
@@ -58,11 +59,11 @@ class ReportsGraphicUtils
 
         $reports = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 DB::raw('EXTRACT(DOW FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label');
+            ->groupBy('report_unit', 'label');
 
         if ($graphFilters->get('since')) {
             $reports->whereDate('event_datetime', '>=', $graphFilters->get('since'));
@@ -72,11 +73,11 @@ class ReportsGraphicUtils
             $reports->whereDate('event_datetime', '<=', $graphFilters->get('until'));
         }
 
-        if ($filters->get('type') != 'all') {
-            $reports->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $reports->where('report_unit', $filters->get('unit'));
         }
 
-        return $reports->get();
+        return $reports;
     }
 
     public static function getDailyData(Collection $filters)
@@ -85,11 +86,11 @@ class ReportsGraphicUtils
 
         $reports = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 DB::raw('EXTRACT(DAY FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label');
+            ->groupBy('report_unit', 'label');
 
         if ($graphFilters->get('year')) {
             $reports->whereYear('event_datetime', $graphFilters->get('year'));
@@ -111,11 +112,11 @@ class ReportsGraphicUtils
             $reports->whereMonth('event_datetime', $month);
         }
 
-        if ($filters->get('type') != 'all') {
-            $reports->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $reports->where('report_unit', $filters->get('unit'));
         }
 
-        return $reports->get();
+        return $reports;
     }
 
     public static function getHourlyData(Collection $filters)
@@ -124,11 +125,11 @@ class ReportsGraphicUtils
 
         $reports = Report::query()
             ->select(
-                'report_unit as type',
+                'report_unit as unit',
                 DB::raw('EXTRACT(HOUR FROM event_datetime) as label'),
                 DB::raw('COUNT(*) as data')
             )
-            ->groupBy('type', 'label');
+            ->groupBy('report_unit', 'label');
 
         if ($graphFilters->get('since')) {
             $reports->whereDate('event_datetime', '>=', $graphFilters->get('since'));
@@ -138,10 +139,10 @@ class ReportsGraphicUtils
             $reports->whereDate('event_datetime', '<=', $graphFilters->get('until'));
         }
 
-        if ($filters->get('type') != 'all') {
-            $reports->where('report_unit', $filters->get('type'));
+        if ($filters->get('unit') != 'all') {
+            $reports->where('report_unit', $filters->get('unit'));
         }
 
-        return $reports->get();
+        return $reports;
     }
 }

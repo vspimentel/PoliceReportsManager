@@ -17,7 +17,6 @@ import PivotData from '@/components/people/show/pivots/pivot-data';
 import EditModal from '@/components/people/edit/edit-modal';
 
 export default function Show({ person, success, errors }: { person: Person<AnyPivot>, success: string | null, errors: Record<string, any> }) {
-    console.log(person);
 
     useEffect(() => {
         if (success) showToast(success, 'success');

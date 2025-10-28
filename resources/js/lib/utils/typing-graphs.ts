@@ -5,10 +5,23 @@ export function getGraphsFilters(): GraphFilters {
     return {
         id: getId(),
         distribution: 'yearly',
-        type: 'all',
+        unit: 'all',
         reports: {
             type: 'line',
+            nature: '',
+            year: '',
+            month: '',
+            since: '',
+            until: '',
         },
-        natures: {},
+        natures: {
+            year: '',
+            month: '',
+            weekday: '',
+            sinceDay: '',
+            untilDay: '',
+            sinceTime: '',
+            untilTime: '',
+        },
     };
 }

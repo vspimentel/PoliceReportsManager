@@ -128,13 +128,15 @@ class Person extends Model
     public function felcvComplements()
     {
         return $this->belongsToMany(FELCVComplement::class, 'felcv_complement_person', 'person_id', 'felcv_complement_id')
-            ->using(FELCVComplementPerson::class)->withPivot(FELCVComplementPerson::attributes);
+            ->using(FELCVComplementPerson::class)
+            ->withPivot(FELCVComplementPerson::attributes);
     }
 
     public function felccComplements()
     {
         return $this->belongsToMany(FELCCComplement::class, 'felcc_complement_person', 'person_id', 'felcc_complement_id')
-            ->using(FELCCComplementPerson::class)->withPivot(FELCCComplementPerson::attributes);
+            ->using(FELCCComplementPerson::class)
+            ->withPivot(FELCCComplementPerson::attributes);
     }
 
     public function complements()
@@ -144,7 +146,11 @@ class Person extends Model
 
     public function reports()
     {
-        $reports = $this->complements()->map(fn($complement) => $complement->report);
-        return collect($reports);
+        return $this->complements()->map(fn($complement) => $complement->report);
+    }
+
+    public function getUnits()
+    {
+        return collect($this->units()->get()->map(fn($unit) => $unit->unit)->toArray());
     }
 }

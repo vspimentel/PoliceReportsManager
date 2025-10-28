@@ -10,12 +10,18 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\DB;
 use Exception;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Validation\ValidationException;
+
 
 class ReportsController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Report::class);
+
         $reports = ReportService::getIndexReports($request);
         $coords = ReportService::getMapReports();
 
@@ -26,13 +32,28 @@ class ReportsController extends Controller
         ]);
     }
 
-    public function create(string $type)
+    public function show(Report $report)
     {
-        return Inertia::render('reports/create', ['type' => $type]);
+        $this->authorize('view', $report);
+
+        $report = ReportService::getReport($report);
+
+        return Inertia::render('reports/show', [
+            'report' => $report,
+        ]);
+    }
+
+    public function create(string $unit)
+    {
+        $this->authorize('create', [Report::class, $unit]);
+
+        return Inertia::render('reports/create', ['unit' => $unit]);
     }
 
     public function store(Request $request)
     {
+        $this->authorize('create', $request->get('report_unit'));
+
         DB::beginTransaction();
         try {
             $report = ReportService::createReport($request);
@@ -50,17 +71,12 @@ class ReportsController extends Controller
         return redirect()->route('reports.show', $report->id)->with('success', 'Denuncia registrada correctamente.');
     }
 
-    public function show(Report $report)
-    {
-        $report = ReportService::getReport($report);
-        return Inertia::render('reports/show', [
-            'report' => $report,
-        ]);
-    }
-
     public function edit(Report $report)
     {
+        $this->authorize('update', $report);
+
         $report = ReportService::getReport($report);
+
         return Inertia::render('reports/edit', [
             '_report' => $report,
         ]);
@@ -68,6 +84,8 @@ class ReportsController extends Controller
 
     public function update(Request $request, Report $report)
     {
+        $this->authorize('update', $report);
+
         DB::beginTransaction();
         try {
             $report = ReportService::updateReport($request, $report);
@@ -87,6 +105,8 @@ class ReportsController extends Controller
 
     public function destroy(Report $report)
     {
+        $this->authorize('delete', $report);
+
         DB::beginTransaction();
         try {
             ReportService::deleteReport($report);
