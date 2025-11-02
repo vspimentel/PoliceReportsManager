@@ -1,0 +1,20 @@
+export type Snapshot = {
+    birthday: string;
+    ci: string;
+    name: string;
+    nationality: string;
+    sex: string;
+    photo: string;
+    civil_status: string;
+    disability: string;
+    education: string;
+    grade: string;
+    is_anonymous: boolean;
+    is_disabled: boolean;
+    is_military: boolean;
+    military_branch: string;
+    military_unit: string;
+    occupation: string;
+    created_at: string;
+    updated_at: string;
+};

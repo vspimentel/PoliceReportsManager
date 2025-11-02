@@ -6,15 +6,15 @@ import AppLayout from '@/layouts/app-layout';
 import RangeSlider from "react-range-slider-input";
 import 'react-range-slider-input/dist/style.css';
 import { calculateAge, formatDate, showToast } from '@/lib/utils/common';
-import { PersonFilters, PersonResponse } from '@/types/modules/people/people';
 import { Link, useForm } from '@inertiajs/react';
 import { File, Search, User2Icon } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
 import ToggleButton from '@/components/ui/toggle-button';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import useLoader from '@/lib/hooks/use-loader';
+import { PeopleFilters, PeopleResponse } from '@/types/modules/people/people';
 
-export default function Index({ people, filters, success }: { people: PersonResponse, filters: PersonFilters, success: string | null }) {
+export default function Index({ people, filters, success }: { people: PeopleResponse, filters: PeopleFilters, success: string | null }) {
     useEffect(() => {
         if (success) {
             showToast(success, 'success');

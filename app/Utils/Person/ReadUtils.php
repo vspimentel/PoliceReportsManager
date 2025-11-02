@@ -20,15 +20,14 @@ class ReadUtils
                 ->orWhere('occupation', 'like', "%{$request->prompt}%")
                 ->orWhere('nationality', 'like', "%{$request->prompt}%");
 
-
         if ($request->filled('age')) {
             $people->whereRaw('EXTRACT(YEAR FROM AGE(CURRENT_DATE, birthday)) >= ?', [$request->age[0]]);
             $people->whereRaw('EXTRACT(YEAR FROM AGE(CURRENT_DATE, birthday)) <= ?', [$request->age[1]]);
         }
 
-        if ($request->filled('sex') && $request->sex !== 'AMBOS')
+        if ($request->filled('sex') && $request->sex !== 'AMBOS') {
             $people->where('sex', $request->sex);
-
+        }
 
         return $people;
     }

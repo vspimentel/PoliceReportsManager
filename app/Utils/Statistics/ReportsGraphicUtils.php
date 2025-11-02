@@ -3,14 +3,33 @@
 namespace App\Utils\Statistics;
 
 use App\Models\Report;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use App\Utils\Report\ReadUtils as ReportRead;
+
 
 class ReportsGraphicUtils
 {
+    public static function filterGraph(Builder $reports, Collection $filters)
+    {
+        $graphFilters = collect($filters->get('reports', []));
+
+        $reports = ReportRead::joinWithComplements($reports, ['nature']);
+
+        if ($filters->get('unit') != 'all') {
+            $reports->where('report_unit', $filters->get('unit'));
+        }
+
+        if ($graphFilters->get('nature')) {
+            $reports->where('nature', $graphFilters->get('nature'));
+        }
+
+        return $reports;
+    }
+
     public static function getYearlyData(Collection $filters)
     {
-        //dd($filters);
         $reports = Report::query()
             ->select(
                 'report_unit as unit',
@@ -18,10 +37,6 @@ class ReportsGraphicUtils
                 DB::raw('COUNT(*) as data')
             )
             ->groupBy('report_unit', 'label');
-
-        if ($filters->get('unit') != 'all') {
-            $reports->where('report_unit', $filters->get('unit'));
-        }
 
         return $reports;
     }
@@ -46,10 +61,6 @@ class ReportsGraphicUtils
             $reports->whereYear('event_datetime', $year);
         }
 
-        if ($filters->get('unit') != 'all') {
-            $reports->where('report_unit', $filters->get('unit'));
-        }
-
         return $reports;
     }
 
@@ -71,10 +82,6 @@ class ReportsGraphicUtils
 
         if ($graphFilters->get('until')) {
             $reports->whereDate('event_datetime', '<=', $graphFilters->get('until'));
-        }
-
-        if ($filters->get('unit') != 'all') {
-            $reports->where('report_unit', $filters->get('unit'));
         }
 
         return $reports;
@@ -112,10 +119,6 @@ class ReportsGraphicUtils
             $reports->whereMonth('event_datetime', $month);
         }
 
-        if ($filters->get('unit') != 'all') {
-            $reports->where('report_unit', $filters->get('unit'));
-        }
-
         return $reports;
     }
 
@@ -137,10 +140,6 @@ class ReportsGraphicUtils
 
         if ($graphFilters->get('until')) {
             $reports->whereDate('event_datetime', '<=', $graphFilters->get('until'));
-        }
-
-        if ($filters->get('unit') != 'all') {
-            $reports->where('report_unit', $filters->get('unit'));
         }
 
         return $reports;

@@ -16,7 +16,6 @@ class CreateUtils
             $filename = basename($path);
             $person->photo = $filename;
             $person->save();
-            return $person;
         } catch (Exception $e) {
             throw $e;
         }

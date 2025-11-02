@@ -2,7 +2,7 @@ import CustomSlider from '@/components/ui/custom-slider';
 import DownloadButton from '@/components/ui/download-button';
 import Modal from '@/components/ui/modal';
 import { DB_IMAGE_PATH } from '@/lib/constants';
-import { Image } from '@/types/components/images';
+import { GalleryImage } from '@/types/components/images';
 
 export default function GalleryModal({
     show,
@@ -13,7 +13,7 @@ export default function GalleryModal({
 }: {
     show: boolean;
     onClose: () => void;
-    images: Array<Image>;
+    images: GalleryImage[];
     currentImage: number;
     onImageChange: (index: number) => void;
 }) {

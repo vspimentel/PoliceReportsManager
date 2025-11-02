@@ -3,7 +3,7 @@ import { Icon } from '@/components/ui/icon';
 import AppLayout from '@/layouts/app-layout';
 import { calculateAge, formatDate, formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { AnyPivot, FELCCPivot, Person } from '@/types/modules/people/people';
-import { ArrowLeft, Edit, File, User2Icon } from 'lucide-react';
+import { ArrowLeft, Edit, File, User2 } from 'lucide-react';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import Section from '@/components/ui/section';
 import PersonData from '@/components/people/show/person-data';
@@ -170,7 +170,6 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
                                     </Table>
                                 </Section>
                             )
-
                         })}
                         {relatedPeople.length > 0 && (
                             <Section title={"Persona relacionadas"}>
@@ -188,7 +187,7 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
                                                 <Table.BodyCell>
                                                     <Link href={route('people.show', person.id)} className='flex items-center gap-2 group'>
                                                         <div className='w-13 aspect-square border border-primary-900 flex items-center justify-center bg-gray-300'>
-                                                            <Icon iconNode={User2Icon} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
+                                                            <Icon iconNode={User2} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
                                                         </div>
                                                         <div className='flex flex-1 flex-col min-w-0' title={person.name}>
                                                             <div className='text-sm uppercase w-full truncate text-primary-700 group-hover:underline'>{person.name}</div>

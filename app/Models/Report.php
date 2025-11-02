@@ -173,8 +173,18 @@ class Report extends Model
         return $this->morphMany(TemporaryPermission::class, 'target');
     }
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function getUnits()
     {
         return collect([$this->report_unit]);
+    }
+
+    public function delete()
+    {
+        $this->deleted = true;
     }
 };

@@ -10,9 +10,10 @@ import ToggleButton from "@/components/ui/toggle-button";
 import { DB_IMAGE_PATH } from "@/lib/constants";
 import useLoader from "@/lib/hooks/use-loader";
 import { extractValueFromEvent } from "@/lib/utils/common";
-import { AnyPivot, PersonForm } from "@/types/modules/people/people";
+import { PersonForm } from "@/types/modules/people/people";
+import { AnyPivot } from "@/types/modules/people/pivots";
 import { useForm } from "@inertiajs/react";
-import { User2Icon, X } from "lucide-react";
+import { User2, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 
@@ -53,7 +54,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
         if (!confirmed) return;
         post(route('people.update', { id: person.id }), {
             preserveScroll: true,
-            onSuccess: () => { if (Object.keys(errors).length === 0) onClose() }
+            onSuccess: onClose
         });
     }
 
@@ -84,7 +85,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
         }));
     }, []);
 
-    const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
+    const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
 
     const handlePhotoChange = useCallback(
         (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -97,7 +98,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
             setData((data: PersonForm<AnyPivot>) => ({
                 ...data,
                 photo: {
-                    type: "new",
+                    type: "new" as const,
                     file: file,
                 }
             }));
@@ -128,7 +129,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
     return (
         <Modal show={show} onClose={onClose} maxWidth="2xl">
             <div className='bg-primary-500 w-full p-7 flex gap-2 flex-col'>
-                <div className='font-inria text-xl'>Editar perfil: 415615465</div>
+                <div className='font-inria text-2xl'>Editar perfil: 415615465</div>
                 <div className='flex gap-3'>
                     <div className="flex flex-col gap-2">
                         <div
@@ -153,7 +154,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                                     </div>
                                 </>
                             ) : (
-                                <Icon iconNode={User2Icon} className="h-20 w-20 text-gray-600" strokeWidth={1.5} />
+                                <Icon iconNode={User2} className="h-20 w-20 text-gray-600" strokeWidth={1.5} />
                             )}
                         </div>
                         <FileButton
@@ -345,14 +346,14 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                 <div className="w-full mt-1 flex gap-2 justify-end">
                     <Button
                         onClick={onClose}
-                        className='px-2 py-1 text-sm bg-white text-primary-700 border border-primary-700 rounded-xs'
+                        className='w-20 px-2 py-1 text-sm bg-white text-primary-700 border border-primary-700 rounded-xs'
                         disabled={processing}
                     >
                         Cancelar
                     </Button>
                     <Button
                         onClick={onSubmit}
-                        className="px-2 py-1 text-sm text-white bg-primary-700"
+                        className="w-20 px-2 py-1 text-sm text-white bg-primary-700"
                         disabled={processing}
                     >
                         Editar

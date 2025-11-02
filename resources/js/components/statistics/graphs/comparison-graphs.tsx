@@ -1,14 +1,14 @@
 import { GRAPH_DISTRIBUTIONS, REPORT_TYPES } from "@/lib/constants";
-import InputLabel from "../ui/input-label";
-import Select from "../ui/select";
+import InputLabel from "../../ui/input-label";
+import Select from "../../ui/select";
 import { GraphFilters } from "@/types/modules/statistics/graphs";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useEffect, useState } from "react";
-import { Icon } from "../ui/icon";
+import { Icon } from "../../ui/icon";
 import { XCircle } from "lucide-react";
 import { cn, convertToParams } from "@/lib/utils/common";
-import ReportsGraph from "./reports-graph";
-import NaturesGraph from "./nature-graph";
+import ReportsGraph from "../reports/reports-graph";
+import NaturesGraph from "../natures/nature-graph";
 import { useQuery } from "@tanstack/react-query";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import { getGraphStatistics, getGraphStatisticsFilters } from "@/lib/utils/api";
@@ -76,23 +76,31 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
         if (graph) setFilterChanged(false);
     }, [graph, filterChanged]);
 
+    const [prevDistribution, setPrevDistribution] = useState<string>(filters.distribution as string);
+
     useEffect(() => {
         if (!ranges) return;
-        setFilters((data) => ({
-            ...data,
-            graphs: data.graphs?.map(graph => graph.id === filters.id ? {
-                ...graph,
-                reports: {
-                    ...graph.reports,
-                    year: graph.reports?.year || (ranges.reports?.years ? ranges.reports.years[0] : ''),
-                    month: ranges.reports?.months ? ranges.reports.months[0] : '',
-                },
-                natures: {
-                    ...graph.natures,
-                    month: ranges.natures?.months ? ranges.natures.months[0] : '',
-                },
-            } : graph)
-        }));
+        setFilters((data) => {
+            const newYear = filters.distribution !== prevDistribution
+                ? ranges.reports?.years ? ranges.reports.years[0] : ''
+                : filters.reports?.year || '';
+            setPrevDistribution(filters.distribution || '');
+            return {
+                ...data,
+                graphs: data.graphs?.map(graph => graph.id === filters.id ? {
+                    ...graph,
+                    reports: {
+                        ...graph.reports,
+                        year: newYear,
+                        month: ranges.reports?.months ? ranges.reports.months[0] : '',
+                    },
+                    natures: {
+                        ...graph.natures,
+                        month: ranges.natures?.months ? ranges.natures.months[0] : '',
+                    },
+                } : graph)
+            };
+        });
         setFilterChanged(true);
     }, [ranges]);
 

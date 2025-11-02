@@ -46,6 +46,7 @@ return new class extends Migration
         Schema::create('model_has_permissions', static function (Blueprint $table) {
             $table->foreignId('permission_id')->constrained('permissions')->onDelete('cascade');
             $table->morphs('model');
+            $table->timestamp('granted_at')->useCurrent();
             $table->index(['model_id', 'model_type'], 'model_has_permissions_model_id_model_type_index');
         });
 
@@ -54,12 +55,14 @@ return new class extends Migration
         Schema::create('model_has_roles', static function (Blueprint $table) {
             $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
             $table->morphs('model');
+            $table->timestamp('granted_at')->useCurrent();
             $table->index(['model_id', 'model_type'], 'model_has_roles_model_id_model_type_index');
         });
 
         Schema::create('role_has_permissions', static function (Blueprint $table) {
             $table->foreignId('permission_id')->constrained('permissions')->onDelete('cascade');
             $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
+            $table->timestamp('granted_at')->useCurrent();
             $table->primary(['permission_id', 'role_id'], 'role_has_permissions_permission_id_role_id_primary');
         });
     }

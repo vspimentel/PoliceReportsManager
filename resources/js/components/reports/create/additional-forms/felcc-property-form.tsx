@@ -12,6 +12,8 @@ import { SetDataAction, usePage } from "@inertiajs/react";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 
+//TODO: It should just use the ID
+
 export default function PropertyFELCCForm({ property, index }: { property: FELCCPropertyForm, index: number | string }) {
     const errors = usePage().props.errors as Record<string, string>;
 
@@ -70,7 +72,7 @@ export default function PropertyFELCCForm({ property, index }: { property: FELCC
     }, [property.amount, property.currency]);
 
     return (
-        <div className=" flex gap-2 items-end justify-between">
+        <div className="flex gap-2 items-end justify-between">
             <div className="flex-1 grid grid-cols-4 gap-2">
                 <InputLabel className="col-span-1">
                     <InputLabel.Label htmlFor="type">Tipo</InputLabel.Label>
@@ -193,10 +195,11 @@ export default function PropertyFELCCForm({ property, index }: { property: FELCC
                 )}
             </div>
             <div
-                className="flex items-center justify-center h-7 w-7 border rounded-sm bg-primary-600 hover:bg-primary-400 transition-all duration-200"
+                className="flex items-center justify-center cursor-pointer h-7 w-7 border rounded-sm bg-primary-600 hover:bg-primary-400 transition-all duration-200"
                 onClick={handleRemoveProperty}
             >
-                <Icon iconNode={X} className="w-5 h-5 cursor-pointer text-white" />
+                <Icon iconNode={X} className="w-5 h-5 text-white" />
             </div>
-        </div>)
+        </div>
+    )
 }

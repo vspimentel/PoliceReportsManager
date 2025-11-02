@@ -5,11 +5,10 @@ namespace App\Models;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasFactory;
 
     protected $fillable = [
         'name',
@@ -28,14 +27,50 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public static function validate(array $data, bool $update = false)
+    {
+        $rules = [
+            'email' => 'string|max:200|unique:users,email' . ($update ? ",{$data['email']}" : ''),
+            'name' => 'required|string|max:200',
+            'password' => 'nullable|string|max:200|min:8|confirmed',
+            'photo' => 'nullable|string|max:200',
+            'phone' => 'required|string|max:20',
+            'ci' => 'required|string|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/|unique:users,ci' . ($update ? ",{$data['ci']}" : ''),
+            'rank' => 'required|string|max:20',
+            'role' => 'required|string|exists:roles,name',
+            'unit' => 'required|string|exists:units,name',
+            'permissions' => ['nullable', 'array', function ($attribute, $value, $fail) {
+                $keys = array_map(fn($p) => "{$p['unit']}-{$p['module']}-{$p['action']}", $value);
+                if (count($keys) !== count(array_unique($keys))) $fail('No se pueden asignar permisos duplicados.');
+            }],
+        ];
+
+        $attributes = [
+            'email' => 'Correo electrónico',
+            'name' => 'Nombres y apellidos',
+            'password' => 'Contraseña',
+            'photo' => 'Foto',
+            'phone' => 'Número de teléfono',
+            'ci' => 'CI/Pasaporte',
+            'rank' => 'Grado',
+        ];
+
+        return collect(validator($data, $rules, [], $attributes)->validate());
+    }
+
+    public function reports()
+    {
+        return $this->hasMany(Report::class);
+    }
+
     public function roles()
     {
-        return $this->morphToMany(Role::class, 'model', 'model_has_roles');
+        return $this->morphToMany(Role::class, 'model', 'model_has_roles')->withPivot('granted_at');
     }
 
     public function permissions()
     {
-        return $this->morphToMany(Permission::class, 'model', 'model_has_permissions');
+        return $this->morphToMany(Permission::class, 'model', 'model_has_permissions')->withPivot('granted_at');
     }
 
     public function allPermissions()
@@ -64,6 +99,15 @@ class User extends Authenticatable
         if ($role) $this->roles()->attach($role->id);
     }
 
+    public function assignPermission(string $permission, string $unit)
+    {
+        $permission = Unit::where('name', $unit)
+            ->first()->permissions()
+            ->where('name', $permission)->first();
+
+        if ($permission) $this->permissions()->attach($permission->id);
+    }
+
     public function hasPermissionTo(string $permission, string | null $unit = null)
     {
         $unit = $unit ? Unit::where('name', $unit)->first() : null;
@@ -71,7 +115,7 @@ class User extends Authenticatable
         return $permissions->contains('name', $permission);
     }
 
-    public function assignTemporaryPermission(string $permission, string $unit, string $expiresAt, Report | Person | null $target = null)
+    public function assignTemporaryPermission(string $permission, string $unit, string $expiresAt, Report | Person | User | null $target = null)
     {
         if ($this->hasPermissionTo($permission, $unit))
             throw new Exception('El usuario ya cuenta con este permiso.');
@@ -87,7 +131,7 @@ class User extends Authenticatable
         $this->temporaryPermissions()->save($tempPermission);
     }
 
-    public function hasTemporaryPermissionTo(string $permission, string $unit, Report | Person | null $target = null)
+    public function hasTemporaryPermissionTo(string $permission, string $unit, Report | Person | User | null $target = null)
     {
         $unit = Unit::where('name', $unit)->first();
         $permissions = $this->activeTemporaryPermissions()
@@ -99,7 +143,7 @@ class User extends Authenticatable
         return $permissions->exists();
     }
 
-    public function canDo(string $permission, string $unit, Report | Person | null $target = null)
+    public function canDo(string $permission, string $unit, Report | Person | User | null $target = null)
     {
         $hasPermissionForAllUnits = $this->hasPermissionTo($permission, 'central')
             || $this->hasTemporaryPermissionTo($permission, 'central');
@@ -108,7 +152,7 @@ class User extends Authenticatable
             || $this->hasTemporaryPermissionTo($permission, $unit, $target);
     }
 
-    public function canAccessResource(string $permission, Person | Report $resource)
+    public function canAccessResource(string $permission, Person | Report | User $resource)
     {
         return $resource->getUnits()->contains(fn($unit) => $this->canDo($permission, $unit, $resource));
     }
@@ -142,5 +186,10 @@ class User extends Authenticatable
         $resources = $temporaryPermissions->map(fn($perm) => $perm->target->id);
 
         return $resources->toArray();
+    }
+
+    public function getUnits()
+    {
+        return collect([$this->roles()->first()->unit]);
     }
 }

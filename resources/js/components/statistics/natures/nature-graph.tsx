@@ -1,6 +1,6 @@
 import { FilterRanges, GraphFilters, GraphsData } from "@/types/modules/statistics/graphs";
-import InputLabel from "../ui/input-label";
-import Select from "../ui/select";
+import InputLabel from "../../ui/input-label";
+import Select from "../../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useMemo, useRef } from "react";
 import { MONTHS, PALLETTE } from "@/lib/constants";
@@ -73,6 +73,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                 } : graph)
             }));
         }
+        setFilterChanged(true);
     };
 
     const labels = useMemo(() => {

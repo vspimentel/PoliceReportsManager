@@ -4,7 +4,7 @@ import Section from "../../ui/section";
 import Table from "../../ui/table";
 import { searchRecordsField } from "@/lib/utils/api";
 import { Icon } from "../../ui/icon";
-import { CircleXIcon } from "lucide-react";
+import { CircleX } from "lucide-react";
 import { formatDateTime } from "@/lib/utils/common";
 import { ReportRow } from "@/types/modules/reports/reports";
 import { useReportContext } from "@/lib/hooks/use-report-context";
@@ -76,7 +76,7 @@ export default function RelatedReportsForm({ reports = null }: { reports?: Repor
                             <Table.Row key={index}>
                                 <Table.BodyCell>
                                     <div className="flex items-center gap-1.5">
-                                        <Icon iconNode={CircleXIcon} className="cursor-pointer text-gray-500 hover:text-red-500" onClick={() => handleRemoveReport(report)} />
+                                        <Icon iconNode={CircleX} className="cursor-pointer text-gray-500 hover:text-red-500" onClick={() => handleRemoveReport(report)} />
                                         <div className="flex-1 min-w-0 truncate">{report.report_code}</div>
                                     </div>
                                 </Table.BodyCell>

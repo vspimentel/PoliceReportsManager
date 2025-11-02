@@ -1,4 +1,5 @@
-import { AnyPivot, FELCCPivot, FELCVPivot, PersonForm } from '@/types/modules/people/people';
+import { Person, PersonForm } from '@/types/modules/people/people';
+import { AnyPivot, FELCCPivot, FELCVPivot } from '@/types/modules/people/pivots';
 import { AnyComplement, AnyComplementForm, FELCCComplementForm, FELCVComplementForm } from '@/types/modules/reports/complements';
 import { getPeopleForm } from './typing-person';
 
@@ -41,7 +42,7 @@ export function getComplementForm(type: string, complement: AnyComplement | null
     }
 }
 
-function formatUpdatedPerson(person: PersonForm<AnyPivot>): PersonForm<AnyPivot> {
+function formatUpdatedPerson(person: Person<AnyPivot>): PersonForm<AnyPivot> {
     const snapshot = person.pivot ? person.pivot.snapshot : null;
     return {
         id: person.id,
@@ -63,7 +64,7 @@ function formatUpdatedPerson(person: PersonForm<AnyPivot>): PersonForm<AnyPivot>
         photo: (snapshot ? snapshot.photo : person.photo)
             ? {
                   filename: snapshot ? snapshot.photo : person.photo,
-                  type: 'existing',
+                  type: 'existing' as const,
               }
             : null,
         pivot: {

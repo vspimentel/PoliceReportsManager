@@ -1,10 +1,10 @@
 import { GRAPH_DISTRIBUTIONS, REPORT_TYPES } from "@/lib/constants";
-import InputLabel from "../ui/input-label";
-import Select from "../ui/select";
+import InputLabel from "../../ui/input-label";
+import Select from "../../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useEffect, useState } from "react";
-import ReportsGraph from "./reports-graph";
-import NaturesGraph from "./nature-graph";
+import ReportsGraph from "../reports/reports-graph";
+import NaturesGraph from "../natures/nature-graph";
 import { useQuery } from "@tanstack/react-query";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import { getGraphStatisticsFilters } from "@/lib/utils/api";
@@ -15,7 +15,7 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
 
     const { filters, setFilters, action, processing } = useStatisticsContext();
 
-    const [filterChanged, setFilterChanged] = useState(false);
+    const [filterChanged, setFilterChanged] = useState<boolean>(false);
 
     useEffect(() => {
         if (!filterChanged) return;
@@ -55,23 +55,31 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
         refetchOnMount: false,
     });
 
+    const [prevDistribution, setPrevDistribution] = useState<string>(filters.graph?.distribution as string);
+
     useEffect(() => {
         if (!ranges) return;
-        setFilters((data) => ({
-            ...data,
-            graph: {
-                ...data.graph,
-                reports: {
-                    ...data.graph?.reports,
-                    year: data.graph?.reports?.year || (ranges.reports?.years ? ranges.reports.years[0] : ''),
-                    month: ranges.reports?.months ? ranges.reports.months[0] : '',
-                },
-                natures: {
-                    ...data.graph?.natures,
-                    month: ranges.natures?.months ? ranges.natures.months[0] : '',
-                },
+        setFilters((data) => {
+            const newYear = data.graph?.distribution !== prevDistribution
+                ? ranges.reports?.years ? ranges.reports.years[0] : ''
+                : data.graph?.reports?.year || '';
+            setPrevDistribution(data.graph?.distribution || '');
+            return {
+                ...data,
+                graph: {
+                    ...data.graph,
+                    reports: {
+                        ...data.graph?.reports,
+                        year: newYear,
+                        month: ranges.reports?.months ? ranges.reports.months[0] : '',
+                    },
+                    natures: {
+                        ...data.graph?.natures,
+                        month: ranges.natures?.months ? ranges.natures.months[0] : '',
+                    },
+                }
             }
-        }));
+        });
         setFilterChanged(true);
     }, [ranges]);
 

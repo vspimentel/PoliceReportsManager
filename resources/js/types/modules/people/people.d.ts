@@ -1,4 +1,5 @@
 import { PageLink } from '@/components/ui/pagination';
+import { InputImage } from '@/types/components/images';
 import { AnyComplement } from '../reports/complements';
 import { Report } from '../reports/reports';
 
@@ -51,53 +52,6 @@ export type PersonForm<T> = {
     pivot: T;
 };
 
-type Snapshot = {
-    birthday: string;
-    ci: string;
-    name: string;
-    nationality: string;
-    sex: string;
-    photo: string;
-    civil_status: string;
-    disability: string;
-    education: string;
-    grade: string;
-    is_anonymous: boolean;
-    is_disabled: boolean;
-    is_military: boolean;
-    military_branch: string;
-    military_unit: string;
-    occupation: string;
-    created_at: string;
-    updated_at: string;
-};
-
-export type AnyPivot = {
-    snapshot: Snapshot;
-} & (FELCCPivot | FELCVPivot);
-
-export type FELCCPivot = {
-    snapshot: Snapshot;
-    alias: string;
-    legal_status: string;
-    modus_operandi: string;
-    role: 'VICTIMA' | 'SINDICADO';
-    temperance: 'SOBRIO' | 'EBRIO';
-    victim_relation: string;
-};
-
-export type FELCVPivot = {
-    snapshot: Snapshot;
-    legal_status: string;
-    temperance: 'SOBRIO' | 'EBRIO';
-    days_off: string;
-    victim_relation: string;
-    protection_given: boolean;
-    cause: string;
-    instrument: string;
-    role: 'VICTIMA' | 'SINDICADO';
-};
-
 export type PersonRow = {
     id: number;
     photo: string;
@@ -111,7 +65,7 @@ export type PersonRow = {
     reports: number;
 };
 
-export type PersonResponse = {
+export type PeopleResponse = {
     data: PersonRow[];
     current_page: number;
     from: number;
@@ -120,7 +74,7 @@ export type PersonResponse = {
     links: PageLink[];
 };
 
-export type PersonFilters = {
+export type PeopleFilters = {
     prompt: string;
     age: [number, number];
     sex: 'HOMBRE' | 'MUJER' | 'AMBOS';

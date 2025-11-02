@@ -58,8 +58,8 @@ class ReadUtils
             $reports->where('event_datetime', '<=', $request->until);
         }
 
-        if ($request->filled('types')) {
-            $reports->whereIn('report_unit', $request->types);
+        if ($request->filled('units')) {
+            $reports->whereIn('report_unit', $request->units);
         }
 
         return $reports;

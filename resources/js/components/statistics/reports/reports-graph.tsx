@@ -1,7 +1,7 @@
 import { FilterRanges, GraphFilters, GraphsData } from "@/types/modules/statistics/graphs";
-import InputLabel from "../ui/input-label";
-import Select from "../ui/select";
-import ToggleButton from "../ui/toggle-button";
+import InputLabel from "../../ui/input-label";
+import Select from "../../ui/select";
+import ToggleButton from "../../ui/toggle-button";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useEffect, useMemo } from "react";
 import { MONTHS, REPORT_TYPES, WEEKDAYS } from "@/lib/constants";
@@ -10,6 +10,7 @@ import { Chart, CategoryScale, LinearScale, BarElement, PointElement, LineElemen
 import { getDaysInMonth } from "@/lib/utils/common";
 import { useGraphsContext } from "@/lib/hooks/use-graphs-context";
 import { useGraphContext } from "@/lib/hooks/use-graph-context";
+import Button from "../../ui/button";
 
 Chart.register(CategoryScale, BarElement, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
@@ -43,6 +44,30 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
             }));
         }
         if (name != 'year') setFilterChanged(true);
+    }, [setFilters]);
+
+    const handleUnselectNature = useCallback(() => {
+        if (isMain) {
+            setFilters((data) => ({
+                ...data,
+                graph: {
+                    ...data.graph,
+                    reports: {
+                        ...data.graph.reports,
+                        nature: '',
+                    },
+                },
+            }));
+        } else {
+            setFilters((data) => ({
+                ...data,
+                graphs: data.graphs.map(graph => graph.id === filters.id ? {
+                    ...graph,
+                    reports: { ...graph.reports, nature: '' }
+                } : graph)
+            }));
+        }
+        setFilterChanged(true);
     }, [setFilters]);
 
     const { scaleLimits, setScaleLimits } = useGraphsContext();
@@ -191,7 +216,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
             acc.push({
                 backgroundColor: REPORT_TYPES[unit].soft,
                 borderColor: REPORT_TYPES[unit].color,
-                label: REPORT_TYPES[unit].plural.toUpperCase(),
+                label: filters.reports?.nature ? filters.reports.nature : REPORT_TYPES[unit].plural.toUpperCase(),
                 data: data || [],
             })
             return acc;
@@ -207,10 +232,17 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                     </div>
                 ) : (
                     <div className="w-full p-3 flex justify-between border-b bg-gray-100">
-                        <ToggleButton defaultSelected={filters.reports?.type} onChange={handleChange} type='FILTER' name="type" className="w-fit">
-                            <ToggleButton.Option text="Lineal" value="line" />
-                            <ToggleButton.Option text="Barras" value="bar" />
-                        </ToggleButton>
+                        <div className="flex gap-2">
+                            <ToggleButton defaultSelected={filters.reports?.type} onChange={handleChange} type='FILTER' name="type" className="w-fit">
+                                <ToggleButton.Option text="Lineal" value="line" />
+                                <ToggleButton.Option text="Barras" value="bar" />
+                            </ToggleButton>
+                            {filters.reports?.nature !== '' &&
+                                <Button onClick={() => { handleUnselectNature() }} className="px-2 py-0 border border-primary-700 text-primary-700 bg-white">
+                                    Eliminar selección
+                                </Button>
+                            }
+                        </div>
                         <div className="flex gap-2">
                             {filters.distribution == 'monthly' && ranges.reports &&
                                 <>

@@ -31,7 +31,6 @@ export default function ImportModal({
     const onSubmitFile = useMutation({
         mutationFn: async (data: FormData) => importExcel(data),
         onSuccess: (data: any) => {
-            console.log(data);
             if (!data.success) {
                 showToast(data.message, 'error')
                 return;
@@ -60,6 +59,7 @@ export default function ImportModal({
     const [showErrors, setShowErrors] = useState<number>(100);
 
     const handleClose = () => {
+        if (onSubmitFile.isPending) return;
         setFile(null);
         setImportErrors([]);
         setImported(-1);
@@ -68,7 +68,7 @@ export default function ImportModal({
     };
 
     return (
-        <Modal show={show} onClose={handleClose} maxWidth='xl' closeOnClickOutside={false}>
+        <Modal show={show} onClose={handleClose} maxWidth='xl'>
             <div className='bg-primary-500 w-full p-7 flex gap-3 flex-col'>
                 <div className='font-inria text-xl'>Importar denuncias ({REPORT_TYPES[unit].type})</div>
                 <div className='flex gap-2 flex-col'>
@@ -90,42 +90,40 @@ export default function ImportModal({
                 </Button>
                 <div className='w-full border-b-primary-900 border bg-white h-50 overflow-y-scroll flex flex-col gap-2 p-3'>
                     {onSubmitFile.isPending ? (
+
                         <div className='py-11 flex flex-col gap-3 justify-center items-center'>
                             <div className='text-lg text-gray-500'>Importando denuncias</div>
                             <MoonLoader size={25} />
                         </div>
-                    ) : (imported >= 0 && (
-                        <>
-                            {
-                                imported > 0 && (
+                    ) : (
+                        imported >= 0 && (
+                            <>
+                                {imported > 0 && (
                                     <div className='flex gap-1 items-center'>
                                         <Icon iconNode={Check}></Icon>
                                         <div className='text-sm'>Se importó {imported} {imported > 1 ? 'denuncias' : 'denuncia'}</div>
                                     </div>
-                                )
-                            }
-
-                            {
-                                importErrors.length > 0 && <div className='text-sm font-bold text-red-500'>{importErrors.length} denuncias no se pudieron importar:</div>
-                            }
-                            <div className='flex flex-col gap-1'>
-                                {importErrors.slice(0, showErrors).map((error, index) => (
-                                    <div key={index} className='flex gap-1 items-center'>
-                                        <Icon iconNode={CircleAlert} className='text-red-500'></Icon>
-                                        <div className='text-sm text-red-500'>Fila {error.row}: {error.message}</div>
-                                    </div>
-                                ))}
-                                {importErrors.length > showErrors && (
-                                    <Button
-                                        onClick={() => setShowErrors(prev => prev + 100)}
-                                        className="text-sm border border-primary-700 text-primary-700 py-0.5 bg-white mt-1.5"
-                                    >
-                                        Mostrar más errores ({importErrors.length - showErrors} restantes)
-                                    </Button>
                                 )}
-                            </div>
-                        </>
-                    ))}
+                                {importErrors.length > 0 && <div className='text-sm font-bold text-red-500'>{importErrors.length} denuncias no se pudieron importar:</div>}
+                                <div className='flex flex-col gap-1'>
+                                    {importErrors.slice(0, showErrors).map((error, index) => (
+                                        <div key={index} className='flex gap-1 items-center'>
+                                            <Icon iconNode={CircleAlert} className='text-red-500'></Icon>
+                                            <div className='text-sm text-red-500'>Fila {error.row}: {error.message}</div>
+                                        </div>
+                                    ))}
+                                    {importErrors.length > showErrors && (
+                                        <Button
+                                            onClick={() => setShowErrors(prev => prev + 100)}
+                                            className="text-sm border border-primary-700 text-primary-700 py-0.5 bg-white mt-1.5"
+                                        >
+                                            Mostrar más errores ({importErrors.length - showErrors} restantes)
+                                        </Button>
+                                    )}
+                                </div>
+                            </>
+                        )
+                    )}
                 </div>
             </div>
         </Modal>

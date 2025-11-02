@@ -13,11 +13,9 @@ class RolePermissionSeeder extends Seeder
         $permissions = [
             'reports.view',
             'reports.create',
-            'reports.edit',
             'reports.delete',
 
             'people.view',
-            'people.create',
             'people.edit',
 
             'statistics.view',
@@ -65,10 +63,8 @@ class RolePermissionSeeder extends Seeder
             $oficial->givePermissionTo([
                 'reports.view',
                 'reports.create',
-                'reports.edit',
                 'reports.delete',
                 'people.view',
-                'people.create',
                 'people.edit',
             ], $unit->name);
 

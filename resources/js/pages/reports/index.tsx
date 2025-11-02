@@ -9,6 +9,7 @@ import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
 import { REPORT_TYPES } from '@/lib/constants';
+import { useAuth } from '@/lib/hooks/use-auth';
 import useLoader from '@/lib/hooks/use-loader';
 import { formatDateTime, showToast } from '@/lib/utils/common';
 import { Bounds, HeatmapData } from '@/types/components/map';
@@ -25,11 +26,13 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         }
     }, [success]);
 
+    const { user } = useAuth();
+
     const { data, setData, get, processing } = useForm({
         prompt: filters.prompt || '',
         since: filters.since || '',
         until: filters.until || '',
-        types: filters.types || [],
+        units: filters.units || [],
         bounds: filters.bounds || { sw: null, ne: null },
         page: filters.page || 1,
         sortBy: filters.sortBy || 'event_datetime',
@@ -85,10 +88,10 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         }));
     }, []);
 
-    const handleCheckbox = (checked: string | boolean, value: string) => {
+    const handleCheckbox = (name: 'units', checked: string | boolean, value: string) => {
         setData((data) => ({
             ...data,
-            types: checked ? [...data.types, value] : data.types.filter((type: string) => type !== value),
+            types: checked ? [...data.units, value] : data.units.filter((type: string) => type !== value),
         }));
     };
 
@@ -130,15 +133,15 @@ export default function Index({ reports, coords, filters, success }: { reports: 
                         clickableIcons={false}
                     />
                 </div>
-                <div className="text-lg">Tipos de denuncia</div>
+                <div className="text-lg">Unidades de la denuncia</div>
                 <div className="flex flex-col gap-1">
                     {Object.entries(REPORT_TYPES).map(([key, value]) => (
                         <CanDo key={key} permission={`reports.view`} unit={key}>
                             <CheckboxLabel>
                                 <CheckboxLabel.Box
                                     id={key}
-                                    onChange={(event) => handleCheckbox(event.target.checked, key)}
-                                    defaultValue={data.types.includes(key)}
+                                    onChange={(event) => handleCheckbox('units', event.target.checked, key)}
+                                    defaultValue={data.units.includes(key)}
                                 />
                                 <CheckboxLabel.Label htmlFor={key}>{value.plural}</CheckboxLabel.Label>
                             </CheckboxLabel>
@@ -148,10 +151,10 @@ export default function Index({ reports, coords, filters, success }: { reports: 
             </AppLayout.Sidebar>
             <AppLayout.Content>
                 <div className="flex flex-col gap-4">
-                    <div className="flex justify-between">
+                    <div className="flex justify-between items-center">
                         <div className="font-inria text-3xl">Lista de denuncias</div>
                         <CanDo permission="reports.create">
-                            <Link href={route('reports.create', { type: 'felcc' })}>
+                            <Link href={route('reports.create', { unit: user?.roles?.[0]?.unit?.name ? (user.roles[0].unit.name === 'central' ? 'felcc' : user.roles[0].unit.name) : '' })}>
                                 <Button className="border-primary-700 text-primary-700 border bg-white px-2" icon={File}>
                                     Formulario de denuncias
                                 </Button>

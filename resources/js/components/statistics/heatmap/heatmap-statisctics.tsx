@@ -1,5 +1,5 @@
-import InputLabel from "../ui/input-label";
-import GoogleMap, { MapRef } from "../maps/google-map";
+import InputLabel from "../../ui/input-label";
+import GoogleMap, { MapRef } from "../../maps/google-map";
 import { HeatmapData } from "@/types/components/map";
 import { NaturesCount, TypeNatures } from "@/types/modules/statistics/heatmap";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

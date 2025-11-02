@@ -219,11 +219,11 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                                             </Table.Row>
                                         ))
                                     ) : (
-                                        <tr>
+                                        <Table.Row>
                                             <Table.BodyCell colSpan={4} className="text-center text-sm">
                                                 No hay delitos conexos
                                             </Table.BodyCell>
-                                        </tr>
+                                        </Table.Row>
                                     )}
                                 </Table.Body>
                             </Table>

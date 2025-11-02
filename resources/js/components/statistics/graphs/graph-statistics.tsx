@@ -1,12 +1,12 @@
 import { PlusCircle } from "lucide-react";
-import Button from "../ui/button";
+import Button from "../../ui/button";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { getGraphsFilters } from "@/lib/utils/typing-graphs";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import MainGraphs from "./main-graphs";
 import { GraphsData } from "@/types/modules/statistics/graphs";
-import ComparisonGraphs from "./comparison-graphs";
 import { GraphsContextProvider } from "@/lib/contexts/graphs-context";
+import ComparisonGraphs from "./comparison-graphs";
 
 const GraphsStatistics = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsData }) => {
 

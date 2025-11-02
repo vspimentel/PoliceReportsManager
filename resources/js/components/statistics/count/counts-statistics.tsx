@@ -1,11 +1,11 @@
 import { ReportsCount as ReportsCountType } from "@/types/modules/statistics/counts";
-import InputLabel from "../ui/input-label";
+import InputLabel from "../../ui/input-label";
 import { REPORT_TYPES } from "@/lib/constants";
 import useLoader from "@/lib/hooks/use-loader";
 import { useCallback, useEffect, useMemo } from "react";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import ReportsCount from "./reports-count";
-import CanDo from "../ui/can-do";
+import CanDo from "../../ui/can-do";
 
 const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
 

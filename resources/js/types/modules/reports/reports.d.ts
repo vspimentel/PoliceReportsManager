@@ -1,4 +1,4 @@
-import { Image, InputImage } from '@/types/components/images';
+import { GalleryImage, InputImage } from '@/types/components/images';
 import { PageLink } from '@/types/components/pagination';
 
 export type Report<T> = {
@@ -10,7 +10,7 @@ export type Report<T> = {
     district: string;
     event_datetime: string;
     id: number;
-    images: Image[];
+    images: GalleryImage[];
     investigator: string;
     lat: string;
     lng: string;
@@ -87,7 +87,7 @@ export type ReportFilters = {
     prompt: string;
     since: string;
     until: string;
-    types: string[];
+    units: string[];
     bounds: Bounds;
     page: number;
     sortBy: string;

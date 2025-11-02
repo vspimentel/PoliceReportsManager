@@ -35,15 +35,15 @@ class PersonService
         $people = PersonRead::filterAuthorizedPeople($people);
         $people = PersonRead::filterPeople($people, $request);
 
-        $people->orderBy($request->sortBy ?? 'name', $request->order ?? 'asc');
+        $people->orderBy($request->get('sortBy') ?? 'name', $request->get('order') ?? 'asc');
         return $people->paginate(20)->withQueryString()->onEachSide(1);
     }
 
     public static function searchPeople(Request $request)
     {
-        $prompt = strtoupper($request->prompt);
-        $fields = $request->fields;
-        $search = $request->search;
+        $prompt = strtoupper($request->get('prompt'));
+        $fields = $request->get('fields');
+        $search = $request->get('search');
 
         $reports = Person::query()
             ->select($fields)
@@ -80,7 +80,7 @@ class PersonService
         try {
             $data = Person::validate($data->all());
             $person = Person::create($data->except("photo")->toArray());
-            $person = $data->get('photo') ? PersonCreate::savePhoto($person, $data->get("photo")) : $person;
+            $data->get('photo') && PersonCreate::savePhoto($person, $data->get("photo"));
             return $person;
         } catch (ValidationException $e) {
             throw CommonUtils::addIndexToException($e, $i);
@@ -93,9 +93,9 @@ class PersonService
     {
         try {
             $data = Person::validate($data->all(), true);
-            $oldPhoto = $person->photo;
+            $oldPhoto = $person->get('photo');
             $person->update($data->except("photo")->toArray());
-            $person = PersonUpdate::updatePhoto($person, $data->get("photo"), $oldPhoto);
+            PersonUpdate::updatePhoto($person, $data->get("photo"), $oldPhoto);
             $person->touch();
             return $person;
         } catch (ValidationException $e) {

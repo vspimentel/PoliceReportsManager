@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Utils\Report\CreateUtils as ReportCreate;
 use App\Utils\Report\UpdateUtils as ReportUpdate;
 use App\Utils\Report\ReadUtils as ReportRead;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class ReportService
 {
@@ -29,12 +31,12 @@ class ReportService
         $reports = ReportRead::filterReports($reports, $request);
 
         if ($request->filled('bounds.sw') && $request->filled('bounds.ne')) {
-            $bounds = $request->bounds;
+            $bounds = $request->get('bounds');
             $reports->whereBetween('lat', [$bounds['sw']['lat'], $bounds['ne']['lat']])
                 ->whereBetween('lng', [$bounds['sw']['lng'], $bounds['ne']['lng']]);
         }
 
-        $reports->orderBy($request->sortBy ?? 'event_datetime', $request->order ?? 'desc');
+        $reports->orderBy($request->get('sortBy') ?? 'event_datetime', $request->get('order') ?? 'desc');
         return $reports->paginate(20)->withQueryString()->onEachSide(1);
     }
 
@@ -53,9 +55,9 @@ class ReportService
 
     public static function searchReports(Request $request)
     {
-        $prompt = strtoupper($request->prompt);
-        $fields = $request->fields;
-        $search = $request->search;
+        $prompt = strtoupper($request->get('prompt'));
+        $fields = $request->get('fields');
+        $search = $request->get('search');
 
         $reports = Report::query()
             ->select($fields)
@@ -88,30 +90,30 @@ class ReportService
         return $report;
     }
 
-    public static function createReport(Request $request)
+    public static function createReport(Collection $data)
     {
         try {
-            $request = Report::validate($request->all());
+            $data = Report::validate($data->all());
             $report = new Report();
-            $report->fill($request->all());
-            $report->user_id = 1;
-            $report = ReportCreate::createComplement($report, collect($request->get('complement')));
-            $request->has('images') && ReportCreate::createImages($report, $request->get('images'));
-            $request->has('related_reports') && ReportCreate::createRelatedReports($report, $request->get('related_reports'));
+            $report->fill($data->all());
+            $report->user()->associate(Auth::user());
+            $report = ReportCreate::createComplement($report, collect($data->get('complement')));
+            !empty($data->get('images')) && ReportCreate::createImages($report, $data->get('images'));
+            !empty($data->get('related_reports')) && ReportCreate::createRelatedReports($report, $data->get('related_reports'));
             return $report;
         } catch (Exception $e) {
             throw $e;
         }
     }
 
-    public static function updateReport(Request $request, Report $report)
+    public static function updateReport(Collection $data, Report $report)
     {
         try {
-            $request = Report::validate($request->all(), true);
-            $report->update($request->all());
-            ReportUpdate::updateComplement($report, collect($request->get('complement')));
-            $request->has('images') && ReportUpdate::updateImages($report, $request->get('images'));
-            $request->has('related_reports') && ReportUpdate::updateRelatedReports($report, $request->get('related_reports'));
+            $data = Report::validate($data->all(), true);
+            $report->update($data->all());
+            ReportUpdate::updateComplement($report, collect($data->get('complement')));
+            !empty($data->get('images')) && ReportUpdate::updateImages($report, $data->get('images'));
+            !empty($data->get('related_reports')) && ReportUpdate::updateRelatedReports($report, $data->get('related_reports'));
             return $report;
         } catch (Exception $e) {
             throw $e;
@@ -121,7 +123,7 @@ class ReportService
     public static function deleteReport(Report $report)
     {
         try {
-            $report->deleted = true;
+            $report->delete();
             $report->save();
         } catch (Exception $e) {
             throw $e;

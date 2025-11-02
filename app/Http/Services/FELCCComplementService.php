@@ -6,7 +6,6 @@ use App\Models\FELCCComplement;
 use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Utils\FELCCComplement\CreateUtils as FELCCComplementCreate;
 use App\Utils\FELCCComplement\UpdateUtils as FELCCComplementUpdate;
 use Illuminate\Support\Collection;
@@ -15,9 +14,9 @@ class FELCCComplementService
 {
     public static function searchFELCCComplements(Request $request)
     {
-        $prompt = strtoupper($request->prompt);
-        $fields = $request->fields;
-        $search = $request->search;
+        $prompt = strtoupper($request->get('prompt'));
+        $fields = $request->get('fields');
+        $search = $request->get('search');
 
         $reports = FELCCComplement::query()
             ->select($fields)
@@ -50,13 +49,13 @@ class FELCCComplementService
         return $report;
     }
 
-    public static function createFELCCComplement(Report $report, Collection $data): FELCCComplement
+    public static function createFELCCComplement(Collection $data): FELCCComplement
     {
         try {
             $data = FELCCComplement::validate($data->all());
             $complement = FELCCComplement::create($data->all());
-            $data->has('people') && FELCCComplementCreate::createPeople($complement, $data->get("people"));
-            $data->has('properties') && FELCCComplementCreate::createProperties($complement, $data->get("properties"));
+            !empty($data->get('people')) && FELCCComplementCreate::createPeople($complement, $data->get("people"));
+            !empty($data->get('properties')) && FELCCComplementCreate::createProperties($complement, $data->get("properties"));
             return $complement;
         } catch (Exception $e) {
             throw $e;
@@ -69,8 +68,8 @@ class FELCCComplementService
             $data = FELCCComplement::validate($data->all());
             $complement = FELCCComplement::find($report->complement->id);
             $complement->update($data->all());
-            $data->has('people') && FELCCComplementUpdate::updatePeople($complement, $data->get("people"));
-            $data->has('properties') && FELCCComplementUpdate::updateProperties($complement, $data->get("properties"));
+            !empty($data->get('people')) && FELCCComplementUpdate::updatePeople($complement, $data->get("people"));
+            !empty($data->get('properties')) && FELCCComplementUpdate::updateProperties($complement, $data->get("properties"));
             return $complement;
         } catch (Exception $e) {
             throw $e;

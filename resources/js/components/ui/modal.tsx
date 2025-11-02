@@ -10,8 +10,8 @@ import { useEffect } from "react";
 import { usePageContext } from "@/lib/hooks/use-page-context";
 
 export default function Modal({
-    children, show = false, maxWidth = "2xl", onClose = () => { }, closeOnClickOutside = true
-}: { children: React.ReactNode, show?: boolean, maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl", onClose?: () => void, closeOnClickOutside?: boolean }) {
+    children, show = false, maxWidth = "2xl", onClose = () => { }
+}: { children: React.ReactNode, show?: boolean, maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl", onClose?: () => void }) {
 
     const maxWidthClass = {
         sm: "sm:max-w-sm",
@@ -31,8 +31,8 @@ export default function Modal({
         <Transition show={show} leave="duration-200">
             <Dialog
                 as="div"
-                className="fixed inset-0 z-40 flex transform items-center px-4 py-6 transition-all sm:px-0 "
-                onClose={() => { if (closeOnClickOutside) onClose(); }}
+                className="fixed inset-0 z-40 flex transform items-center px-4 py-6 transition-all sm:px-0"
+                onClose={onClose}
             >
                 <TransitionChild
                     enter="ease-out duration-300"
@@ -56,7 +56,7 @@ export default function Modal({
                     <DialogPanel
                         className={`z-50 mb-6 relative transform rounded-lg bg-white shadow-xl transition-all mx-auto w-full ${maxWidthClass}`}
                     >
-                        <div className="relative w-full">
+                        <div className="relative w-full max-h-[90vh] overflow-y-auto scrollbar-thin">
                             <div onClick={() => onClose()}
                                 className="bg-primary-700 hover:bg-primary-600 z-10 absolute top-0 right-0 cursor-pointer rounded-bl-xs p-1 text-white transition-all duration-200">
                                 <Icon iconNode={X} className="h-5 w-5"></Icon>

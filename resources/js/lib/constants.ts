@@ -23,6 +23,89 @@ export const WEEKDAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', '
 
 export const PALLETTE = ['#32B347', '#E6002F', '#00E526', '#A82F48', '#498052', '#663942', '#4E5C50', '#766567'];
 
+type RoleLabels = {
+    name: string;
+    permissions: string[];
+};
+
+export const ROLES: Record<string, RoleLabels> = {
+    Operador: {
+        name: 'Operador',
+        permissions: ['reports.view', 'people.view'],
+    },
+    Oficial: {
+        name: 'Oficial',
+        permissions: ['reports.view', 'reports.create', 'reports.delete', 'people.view', 'people.edit'],
+    },
+    Comandante: {
+        name: 'Comandante',
+        permissions: ['reports.view', 'people.view', 'statistics.view', 'users.view'],
+    },
+    Administrador: {
+        name: 'Administrador',
+        permissions: [],
+    },
+};
+
+type ModuleLabels = {
+    name: string;
+    actions: string[];
+};
+
+export const MODULES: Record<string, ModuleLabels> = {
+    users: { name: 'Usuarios', actions: ['view', 'create', 'edit'] },
+    people: { name: 'Perfiles', actions: ['view', 'create', 'edit'] },
+    reports: { name: 'Reportes', actions: ['view', 'create', 'delete'] },
+    statistics: { name: 'Estadísticas', actions: ['view'] },
+};
+
+type ActionLabels = {
+    name: string;
+};
+
+export const ACTIONS: Record<string, ActionLabels> = {
+    create: { name: 'Crear' },
+    view: { name: 'Ver' },
+    edit: { name: 'Editar' },
+    delete: { name: 'Eliminar' },
+};
+
+type UnitLabels = {
+    name: string;
+    personnel: string;
+};
+
+export const UNITS: Record<string, UnitLabels> = {
+    central: {
+        name: 'Central',
+        personnel: 'Personal de la Central',
+    },
+    felcc: {
+        name: 'FELCC',
+        personnel: 'Personal de la FELCC',
+    },
+    felcv: {
+        name: 'FELCV',
+        personnel: 'Personal de la FELCV',
+    },
+    transit: {
+        name: 'Tránsito',
+        personnel: 'Personal de Tránsito',
+    },
+    diprove: {
+        name: 'DIPROVE',
+        personnel: 'Personal de la DIPROVE',
+    },
+    pofoma: {
+        name: 'POFOMA',
+        personnel: 'Personal de la POFOMA',
+    },
+    firefighters: {
+        name: 'Bomberos',
+        personnel: 'Personal de los Bomberos',
+    },
+};
+
 type ReportLabels = {
     name: string;
     type: string;
@@ -30,20 +113,6 @@ type ReportLabels = {
     icon: React.ComponentType<LucideProps>;
     color: string;
     soft: string;
-};
-
-type UnitLabels = {
-    name: string;
-};
-
-export const UNITS: Record<string, UnitLabels> = {
-    central: { name: 'Central' },
-    felcc: { name: 'FELCC' },
-    felcv: { name: 'FELCV' },
-    transit: { name: 'Tránsito' },
-    diprove: { name: 'DIPROVE' },
-    pofoma: { name: 'POFOMA' },
-    firefighters: { name: 'Bomberos' },
 };
 
 export const REPORT_TYPES: Record<string, ReportLabels> = {

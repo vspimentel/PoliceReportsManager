@@ -1,0 +1,229 @@
+import { Icon } from '@/components/ui/icon';
+import { Input } from '@/components/ui/input';
+import Pagination from '@/components/ui/pagination';
+import Table from '@/components/ui/table';
+import AppLayout from '@/layouts/app-layout';
+import 'react-range-slider-input/dist/style.css';
+import { cn, formatDateTime, showToast } from '@/lib/utils/common';
+import { Link, useForm } from '@inertiajs/react';
+import { IdCard, Mail, Phone, Search, User, User2 } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import ToggleButton from '@/components/ui/toggle-button';
+import { DB_IMAGE_PATH, ROLES, UNITS } from '@/lib/constants';
+import useLoader from '@/lib/hooks/use-loader';
+import { UsersFilters, UsersResponse } from '@/types/modules/users/user';
+import CheckboxLabel from '@/components/ui/checkbox-label';
+import Button from '@/components/ui/button';
+import CreateModal from '@/components/users/create/create-modal';
+
+export default function Index({ users, filters, success, errors }: { users: UsersResponse, filters: UsersFilters, success: string | null, errors: Record<string, any> }) {
+    useEffect(() => {
+        if (success) {
+            showToast(success, 'success');
+        }
+    }, [success]);
+
+    useEffect(() => {
+        const keys = Object.keys(errors);
+        if (keys.length > 0) {
+            const error = errors[keys[0]];
+            const length = keys.length;
+            showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
+        }
+    }, [errors]);
+
+    const { data, setData, get, processing } = useForm({
+        prompt: filters.prompt || '',
+        units: filters.units || [],
+        roles: filters.roles || [],
+        status: filters.status || 'AMBOS',
+        sortBy: filters.sortBy || 'name',
+        order: filters.order || 'asc',
+        page: filters.page || 1,
+    });
+
+    const { showLoader, hideLoader } = useLoader('Buscando...');
+
+    useEffect(() => {
+        if (processing) showLoader();
+        else hideLoader();
+        return () => hideLoader();
+    }, [processing]);
+
+    useEffect(() => {
+        get(route('users.index'), {
+            preserveState: true,
+            preserveScroll: true,
+        });
+    }, [data]);
+
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+        setData((data) => ({
+            ...data,
+            [name]: value,
+            page: 1,
+        }));
+    }, []);
+
+    const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter') {
+            const { name, value } = e.currentTarget;
+            e.currentTarget.blur();
+            setData((data) => ({
+                ...data,
+                [name]: value.toUpperCase(),
+                page: 1,
+            }));
+        }
+    }, []);
+
+    const handleCheckbox = (name: 'roles' | 'units', checked: string | boolean, value: string) => {
+        setData((data) => ({
+            ...data,
+            [name]: checked ? [...data[name], value] : data[name].filter((item: string) => item !== value),
+        }));
+    };
+
+    const [showCreate, setShowCreate] = useState(false);
+
+    const handleOpenCreate = () => {
+        setShowCreate(true);
+    };
+
+    const handleCloseCreate = () => {
+        setShowCreate(false);
+    };
+
+
+    return (
+        <AppLayout title="Usuarios" page="users">
+            <AppLayout.Sidebar>
+                <div className="text-lg">Búsqueda</div>
+                <Input
+                    type="text"
+                    name="prompt"
+                    onKeyDown={handleKeyDown}
+                    icon={Search}
+                    placeholder="Buscar usuario..."
+                    defaultValue={data.prompt}
+                />
+                <div className="text-lg">Roles</div>
+                <div className='w-full grid grid-cols-2 gap-1'>
+                    {Object.entries(ROLES).map(([key, role]) => (
+                        <CheckboxLabel key={key}>
+                            <CheckboxLabel.Box
+                                id={key}
+                                onChange={(event) => handleCheckbox("roles", event.target.checked, key)}
+                                defaultValue={data.roles.includes(key)}
+                            />
+                            <CheckboxLabel.Label htmlFor={key}>{role.name}</CheckboxLabel.Label>
+                        </CheckboxLabel>
+                    ))}
+                </div>
+                <div className='text-lg'>Estado</div>
+                <ToggleButton defaultSelected={data.status} type='FILTER' name="status" onChange={handleChange}>
+                    <ToggleButton.Option text="AMBOS" value="AMBOS" />
+                    <ToggleButton.Option text="HABILITADO" value="HABILITADO" />
+                    <ToggleButton.Option text="INHABILITADO" value="INHABILITADO" />
+                </ToggleButton>
+                <div className="text-lg">Unidades</div>
+                <div className="flex flex-col gap-1">
+                    {Object.entries(UNITS).map(([key, value]) => (
+                        <CheckboxLabel key={key}>
+                            <CheckboxLabel.Box
+                                id={key}
+                                onChange={(event) => handleCheckbox("units", event.target.checked, key)}
+                                defaultValue={data.units.includes(key)}
+                            />
+                            <CheckboxLabel.Label htmlFor={key}>
+                                {value.personnel}
+                            </CheckboxLabel.Label>
+                        </CheckboxLabel>
+                    ))}
+                </div>
+            </AppLayout.Sidebar>
+            <AppLayout.Content>
+                <div className="flex flex-col gap-4">
+                    <div className="flex justify-between items-center">
+                        <div className="font-inria text-3xl">Lista de usuarios</div>
+                        <Button onClick={() => { handleOpenCreate() }} className="border-primary-700 text-primary-700 border bg-white px-2" icon={User}>
+                            Crear usuario
+                        </Button>
+                    </div>
+                    <Table>
+                        <Table.Header filters={data} setFilters={setData}>
+                            <Table.HeaderCell className='w-4/12' sortable={true} columnName={'name'}>Rango y nombre</Table.HeaderCell>
+                            <Table.HeaderCell className='w-5/12' sortable={true} columnName={'email'}>Correo, CI y celular</Table.HeaderCell>
+                            <Table.HeaderCell className='w-3/12' sortable={true} columnName={'role'}>Rol y unidad</Table.HeaderCell>
+                            <Table.HeaderCell className='w-4/12' sortable={true} columnName={'status'}>Estado</Table.HeaderCell>
+                        </Table.Header>
+                        <Table.Body>
+                            {users.data.length > 0 ? (users.data.map((user, index) => (
+                                <Table.Row key={index}>
+                                    <Table.BodyCell>
+                                        <Link href={route('users.show', user.id)} className='flex items-center gap-2 group'>
+                                            <div className='w-12 aspect-square border rounded-full border-primary-900 flex items-center justify-center bg-gray-300'>
+                                                {user.photo ? (
+                                                    <img src={`${DB_IMAGE_PATH}/${user.photo}`} className="h-full w-full object-cover" />
+                                                ) : (
+                                                    <Icon iconNode={User2} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
+                                                )}
+                                            </div>
+                                            <div className='flex flex-1 flex-col min-w-0' title={user.name}>
+                                                <div className='text-xs w-full truncate text-gray-500 group-hover:underline'>{user.rank}</div>
+                                                <div className='text-sm w-full truncate text-primary-700 group-hover:underline'>{user.name}</div>
+                                            </div>
+                                        </Link>
+                                    </Table.BodyCell>
+                                    <Table.BodyCell>
+                                        <div className='flex flex-col text-xs gap-1 py-1'>
+                                            <div className='flex gap-1 items-center'>
+                                                <Icon iconNode={Mail} />
+                                                <div className='truncate'>{user.email}</div>
+                                            </div>
+                                            <div className='flex gap-1 items-center'>
+                                                <Icon iconNode={IdCard} />
+                                                <div className='truncate'>{user.ci}</div>
+                                            </div>
+                                            <div className='flex gap-1 items-center'>
+                                                <Icon iconNode={Phone} />
+                                                <div className='truncate'>{user.phone}</div>
+                                            </div>
+                                        </div>
+                                    </Table.BodyCell>
+                                    <Table.BodyCell>
+                                        <div className='flex flex-col gap-1'>
+                                            <div className='text-xs w-full truncate text-black'>{user.role}</div>
+                                            <div className='text-xs w-full truncate text-gray-500'>{UNITS[user.unit].personnel}</div>
+                                        </div>
+                                    </Table.BodyCell>
+                                    <Table.BodyCell>
+                                        <div className='flex flex-col gap-1'>
+                                            <div className='flex gap-1 items-center text-xs'>
+                                                <div className={cn('w-2.5 h-2.5 rounded-full border border-black', user.status ? 'bg-green-500' : 'bg-red-500')}></div>
+                                                <div>{user.status ? 'Habilitado' : 'Inhabilitado'}</div>
+                                            </div>
+                                            <div className='text-xs w-full truncate text-gray-500'>Ult. conexión {formatDateTime(user.last_login)}</div>
+                                        </div>
+                                    </Table.BodyCell>
+                                </Table.Row>
+                            ))) : (
+                                <Table.Row>
+                                    <Table.BodyCell colSpan={6} className="text-center">No se encontraron resultados</Table.BodyCell>
+                                </Table.Row>
+                            )}
+                        </Table.Body>
+                    </Table>
+                    <Pagination data={users} />
+                </div>
+            </AppLayout.Content>
+            <CreateModal
+                show={showCreate}
+                onClose={handleCloseCreate}
+                errors={errors}
+            />
+        </AppLayout>
+
+    );
+}

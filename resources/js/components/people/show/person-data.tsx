@@ -10,7 +10,7 @@ import { Report } from '@/types/modules/reports/reports';
 import ToggleButton from '@/components/ui/toggle-button';
 import { useCallback, useMemo, useState } from 'react';
 
-export default function PersonData({ person, showMilitaryData = false, report }: { person: Person<AnyPivot>, showMilitaryData?: boolean, report?: Report<AnyComplement> }) {
+const PersonData = ({ person, showMilitaryData = false, report }: { person: Person<AnyPivot>, showMilitaryData?: boolean, report?: Report<AnyComplement> }) => {
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const { value } = e.target;
@@ -118,3 +118,5 @@ export default function PersonData({ person, showMilitaryData = false, report }:
 
     );
 }
+
+export default PersonData;

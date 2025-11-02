@@ -49,12 +49,12 @@ class FELCVComplementService
         return $report;
     }
 
-    public static function createFELCVComplement(Report $report, Collection $data): FELCVComplement
+    public static function createFELCVComplement(Collection $data): FELCVComplement
     {
         try {
             $data = FELCVComplement::validate($data->all());
             $complement = FELCVComplement::create($data->all());
-            $data->has('people') && FELCVComplementCreate::createPeople($complement, $data->get('people'));
+            !empty($data->get('people')) && FELCVComplementCreate::createPeople($complement, $data->get('people'));
             return $complement;
         } catch (Exception $e) {
             throw $e;
@@ -67,7 +67,7 @@ class FELCVComplementService
             $data = FELCVComplement::validate($data->all());
             $complement = FELCVComplement::find($report->complement->id);
             $complement->update($data->all());
-            $data->has('people') && FELCVComplementUpdate::updatePeople($complement, $data->get('people'));
+            !empty($data->get('people')) && FELCVComplementUpdate::updatePeople($complement, $data->get('people'));
             return $complement;
         } catch (Exception $e) {
             throw $e;

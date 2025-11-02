@@ -22,16 +22,16 @@ class FELCCComplement extends Model
     public static function validate(array $data)
     {
         $rules = [
-            'nature' => ['required', 'string', 'max:200'],
-            'division' => ['nullable', 'string', 'max:100'],
-            'felcc_unit' => ['nullable', 'string', 'max:100'],
-            'cause' => ['nullable', 'string', 'max:200'],
-            'means' => ['nullable', 'string', 'max:100'],
-            'instrument' => ['nullable', 'string', 'max:100'],
-            'death_cause' => ['nullable', 'string', 'max:200'],
-            'trafficking_purpose' => ['nullable', 'string', 'max:200'],
-            'people' => ['nullable', 'array'],
-            'properties' => ['nullable', 'array'],
+            'nature' => 'required|string|max:200',
+            'division' => 'nullable|string|max:100',
+            'felcc_unit' => 'nullable|string|max:100',
+            'cause' => 'nullable|string|max:200',
+            'means' => 'nullable|string|max:100',
+            'instrument' => 'nullable|string|max:100',
+            'death_cause' => 'nullable|string|max:200',
+            'trafficking_purpose' => 'nullable|string|max:200',
+            'people' => 'nullable|array',
+            'properties' => 'nullable|array',
         ];
 
         $attributes = [

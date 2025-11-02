@@ -52,11 +52,11 @@ class ReportsController extends Controller
 
     public function store(Request $request)
     {
-        $this->authorize('create', $request->get('report_unit'));
+        $this->authorize('create', [Report::class, $request->get('report_unit')]);
 
         DB::beginTransaction();
         try {
-            $report = ReportService::createReport($request);
+            $report = ReportService::createReport(collect($request->all()));
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {
@@ -88,7 +88,7 @@ class ReportsController extends Controller
 
         DB::beginTransaction();
         try {
-            $report = ReportService::updateReport($request, $report);
+            $report = ReportService::updateReport(collect($request->all()), $report);
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {

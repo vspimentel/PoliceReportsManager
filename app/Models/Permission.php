@@ -15,7 +15,7 @@ class Permission extends Model
 
     public function roles()
     {
-        return $this->belongsToMany(Role::class, 'role_has_permissions');
+        return $this->belongsToMany(Role::class, 'role_has_permissions')->withPivot('granted_at');
     }
 
     public function model()

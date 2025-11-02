@@ -1,4 +1,5 @@
-import { AnyPivot, FELCCPivot, FELCVPivot, PersonForm } from '@/types/modules/people/people';
+import { PersonForm } from '@/types/modules/people/people';
+import { AnyPivot, FELCCPivot, FELCVPivot } from '@/types/modules/people/pivots';
 import { v4 as getId } from 'uuid';
 
 export function getPeopleForm(reportType: string, role: string): PersonForm<AnyPivot> {

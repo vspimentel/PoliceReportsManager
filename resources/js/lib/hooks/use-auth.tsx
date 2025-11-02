@@ -13,7 +13,8 @@ export function useAuth() {
         if (!user) return []
 
         const permissions = [
-            ...user.roles.flatMap(r => r.permissions.map(p => ({ name: p.name, unit: p.unit.name })))
+            ...user.roles.flatMap(r => r.permissions.map(p => ({ name: p.name, unit: p.unit.name }))),
+            ...user.permissions
         ]
 
         return permissions

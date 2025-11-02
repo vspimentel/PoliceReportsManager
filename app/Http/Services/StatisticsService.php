@@ -117,6 +117,7 @@ class StatisticsService
             'hourly' => ReportsGraphic::getHourlyData($filters),
             default => ReportsGraphic::getYearlyData($filters),
         };
+        $reports = ReportsGraphic::filterGraph($reports, $filters);
         $reports = ReportRead::filterAuthorizedReports($reports);
         return $reports->get();
     }

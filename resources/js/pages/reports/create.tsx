@@ -3,6 +3,7 @@ import ImportModal from '@/components/modals/import-modal';
 import RelatedReportsForm from '@/components/reports/create/related-reports-form';
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
+import CanDo from '@/components/ui/can-do';
 import { confirm } from '@/components/ui/confirmation';
 import DateTimeInput from '@/components/ui/datetime_input';
 import FileButton, { FileButtonRef } from '@/components/ui/file-button';
@@ -186,14 +187,16 @@ export default function Create({ unit, errors, success }: { unit: string, errors
                             <div className="text-sm">Seleccionar tipo de denuncia</div>
                         </div>
                         {Object.entries(REPORT_TYPES).map(([key, report]) => (
-                            <Link href={route('reports.create', { type: key })} key={key}>
-                                <div className='flex gap-3 items-center group cursor-pointer'>
-                                    <div className='border border-primary-700 rounded-full w-4.5 h-4.5 flex justify-center items-center'>
-                                        {unit === key && <div className='rounded-full w-3 h-3 bg-primary-700' />}
+                            <CanDo permission='reports.create' unit={key} key={key}>
+                                <Link href={route('reports.create', { unit: key })}>
+                                    <div className='flex gap-3 items-center group cursor-pointer'>
+                                        <div className='border border-primary-700 rounded-full w-4.5 h-4.5 flex justify-center items-center'>
+                                            {unit === key && <div className='rounded-full w-3 h-3 bg-primary-700' />}
+                                        </div>
+                                        <div className={cn(unit === key ? 'text-black' : 'text-gray-500 group-hover:text-black')}>{report.type}</div>
                                     </div>
-                                    <div className={cn(unit === key ? 'text-black' : 'text-gray-500 group-hover:text-black')}>{report.type}</div>
-                                </div>
-                            </Link>
+                                </Link>
+                            </CanDo>
                         ))}
                         <div className="w-full border-t border-primary-900 my-1"></div>
                         <div className="flex flex-col gap-1">

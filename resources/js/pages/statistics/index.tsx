@@ -1,6 +1,6 @@
-import CountsStatistics from "@/components/statistics/counts-statistics";
-import GraphsStatistics from "@/components/statistics/graph-statistics";
-import HeatmapStatistics from "@/components/statistics/heatmap-statisctics";
+import CountsStatistics from "@/components/statistics/count/counts-statistics";
+import GraphsStatistics from "@/components/statistics/graphs/graph-statistics";
+import HeatmapStatistics from "@/components/statistics/heatmap/heatmap-statisctics";
 import AppLayout from "@/layouts/app-layout";
 import { StatisticsContextProvider } from "@/lib/contexts/statistics-context";
 import { HeatmapData } from "@/types/components/map";
@@ -9,8 +9,6 @@ import { StatisticsFilters } from "@/types/modules/statistics/general";
 import { GraphsData } from "@/types/modules/statistics/graphs";
 import { NaturesCount } from "@/types/modules/statistics/heatmap";
 
-//TODO: Agregar el filtro por naturaleza a las estadísticas
-//TODO: Buscar una solución a las cargas innecesarias de los gráficos
 //TODO: Poner función de cambiar los mapas de calor a marcadores
 
 export default function Index({ counts, coords, natures, graph, filters }: { counts: ReportsCount[]; coords: HeatmapData[]; natures: NaturesCount[]; graph: GraphsData; filters: StatisticsFilters }) {
