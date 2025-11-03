@@ -32,14 +32,14 @@ class FELCVComplement extends Model
         ];
 
         $attributes = [
-            'nature' => 'Naturaleza del caso',
-            'division' => 'División',
-            'felcv_unit' => 'Unidad Policial FELCV',
-            'aggression_type' => 'Tipo de agresión',
-            'violence_type' => 'Tipo de violencia',
-            'minors_situation' => 'Situación de menores',
-            'teenage_pregnancy' => 'Embarazo adolescente',
-            'people' => 'Personas',
+            'nature' => 'naturaleza del caso',
+            'division' => 'división',
+            'felcv_unit' => 'unidad policial felcv',
+            'aggression_type' => 'tipo de agresión',
+            'violence_type' => 'tipo de violencia',
+            'minors_situation' => 'situación de menores',
+            'teenage_pregnancy' => 'embarazo adolescente',
+            'people' => 'personas',
         ];
 
         return collect(validator($data, $rules, [], $attributes)->validate());

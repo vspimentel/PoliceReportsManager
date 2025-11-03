@@ -2,6 +2,7 @@ import { PageLink } from '@/components/ui/pagination';
 import { InputImage } from '@/types/components/images';
 import { AnyComplement } from '../reports/complements';
 import { Report } from '../reports/reports';
+import { Unit } from '../users/unit';
 
 export type Person<T> = {
     id: number;
@@ -28,7 +29,7 @@ export type Person<T> = {
     created_at: string;
     updated_at: string;
     reports?: Report<AnyComplement>[];
-    units?: string[];
+    units: Unit[];
 };
 
 export type PersonForm<T> = {

@@ -27,32 +27,50 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    private static function validatePermissions($attribute, $value, $fail, $data)
+    {
+        $rolePermissions = Role::where('name', $data['role'])
+            ->first()->permissions()->get()
+            ->map(function ($p) {
+                [$module, $action] = explode('.', $p->name);
+                return "{$p->unit->name}-{$module}-{$action}";
+            })->toArray();
+
+        $directPermissions = array_map(fn($p) => "{$p['unit']}-{$p['module']}-{$p['action']}", $value);
+
+        $permissions = array_merge($directPermissions, $rolePermissions);
+
+        if (count($permissions) !== count(array_unique($permissions))) {
+            $fail('No se pueden asignar permisos duplicados.');
+        }
+    }
+
     public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'email' => 'string|max:200|unique:users,email' . ($update ? ",{$data['email']}" : ''),
+            'email' => 'string|max:200|unique:users,email' . ($update ? ",{$data['id']}" : ''),
             'name' => 'required|string|max:200',
             'password' => 'nullable|string|max:200|min:8|confirmed',
-            'photo' => 'nullable|string|max:200',
+            'photo' => 'nullable|array|max:200',
             'phone' => 'required|string|max:20',
-            'ci' => 'required|string|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/|unique:users,ci' . ($update ? ",{$data['ci']}" : ''),
+            'ci' => 'required|string|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/|unique:users,ci' . ($update ? ",{$data['id']}" : ''),
             'rank' => 'required|string|max:20',
             'role' => 'required|string|exists:roles,name',
             'unit' => 'required|string|exists:units,name',
-            'permissions' => ['nullable', 'array', function ($attribute, $value, $fail) {
-                $keys = array_map(fn($p) => "{$p['unit']}-{$p['module']}-{$p['action']}", $value);
-                if (count($keys) !== count(array_unique($keys))) $fail('No se pueden asignar permisos duplicados.');
-            }],
+            'permissions' => ['nullable', 'array', fn($attribute, $value, $fail) => self::validatePermissions($attribute, $value, $fail, $data)],
         ];
 
         $attributes = [
-            'email' => 'Correo electrónico',
-            'name' => 'Nombres y apellidos',
-            'password' => 'Contraseña',
-            'photo' => 'Foto',
-            'phone' => 'Número de teléfono',
+            'email' => 'correo electrónico',
+            'name' => 'nombres y apellidos',
+            'password' => 'contraseña',
+            'photo' => 'foto',
+            'phone' => 'número de teléfono',
             'ci' => 'CI/Pasaporte',
-            'rank' => 'Grado',
+            'rank' => 'grado',
+            'role' => 'rol',
+            'unit' => 'unidad',
+            'permissions' => 'permisos',
         ];
 
         return collect(validator($data, $rules, [], $attributes)->validate());
@@ -166,9 +184,9 @@ class User extends Authenticatable
     {
         $permissions = $this->allPermissions()->where('name', $permission);
 
-        $temporaryPermissions = $this->activeTemporaryPermissions()->get()
+        $temporaryPermissions = $this->activeTemporaryPermissions()->whereNull('target_id')->get()
             ->map(fn($tempPerm) => $tempPerm->permission)
-            ->where('name', $permission)->whereNull('target_id');
+            ->where('name', $permission);
 
         $allPermissions = $permissions->merge($temporaryPermissions);
 

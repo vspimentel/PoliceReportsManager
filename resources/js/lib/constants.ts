@@ -50,13 +50,30 @@ export const ROLES: Record<string, RoleLabels> = {
 type ModuleLabels = {
     name: string;
     actions: string[];
+    temporal: string[];
 };
 
 export const MODULES: Record<string, ModuleLabels> = {
-    users: { name: 'Usuarios', actions: ['view', 'create', 'edit'] },
-    people: { name: 'Perfiles', actions: ['view', 'create', 'edit'] },
-    reports: { name: 'Reportes', actions: ['view', 'create', 'delete'] },
-    statistics: { name: 'Estadísticas', actions: ['view'] },
+    reports: {
+        name: 'Denuncias',
+        actions: ['view', 'create', 'delete'],
+        temporal: ['view', 'create', 'delete', 'update'],
+    },
+    people: {
+        name: 'Perfiles',
+        actions: ['view', 'update'],
+        temporal: ['view', 'update'],
+    },
+    statistics: {
+        name: 'Estadísticas',
+        actions: ['view'],
+        temporal: ['view'],
+    },
+    users: {
+        name: 'Usuarios',
+        actions: ['view', 'create', 'update'],
+        temporal: ['view', 'create', 'update'],
+    },
 };
 
 type ActionLabels = {
@@ -66,7 +83,7 @@ type ActionLabels = {
 export const ACTIONS: Record<string, ActionLabels> = {
     create: { name: 'Crear' },
     view: { name: 'Ver' },
-    edit: { name: 'Editar' },
+    update: { name: 'Editar' },
     delete: { name: 'Eliminar' },
 };
 

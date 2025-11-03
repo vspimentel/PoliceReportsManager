@@ -6,7 +6,6 @@ use App\Models\FELCVComplement;
 use App\Models\Report;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Utils\FELCVComplement\CreateUtils as FELCVComplementCreate;
 use App\Utils\FELCVComplement\UpdateUtils as FELCVComplementUpdate;
 use Illuminate\Support\Collection;
@@ -35,6 +34,7 @@ class FELCVComplementService
     public static function getFELCVReport(Report $report)
     {
         $report = $report->load(
+            'user',
             'complement.people',
             'images',
         );

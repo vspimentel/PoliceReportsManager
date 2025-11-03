@@ -48,6 +48,7 @@ class ReportService
                 'lat'
             );
         $reports = ReportRead::joinWithComplements($reports, ['nature']);
+        $reports = ReportRead::filterAuthorizedReports($reports);
         $reports = ReportRead::filterReports($reports, request());
 
         return $reports->get();
@@ -58,6 +59,7 @@ class ReportService
         $prompt = strtoupper($request->get('prompt'));
         $fields = $request->get('fields');
         $search = $request->get('search');
+        $unit = $request->get('unit');
 
         $reports = Report::query()
             ->select($fields)
@@ -68,6 +70,10 @@ class ReportService
             })
             ->distinct()
             ->limit(5);
+
+        if ($unit !== 'all') {
+            $reports->where('report_unit', $unit);
+        }
 
         $complements = array_reduce(
             $fields,

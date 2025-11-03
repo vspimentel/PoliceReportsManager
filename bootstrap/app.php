@@ -31,12 +31,12 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
-
             if ($request->expectsJson()) {
                 return match ($response->getStatusCode()) {
                     403 => response()->json(['message' => 'No tienes permiso para realizar esta acción.'], 403),
                     404 => response()->json(['message' => 'Recurso no encontrado.'], 404),
                     500 => response()->json(['message' => 'Error interno del servidor.'], 500),
+                    419 => response()->json(['message' => 'La sesión ha expirado. Por favor, recarga la página e inténtalo de nuevo.'], 419),
                     default => response()->json(['message' => 'Error desconocido.'], $response->getStatusCode()),
                 };
             }

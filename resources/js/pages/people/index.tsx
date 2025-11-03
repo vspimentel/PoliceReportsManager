@@ -6,7 +6,7 @@ import AppLayout from '@/layouts/app-layout';
 import RangeSlider from "react-range-slider-input";
 import 'react-range-slider-input/dist/style.css';
 import { calculateAge, formatDate, showToast } from '@/lib/utils/common';
-import { Link, useForm } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { File, Search, User2Icon } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
 import ToggleButton from '@/components/ui/toggle-button';
@@ -15,11 +15,14 @@ import useLoader from '@/lib/hooks/use-loader';
 import { PeopleFilters, PeopleResponse } from '@/types/modules/people/people';
 
 export default function Index({ people, filters, success }: { people: PeopleResponse, filters: PeopleFilters, success: string | null }) {
+
+    const timestamp = usePage().props.timestamp;
+
     useEffect(() => {
         if (success) {
             showToast(success, 'success');
         }
-    }, [success]);
+    }, [timestamp]);
 
     const { data, setData, get, processing } = useForm({
         prompt: filters.prompt || '',

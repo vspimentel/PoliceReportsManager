@@ -1,10 +1,6 @@
 import { AdvancedMarker, AdvancedMarkerProps, useAdvancedMarkerRef } from '@vis.gl/react-google-maps';
 
-export const Marker = (
-    props: AdvancedMarkerProps & {
-        onMarkerClick?: (marker: google.maps.marker.AdvancedMarkerElement) => void;
-    },
-) => {
+export const Marker = (props: AdvancedMarkerProps & { onMarkerClick?: (marker: google.maps.marker.AdvancedMarkerElement) => void }) => {
     const { children, onMarkerClick, ...advancedMarkerProps } = props;
     const [markerRef, marker] = useAdvancedMarkerRef();
 

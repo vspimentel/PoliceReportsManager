@@ -35,16 +35,16 @@ class FELCCComplement extends Model
         ];
 
         $attributes = [
-            'nature' => 'Naturaleza del caso',
-            'division' => 'División',
-            'felcc_unit' => 'Unidad Policial FELCC',
-            'cause' => 'Causas',
-            'means' => 'Medios utilizados',
-            'instrument' => 'Instrumentos utilizados',
-            'death_cause' => 'Causa de la muerte',
-            'trafficking_purpose' => 'Fines de trata y tráfico',
-            'people' => 'Personas',
-            'properties' => 'Bienes',
+            'nature' => 'naturaleza del caso',
+            'division' => 'división',
+            'felcc_unit' => 'unidad policial felcc',
+            'cause' => 'causas',
+            'means' => 'medios utilizados',
+            'instrument' => 'instrumentos utilizados',
+            'death_cause' => 'causa de la muerte',
+            'trafficking_purpose' => 'fines de trata y tráfico',
+            'people' => 'personas',
+            'properties' => 'bienes',
         ];
 
         return collect(validator($data, $rules, [], $attributes)->validate());

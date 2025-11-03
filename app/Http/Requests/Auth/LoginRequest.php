@@ -8,6 +8,12 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * @method string ip()
+ * @method Stringable string(string $key, $default = null)
+ * @method array only(array|mixed $keys)
+ * @method Session session()
+ */
 class LoginRequest extends FormRequest
 {
     /**
@@ -48,6 +54,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (!Auth::user()->status) {
+            Auth::logout();
+            throw ValidationException::withMessages([
+                'email' => __('auth.inactive'),
+            ]);
+        }
+
+        Auth::user()->update(['last_login' => now()]);
         RateLimiter::clear($this->throttleKey());
     }
 

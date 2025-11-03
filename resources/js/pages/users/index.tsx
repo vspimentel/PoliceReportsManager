@@ -5,7 +5,7 @@ import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
 import 'react-range-slider-input/dist/style.css';
 import { cn, formatDateTime, showToast } from '@/lib/utils/common';
-import { Link, useForm } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { IdCard, Mail, Phone, Search, User, User2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import ToggleButton from '@/components/ui/toggle-button';
@@ -15,13 +15,17 @@ import { UsersFilters, UsersResponse } from '@/types/modules/users/user';
 import CheckboxLabel from '@/components/ui/checkbox-label';
 import Button from '@/components/ui/button';
 import CreateModal from '@/components/users/create/create-modal';
+import CanDo from '@/components/ui/can-do';
 
 export default function Index({ users, filters, success, errors }: { users: UsersResponse, filters: UsersFilters, success: string | null, errors: Record<string, any> }) {
+
+    const timestamp = usePage().props.timestamp;
+
     useEffect(() => {
         if (success) {
             showToast(success, 'success');
         }
-    }, [success]);
+    }, [timestamp]);
 
     useEffect(() => {
         const keys = Object.keys(errors);
@@ -30,7 +34,7 @@ export default function Index({ users, filters, success, errors }: { users: User
             const length = keys.length;
             showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
         }
-    }, [errors]);
+    }, [timestamp]);
 
     const { data, setData, get, processing } = useForm({
         prompt: filters.prompt || '',
@@ -130,16 +134,18 @@ export default function Index({ users, filters, success, errors }: { users: User
                 <div className="text-lg">Unidades</div>
                 <div className="flex flex-col gap-1">
                     {Object.entries(UNITS).map(([key, value]) => (
-                        <CheckboxLabel key={key}>
-                            <CheckboxLabel.Box
-                                id={key}
-                                onChange={(event) => handleCheckbox("units", event.target.checked, key)}
-                                defaultValue={data.units.includes(key)}
-                            />
-                            <CheckboxLabel.Label htmlFor={key}>
-                                {value.personnel}
-                            </CheckboxLabel.Label>
-                        </CheckboxLabel>
+                        <CanDo permission='users.view' key={key}>
+                            <CheckboxLabel>
+                                <CheckboxLabel.Box
+                                    id={key}
+                                    onChange={(event) => handleCheckbox("units", event.target.checked, key)}
+                                    defaultValue={data.units.includes(key)}
+                                />
+                                <CheckboxLabel.Label htmlFor={key}>
+                                    {value.personnel}
+                                </CheckboxLabel.Label>
+                            </CheckboxLabel>
+                        </CanDo>
                     ))}
                 </div>
             </AppLayout.Sidebar>
@@ -147,9 +153,11 @@ export default function Index({ users, filters, success, errors }: { users: User
                 <div className="flex flex-col gap-4">
                     <div className="flex justify-between items-center">
                         <div className="font-inria text-3xl">Lista de usuarios</div>
-                        <Button onClick={() => { handleOpenCreate() }} className="border-primary-700 text-primary-700 border bg-white px-2" icon={User}>
-                            Crear usuario
-                        </Button>
+                        <CanDo permission='users.create' >
+                            <Button onClick={() => { handleOpenCreate() }} className="border-primary-700 text-primary-700 border bg-white px-2" icon={User}>
+                                Crear usuario
+                            </Button>
+                        </CanDo>
                     </div>
                     <Table>
                         <Table.Header filters={data} setFilters={setData}>

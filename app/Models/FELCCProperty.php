@@ -31,12 +31,12 @@ class FELCCProperty extends Model
         ];
 
         $attributes = [
-            'type' => 'Tipo',
-            'value' => 'Valor',
-            'description' => 'Descripción',
-            'plate' => 'Placa',
-            'car_type' => 'Tipo de vehículo',
-            'currency' => 'Moneda',
+            'type' => 'tipo',
+            'value' => 'valor',
+            'description' => 'descripción',
+            'plate' => 'placa',
+            'car_type' => 'tipo de vehículo',
+            'currency' => 'moneda',
         ];
 
         return collect(validator($data, $rules, [], $attributes)->validate());

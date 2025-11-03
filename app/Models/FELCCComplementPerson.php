@@ -41,12 +41,12 @@ class FELCCComplementPerson extends Pivot
         ];
 
         $attributes = [
-            'role' => 'Rol',
-            'temperance' => 'Temperancia',
-            'victim_relation' => 'Relación con la víctima',
-            'legal_status' => 'Situación jurídica',
-            'alias' => 'Alias',
-            'modus_operandi' => 'Modus operandi',
+            'role' => 'rol',
+            'temperance' => 'temperancia',
+            'victim_relation' => 'relación con la víctima',
+            'legal_status' => 'situación jurídica',
+            'alias' => 'alias',
+            'modus_operandi' => 'modus operandi',
         ];
 
         return collect(validator($data, $rules, [], $attributes)->validate());

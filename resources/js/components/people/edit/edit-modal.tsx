@@ -10,14 +10,14 @@ import ToggleButton from "@/components/ui/toggle-button";
 import { DB_IMAGE_PATH } from "@/lib/constants";
 import useLoader from "@/lib/hooks/use-loader";
 import { extractValueFromEvent } from "@/lib/utils/common";
-import { PersonForm } from "@/types/modules/people/people";
+import { Person, PersonForm } from "@/types/modules/people/people";
 import { AnyPivot } from "@/types/modules/people/pivots";
 import { useForm } from "@inertiajs/react";
 import { User2, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 
-const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose: () => void, _person: PersonForm<AnyPivot>, errors: Record<string, any> }) => {
+const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose: () => void, _person: Person<AnyPivot>, errors: Record<string, any> }) => {
 
     const { data: person, setData, post, processing } = useForm<PersonForm<AnyPivot>>({
         _method: 'put',
@@ -43,7 +43,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
         pivot: _person.pivot || null,
     } as PersonForm<AnyPivot>);
 
-    const onSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
         e.preventDefault();
         const confirmed = await confirm({
             title: 'Actualizar perfil',
@@ -124,10 +124,39 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
         }));
     }, []);
 
-    const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
+    const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, noClick: true });
+
+    const handleClose = () => {
+        setData((data: PersonForm<AnyPivot>) => ({
+            ...data,
+            name: _person.name || '',
+            ci: _person.ci || '',
+            photo: _person.photo ? {
+                filename: _person.photo,
+                type: 'existing' as const
+            } : null,
+            birthday: _person.birthday || '',
+            sex: _person.sex,
+            nationality: _person.nationality || '',
+            civil_status: _person.civil_status || '',
+            education: _person.education || '',
+            occupation: _person.occupation || '',
+            is_military: _person.is_military || false,
+            military_branch: _person.military_branch || '',
+            military_unit: _person.military_unit || '',
+            disability: _person.disability || '',
+            is_anonymous: _person.is_anonymous || false,
+            is_disabled: _person.is_disabled || false,
+            grade: _person.grade || '',
+            pivot: _person.pivot || null,
+        }));
+        setPhotoPreview(_person.photo ? `${DB_IMAGE_PATH}/${_person.photo}` : null);
+        onClose();
+    };
+
 
     return (
-        <Modal show={show} onClose={onClose} maxWidth="2xl">
+        <Modal show={show} onClose={handleClose} maxWidth="2xl">
             <div className='bg-primary-500 w-full p-7 flex gap-2 flex-col'>
                 <div className='font-inria text-2xl'>Editar perfil: 415615465</div>
                 <div className='flex gap-3'>
@@ -345,15 +374,15 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                 )}
                 <div className="w-full mt-1 flex gap-2 justify-end">
                     <Button
-                        onClick={onClose}
+                        onClick={handleClose}
                         className='w-20 px-2 py-1 text-sm bg-white text-primary-700 border border-primary-700 rounded-xs'
                         disabled={processing}
                     >
                         Cancelar
                     </Button>
                     <Button
-                        onClick={onSubmit}
-                        className="w-20 px-2 py-1 text-sm text-white bg-primary-700"
+                        onClick={handleSubmit}
+                        className="w-20 px-2 py-1 text-sm text-white bg-primary-700 rounded-xs"
                         disabled={processing}
                     >
                         Editar

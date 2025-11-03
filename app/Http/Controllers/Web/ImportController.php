@@ -9,7 +9,8 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
-//TODO: Ver si es posible que la importación de reportes se haga en paralelo
+//TODO: See if it's possible to make report imports in parallel
+//TODO: Check why the hour is not Bolivian timezone
 
 class ImportController extends Controller
 {

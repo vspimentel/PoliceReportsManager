@@ -1,6 +1,7 @@
-import { AnyPivot, FELCCPivot, FELCVPivot, Person } from '@/types/modules/people/people';
+import { Person } from '@/types/modules/people/people';
 import PivotFELCCData from './pivot-felcc-data';
 import PivotFELCVData from './pivot-felcv-data';
+import { AnyPivot, FELCCPivot, FELCVPivot } from '@/types/modules/people/pivots';
 
 export default function PivotData({ person, type }: { person: Person<AnyPivot>, type: string }) {
     return (

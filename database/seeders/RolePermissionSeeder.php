@@ -13,16 +13,17 @@ class RolePermissionSeeder extends Seeder
         $permissions = [
             'reports.view',
             'reports.create',
+            'reports.update',
             'reports.delete',
 
             'people.view',
-            'people.edit',
+            'people.update',
 
             'statistics.view',
 
             'users.view',
             'users.create',
-            'users.edit',
+            'users.update',
         ];
 
         $units = [
@@ -65,7 +66,7 @@ class RolePermissionSeeder extends Seeder
                 'reports.create',
                 'reports.delete',
                 'people.view',
-                'people.edit',
+                'people.update',
             ], $unit->name);
 
             $commander = $unit->roles()->create([

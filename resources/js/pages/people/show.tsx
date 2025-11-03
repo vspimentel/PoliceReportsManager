@@ -2,7 +2,7 @@ import Button from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import AppLayout from '@/layouts/app-layout';
 import { calculateAge, formatDate, formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
-import { AnyPivot, FELCCPivot, Person } from '@/types/modules/people/people';
+import { Person } from '@/types/modules/people/people';
 import { ArrowLeft, Edit, File, User2 } from 'lucide-react';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import Section from '@/components/ui/section';
@@ -12,15 +12,21 @@ import { ControlPosition } from '@vis.gl/react-google-maps';
 import { MarkerData } from '@/types/components/map';
 import { REPORT_TYPES } from '@/lib/constants';
 import Table from '@/components/ui/table';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import PivotData from '@/components/people/show/pivots/pivot-data';
 import EditModal from '@/components/people/edit/edit-modal';
+import { AnyPivot, FELCCPivot } from '@/types/modules/people/pivots';
+import CanAccess from '@/components/ui/can-access';
 
 export default function Show({ person, success, errors }: { person: Person<AnyPivot>, success: string | null, errors: Record<string, any> }) {
 
+    console.log('Person:', person);
+
+    const timestamp = usePage().props.timestamp;
+
     useEffect(() => {
         if (success) showToast(success, 'success');
-    }, [success]);
+    }, [timestamp]);
 
     useEffect(() => {
         const keys = Object.keys(errors);
@@ -29,7 +35,7 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
             const length = keys.length;
             showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
         }
-    }, [errors]);
+    }, [timestamp]);
 
     const reportsCoords = useMemo(() => {
         return person.reports?.map((report) => ({
@@ -85,16 +91,18 @@ export default function Show({ person, success, errors }: { person: Person<AnyPi
                             <div className="text-sm">Cédula de identidad: {person.ci}</div>
                         </div>
                         <div className="flex flex-col gap-1">
-                            <div className="font-inria text-xl leading-none">Registrado por:</div>
-                            <div className="text-sm">Administrador</div>
-                        </div>
-                        <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
                             <div className="text-sm">{formatDateLiteral(person.created_at)}</div>
                         </div>
-                        <Button onClick={handleOpenEdit} className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
-                            Editar perfil
-                        </Button>
+                        <div className="flex flex-col gap-1">
+                            <div className="font-inria text-xl leading-none">Ult. edición:</div>
+                            <div className="text-sm">{formatDateLiteral(person.updated_at)}</div>
+                        </div>
+                        <CanAccess permission="people.update" resource={person}>
+                            <Button onClick={handleOpenEdit} className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
+                                Editar perfil
+                            </Button>
+                        </CanAccess>
                     </div>
                 </AppLayout.Sidebar>
                 <AppLayout.Content>

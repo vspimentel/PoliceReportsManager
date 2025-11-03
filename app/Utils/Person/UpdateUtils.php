@@ -24,15 +24,12 @@ class UpdateUtils
             if ($photo->get("type") === 'existing') {
                 $person->photo = $photo->get("filename");
                 $person->save();
-                return;
             } else {
                 $path = CommonUtils::saveFile($photo->get("file"), 'database');
                 $inSnapshot = $old ? PersonSnapshot::query()->where('photo', $old)->exists() : false;
                 if (!$inSnapshot) FileTracker::addToDelete("database/{$old}");
                 $filename = basename($path);
                 $person->photo = $filename;
-                $person->save();
-                return;
             }
         } catch (Exception $e) {
             throw $e;

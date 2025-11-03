@@ -2,7 +2,7 @@ import Button from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import AppLayout from '@/layouts/app-layout';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
-import { ArrowLeft, CircleX, Download, Edit, Lock, Plus, ShieldBan } from 'lucide-react';
+import { ArrowLeft, CircleX, Download, Edit, Plus } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import Section from '@/components/ui/section';
 import { User } from '@/types/modules/users/user';
@@ -10,11 +10,28 @@ import UserData from '@/components/users/show/user-data';
 import Table from '@/components/ui/table';
 import { ACTIONS, MODULES, UNITS } from '@/lib/constants';
 import Field from '@/components/ui/field';
+import EditModal from '@/components/users/edit/edit-modal';
+import { router, usePage } from '@inertiajs/react';
+import BanUserAction from '@/components/users/edit/ban-user-action';
+import UnbanUserAction from '@/components/users/edit/unban-user-action';
+import ResetPasswordAction from '@/components/users/edit/reset-password-action';
+import TemporaryPermissionModal from '@/components/users/create/temporary-permission-modal';
+import useLoader from '@/lib/hooks/use-loader';
+import { confirm } from '@/components/ui/confirmation';
+import { Person } from '@/types/modules/people/people';
+import { Report } from '@/types/modules/reports/reports';
+import { AnyComplement } from '@/types/modules/reports/complements';
+import { AnyPivot } from '@/types/modules/people/pivots';
+import { useAuth } from '@/lib/hooks/use-auth';
+import CanDo from '@/components/ui/can-do';
 
 export default function Show({ user, success, errors }: { user: User, success: string | null, errors: Record<string, any> }) {
+
+    const timestamp = usePage().props.timestamp;
+
     useEffect(() => {
         if (success) showToast(success, 'success');
-    }, [success]);
+    }, [timestamp]);
 
     useEffect(() => {
         const keys = Object.keys(errors);
@@ -23,9 +40,8 @@ export default function Show({ user, success, errors }: { user: User, success: s
             const length = keys.length;
             showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
         }
-    }, [errors]);
+    }, [timestamp]);
 
-    console.log(user);
     const permissions = useMemo(() => {
         return [
             ...user.roles.flatMap(role => role.permissions.map(permission => ({
@@ -42,12 +58,40 @@ export default function Show({ user, success, errors }: { user: User, success: s
     }, [user])
 
     const temporaryPermissions = useMemo(() => {
-        return user.temporary_permissions.map(tempPermission => ({
+        return user.active_temporary_permissions.map(tempPermission => ({
             ...tempPermission.permission,
+            id: tempPermission.id,
+            target: tempPermission.target,
             granted_at: tempPermission.granted_at,
             expires_at: tempPermission.expires_at,
         }))
     }, [user])
+
+    const [processing, setProcessing] = useState(false);
+
+    const handleDeleteTempPermission = async (id: number) => {
+        const confirmed = await confirm({
+            title: 'Eliminar permiso',
+            message: "¿Está seguro de que desea eliminar este permiso? Esta acción no se puede deshacer.",
+            action: 'Eliminar',
+            type: 'error',
+        });
+        if (!confirmed) return;
+        setProcessing(true);
+        router.delete(route('permissions.destroy', { user: user.id }), {
+            data: { id },
+            preserveScroll: true,
+            onFinish: () => setProcessing(false),
+        });
+    }
+
+    const { showLoader, hideLoader } = useLoader('Eliminando...');
+
+    useEffect(() => {
+        if (processing) showLoader();
+        else hideLoader();
+        return () => hideLoader();
+    }, [processing]);
 
     const [showEdit, setShowEdit] = useState(false);
 
@@ -57,6 +101,28 @@ export default function Show({ user, success, errors }: { user: User, success: s
 
     const handleCloseEdit = () => {
         setShowEdit(false);
+    };
+
+    const [showTempPermission, setShowTempPermission] = useState(false);
+
+    const handleOpenTempPermission = () => {
+        setShowTempPermission(true);
+    }
+
+    const handleCloseTempPermission = () => {
+        setShowTempPermission(false);
+    }
+
+    const { isPerson, isReport, isUser } = useAuth();
+
+    const getTargetName = (target: Report<AnyComplement> | Person<AnyPivot> | User) => {
+        if (isReport(target)) {
+            return `Denuncia (Cod: ${target.report_code})`;
+        } else if (isPerson(target)) {
+            return `Persona (CI: ${target.ci})`;
+        } else if (isUser(target)) {
+            return `Usuario (CI: ${target.ci})`;
+        }
     };
 
     return (
@@ -80,9 +146,11 @@ export default function Show({ user, success, errors }: { user: User, success: s
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
                             <div className="text-sm">{formatDateLiteral(user.created_at)}</div>
                         </div>
-                        <Button onClick={handleOpenEdit} className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
-                            Editar usuario
-                        </Button>
+                        <CanDo permission='users.update' >
+                            <Button onClick={handleOpenEdit} className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
+                                Editar usuario
+                            </Button>
+                        </CanDo>
                     </div>
                 </AppLayout.Sidebar>
                 <AppLayout.Content>
@@ -116,32 +184,40 @@ export default function Show({ user, success, errors }: { user: User, success: s
                         <Section
                             title={"Permisos temporales"}
                             action={
-                                <Button icon={Plus} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Otorgar permiso</Button>
+                                <CanDo permission='users.update' >
+                                    <Button icon={Plus} onClick={handleOpenTempPermission} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Otorgar permiso</Button>
+                                </CanDo>
                             }
                         >
                             <Table>
                                 <Table.Header>
-                                    <Table.HeaderCell>Permiso</Table.HeaderCell>
-                                    <Table.HeaderCell>Unidad</Table.HeaderCell>
-                                    <Table.HeaderCell>Recurso</Table.HeaderCell>
-                                    <Table.HeaderCell>Vigente hasta</Table.HeaderCell>
+                                    <Table.HeaderCell className='w-2/8'>Permiso</Table.HeaderCell>
+                                    <Table.HeaderCell className='w-1/8'>Unidad</Table.HeaderCell>
+                                    <Table.HeaderCell className='w-3/8'>Recurso</Table.HeaderCell>
+                                    <Table.HeaderCell className='w-2/8'>Vigente hasta</Table.HeaderCell>
                                 </Table.Header>
                                 <Table.Body>
-                                    {
+                                    {temporaryPermissions.length > 0 ? (
                                         temporaryPermissions.map((permission) => (
                                             <Table.Row key={permission.id}>
                                                 <Table.BodyCell>
                                                     <div className="flex items-center gap-1.5">
-                                                        <Icon iconNode={CircleX} className="cursor-pointer text-gray-500 hover:text-red-500" />
+                                                        <Icon onClick={() => { handleDeleteTempPermission(permission.id) }} iconNode={CircleX} className="cursor-pointer text-gray-500 hover:text-red-500" />
                                                         <div className="flex-1 min-w-0 truncate">{ACTIONS[permission.name.split('.')[1]].name} {MODULES[permission.name.split('.')[0]].name}</div>
                                                     </div>
                                                 </Table.BodyCell>
                                                 <Table.BodyCell>{UNITS[permission.unit.name].name}</Table.BodyCell>
-                                                <Table.BodyCell>Todos</Table.BodyCell>
+                                                <Table.BodyCell>
+                                                    {permission.target ? getTargetName(permission.target) : 'Todos'}
+                                                </Table.BodyCell>
                                                 <Table.BodyCell>{formatDateTime(permission.expires_at)}</Table.BodyCell>
                                             </Table.Row>
                                         ))
-                                    }
+                                    ) : (
+                                        <Table.Row>
+                                            <Table.BodyCell colSpan={4} className="text-center">No se otorgaron permisos temporales</Table.BodyCell>
+                                        </Table.Row>
+                                    )}
                                 </Table.Body>
                             </Table>
                         </Section>
@@ -164,44 +240,27 @@ export default function Show({ user, success, errors }: { user: User, success: s
                                 <Field.Value className="w-3/4 text-sm">Creación de denuncia del tipo Caso de la FELCC con código 45</Field.Value>
                             </Field>
                         </Section>
-                        <Section title='Acciones'>
-                            <div className='flex flex-col border border-primary-700 rounded-xs'>
-                                <div className='flex p-4 justify-between items-center border-b border-primary-700 last:border-none'>
-                                    <div className='flex flex-col gap-1'>
-                                        <div className='font-inria font-semibold text-sm'>
-                                            Reiniciar contraseña
-                                        </div>
-                                        <div className='text-xs text-gray-600'>
-                                            Se asignará el CI del usuario como contraseña temporal.
-                                        </div>
-                                    </div>
-                                    <Button icon={Lock} className="border-primary-700 text-primary-700 border w-38 px-2 py-1 bg-white text-xs">
-                                        Reiniciar contraseña
-                                    </Button>
+                        <CanDo permission='users.update'>
+                            <Section title='Acciones'>
+                                <div className='flex flex-col border border-primary-700 rounded-xs'>
+                                    <ResetPasswordAction user={user} />
+                                    {user.status ? <BanUserAction user={user} /> : <UnbanUserAction user={user} />}
                                 </div>
-                                <div className='flex p-4 justify-between items-center border-b border-primary-700 last:border-none'>
-                                    <div className='flex flex-col gap-1'>
-                                        <div className='font-inria font-semibold text-sm'>
-                                            Inhabilitar usuario
-                                        </div>
-                                        <div className='text-xs text-gray-600'>
-                                            La cuenta del usuario será inhabilitada y este no podrá acceder
-                                        </div>
-                                    </div>
-                                    <Button icon={ShieldBan} className="border-primary-700 text-primary-700 border w-38 px-2 py-1 bg-white text-xs">
-                                        Inhabilitar usuario
-                                    </Button>
-                                </div>
-                            </div>
-                        </Section>
+                            </Section>
+                        </CanDo>
                     </div>
                 </AppLayout.Content>
-                {/* <EditModal
+                <EditModal
                     show={showEdit}
                     onClose={handleCloseEdit}
-                    _person={person}
+                    _user={user}
                     errors={errors}
-                /> */}
+                />
+                <TemporaryPermissionModal
+                    show={showTempPermission}
+                    onClose={handleCloseTempPermission}
+                    user={user}
+                />
             </AppLayout>
         </>
     );

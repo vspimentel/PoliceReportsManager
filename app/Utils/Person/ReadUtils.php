@@ -3,6 +3,7 @@
 namespace App\Utils\Person;
 
 use App\Models\Report;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
@@ -32,14 +33,24 @@ class ReadUtils
         return $people;
     }
 
-    public static function filterAuthorizedPeople(Builder $people)
+    public static function filterAuthorizedPeople(Builder $people): Builder
     {
-        $allowedUnits = Auth::user()->hasPermissionToIn('people.view');
+        $user = Auth::user();
+        assert($user instanceof User || $user === null);
+
+        $allowedUnits = $user ? $user->hasPermissionToIn('people.view') : [];
+
+        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : [];
+        $allowedPeople = $temporaryPermissions->filter(fn($p) => $p->permission->name == 'people.view')
+            ->map(fn($p) => $p->target_id)->toArray();
 
         if (!in_array('central', $allowedUnits)) {
             $people->join('person_units', 'people.id', '=', 'person_units.person_id')
-                ->whereIn('person_units.unit', $allowedUnits)
-                ->distinct();
+                ->whereIn('person_units.unit', $allowedUnits)->distinct();
+        }
+
+        if (!empty($allowedPeople)) {
+            $people->orWhereIn('people.id', $allowedPeople);
         }
 
         return $people;
@@ -47,10 +58,21 @@ class ReadUtils
 
     public static function filterAuthorizedReports(Collection $reports)
     {
-        $allowedUnits = Auth::user()->hasPermissionToIn('reports.view');
+        $user = Auth::user();
+        assert($user instanceof User || $user === null);
 
-        if (!in_array('central', $allowedUnits)) {
+        $allowedUnits = $user ? $user->hasPermissionToIn('reports.view') : [];
+
+        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : [];
+        $allowedReports = $temporaryPermissions->filter(fn($p) => $p->permission->name == 'reports.view')
+            ->map(fn($p) => $p->target_id)->toArray();
+
+        if (!empty($allowedUnits) && !in_array('central', $allowedUnits)) {
             $reports->whereIn('report_unit', $allowedUnits);
+        }
+
+        if (!empty($allowedReports)) {
+            $reports->orWhereIn('reports.id', $allowedReports);
         }
 
         return $reports;

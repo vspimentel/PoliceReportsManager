@@ -3,7 +3,7 @@ import Select from '@/components/ui/select';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import { getPersonByCI } from '@/lib/utils/api';
 import { cn, extractValueFromEvent } from '@/lib/utils/common';
-import { AnyPivot, PersonForm as PersonFormType } from '@/types/modules/people/people';
+import { PersonForm as PersonFormType } from '@/types/modules/people/people';
 import { useQuery } from '@tanstack/react-query';
 import { IdCard, User2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
@@ -16,10 +16,11 @@ import ToggleButton from '../../ui/toggle-button';
 import PivotForm from './pivots/pivot-form';
 import { usePage } from '@inertiajs/react';
 import { useReportContext } from '@/lib/hooks/use-report-context';
+import { AnyPivot } from '@/types/modules/people/pivots';
 
 export default function PersonForm({ children, index, person }: { children?: React.ReactNode; index: number | string; person: PersonFormType<AnyPivot>; }) {
 
-    const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
+    const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
     const [query, setQuery] = useState('');
 
     const errors = usePage().props.errors as Record<string, string>;

@@ -6,8 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PersonUnit extends Model
 {
-    //TODO: Test if it works
-    //protected $fillable = ['person_id', 'unit'];
+    protected $fillable = ['person_id', 'unit'];
 
     public function person()
     {

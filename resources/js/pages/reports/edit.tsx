@@ -32,11 +32,13 @@ import 'slick-carousel/slick/slick.css';
 
 export default function Create({ _report, errors, success }: { _report: Report<AnyComplement>, errors: Record<string, string>, success: string | null }) {
 
+    const timestamp = usePage().props.timestamp;
+
     useEffect(() => {
         if (success) {
             showToast(success, 'success');
         }
-    }, [success]);
+    }, [timestamp]);
 
     useEffect(() => {
         const keys = Object.keys(errors);
@@ -45,7 +47,7 @@ export default function Create({ _report, errors, success }: { _report: Report<A
             const length = keys.length;
             showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
         }
-    }, [errors]);
+    }, [timestamp]);
 
     const relatedReports = _report.related_reports.map(report => ({
         id: report.id,

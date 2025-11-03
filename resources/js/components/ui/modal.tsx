@@ -8,10 +8,11 @@ import { Icon } from "./icon";
 import { X } from "lucide-react";
 import { useEffect } from "react";
 import { usePageContext } from "@/lib/hooks/use-page-context";
+import { cn } from "@/lib/utils/common";
 
 export default function Modal({
-    children, show = false, maxWidth = "2xl", onClose = () => { }
-}: { children: React.ReactNode, show?: boolean, maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl", onClose?: () => void }) {
+    children, className, show = false, maxWidth = "2xl", onClose = () => { }
+}: { children: React.ReactNode, className?: string, show?: boolean, maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl", onClose?: () => void }) {
 
     const maxWidthClass = {
         sm: "sm:max-w-sm",
@@ -56,7 +57,7 @@ export default function Modal({
                     <DialogPanel
                         className={`z-50 mb-6 relative transform rounded-lg bg-white shadow-xl transition-all mx-auto w-full ${maxWidthClass}`}
                     >
-                        <div className="relative w-full max-h-[90vh] overflow-y-auto scrollbar-thin">
+                        <div className={cn("relative w-full max-h-[90vh] overflow-y-auto scrollbar-thin", className)}>
                             <div onClick={() => onClose()}
                                 className="bg-primary-700 hover:bg-primary-600 z-10 absolute top-0 right-0 cursor-pointer rounded-bl-xs p-1 text-white transition-all duration-200">
                                 <Icon iconNode={X} className="h-5 w-5"></Icon>

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { forwardRef, useRef, useState, useImperativeHandle } from 'react'
 import { Input } from './input'
 import { cn } from '@/lib/utils/common'
 import { useQuery } from '@tanstack/react-query'
@@ -7,11 +7,30 @@ import { MoonLoader } from "react-spinners";
 import { Icon } from './icon'
 import { Search } from 'lucide-react'
 
-export default function Searchbar({ classname, placeholder, searchFunction, resultFormatter, onSelect }: { classname?: string, placeholder?: string, searchFunction: (prompt: string) => void, resultFormatter?: (result: any) => React.ReactNode, onSelect: (result: any) => void }) {
+export interface SearchbarRef {
+    setValue: (value: string) => void;
+}
+
+export type SearchbarProps = {
+    classname?: string,
+    placeholder?: string,
+    disabled?: boolean,
+    searchFunction: (prompt: string) => void,
+    resultFormatter?: (result: any) => React.ReactNode,
+    onSelect: (result: any) => void
+}
+
+const Searchbar = forwardRef<SearchbarRef, SearchbarProps>(({ classname, placeholder, disabled = false, searchFunction, resultFormatter, onSelect }, ref) => {
     const [query, setQuery] = useState('')
     const [isFocused, setIsFocused] = useState(false)
     const [highlighted, setHighlighted] = useState(0)
     const inputRef = useRef<HTMLInputElement>(null)
+
+    const setValue = (value: string) => {
+        if (inputRef.current) setQuery(value);
+    }
+
+    useImperativeHandle(ref, () => ({ setValue }), [])
 
     const debouncedQuery = useDebounce(query, 200)
 
@@ -57,7 +76,7 @@ export default function Searchbar({ classname, placeholder, searchFunction, resu
                 onChange={handleOnChange}
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
-                error={false}
+                disabled={disabled}
                 onKeyDown={handleKeyDown}
                 inputClassname='pr-8'
                 ref={inputRef}
@@ -83,4 +102,6 @@ export default function Searchbar({ classname, placeholder, searchFunction, resu
             </div>)}
         </div>
     )
-}
+});
+
+export default Searchbar;

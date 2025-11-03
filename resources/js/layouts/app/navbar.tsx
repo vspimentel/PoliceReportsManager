@@ -94,10 +94,12 @@ export default function Navbar({ page }: { page: string }) {
                 </div>
                 {showMenu && (
                     <div className='absolute w-40 shadow-lg top-17 right-5 bg-white border border-primary-900 flex flex-col rounded-xs overflow-hidden'>
-                        <div className='w-full p-2 flex items-center gap-2 cursor-pointer hover:bg-gray-100'>
-                            <Icon iconNode={User} className='w-4 h-4' />
-                            <div>Mi perfil</div>
-                        </div>
+                        <Link href={route('profile')}>
+                            <div className='w-full p-2 flex items-center gap-2 cursor-pointer hover:bg-gray-100'>
+                                <Icon iconNode={User} className='w-4 h-4' />
+                                <div>Mi perfil</div>
+                            </div>
+                        </Link>
                         <div onClick={handleLogout} className='w-full p-2 flex items-center gap-2 cursor-pointer hover:bg-gray-100'>
                             <Icon iconNode={LogOut} className='w-4 h-4' />
                             <div>Cerrar sesión</div>

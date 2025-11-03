@@ -14,7 +14,7 @@ import { DB_IMAGE_PATH, REPORT_TYPES } from '@/lib/constants';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
-import { Link, useForm } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { ControlPosition } from '@vis.gl/react-google-maps';
 import { ArrowLeft, Delete, Download, Edit, File } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -25,9 +25,11 @@ import CanAccess from '@/components/ui/can-access';
 
 export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
 
+    const timestamp = usePage().props.timestamp;
+
     useEffect(() => {
         if (success) showToast(success, 'success');
-    }, [success]);
+    }, [timestamp]);
 
     const marker = {
         lat: parseFloat(report.lat),
@@ -104,13 +106,13 @@ export default function Show({ report, success }: { report: Report<AnyComplement
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Registrado por:</div>
-                            <div className="text-sm">Administrador</div>
+                            <div className="text-sm">{report.user.rank} {report.user.name}</div>
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
                             <div className="text-sm">{formatDateLiteral(report.register_datetime)}</div>
                         </div>
-                        <CanAccess permission="reports.edit" resource={report}>
+                        <CanAccess permission="reports.update" resource={report}>
                             <Link href={route('reports.edit', report.id)}>
                                 <Button className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
                                     Editar denuncia

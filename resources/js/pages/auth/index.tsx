@@ -3,12 +3,14 @@ import { Icon } from "@/components/ui/icon";
 import InputLabel from "@/components/ui/input-label";
 import { APP_IMAGE_PATH } from "@/lib/constants";
 import { cn, extractValueFromEvent, showToast } from "@/lib/utils/common";
-import { Head, useForm } from "@inertiajs/react";
+import { Head, useForm, usePage } from "@inertiajs/react";
 import { Lock, User } from "lucide-react";
 import { useCallback, useEffect } from "react";
 import { ToastContainer } from "react-toastify";
 
 export default function Index({ errors }: { errors: Record<string, string> }) {
+
+    const timestamp = usePage().props.timestamp;
 
     useEffect(() => {
         const keys = Object.keys(errors);
@@ -17,7 +19,7 @@ export default function Index({ errors }: { errors: Record<string, string> }) {
             const length = keys.length;
             showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
         }
-    }, [errors]);
+    }, [timestamp]);
 
     const { data, setData, post, processing } = useForm({
         email: '',

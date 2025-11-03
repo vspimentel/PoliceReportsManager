@@ -49,8 +49,8 @@ class CreateUtils
     {
         try {
             $complement = match ($report->report_unit) {
-                'felcc' => FELCCComplementService::createFELCCComplement($report, $complement),
-                'felcv' => FELCVComplementService::createFELCVComplement($report, $complement),
+                'felcc' => FELCCComplementService::createFELCCComplement($complement),
+                'felcv' => FELCVComplementService::createFELCVComplement($complement),
                 default => throw new Exception('Tipo de denuncia no existente.'),
             };
             $report->complement()->associate($complement);

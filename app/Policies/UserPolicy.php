@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Models\Report;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -38,18 +37,9 @@ class UserPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, Report $report): bool
+    public function update(User $user, User $target): bool
     {
         return $user->hasAnyPermissionTo('users.update')
-            && $user->canAccessResource('users.update', $report);
-    }
-
-    /**
-     * Determine whether the user can delete the model.
-     */
-    public function delete(User $user, Report $report): bool
-    {
-        return $user->hasAnyPermissionTo('users.delete')
-            && $user->canAccessResource('users.delete', $report);
+            && $user->canAccessResource('users.update', $target);
     }
 }

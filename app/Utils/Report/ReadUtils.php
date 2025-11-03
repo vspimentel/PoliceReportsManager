@@ -3,6 +3,7 @@
 namespace App\Utils\Report;
 
 use App\Models\Report;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
@@ -29,10 +30,20 @@ class ReadUtils
     public static function filterAuthorizedReports(Builder $reports)
     {
         $user = Auth::user();
+        assert($user instanceof User || $user === null);
+
         $allowedUnits = $user ? $user->hasPermissionToIn('reports.view') : [];
+
+        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : [];
+        $allowedReports = $temporaryPermissions->filter(fn($p) => $p->permission->name == 'reports.view')
+            ->map(fn($p) => $p->target_id)->toArray();
 
         if (!empty($allowedUnits) && !in_array('central', $allowedUnits)) {
             $reports->whereIn('report_unit', $allowedUnits);
+        }
+
+        if (!empty($allowedReports)) {
+            $reports->orWhereIn('reports.id', $allowedReports);
         }
 
         return $reports;

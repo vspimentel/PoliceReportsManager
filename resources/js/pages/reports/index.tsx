@@ -14,17 +14,19 @@ import useLoader from '@/lib/hooks/use-loader';
 import { formatDateTime, showToast } from '@/lib/utils/common';
 import { Bounds, HeatmapData } from '@/types/components/map';
 import { ReportFilters, ReportResponse } from '@/types/modules/reports/reports';
-import { Link, useForm } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { File, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
 export default function Index({ reports, coords, filters, success }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters, success: string | null }) {
 
+    const timestamp = usePage().props.timestamp;
+
     useEffect(() => {
         if (success) {
             showToast(success, 'success');
         }
-    }, [success]);
+    }, [timestamp]);
 
     const { user } = useAuth();
 

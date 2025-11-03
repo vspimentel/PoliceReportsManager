@@ -1,4 +1,7 @@
+import { Person } from '../people/people';
+import { Report } from '../reports/reports';
 import { Unit } from './unit';
+import { User } from './user';
 
 type Pivot = {
     granted_at: string;
@@ -16,6 +19,7 @@ export type TemporaryPermission = {
     granted_at: string;
     expires_at: string;
     permission: Permission;
+    target: Report | Person | User;
     target_type: string;
     target_id: number;
 };
@@ -25,3 +29,9 @@ export type PermissionForm = {
     module: string;
     action: string;
 };
+
+export type TemporaryPermissionForm = {
+    time: string;
+    scope: string;
+    target: number | null;
+} & PermissionForm;

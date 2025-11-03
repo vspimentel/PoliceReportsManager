@@ -41,12 +41,14 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'csrf' => csrf_token(),
+            'timestamp' => now()->timestamp,
             'auth' => [
                 'user' => $request->user()?->load([
                     'roles.unit',
-                    'permissions.unit',
                     'roles.permissions.unit',
-                    'temporaryPermissions.permission.unit',
+                    'permissions.unit',
+                    'activeTemporaryPermissions.permission.unit',
+                    'activeTemporaryPermissions.target'
                 ]),
             ],
             'ziggy' => fn(): array => [

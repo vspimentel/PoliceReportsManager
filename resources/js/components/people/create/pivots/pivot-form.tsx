@@ -1,7 +1,8 @@
 import PivotFELCCForm from "./pivot-felcc-form";
-import { AnyPivot, FELCCPivot, FELCVPivot, PersonForm } from "@/types/modules/people/people";
+import { PersonForm } from "@/types/modules/people/people";
 import PivotFELCVForm from "./pivot-felcv-form";
 import { useReportContext } from "@/lib/hooks/use-report-context";
+import { AnyPivot, FELCCPivot, FELCVPivot } from "@/types/modules/people/pivots";
 
 export default function PivotForm({ index, person }: { index: number | string, person: PersonForm<AnyPivot> }) {
     const { report } = useReportContext();

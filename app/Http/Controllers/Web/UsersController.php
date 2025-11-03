@@ -45,7 +45,7 @@ class UsersController extends Controller
 
         DB::beginTransaction();
         try {
-            UserService::createUser(collect($request->all()));
+            $user = UserService::createUser(collect($request->all()));
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {
@@ -57,6 +57,64 @@ class UsersController extends Controller
             FileTracker::rollback();
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
-        return redirect()->route('users.index')->with('success', 'Usuario registrado correctamente.');
+        return redirect()->route('users.show', $user->id)->with('success', 'Usuario registrado correctamente.');
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $this->authorize('update', $user);
+
+        DB::beginTransaction();
+        try {
+
+            $user = $request->has('password') ?
+                UserService::resetPassword($user, collect($request->all())) :
+                UserService::updateUser($user, collect($request->all()));
+            DB::commit();
+            FileTracker::commit();
+        } catch (ValidationException $e) {
+            DB::rollback();
+            FileTracker::rollback();
+            return redirect()->back()->withErrors($e->errors());
+        } catch (Exception $e) {
+            DB::rollback();
+            FileTracker::rollback();
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+        return redirect()->route('users.show', $user->id)->with('success', 'Usuario actualizado correctamente.');
+    }
+
+    public function destroy(User $user)
+    {
+        $this->authorize('update', $user);
+
+        DB::beginTransaction();
+        try {
+            UserService::deleteUser($user);
+            DB::commit();
+            FileTracker::commit();
+        } catch (Exception $e) {
+            DB::rollback();
+            FileTracker::rollback();
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+        return redirect()->route('users.show', $user->id)->with('success', 'Usuario eliminado correctamente.');
+    }
+
+    public function restore(User $user)
+    {
+        $this->authorize('update', $user);
+
+        DB::beginTransaction();
+        try {
+            UserService::restoreUser($user);
+            DB::commit();
+            FileTracker::commit();
+        } catch (Exception $e) {
+            DB::rollback();
+            FileTracker::rollback();
+            return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+        }
+        return redirect()->route('users.show', $user->id)->with('success', 'Usuario restaurado correctamente.');
     }
 }

@@ -34,6 +34,7 @@ class FELCCComplementService
     public static function getFELCCReport(Report $report)
     {
         $report = $report->load(
+            'user',
             'complement.people',
             'images',
             'complement.properties'

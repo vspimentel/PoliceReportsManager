@@ -34,11 +34,14 @@ import 'slick-carousel/slick/slick.css';
 import * as XLSX from 'xlsx';
 
 export default function Create({ unit, errors, success }: { unit: string, errors: Record<string, string>, success: string | null }) {
+
+    const timestamp = usePage().props.timestamp;
+
     useEffect(() => {
         if (success) {
             showToast(success, 'success');
         }
-    }, [success]);
+    }, [timestamp]);
 
     useEffect(() => {
         const keys = Object.keys(errors);
@@ -47,7 +50,7 @@ export default function Create({ unit, errors, success }: { unit: string, errors
             const length = keys.length;
             showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
         }
-    }, [errors]);
+    }, [timestamp]);
 
     const [markerPosition, setMarkerPosition] = useState<google.maps.LatLngLiteral | null>(null);
     const apiKey = usePage().props.maps_api_key as string;

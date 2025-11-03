@@ -7,7 +7,7 @@ import Modal from "@/components/ui/modal"
 import Select from "@/components/ui/select";
 import { ACTIONS, DB_IMAGE_PATH, MODULES, ROLES, UNITS } from "@/lib/constants";
 import useLoader from "@/lib/hooks/use-loader";
-import { extractValueFromEvent } from "@/lib/utils/common";
+import { cn, extractValueFromEvent } from "@/lib/utils/common";
 import { UserForm } from "@/types/modules/users/user";
 import { useForm } from "@inertiajs/react";
 import { Plus, User2, X } from "lucide-react";
@@ -37,7 +37,6 @@ const CreateModal = ({ show, onClose, errors }: { show: boolean, onClose: () => 
             type: 'warning',
         });
         if (!confirmed) return;
-        console.log(Object.keys(errors).length);
         post(route('users.store'), {
             preserveScroll: true,
             onSuccess: handleClose,
@@ -131,7 +130,7 @@ const CreateModal = ({ show, onClose, errors }: { show: boolean, onClose: () => 
         }));
     }, []);
 
-    const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
+    const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, noClick: true });
 
     const handleClose = () => {
         setData({
@@ -281,7 +280,7 @@ const CreateModal = ({ show, onClose, errors }: { show: boolean, onClose: () => 
                         <InputLabel.Label htmlFor="permissions">Permisos del usuario</InputLabel.Label>
                         <Button onClick={handleAddPermission} icon={Plus} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Agregar</Button>
                     </div>
-                    <div className='w-full border-b-primary-900 border bg-white h-50 overflow-y-scroll flex flex-col gap-2 p-3'>
+                    <div className={cn("w-full border bg-white border-b-primary-900 h-50 overflow-y-scroll flex flex-col gap-2 p-3", !!errors.permissions && 'border-red-500')}>
                         {user.role == 'Administrador' ? (
                             <div className="flex w-full h-full justify-center items-center text-lg font-semibold">
                                 Todos los permisos
@@ -291,27 +290,21 @@ const CreateModal = ({ show, onClose, errors }: { show: boolean, onClose: () => 
                                 {ROLES[user.role].permissions.map((permission, index) => (
                                     <div className="flex gap-2 items-end justify-between" key={index}>
                                         <div className="flex-1 grid grid-cols-3 gap-2">
-                                            <InputLabel>
-                                                <Select disabled={true} value={user.unit}>
-                                                    {Object.entries(UNITS).map(([key, unit]) => (
-                                                        <Select.Option key={key} value={key}>{unit.name}</Select.Option>
-                                                    ))}
-                                                </Select>
-                                            </InputLabel>
-                                            <InputLabel>
-                                                <Select disabled={true} value={permission.split('.')[0]}>
-                                                    {Object.entries(MODULES).map(([key, module]) => (
-                                                        <Select.Option key={key} value={key}>{module.name}</Select.Option>
-                                                    ))}
-                                                </Select>
-                                            </InputLabel>
-                                            <InputLabel  >
-                                                <Select disabled={true} value={permission.split('.')[1]}>
-                                                    {MODULES[permission.split('.')[0]].actions.map((action) => (
-                                                        <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
-                                                    ))}
-                                                </Select>
-                                            </InputLabel>
+                                            <Select disabled={true} value={user.unit}>
+                                                {Object.entries(UNITS).map(([key, unit]) => (
+                                                    <Select.Option key={key} value={key}>{unit.name}</Select.Option>
+                                                ))}
+                                            </Select>
+                                            <Select disabled={true} value={permission.split('.')[0]}>
+                                                {Object.entries(MODULES).map(([key, module]) => (
+                                                    <Select.Option key={key} value={key}>{module.name}</Select.Option>
+                                                ))}
+                                            </Select>
+                                            <Select disabled={true} value={permission.split('.')[1]}>
+                                                {MODULES[permission.split('.')[0]].actions.map((action) => (
+                                                    <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
+                                                ))}
+                                            </Select>
                                         </div>
                                         <div className="flex items-center justify-center h-7 w-7 border rounded-sm bg-gray-400">
                                             <Icon iconNode={X} className="w-5 h-5 text-white" />
@@ -321,39 +314,33 @@ const CreateModal = ({ show, onClose, errors }: { show: boolean, onClose: () => 
                                 {user.permissions.map((permission, index) => (
                                     <div className="flex gap-2 items-end justify-between" key={index}>
                                         <div className="flex-1 grid grid-cols-3 gap-2">
-                                            <InputLabel>
-                                                <Select
-                                                    name="unit"
-                                                    onChange={(e) => handleChangePermission(e, index)}
-                                                    value={permission.unit}
-                                                >
-                                                    {Object.entries(UNITS).map(([key, unit]) => (
-                                                        <Select.Option key={key} value={key}>{unit.name}</Select.Option>
-                                                    ))}
-                                                </Select>
-                                            </InputLabel>
-                                            <InputLabel>
-                                                <Select
-                                                    name="module"
-                                                    onChange={(e) => handleChangePermission(e, index)}
-                                                    value={permission.module}
-                                                >
-                                                    {Object.entries(MODULES).map(([key, module]) => (
-                                                        <Select.Option key={key} value={key}>{module.name}</Select.Option>
-                                                    ))}
-                                                </Select>
-                                            </InputLabel>
-                                            <InputLabel  >
-                                                <Select
-                                                    name="action"
-                                                    onChange={(e) => handleChangePermission(e, index)}
-                                                    value={permission.action}
-                                                >
-                                                    {MODULES[permission.module].actions.map((action) => (
-                                                        <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
-                                                    ))}
-                                                </Select>
-                                            </InputLabel>
+                                            <Select
+                                                name="unit"
+                                                onChange={(e) => handleChangePermission(e, index)}
+                                                value={permission.unit}
+                                            >
+                                                {Object.entries(UNITS).map(([key, unit]) => (
+                                                    <Select.Option key={key} value={key}>{unit.name}</Select.Option>
+                                                ))}
+                                            </Select>
+                                            <Select
+                                                name="module"
+                                                onChange={(e) => handleChangePermission(e, index)}
+                                                value={permission.module}
+                                            >
+                                                {Object.entries(MODULES).map(([key, module]) => (
+                                                    <Select.Option key={key} value={key}>{module.name}</Select.Option>
+                                                ))}
+                                            </Select>
+                                            <Select
+                                                name="action"
+                                                onChange={(e) => handleChangePermission(e, index)}
+                                                value={permission.action}
+                                            >
+                                                {MODULES[permission.module].actions.map((action) => (
+                                                    <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
+                                                ))}
+                                            </Select>
                                         </div>
                                         <div
                                             className="flex items-center justify-center cursor-pointer h-7 w-7 border rounded-sm bg-primary-600 hover:bg-primary-400 transition-all duration-200"
@@ -377,7 +364,7 @@ const CreateModal = ({ show, onClose, errors }: { show: boolean, onClose: () => 
                     </Button>
                     <Button
                         onClick={handleSubmit}
-                        className="w-20 px-2 py-1 text-sm text-white bg-primary-700"
+                        className="w-20 px-2 py-1 text-sm text-white bg-primary-700 rounded-xs"
                         disabled={processing}
                     >
                         Guardar

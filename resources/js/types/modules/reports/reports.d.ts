@@ -1,5 +1,6 @@
 import { GalleryImage, InputImage } from '@/types/components/images';
 import { PageLink } from '@/types/components/pagination';
+import { User } from '../users/user';
 
 export type Report<T> = {
     area: string;
@@ -34,6 +35,7 @@ export type Report<T> = {
     created_at: string;
     updated_at: string;
     complement: T;
+    user: User;
 };
 
 export type ReportForm<T> = {

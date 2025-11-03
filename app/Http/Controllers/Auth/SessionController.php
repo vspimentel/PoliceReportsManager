@@ -15,6 +15,12 @@ class SessionController extends Controller
     {
         return Inertia::render('auth/index');
     }
+
+    public function show()
+    {
+        return Inertia::render('auth/show');
+    }
+
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();

@@ -13,7 +13,7 @@ function Input({ className, inputClassname, type, icon, error = false, ...props 
                 data-slot="input"
                 autoComplete='off'
                 className={cn(
-                    'h-7 w-full min-w-0 rounded-xs border bg-white p-2 text-xs shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:opacity-50',
+                    'h-7 w-full min-w-0 rounded-xs border bg-white p-2 text-xs shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:opacity-70',
                     'focus-visible:ring-[1px]',
                     inputClassname,
                     icon && 'pr-8',

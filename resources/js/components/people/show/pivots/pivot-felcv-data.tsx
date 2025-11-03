@@ -1,5 +1,6 @@
 import Field from '@/components/ui/field';
-import { FELCVPivot, Person } from '@/types/modules/people/people';
+import { Person } from '@/types/modules/people/people';
+import { FELCVPivot } from '@/types/modules/people/pivots';
 
 export default function PivotFELCVData({ person }: { person: Person<FELCVPivot> }) {
     const snapshot = person.pivot.snapshot;

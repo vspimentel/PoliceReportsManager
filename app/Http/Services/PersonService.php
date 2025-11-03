@@ -44,8 +44,9 @@ class PersonService
         $prompt = strtoupper($request->get('prompt'));
         $fields = $request->get('fields');
         $search = $request->get('search');
+        $unit = $request->get('unit');
 
-        $reports = Person::query()
+        $people = Person::query()
             ->select($fields)
             ->where(function ($query) use ($search, $prompt) {
                 foreach ($search as $field) {
@@ -55,7 +56,12 @@ class PersonService
             ->distinct()
             ->limit(5);
 
-        return $reports->get();
+        if ($unit !== 'all') {
+            $people->join('person_units', 'people.id', '=', 'person_units.person_id')
+                ->where('person_units.unit', $unit);
+        }
+
+        return $people->get();
     }
 
     public static function getPerson(Person $person)
@@ -64,7 +70,7 @@ class PersonService
             ->filter(fn($report) => !$report->deleted)
             ->map(fn($report) => $report->load('complement.people'));
         $person['reports'] = $reports;
-        $person['units'] = $person->units();
+        $person->load('units');
         return $person;
     }
 

@@ -38,7 +38,6 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $user->assignRole('Operador', 'felcc');
-        $user->assignTemporaryPermission('statistics.view', 'felcc', now()->addDays(1));
 
         $user = User::create([
             'name' => 'Operador',
@@ -53,6 +52,5 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $user->assignRole('Operador', 'felcv');
-        //$user->assignTemporaryPermission('reports.view', 'felcc', now()->addDays(1));
     }
 }

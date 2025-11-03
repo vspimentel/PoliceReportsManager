@@ -12,8 +12,6 @@ import { SetDataAction, usePage } from "@inertiajs/react";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 
-//TODO: It should just use the ID
-
 export default function PropertyFELCCForm({ property, index }: { property: FELCCPropertyForm, index: number | string }) {
     const errors = usePage().props.errors as Record<string, string>;
 
