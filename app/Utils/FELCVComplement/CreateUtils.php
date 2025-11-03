@@ -19,6 +19,7 @@ class CreateUtils
                 $person = ($found = Person::where('ci', $data->get('ci'))->first())
                     ? PersonService::updatePerson($found, $data, $i)
                     : PersonService::createPerson($data, $i);
+                $person->units()->firstOrCreate(['unit' => 'felcv']);
                 $complement->people()->attach($person->id, $pivot->all());
                 self::createPersonSnapshot($person, $complement);
             }

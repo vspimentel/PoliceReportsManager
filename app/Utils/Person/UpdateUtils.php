@@ -21,15 +21,13 @@ class UpdateUtils
                 return;
             }
             $photo = collect($photo);
-            if ($photo->get("type") === 'existing') {
-                $person->photo = $photo->get("filename");
-                $person->save();
-            } else {
+            if ($photo->get("type") === 'new') {
                 $path = CommonUtils::saveFile($photo->get("file"), 'database');
                 $inSnapshot = $old ? PersonSnapshot::query()->where('photo', $old)->exists() : false;
                 if (!$inSnapshot) FileTracker::addToDelete("database/{$old}");
                 $filename = basename($path);
                 $person->photo = $filename;
+                $person->save();
             }
         } catch (Exception $e) {
             throw $e;
@@ -48,11 +46,7 @@ class UpdateUtils
                 return $snapshot;
             }
             $photo = collect($photo);
-            if ($photo->get("type") === 'existing') {
-                $snapshot->photo = $photo->get("filename");
-                $snapshot->save();
-                return $snapshot;
-            } else {
+            if ($photo->get("type") === 'new') {
                 $path = CommonUtils::saveFile($photo->get("file"), 'database');
                 $inPerson = $old ? Person::query()->where('photo', $old)->exists() : false;
                 $inOther = $old ? PersonSnapshot::query()->where('photo', $old)->exists() : false;

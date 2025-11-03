@@ -20,6 +20,7 @@ class UpdateUtils
                 $pivot = FELCVComplementPerson::validate($data->get("pivot"));
                 $person = ($found = Person::where('ci', $data->get("ci"))->first())
                     ? $found : PersonService::createPerson($data, $i);
+                $person->units()->firstOrCreate(['unit' => 'felcv']);
                 $complement->people()
                     ->wherePivot('person_id', $person->id)
                     ->updateExistingPivot($person->id, $pivot->all());

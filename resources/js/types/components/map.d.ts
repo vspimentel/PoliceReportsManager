@@ -1,6 +1,11 @@
 export type HeatmapData = {
-    lng: number;
-    lat: number;
+    id: number;
+    lng: string;
+    lat: string;
+    report_code: string?;
+    report_unit: string?;
+    nature: string?;
+    event_datetime: string?;
 };
 
 export type MarkerData = {

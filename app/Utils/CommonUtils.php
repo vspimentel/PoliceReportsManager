@@ -23,7 +23,7 @@ class CommonUtils
 
     public static function addIndexToException(ValidationException $e, int $i): ValidationException
     {
-        if (!$i) return $e;
+        if ($i ===  null) return $e;
         $errors = [];
         foreach ($e->errors() as $key => $error) {
             $errors["{$key}_{$i}"] = $error;

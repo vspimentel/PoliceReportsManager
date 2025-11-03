@@ -84,7 +84,7 @@ class PersonService
         return null;
     }
 
-    public static function createPerson(Collection $data, ?int $i = null)
+    public static function createPerson(Collection $data, int|null $index = null)
     {
         try {
             $data = Person::validate($data->all());
@@ -92,13 +92,13 @@ class PersonService
             $data->get('photo') && PersonCreate::savePhoto($person, $data->get("photo"));
             return $person;
         } catch (ValidationException $e) {
-            throw CommonUtils::addIndexToException($e, $i);
+            throw $index ? CommonUtils::addIndexToException($e, $index) : $e;
         } catch (Exception $e) {
             throw $e;
         }
     }
 
-    public static function updatePerson(Person $person, Collection $data, ?int $i = null)
+    public static function updatePerson(Person $person, Collection $data, int|null $i = null)
     {
         try {
             $data = Person::validate($data->all(), true);

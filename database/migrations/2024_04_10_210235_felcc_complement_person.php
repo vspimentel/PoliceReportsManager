@@ -20,7 +20,6 @@ return new class extends Migration
                 $table->string('legal_status', 30)->nullable();
                 $table->string('alias', 100)->nullable();
                 $table->string('modus_operandi', 100)->nullable();
-                $table->timestamps();
             }
         );
     }

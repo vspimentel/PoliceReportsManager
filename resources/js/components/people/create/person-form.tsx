@@ -18,7 +18,7 @@ import { useReportContext } from '@/lib/hooks/use-report-context';
 import { AnyPivot } from '@/types/modules/people/pivots';
 import Icon from '@/components/ui/icon';
 
-const PersonForm = ({ children, index, person }: { children?: React.ReactNode; index: number | string; person: PersonFormType<AnyPivot>; }) => {
+const PersonForm = ({ children, index, id, person }: { children?: React.ReactNode; index: number | string; id: number | string; person: PersonFormType<AnyPivot>; }) => {
 
     const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
     const [query, setQuery] = useState('');
@@ -40,7 +40,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                 complement: {
                     ...data.complement,
                     people: data.complement.people.map((person: PersonFormType<AnyPivot>) =>
-                        person.id === index ? { ...result, pivot: person.pivot } : person,
+                        person.id === id ? { ...result, pivot: person.pivot } : person,
                     ),
                 },
             }));
@@ -54,25 +54,25 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.filter((person: any) => person.id !== index) as PersonFormType<AnyPivot>[],
+                people: data.complement.people.filter((person: any) => person.id !== id) as PersonFormType<AnyPivot>[],
             },
         }));
-    }, [index]);
+    }, [id]);
 
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, id: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.map((person: any) => (person.id === index ? { ...person, [name]: value } : person)),
+                people: data.complement.people.map((person: any) => (person.id === id ? { ...person, [name]: value } : person)),
             },
         }));
     }, []);
 
     const handlePhotoChange = useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>, index: number | string) => {
+        (e: React.ChangeEvent<HTMLInputElement>, id: number | string) => {
             const file = e.target.files?.[0];
             if (!file) {
                 setPhotoPreview(null);
@@ -84,7 +84,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                 complement: {
                     ...data.complement,
                     people: data.complement.people.map((person: any) =>
-                    (person.id === index ? {
+                    (person.id === id ? {
                         ...person,
                         photo: {
                             type: "new",
@@ -108,14 +108,14 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
         handlePhotoChange(event, index);
     }, []);
 
-    const onRemoveImage = useCallback((index: number | string) => {
+    const onRemoveImage = useCallback((id: number | string) => {
         setPhotoPreview(null);
         setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
                 people: data.complement.people.map((person: any) =>
-                    person.id === index ? { ...person, photo: null } : person,
+                    person.id === id ? { ...person, photo: null } : person,
                 ),
             },
         }));
@@ -179,7 +179,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                                     name="ci"
                                     error={!!errors[`ci_${index}`]}
                                     onChange={(e) => {
-                                        handleChange(e, index);
+                                        handleChange(e, id);
                                     }}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter') {
@@ -199,7 +199,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                                 name="name"
                                 error={!!errors[`name_${index}`]}
                                 onChange={(e) => {
-                                    handleChange(e, index);
+                                    handleChange(e, id);
                                 }}
                                 value={person.name}
                             />
@@ -210,7 +210,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                                 defaultSelected={person.sex?.toUpperCase()}
                                 name="sex"
                                 onChange={(e) => {
-                                    handleChange(e, index);
+                                    handleChange(e, id);
                                 }}
                             >
                                 <ToggleButton.Option text="HOMBRE" value="HOMBRE" />
@@ -224,7 +224,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                                 name="birthday"
                                 error={!!errors[`birthday_${index}`]}
                                 onChange={(e) => {
-                                    handleChange(e, index);
+                                    handleChange(e, id);
                                 }}
                                 value={person.birthday}
                             />
@@ -238,7 +238,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                                 name="nationality"
                                 error={!!errors[`nationality_${index}`]}
                                 onChange={(e) => {
-                                    handleChange(e, index);
+                                    handleChange(e, id);
                                 }}
                                 value={person.nationality}
                             />
@@ -247,7 +247,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                             <InputLabel.Label htmlFor="civil_status">Estado civil</InputLabel.Label>
                             <Select
                                 onChange={(e) => {
-                                    handleChange(e, index);
+                                    handleChange(e, id);
                                 }}
                                 error={!!errors[`civil_status_${index}`]}
                                 name="civil_status"
@@ -265,7 +265,7 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                                 route="people"
                                 name="education"
                                 onChange={(e) => {
-                                    handleChange(e, index);
+                                    handleChange(e, id);
                                 }}
                                 error={!!errors[`education_${index}`]}
                                 value={person.education}
@@ -277,14 +277,14 @@ const PersonForm = ({ children, index, person }: { children?: React.ReactNode; i
                                 route="people"
                                 name="occupation"
                                 onChange={(e) => {
-                                    handleChange(e, index);
+                                    handleChange(e, id);
                                 }}
                                 error={!!errors[`occupation_${index}`]}
                                 value={person.occupation}
                             />
                         </InputLabel>
                     </div>
-                    <PivotForm index={index} person={person} />
+                    <PivotForm index={index} id={id} person={person} />
                 </div>
             </div>
             <div className="mt-3 flex w-full flex-col gap-3">{children}</div>

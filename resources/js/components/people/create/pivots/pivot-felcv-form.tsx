@@ -10,7 +10,7 @@ import { ReportForm } from '@/types/modules/reports/reports';
 import { SetDataAction, usePage } from '@inertiajs/react';
 import { useCallback } from 'react';
 
-const PivotFELCVForm = ({ index, person, }: { index: number | string; person: PersonForm<FELCVPivot>; }) => {
+const PivotFELCVForm = ({ index, id, person, }: { index: number | string; id: number | string; person: PersonForm<FELCVPivot>; }) => {
 
     const errors = usePage().props.errors as Record<string, string>;
 
@@ -18,7 +18,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
         setReport: SetDataAction<ReportForm<FELCVComplementForm>>
     };
 
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, index: number | string) => {
+    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, id: number | string) => {
         const name = e.target.name;
         const value = extractValueFromEvent(e);
         setReport((data: any) => ({
@@ -26,7 +26,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
             complement: {
                 ...data.complement,
                 people: data.complement.people.map((person: any) =>
-                    person.id === index
+                    person.id === id
                         ? {
                             ...person,
                             pivot: {
@@ -50,7 +50,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
                             defaultSelected={person.pivot.temperance?.toUpperCase()}
                             name="temperance"
                             onChange={(e) => {
-                                handleChange(e, index);
+                                handleChange(e, id);
                             }}
                         >
                             <ToggleButton.Option text="SOBRIO" value="SOBRIO" />
@@ -64,7 +64,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
                             name="victim_relation"
                             error={!!errors[`victim_relation_${index}`]}
                             onChange={(e) => {
-                                handleChange(e, index);
+                                handleChange(e, id);
                             }}
                             value={person.pivot.victim_relation}
                         />
@@ -75,7 +75,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
                             defaultSelected={person.is_disabled}
                             name="is_disabled"
                             onChange={(e) => {
-                                handleChange(e, index);
+                                handleChange(e, id);
                             }}
                         >
                             <ToggleButton.Option text="NO" value={false} />
@@ -89,7 +89,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
                             name="days_off"
                             error={!!errors[`days_off_${index}`]}
                             onChange={(e) => {
-                                handleChange(e, index);
+                                handleChange(e, id);
                             }}
                             value={person.pivot.days_off}
                         />
@@ -104,7 +104,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
                             defaultSelected={person.pivot.temperance?.toUpperCase()}
                             name="temperance"
                             onChange={(e) => {
-                                handleChange(e, index);
+                                handleChange(e, id);
                             }}
                         >
                             <ToggleButton.Option text="SOBRIO" value="SOBRIO" />
@@ -118,7 +118,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
                             name="legal_status"
                             error={!!errors[`legal_status_${index}`]}
                             onChange={(e) => {
-                                handleChange(e, index);
+                                handleChange(e, id);
                             }}
                         >
                             <Select.Option value="LIBRE">LIBRE</Select.Option>
@@ -133,7 +133,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
                             name="cause"
                             error={!!errors[`cause_${index}`]}
                             onChange={(e) => {
-                                handleChange(e, index);
+                                handleChange(e, id);
                             }}
                             value={person.pivot.cause}
                         />
@@ -145,7 +145,7 @@ const PivotFELCVForm = ({ index, person, }: { index: number | string; person: Pe
                             name="instrument"
                             error={!!errors[`instrument_${index}`]}
                             onChange={(e) => {
-                                handleChange(e, index);
+                                handleChange(e, id);
                             }}
                             value={person.pivot.instrument}
                         />

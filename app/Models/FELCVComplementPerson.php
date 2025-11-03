@@ -8,6 +8,8 @@ class FELCVComplementPerson extends Pivot
 {
     protected $table = 'felcv_complement_person';
 
+    public $timestamps = false;
+
     protected $fillable = [
         'felcv_complement_id',
         'person_id',
@@ -58,13 +60,6 @@ class FELCVComplementPerson extends Pivot
         ];
 
         return collect(validator($data, $rules, [], $attributes)->validate());
-    }
-
-    protected static function booted()
-    {
-        static::created(function ($pivot) {
-            $pivot->person->units()->firstOrCreate(['unit' => 'felcv']);
-        });
     }
 
     public function snapshot()

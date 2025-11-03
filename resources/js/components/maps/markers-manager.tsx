@@ -16,7 +16,6 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
 
     const handleMapClick = () => {
         if (selectedMarker) {
-            console.log('click map');
             setWindowShown(false);
             setSelectedMarker(null);
         }

@@ -10,14 +10,6 @@ import NatureTree from "./nature-tree";
 
 const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures: NaturesCount[] }) => {
 
-    const list = useMemo(() => natures.reduce((acc, nature) => ({
-        ...acc,
-        [nature.report_unit]: {
-            count: (acc[nature.report_unit]?.count || 0) + nature.count,
-            natures: [...(acc[nature.report_unit]?.natures || []), { nature: nature.nature, count: nature.count }]
-        }
-    }), {} as Record<string, TypeNatures>), [natures]);
-
     const { setFilters, filters, action, processing } = useStatisticsContext();
     const { showLoader, hideLoader } = useLoader('Cargando...');
 
@@ -46,6 +38,14 @@ const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures
             },
         }));
     }, [setFilters]);
+
+    const list = useMemo(() => natures.reduce((acc, nature) => ({
+        ...acc,
+        [nature.report_unit]: {
+            count: (acc[nature.report_unit]?.count || 0) + nature.count,
+            natures: [...(acc[nature.report_unit]?.natures || []), { nature: nature.nature, count: nature.count }]
+        }
+    }), {} as Record<string, TypeNatures>), [natures]);
 
     const mapRef = useRef<MapRef>(null);
     const [isFullScreen, setIsFullScreen] = useState(false);
@@ -138,7 +138,7 @@ const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures
                         </div>
                     </div>
                 </div>
-                <div className="flex-1 border h-full aspect-video">
+                <div className="flex-1 border h-full aspect-video relative">
                     <GoogleMap
                         heatmapData={coords}
                         mapTypeControl={false}

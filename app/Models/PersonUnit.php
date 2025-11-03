@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class PersonUnit extends Model
 {
+    public $timestamps = false;
+    public $incrementing = false;
+    protected $primaryKey = ['person_id', 'unit'];
+
     protected $fillable = ['person_id', 'unit'];
 
     public function person()

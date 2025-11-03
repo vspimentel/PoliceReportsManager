@@ -20,8 +20,6 @@ import Icon from '@/components/ui/icon';
 
 export default function Show({ person, success, errors }: { person: Person<AnyPivot>, success: string | null, errors: Record<string, any> }) {
 
-    console.log('Person:', person);
-
     const timestamp = usePage().props.timestamp;
 
     useEffect(() => {

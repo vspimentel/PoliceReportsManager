@@ -53,6 +53,8 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
         const { index } = element[0];
         const nature = data.labels[index];
 
+        if (nature === 'OTROS') return;
+
         if (isMain) {
             setFilters((data) => ({
                 ...data,
@@ -60,7 +62,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                     ...data.graph,
                     reports: {
                         ...data.graph?.reports,
-                        nature: nature === 'OTROS' ? '' : nature,
+                        nature: nature,
                     },
                 },
             }));
@@ -69,7 +71,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                 ...data,
                 graphs: data.graphs?.map(graph => graph.id === filters.id ? {
                     ...graph,
-                    reports: { ...graph.reports, nature: nature === 'OTROS' ? '' : nature }
+                    reports: { ...graph.reports, nature: nature }
                 } : graph)
             }));
         }
@@ -99,15 +101,28 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                 return item ? item.data : 0;
             }
         });
+
+        const finalLabels = other > 0 ? [...filtered, 'OTROS'] : filtered;
+        const finalValues = other > 0 ? [...values.filter(d => d !== 0), other] : values;
+
+        const selectedNature = filters.reports?.nature;
+
         return {
-            labels: other > 0 ? [...filtered, 'OTROS'] : filtered,
+            labels: finalLabels,
             datasets: [{
-                data: other > 0 ? [...values.filter(d => d !== 0), other] : values,
+                data: finalValues,
                 backgroundColor: other > 0 ? [...filtered.map((_, i) => transparentize(PALLETTE[i % PALLETTE.length])), '#F3F4F6'] : labels.map((_, i) => transparentize(PALLETTE[i % PALLETTE.length])),
                 borderColor: other > 0 ? [...filtered.map((_, i) => PALLETTE[i % PALLETTE.length]), '#9CA3AF'] : labels.map((_, i) => PALLETTE[i % PALLETTE.length]),
+                offset: finalLabels.map((label) => {
+                    return selectedNature && label === selectedNature ? 15 : 0;
+                }),
+                borderWidth: finalLabels.map((label) => {
+                    return selectedNature && label === selectedNature ? 2 : 1;
+                }),
             }] as ChartDataset<'doughnut', number[]>[]
         };
     }, [graph, labels]);
+
 
     const options = {
         responsive: true,

@@ -20,7 +20,6 @@ return new class extends Migration
             $table->boolean('protection_given')->default(false);
             $table->string('cause', 50)->nullable();
             $table->string('instrument', 50)->nullable();
-            $table->timestamps();
         });
     }
 

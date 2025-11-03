@@ -2,16 +2,25 @@
 
 namespace App\Imports\FELCC;
 
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\OnEachRow;
 use Maatwebsite\Excel\Concerns\SkipsOnFailure;
+use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\WithStartRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 use Maatwebsite\Excel\Row;
 use Maatwebsite\Excel\Validators\Failure;
 
-class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, WithValidation
+
+class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, WithValidation, WithChunkReading
 {
     private $errors = [];
+    private $people = [];
+
+    public function chunkSize(): int
+    {
+        return 2000;
+    }
 
     public function startRow(): int
     {
@@ -167,9 +176,29 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
         $row = $row->toArray();
         $report = ReportImport::createReport($row);
         $complement = ComplementImport::createComplement($row, $report);
-        PersonImport::createPerson($row, 'VICTIMA', $complement);
-        PersonImport::createPerson($row, 'SINDICADO', $complement);
+        $victim = PersonImport::createPerson($row, 'VICTIMA', $complement);
+        $syndicated = PersonImport::createPerson($row, 'SINDICADO', $complement);
+        if ($victim) $this->people[] = $victim->id;
+        if ($syndicated) $this->people[] = $syndicated->id;
         PropertiesImport::createProperties($row, $complement);
+    }
+
+    public function __destruct()
+    {
+        if (!empty($this->people)) $this->attachUnitsInBulk(array_unique($this->people), 'felcc');
+    }
+
+    private function attachUnitsInBulk(array $people, string $unit)
+    {
+        $records = array_map(fn($id) => [
+            'person_id' => $id,
+            'unit' => $unit,
+        ], $people);
+
+        DB::table('person_units')->upsert(
+            $records,
+            ['person_id', 'unit']
+        );
     }
 
     public function onFailure(Failure ...$failures)

@@ -9,8 +9,6 @@ import { StatisticsFilters } from "@/types/modules/statistics/general";
 import { GraphsData } from "@/types/modules/statistics/graphs";
 import { NaturesCount } from "@/types/modules/statistics/heatmap";
 
-//TODO: Add a function to change the heatmap points for markers
-
 export default function Index({ counts, coords, natures, graph, filters }: { counts: ReportsCount[]; coords: HeatmapData[]; natures: NaturesCount[]; graph: GraphsData; filters: StatisticsFilters }) {
     return (
         <AppLayout title="Denuncias" page="statistics">
