@@ -3,15 +3,16 @@ import Searchbar from "../../ui/searchbar";
 import Section from "../../ui/section";
 import Table from "../../ui/table";
 import { searchRecordsField } from "@/lib/utils/api";
-import { Icon } from "../../ui/icon";
 import { CircleX } from "lucide-react";
 import { formatDateTime } from "@/lib/utils/common";
 import { ReportRow } from "@/types/modules/reports/reports";
 import { useReportContext } from "@/lib/hooks/use-report-context";
+import Icon from "@/components/ui/icon";
 
-export default function RelatedReportsForm({ reports = null }: { reports?: ReportRow[] | null }) {
+const RelatedReportsForm = ({ reports }: { reports: ReportRow[] }) => {
+
     const { setReport } = useReportContext();
-    const [relatedReports, setRelatedReports] = useState<ReportRow[]>(reports ?? []);
+    const [relatedReports, setRelatedReports] = useState<ReportRow[]>(reports);
 
     const searchFunction = useCallback((prompt: string) => {
         return searchRecordsField(
@@ -99,3 +100,5 @@ export default function RelatedReportsForm({ reports = null }: { reports?: Repor
         </>
     )
 }
+
+export default RelatedReportsForm;

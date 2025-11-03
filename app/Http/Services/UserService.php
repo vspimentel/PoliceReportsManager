@@ -111,9 +111,10 @@ class UserService
         }
     }
 
-    public static function resetPassword(User $user, Collection $data)
+    public static function updatePassword(User $user, Collection $data)
     {
         try {
+            $data = User::validatePassword($data->all());
             $user->password = bcrypt($data->get('password'));
             $user->save();
             return $user;
@@ -139,35 +140,6 @@ class UserService
             $user->status = true;
             $user->save();
             return $user;
-        } catch (Exception $e) {
-            throw $e;
-        }
-    }
-
-    public static function assignTemporaryPermissions(User $user, Collection $data)
-    {
-        try {
-            $data = TemporaryPermission::validate($data->all());
-
-            $action = $data->get('action');
-            $module = $data->get('module');
-            $permission = "{$module}.{$action}";
-
-            [$value, $unit] = explode('_', $data->get('time'));
-            $expiresAt = $unit === 'hours' ? now()->addHours((int)$value) : now()->addDays((int)$value);
-
-            $target = $data->get('target') ? UserUpdate::getTarget($data->get('module'), $data->get('target')) : null;
-
-            $user->assignTemporaryPermission($permission, $data->get('unit'), $expiresAt, $target);
-        } catch (Exception $e) {
-            throw $e;
-        }
-    }
-
-    public static function removeTemporaryPermission(User $user, int $id)
-    {
-        try {
-            $user->temporaryPermissions()->where('id', $id)->delete();
         } catch (Exception $e) {
             throw $e;
         }

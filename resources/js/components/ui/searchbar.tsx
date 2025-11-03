@@ -1,11 +1,11 @@
 import { forwardRef, useRef, useState, useImperativeHandle } from 'react'
-import { Input } from './input'
 import { cn } from '@/lib/utils/common'
 import { useQuery } from '@tanstack/react-query'
 import useDebounce from '@/lib/hooks/use-debounce'
 import { MoonLoader } from "react-spinners";
-import { Icon } from './icon'
 import { Search } from 'lucide-react'
+import Input from './input';
+import Icon from './icon';
 
 export interface SearchbarRef {
     setValue: (value: string) => void;

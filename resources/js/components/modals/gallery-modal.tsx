@@ -4,21 +4,15 @@ import Modal from '@/components/ui/modal';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import { GalleryImage } from '@/types/components/images';
 
-export default function GalleryModal({
-    show,
-    onClose,
-    images,
-    currentImage,
-    onImageChange
-}: {
+type GalleryModalProps = {
     show: boolean;
     onClose: () => void;
     images: GalleryImage[];
     currentImage: number;
     onImageChange: (index: number) => void;
-}) {
-    if (images.length === 0) return null;
+}
 
+const GalleryModal = ({ show, onClose, images, currentImage, onImageChange }: GalleryModalProps) => {
     return (
         <Modal show={show} onClose={onClose} maxWidth="md">
             <DownloadButton
@@ -43,3 +37,5 @@ export default function GalleryModal({
         </Modal>
     );
 }
+
+export default GalleryModal;

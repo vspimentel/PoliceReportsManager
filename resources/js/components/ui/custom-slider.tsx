@@ -1,11 +1,11 @@
 import { DB_IMAGE_PATH } from "@/lib/constants";
-import { Image } from "@/types/components/images";
 import Slider from "react-slick";
-import { Icon } from "./icon";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
+import { GalleryImage } from "@/types/components/images";
+import Icon from "./icon";
 
-const CustomSlider = ({ images, initialSlide, onChange }: { images: Image[]; initialSlide: number; onChange?: (image: number) => void }) => {
+const CustomSlider = ({ images, initialSlide, onChange }: { images: GalleryImage[]; initialSlide: number; onChange?: (image: number) => void }) => {
     const sliderRef = useRef<Slider | null>(null);
 
     return (

@@ -21,6 +21,7 @@ Route::controller(SessionController::class)->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/profile', 'show')->name('profile');
         Route::post('/logout', 'destroy')->name('logout');
+        Route::put('/password', 'update')->name('password');
     });
 });
 Route::middleware('auth')->group(

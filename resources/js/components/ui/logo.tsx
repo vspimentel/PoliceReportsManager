@@ -1,7 +1,7 @@
 import { APP_IMAGE_PATH } from "@/lib/constants"
 import { cn } from "@/lib/utils/common"
 
- export default function Logo({ className }: { className?: string }) {
+const Logo = ({ className }: { className?: string }) => {
     return (
         <div className={cn("flex gap-2", className)}>
             <img src={`${APP_IMAGE_PATH}/logo.png`} alt="Logo" className="h-12" />
@@ -13,3 +13,5 @@ import { cn } from "@/lib/utils/common"
 
     )
 }
+
+export default Logo;

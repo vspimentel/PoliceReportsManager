@@ -1,5 +1,4 @@
 import Button from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
 import Modal from '@/components/ui/modal';
 import { importExcel } from '@/lib/utils/api';
 import { showToast } from '@/lib/utils/common';
@@ -9,20 +8,18 @@ import { useCallback, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import { MoonLoader } from 'react-spinners';
 import { REPORT_TYPES } from '@/lib/constants';
+import Icon from '../ui/icon';
 
-export default function ImportModal({
-    show,
-    onClose,
-    file,
-    setFile,
-    unit,
-}: {
+type ImportModalProps = {
+
     show: boolean;
     onClose: () => void;
     file: { bin: File, name: string, rows: number } | null;
     setFile: (file: { bin: File, name: string, rows: number } | null) => void;
     unit: string;
-}) {
+}
+
+const ImportModal = ({ show, onClose, file, setFile, unit }: ImportModalProps) => {
     const token = usePage().props.csrf as string;
 
     const [imported, setImported] = useState<number>(-1);
@@ -130,3 +127,5 @@ export default function ImportModal({
     );
 }
 
+
+export default ImportModal;

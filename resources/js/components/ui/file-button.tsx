@@ -2,7 +2,6 @@ import { LucideProps } from "lucide-react";
 import { ComponentType, forwardRef, useImperativeHandle, useRef } from "react";
 import Button from "./button";
 
-
 interface FileButtonProps extends React.InputHTMLAttributes<HTMLInputElement> {
     icon?: ComponentType<LucideProps>;
 }
@@ -36,7 +35,5 @@ const FileButton = forwardRef<FileButtonRef, FileButtonProps>(({ children, class
         </div>
     );
 });
-
-FileButton.displayName = 'FileButton';
 
 export default FileButton;

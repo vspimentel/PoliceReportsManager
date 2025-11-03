@@ -13,8 +13,6 @@ import { User } from "@/types/modules/users/user";
 import { useForm } from "@inertiajs/react";
 import { useCallback, useEffect, useRef } from "react";
 
-//TODO: Don't show the profiles without reports that aren't eliminated 
-
 const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean, onClose: () => void, user: User }) => {
 
     const { data: permission, setData, post, processing } = useForm<TemporaryPermissionForm>({

@@ -36,6 +36,11 @@ export type UserForm = {
     permissions: PermissionForm[];
 };
 
+export type PasswordForm = {
+    password: string;
+    password_confirmation: string;
+};
+
 export type UserRow = {
     id: number;
     name: string;

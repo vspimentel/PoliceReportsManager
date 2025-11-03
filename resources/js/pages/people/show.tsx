@@ -1,5 +1,4 @@
 import Button from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
 import AppLayout from '@/layouts/app-layout';
 import { calculateAge, formatDate, formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { Person } from '@/types/modules/people/people';
@@ -17,6 +16,7 @@ import PivotData from '@/components/people/show/pivots/pivot-data';
 import EditModal from '@/components/people/edit/edit-modal';
 import { AnyPivot, FELCCPivot } from '@/types/modules/people/pivots';
 import CanAccess from '@/components/ui/can-access';
+import Icon from '@/components/ui/icon';
 
 export default function Show({ person, success, errors }: { person: Person<AnyPivot>, success: string | null, errors: Record<string, any> }) {
 

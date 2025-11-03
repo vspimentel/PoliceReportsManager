@@ -4,15 +4,15 @@ import {
     Transition,
     TransitionChild,
 } from "@headlessui/react";
-import { Icon } from "./icon";
 import { X } from "lucide-react";
 import { useEffect } from "react";
 import { usePageContext } from "@/lib/hooks/use-page-context";
 import { cn } from "@/lib/utils/common";
+import Icon from "./icon";
 
-export default function Modal({
+const Modal = ({
     children, className, show = false, maxWidth = "2xl", onClose = () => { }
-}: { children: React.ReactNode, className?: string, show?: boolean, maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl", onClose?: () => void }) {
+}: { children: React.ReactNode, className?: string, show?: boolean, maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl", onClose?: () => void }) => {
 
     const maxWidthClass = {
         sm: "sm:max-w-sm",
@@ -70,3 +70,5 @@ export default function Modal({
         </Transition>
     );
 }
+
+export default Modal;

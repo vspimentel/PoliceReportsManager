@@ -4,9 +4,8 @@ import SubjectsComplementForm from '@/components/reports/create/subjects-complem
 import Button from '@/components/ui/button';
 import { confirm } from '@/components/ui/confirmation';
 import DateTimeInput from '@/components/ui/datetime_input';
-import { Icon } from '@/components/ui/icon';
+import Icon from '@/components/ui/icon';
 import ImagesInput from '@/components/ui/images-input';
-import { Input } from '@/components/ui/input';
 import InputAutocomplete from '@/components/ui/input-autocomplete';
 import InputLabel from '@/components/ui/input-label';
 import Section from '@/components/ui/section';
@@ -179,10 +178,10 @@ export default function Create({ _report, errors, success }: { _report: Report<A
                         <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
                             <div className="flex w-full items-center justify-between">
                                 <div className="font-inria text-2xl">Denuncia: Caso de la FELCC</div>
-                                <div className="flex gap-4">
-                                    <div className="font-inria text-xl whitespace-nowrap">N° del caso:</div>
-                                    <Input className="w-45" name='report_code' error={!!errors.report_code} value={report.report_code} onChange={handleChange} />
-                                </div>
+                                <InputLabel className='w-95' horizontal={true}>
+                                    <InputLabel.Label htmlFor='report_code' className="font-inria text-xl">Cod. de la denuncia:</InputLabel.Label>
+                                    <InputLabel.Field name='report_code' error={!!errors.report_code} value={report.report_code} onChange={handleChange} />
+                                </InputLabel>
                             </div>
                             <Section title="Datos temporales">
                                 <div className="grid w-full grid-cols-3 gap-2">

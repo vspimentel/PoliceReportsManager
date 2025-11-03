@@ -2,8 +2,8 @@ import { formatDateTime } from '@/lib/utils/common';
 import Field from '../../ui/field';
 import { User2Icon } from 'lucide-react';
 import { DB_IMAGE_PATH, UNITS } from '@/lib/constants';
-import { Icon } from '@/components/ui/icon';
 import { User } from '@/types/modules/users/user';
+import Icon from '@/components/ui/icon';
 
 const UserData = ({ user }: { user: User }) => {
     return (

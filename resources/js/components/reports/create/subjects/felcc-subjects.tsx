@@ -1,10 +1,9 @@
 import PersonForm from '@/components/people/create/person-form';
 import CheckboxLabel from '@/components/ui/checkbox-label';
-import { Icon } from '@/components/ui/icon';
 import InputLabel from '@/components/ui/input-label';
 import Select from '@/components/ui/select';
 import { extractValueFromEvent } from '@/lib/utils/common';
-import { FELCCPivot, PersonForm as PersonFormType } from '@/types/modules/people/people';
+import { PersonForm as PersonFormType } from '@/types/modules/people/people';
 import { FELCCComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { PlusCircleIcon } from 'lucide-react';
@@ -13,8 +12,10 @@ import Section from '../../../ui/section';
 import { SetDataAction, usePage } from '@inertiajs/react';
 import { getPeopleForm } from '@/lib/utils/typing-person';
 import { useReportContext } from '@/lib/hooks/use-report-context';
+import { FELCCPivot } from '@/types/modules/people/pivots';
+import Icon from '@/components/ui/icon';
 
-export default function FELCCSubjectsForm() {
+const FELCCSubjectsForm = () => {
 
     const errors = usePage().props.errors as Record<string, string>;
 
@@ -171,3 +172,5 @@ export default function FELCCSubjectsForm() {
         </>
     );
 }
+
+export default FELCCSubjectsForm;

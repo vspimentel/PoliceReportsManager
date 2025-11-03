@@ -10,7 +10,7 @@ import { ReportForm } from '@/types/modules/reports/reports';
 import { SetDataAction, usePage } from '@inertiajs/react';
 import { useCallback } from 'react';
 
-export default function PivotFELCVForm({ index, person, }: { index: number | string; person: PersonForm<FELCVPivot>; }) {
+const PivotFELCVForm = ({ index, person, }: { index: number | string; person: PersonForm<FELCVPivot>; }) => {
 
     const errors = usePage().props.errors as Record<string, string>;
 
@@ -155,3 +155,5 @@ export default function PivotFELCVForm({ index, person, }: { index: number | str
         </>
     );
 }
+
+export default PivotFELCVForm;

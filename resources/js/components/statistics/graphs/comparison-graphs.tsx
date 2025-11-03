@@ -4,7 +4,6 @@ import Select from "../../ui/select";
 import { GraphFilters } from "@/types/modules/statistics/graphs";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useEffect, useState } from "react";
-import { Icon } from "../../ui/icon";
 import { XCircle } from "lucide-react";
 import { cn, convertToParams } from "@/lib/utils/common";
 import ReportsGraph from "../reports/reports-graph";
@@ -13,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import { getGraphStatistics, getGraphStatisticsFilters } from "@/lib/utils/api";
 import { GraphContextProvider } from "@/lib/contexts/graph-context";
+import Icon from "@/components/ui/icon";
 
 const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: ReportsCount[] }) => {
 

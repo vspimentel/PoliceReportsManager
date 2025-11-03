@@ -1,4 +1,3 @@
-import { Icon } from '@/components/ui/icon';
 import Select from '@/components/ui/select';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import { getPersonByCI } from '@/lib/utils/api';
@@ -17,8 +16,9 @@ import PivotForm from './pivots/pivot-form';
 import { usePage } from '@inertiajs/react';
 import { useReportContext } from '@/lib/hooks/use-report-context';
 import { AnyPivot } from '@/types/modules/people/pivots';
+import Icon from '@/components/ui/icon';
 
-export default function PersonForm({ children, index, person }: { children?: React.ReactNode; index: number | string; person: PersonFormType<AnyPivot>; }) {
+const PersonForm = ({ children, index, person }: { children?: React.ReactNode; index: number | string; person: PersonFormType<AnyPivot>; }) => {
 
     const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
     const [query, setQuery] = useState('');
@@ -291,3 +291,5 @@ export default function PersonForm({ children, index, person }: { children?: Rea
         </div>
     );
 }
+
+export default PersonForm;

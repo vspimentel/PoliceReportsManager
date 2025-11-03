@@ -1,5 +1,3 @@
-import { Icon } from '@/components/ui/icon';
-import { Input } from '@/components/ui/input';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
@@ -16,6 +14,8 @@ import CheckboxLabel from '@/components/ui/checkbox-label';
 import Button from '@/components/ui/button';
 import CreateModal from '@/components/users/create/create-modal';
 import CanDo from '@/components/ui/can-do';
+import InputLabel from '@/components/ui/input-label';
+import Icon from '@/components/ui/icon';
 
 export default function Index({ users, filters, success, errors }: { users: UsersResponse, filters: UsersFilters, success: string | null, errors: Record<string, any> }) {
 
@@ -104,14 +104,16 @@ export default function Index({ users, filters, success, errors }: { users: User
         <AppLayout title="Usuarios" page="users">
             <AppLayout.Sidebar>
                 <div className="text-lg">Búsqueda</div>
-                <Input
-                    type="text"
-                    name="prompt"
-                    onKeyDown={handleKeyDown}
-                    icon={Search}
-                    placeholder="Buscar usuario..."
-                    defaultValue={data.prompt}
-                />
+                <InputLabel>
+                    <InputLabel.Field
+                        type="text"
+                        name="prompt"
+                        onKeyDown={handleKeyDown}
+                        icon={Search}
+                        placeholder="Buscar usuario..."
+                        defaultValue={data.prompt}
+                    />
+                </InputLabel>
                 <div className="text-lg">Roles</div>
                 <div className='w-full grid grid-cols-2 gap-1'>
                     {Object.entries(ROLES).map(([key, role]) => (

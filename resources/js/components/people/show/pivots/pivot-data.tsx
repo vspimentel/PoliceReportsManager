@@ -3,7 +3,7 @@ import PivotFELCCData from './pivot-felcc-data';
 import PivotFELCVData from './pivot-felcv-data';
 import { AnyPivot, FELCCPivot, FELCVPivot } from '@/types/modules/people/pivots';
 
-export default function PivotData({ person, type }: { person: Person<AnyPivot>, type: string }) {
+const PivotData = ({ person, type }: { person: Person<AnyPivot>, type: string }) => {
     return (
         <>
             {type === 'felcc' && <PivotFELCCData person={person as Person<FELCCPivot>} />}
@@ -11,3 +11,5 @@ export default function PivotData({ person, type }: { person: Person<AnyPivot>, 
         </>
     )
 }
+
+export default PivotData;

@@ -8,8 +8,10 @@ import { useCallback, useEffect } from "react";
 
 const ResetPasswordAction = ({ user }: { user: User }) => {
 
+    const firstLetters = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
     const { put, processing } = useForm({
-        password: user.ci,
+        password: `${firstLetters}-${user.ci}`,
     });
 
     const handleReset = useCallback(async (e: React.FormEvent<HTMLButtonElement>) => {
@@ -41,7 +43,7 @@ const ResetPasswordAction = ({ user }: { user: User }) => {
                     Reiniciar contraseña
                 </div>
                 <div className='text-xs text-gray-600'>
-                    Se asignará el CI del usuario como contraseña temporal.
+                    Se asignará el las iniciales y el CI del usuario como contraseña temporal ({firstLetters}-{user.ci}).
                 </div>
             </div>
             <Button icon={Lock} onClick={handleReset} className="border-primary-700 text-primary-700 border w-38 px-2 py-1 bg-white text-xs">

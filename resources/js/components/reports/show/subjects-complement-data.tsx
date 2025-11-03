@@ -3,7 +3,7 @@ import { Report } from "@/types/modules/reports/reports";
 import SubjectsData from "./subjects/subjects-data";
 import ComplementData from "./complements/complement-data";
 
-export default function SubjectsComplementData({ report }: { report: Report<AnyComplement> }) {
+const SubjectsComplementData = ({ report }: { report: Report<AnyComplement> }) => {
     return (
         <>
             <ComplementData report={report} />
@@ -11,3 +11,5 @@ export default function SubjectsComplementData({ report }: { report: Report<AnyC
         </>
     )
 }
+
+export default SubjectsComplementData;

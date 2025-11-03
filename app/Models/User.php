@@ -5,6 +5,7 @@ namespace App\Models;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Validation\Rules\Password;
 
 class User extends Authenticatable
 {
@@ -50,7 +51,6 @@ class User extends Authenticatable
         $rules = [
             'email' => 'string|max:200|unique:users,email' . ($update ? ",{$data['id']}" : ''),
             'name' => 'required|string|max:200',
-            'password' => 'nullable|string|max:200|min:8|confirmed',
             'photo' => 'nullable|array|max:200',
             'phone' => 'required|string|max:20',
             'ci' => 'required|string|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/|unique:users,ci' . ($update ? ",{$data['id']}" : ''),
@@ -63,7 +63,6 @@ class User extends Authenticatable
         $attributes = [
             'email' => 'correo electrónico',
             'name' => 'nombres y apellidos',
-            'password' => 'contraseña',
             'photo' => 'foto',
             'phone' => 'número de teléfono',
             'ci' => 'CI/Pasaporte',
@@ -71,6 +70,19 @@ class User extends Authenticatable
             'role' => 'rol',
             'unit' => 'unidad',
             'permissions' => 'permisos',
+        ];
+
+        return collect(validator($data, $rules, [], $attributes)->validate());
+    }
+
+    public static function validatePassword(array $data)
+    {
+        $rules = [
+            'password' => ['required', Password::min(8)->letters()->numbers()->symbols()],
+        ];
+
+        $attributes = [
+            'password' => 'contraseña',
         ];
 
         return collect(validator($data, $rules, [], $attributes)->validate());

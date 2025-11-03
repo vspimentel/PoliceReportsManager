@@ -2,8 +2,7 @@ import GoogleMap from '@/components/maps/google-map';
 import Button from '@/components/ui/button';
 import CanDo from '@/components/ui/can-do';
 import CheckboxLabel from '@/components/ui/checkbox-label';
-import { Icon } from '@/components/ui/icon';
-import { Input } from '@/components/ui/input';
+import Icon from '@/components/ui/icon';
 import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
@@ -101,14 +100,16 @@ export default function Index({ reports, coords, filters, success }: { reports: 
         <AppLayout title="Denuncias" page="reports">
             <AppLayout.Sidebar>
                 <div className="text-lg">Búsqueda</div>
-                <Input
-                    type="text"
-                    name="prompt"
-                    onKeyDown={handleKeyDown}
-                    icon={Search}
-                    placeholder="Buscar denuncia..."
-                    defaultValue={data.prompt}
-                />
+                <InputLabel>
+                    <InputLabel.Field
+                        type="text"
+                        name="prompt"
+                        onKeyDown={handleKeyDown}
+                        icon={Search}
+                        placeholder="Buscar denuncia..."
+                        defaultValue={data.prompt}
+                    />
+                </InputLabel>
                 <div className="text-lg">Fecha del hecho</div>
                 <div className="grid grid-cols-2 gap-2">
                     <InputLabel>

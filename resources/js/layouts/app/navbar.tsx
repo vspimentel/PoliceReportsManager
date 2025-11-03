@@ -1,5 +1,5 @@
 import CanDo from '@/components/ui/can-do';
-import { Icon } from '@/components/ui/icon';
+import Icon from '@/components/ui/icon';
 import Logo from '@/components/ui/logo';
 import { UNITS } from '@/lib/constants';
 import { useAuth } from '@/lib/hooks/use-auth';
@@ -7,7 +7,7 @@ import { Link, router } from '@inertiajs/react';
 import { ChevronDown, LogOut, User, User2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-export default function Navbar({ page }: { page: string }) {
+const Navbar = ({ page }: { page: string }) => {
 
     const { user } = useAuth();
     const [showMenu, setShowMenu] = useState(false);
@@ -110,3 +110,5 @@ export default function Navbar({ page }: { page: string }) {
         </div>
     );
 }
+
+export default Navbar;

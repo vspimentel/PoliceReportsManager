@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils/common";
-import { Icon } from "./icon";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { createContext, useContext } from "react";
 import { AnyFilters } from "@/types/components/filters";
+import Icon from "./icon";
 
 const Table = ({ children }: { children: React.ReactNode }) => {
     return <table className={cn('w-full table-fixed border-separate border-spacing-y-1.5')}>{children}</table>;

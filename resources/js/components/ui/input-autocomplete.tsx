@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react'
-import { Input } from './input'
 import { cn } from '@/lib/utils/common'
 import { useQuery } from '@tanstack/react-query'
 import useDebounce from '@/lib/hooks/use-debounce'
 import { MoonLoader } from "react-spinners";
 import { searchRecordsField } from '@/lib/utils/api'
-import { Icon } from './icon'
 import { WholeWord } from 'lucide-react'
+import Input from './input';
+import Icon from './icon';
 
-export default function InputAutocomplete({ route, name, value, error = false, onChange, ...props }: React.ComponentProps<'input'> & { route: string, name: string, value?: string, error?: boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
+const InputAutocomplete = ({ route, name, value, error = false, onChange, ...props }: React.ComponentProps<'input'> & { route: string, name: string, value?: string, error?: boolean, onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }) => {
   const [query, setQuery] = useState(value ?? '')
   const [isFocused, setIsFocused] = useState(false)
   const [highlighted, setHighlighted] = useState(0)
@@ -87,3 +87,5 @@ export default function InputAutocomplete({ route, name, value, error = false, o
     </div>
   )
 }
+
+export default InputAutocomplete;

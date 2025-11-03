@@ -9,7 +9,7 @@ import { ReportForm } from "@/types/modules/reports/reports";
 import { SetDataAction, usePage } from "@inertiajs/react";
 import { useCallback } from "react";
 
-export default function ComplementFELCVForm() {
+const ComplementFELCVForm = () => {
 
     const errors = usePage().props.errors as Record<string, string>;
 
@@ -80,3 +80,5 @@ export default function ComplementFELCVForm() {
         </>
     )
 }
+
+export default ComplementFELCVForm;

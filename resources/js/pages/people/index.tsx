@@ -1,5 +1,3 @@
-import { Icon } from '@/components/ui/icon';
-import { Input } from '@/components/ui/input';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
@@ -13,6 +11,8 @@ import ToggleButton from '@/components/ui/toggle-button';
 import { DB_IMAGE_PATH } from '@/lib/constants';
 import useLoader from '@/lib/hooks/use-loader';
 import { PeopleFilters, PeopleResponse } from '@/types/modules/people/people';
+import Icon from '@/components/ui/icon';
+import InputLabel from '@/components/ui/input-label';
 
 export default function Index({ people, filters, success }: { people: PeopleResponse, filters: PeopleFilters, success: string | null }) {
 
@@ -83,14 +83,16 @@ export default function Index({ people, filters, success }: { people: PeopleResp
         <AppLayout title="Perfiles" page="people">
             <AppLayout.Sidebar>
                 <div className="text-lg">Búsqueda</div>
-                <Input
-                    type="text"
-                    name="prompt"
-                    onKeyDown={handleKeyDown}
-                    icon={Search}
-                    placeholder="Buscar perfil..."
-                    defaultValue={data.prompt}
-                />
+                <InputLabel>
+                    <InputLabel.Field
+                        type="text"
+                        name="prompt"
+                        onKeyDown={handleKeyDown}
+                        icon={Search}
+                        placeholder="Buscar perfil..."
+                        defaultValue={data.prompt}
+                    />
+                </InputLabel>
                 <div className='flex w-full justify-between items-baseline'>
                     <div className='text-lg'>Edad</div>
                     <div className='text-xs italic' ref={ageRef}>0 - 120 años</div>

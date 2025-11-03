@@ -6,7 +6,6 @@ import Button from '@/components/ui/button';
 import { confirm } from '@/components/ui/confirmation';
 import Field from '@/components/ui/field';
 import FieldCol from '@/components/ui/field-col';
-import { Icon } from '@/components/ui/icon';
 import Section from '@/components/ui/section';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
@@ -22,6 +21,7 @@ import axios from 'axios';
 import JSZip from 'jszip';
 import useLoader from '@/lib/hooks/use-loader';
 import CanAccess from '@/components/ui/can-access';
+import Icon from '@/components/ui/icon';
 
 export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
 

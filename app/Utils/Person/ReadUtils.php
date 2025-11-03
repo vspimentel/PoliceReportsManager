@@ -15,6 +15,8 @@ class ReadUtils
 {
     public static function filterPeople($people, Request $request)
     {
+        $people->where('reports', '>', 0);
+
         if ($request->filled('prompt'))
             $people->where('name', 'like', "%{$request->prompt}%")
                 ->orWhere('ci', 'like', "%{$request->prompt}%")

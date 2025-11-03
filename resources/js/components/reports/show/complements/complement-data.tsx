@@ -3,7 +3,7 @@ import { Report } from "@/types/modules/reports/reports";
 import FELCCComplementData from "./felcc-complement-data";
 import FELCVComplementData from "./felcv-complement-data";
 
-export default function ComplementData({ report }: { report: Report<AnyComplement> }) {
+const ComplementData = ({ report }: { report: Report<AnyComplement> }) => {
     return (
         <>
             {report.report_unit === 'felcc' && <FELCCComplementData report={report as Report<FELCCComplement>} />}
@@ -11,3 +11,5 @@ export default function ComplementData({ report }: { report: Report<AnyComplemen
         </>
     )
 }
+
+export default ComplementData;

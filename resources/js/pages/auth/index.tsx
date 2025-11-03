@@ -1,6 +1,7 @@
 import Button from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
+import Icon from "@/components/ui/icon";
 import InputLabel from "@/components/ui/input-label";
+import InputPassword from "@/components/ui/input-password";
 import { APP_IMAGE_PATH } from "@/lib/constants";
 import { cn, extractValueFromEvent, showToast } from "@/lib/utils/common";
 import { Head, useForm, usePage } from "@inertiajs/react";
@@ -76,7 +77,7 @@ export default function Index({ errors }: { errors: Record<string, string> }) {
                             )}>
                                 <Icon iconNode={Lock} className="w-6 h-6" />
                             </div>
-                            <InputLabel.Field onChange={handleChange} onKeyDown={handleKeyDown} error={!!errors.password} inputClassName="rounded-l-none h-9 text-base" type="password" name="password" />
+                            <InputPassword onChange={handleChange} onKeyDown={handleKeyDown} error={!!errors.password} className="rounded-l-none h-9 text-base" name="password" />
                         </div>
                     </InputLabel>
                     <Button onClick={onSubmit} className="border-primary-700 border bg-white px-2 w-full py-2 mt-4 text-lg font-inria">

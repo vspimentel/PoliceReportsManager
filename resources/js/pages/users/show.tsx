@@ -1,5 +1,4 @@
 import Button from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
 import AppLayout from '@/layouts/app-layout';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { ArrowLeft, CircleX, Download, Edit, Plus } from 'lucide-react';
@@ -24,6 +23,7 @@ import { AnyComplement } from '@/types/modules/reports/complements';
 import { AnyPivot } from '@/types/modules/people/pivots';
 import { useAuth } from '@/lib/hooks/use-auth';
 import CanDo from '@/components/ui/can-do';
+import Icon from '@/components/ui/icon';
 
 export default function Show({ user, success, errors }: { user: User, success: string | null, errors: Record<string, any> }) {
 

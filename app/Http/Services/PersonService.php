@@ -56,6 +56,9 @@ class PersonService
             ->distinct()
             ->limit(5);
 
+        $people = PersonRead::joinWithCount($people);
+        $people->where('reports', '>', 0);
+
         if ($unit !== 'all') {
             $people->join('person_units', 'people.id', '=', 'person_units.person_id')
                 ->where('person_units.unit', $unit);

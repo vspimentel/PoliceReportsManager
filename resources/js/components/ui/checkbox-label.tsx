@@ -1,5 +1,5 @@
-import { Checkbox } from './checkbox';
 import { cn } from '@/lib/utils/common';
+import Checkbox from './checkbox';
 
 const CheckboxLabel = ({ children }: { children: React.ReactNode }) => {
     return <div className="flex items-center gap-2 select-none cursor-pointer">{children}</div>;

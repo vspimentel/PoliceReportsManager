@@ -1,7 +1,7 @@
 import { type LucideProps } from 'lucide-react';
 import React, { ComponentType } from 'react';
-import { Input } from './input';
 import { cn } from '@/lib/utils/common';
+import Input from './input';
 
 const InputLabel = ({ children, className, horizontal = false }: { children: React.ReactNode; className?: string; horizontal?: boolean }) => {
     return (

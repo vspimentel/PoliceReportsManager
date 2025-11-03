@@ -1,7 +1,7 @@
 import Button from "@/components/ui/button";
 import { confirm } from "@/components/ui/confirmation";
 import FileButton from "@/components/ui/file-button";
-import { Icon } from "@/components/ui/icon";
+import Icon from "@/components/ui/icon";
 import InputAutocomplete from "@/components/ui/input-autocomplete";
 import InputLabel from "@/components/ui/input-label";
 import Modal from "@/components/ui/modal"

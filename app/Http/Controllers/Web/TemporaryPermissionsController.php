@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Helpers\FileTracker;
 use App\Http\Controllers\Controller;
-use App\Http\Services\UserService;
+use App\Http\Services\TemporaryPermissionsService;
 use App\Models\User;
 use Exception;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -22,7 +22,7 @@ class TemporaryPermissionsController extends Controller
 
         DB::beginTransaction();
         try {
-            UserService::assignTemporaryPermissions($user, collect($request->all()));
+            TemporaryPermissionsService::assignTemporaryPermissions($user, collect($request->all()));
             DB::commit();
         } catch (ValidationException $e) {
             DB::rollback();
@@ -40,7 +40,7 @@ class TemporaryPermissionsController extends Controller
 
         DB::beginTransaction();
         try {
-            UserService::removeTemporaryPermission($user, $request->get('id'));
+            TemporaryPermissionsService::removeTemporaryPermission($user, $request->get('id'));
             DB::commit();
             FileTracker::commit();
         } catch (Exception $e) {

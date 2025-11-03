@@ -2,7 +2,7 @@ import ComplementFELCCForm from "./complement-felcc-form";
 import ComplementFELCVForm from "./complement-felcv-form";
 import { useReportContext } from "@/lib/hooks/use-report-context";
 
-export default function ComplementForm() {
+const ComplementForm = () => {
     const { report } = useReportContext();
     return (
         <>
@@ -11,3 +11,5 @@ export default function ComplementForm() {
         </>
     );
 }
+
+export default ComplementForm;

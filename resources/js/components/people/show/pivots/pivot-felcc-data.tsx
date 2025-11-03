@@ -2,7 +2,7 @@ import Field from '@/components/ui/field';
 import { Person } from '@/types/modules/people/people';
 import { FELCCPivot } from '@/types/modules/people/pivots';
 
-export default function PivotFELCCData({ person }: { person: Person<FELCCPivot> }) {
+const PivotFELCCData = ({ person }: { person: Person<FELCCPivot> }) => {
     const snapshot = person.pivot.snapshot;
     return (
         <>
@@ -57,3 +57,5 @@ export default function PivotFELCCData({ person }: { person: Person<FELCCPivot> 
         </>
     );
 }
+
+export default PivotFELCCData;

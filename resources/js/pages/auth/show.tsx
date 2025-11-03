@@ -1,5 +1,4 @@
 import Button from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
 import AppLayout from '@/layouts/app-layout';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { ArrowLeft, Download } from 'lucide-react';
@@ -17,9 +16,9 @@ import { AnyComplement } from '@/types/modules/reports/complements';
 import { AnyPivot } from '@/types/modules/people/pivots';
 import { useAuth } from '@/lib/hooks/use-auth';
 import ChangePasswordAction from '@/components/users/edit/change-password-action';
+import Icon from '@/components/ui/icon';
 
 //TODO: Add user action logs
-//TODO: Add change password functionality
 
 export default function Show({ success, errors }: { success: string | null, errors: Record<string, any> }) {
 

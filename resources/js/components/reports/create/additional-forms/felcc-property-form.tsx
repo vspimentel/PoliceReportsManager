@@ -1,4 +1,4 @@
-import { Icon } from "@/components/ui/icon";
+import Icon from "@/components/ui/icon";
 import InputLabel from "@/components/ui/input-label";
 import Select from "@/components/ui/select";
 import { usePageContext } from "@/lib/hooks/use-page-context";
@@ -12,7 +12,7 @@ import { SetDataAction, usePage } from "@inertiajs/react";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 
-export default function PropertyFELCCForm({ property, index }: { property: FELCCPropertyForm, index: number | string }) {
+const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, index: number | string }) => {
     const errors = usePage().props.errors as Record<string, string>;
 
     const { currencyRates: rates } = usePageContext();
@@ -201,3 +201,5 @@ export default function PropertyFELCCForm({ property, index }: { property: FELCC
         </div>
     )
 }
+
+export default PropertyFELCCForm;

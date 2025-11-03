@@ -66,9 +66,8 @@ class UsersController extends Controller
 
         DB::beginTransaction();
         try {
-
             $user = $request->has('password') ?
-                UserService::resetPassword($user, collect($request->all())) :
+                UserService::updatePassword($user, collect($request->all())) :
                 UserService::updateUser($user, collect($request->all()));
             DB::commit();
             FileTracker::commit();

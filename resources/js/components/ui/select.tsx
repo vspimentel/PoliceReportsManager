@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils/common";
 import { ChevronDown } from "lucide-react";
 import { ReactNode, SelectHTMLAttributes, useRef } from "react";
-import { Icon } from "./icon";
+import Icon from "./icon";
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
     children: ReactNode;

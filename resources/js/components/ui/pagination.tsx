@@ -1,7 +1,7 @@
 import { PaginationData } from '@/types/components/pagination';
 import { Link } from '@inertiajs/react';
 
-export default function Pagination({ data }: { data: PaginationData }) {
+const Pagination = ({ data }: { data: PaginationData }) => {
     return (
         <div className="flex items-center justify-between">
             <div>
@@ -23,3 +23,5 @@ export default function Pagination({ data }: { data: PaginationData }) {
         </div>
     );
 }
+
+export default Pagination;

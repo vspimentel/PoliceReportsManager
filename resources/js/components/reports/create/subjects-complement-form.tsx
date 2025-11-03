@@ -1,7 +1,7 @@
 import ComplementForm from "./complements/complement-form";
 import SubjectsForm from "./subjects/subjects-form";
 
-export default function SubjectsComplementForm() {
+const SubjectsComplementForm = () => {
     return (
         <>
             <ComplementForm />
@@ -9,3 +9,5 @@ export default function SubjectsComplementForm() {
         </>
     );
 }
+
+export default SubjectsComplementForm;

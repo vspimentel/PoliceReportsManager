@@ -1,11 +1,10 @@
 import * as React from 'react';
-
 import { LucideProps } from 'lucide-react';
 import { ComponentType } from 'react';
-import { Icon } from './icon';
 import { cn } from '@/lib/utils/common';
+import Icon from './icon';
 
-function Input({ className, inputClassname, type, icon, error = false, ...props }: React.ComponentProps<'input'> & { icon?: ComponentType<LucideProps>, inputClassname?: string, error?: boolean }) {
+const Input = ({ className, inputClassname, type, icon, error = false, ...props }: React.ComponentProps<'input'> & { icon?: ComponentType<LucideProps>, inputClassname?: string, error?: boolean }) => {
     return (
         <div className={cn("relative w-full", className)}>
             <input
@@ -31,4 +30,4 @@ function Input({ className, inputClassname, type, icon, error = false, ...props 
     );
 }
 
-export { Input };
+export default Input;

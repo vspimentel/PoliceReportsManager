@@ -7,7 +7,7 @@ import CanDo from '@/components/ui/can-do';
 import { confirm } from '@/components/ui/confirmation';
 import DateTimeInput from '@/components/ui/datetime_input';
 import FileButton, { FileButtonRef } from '@/components/ui/file-button';
-import { Icon } from '@/components/ui/icon';
+import Icon from '@/components/ui/icon';
 import ImagesInput from '@/components/ui/images-input';
 import InputAutocomplete from '@/components/ui/input-autocomplete';
 import InputLabel from '@/components/ui/input-label';
@@ -347,7 +347,7 @@ export default function Create({ unit, errors, success }: { unit: string, errors
                                     </InputLabel>
                                 </div>
                             </Section>
-                            <RelatedReportsForm />
+                            <RelatedReportsForm reports={[]} />
                             <SubjectsComplementForm />
                             <Section title="Imágenes relacionadas al caso">
                                 <div className="border-primary-900 w-full rounded-sm border bg-white px-13 py-4">

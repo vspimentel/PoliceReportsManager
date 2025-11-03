@@ -1,4 +1,3 @@
-import { Icon } from "@/components/ui/icon";
 import InputAutocomplete from "@/components/ui/input-autocomplete";
 import InputLabel from "@/components/ui/input-label";
 import Section from "@/components/ui/section";
@@ -11,8 +10,9 @@ import { useCallback } from "react";
 import PropertyFELCCForm from "../additional-forms/felcc-property-form";
 import { getFELCCPropertyForm } from "@/lib/utils/typing-additional";
 import { useReportContext } from "@/lib/hooks/use-report-context";
+import Icon from "@/components/ui/icon";
 
-export default function ComplementFELCCForm() {
+const ComplementFELCCForm = () => {
 
     const errors = usePage().props.errors as Record<string, string>;
 
@@ -124,3 +124,5 @@ export default function ComplementFELCCForm() {
         </>
     )
 }
+
+export default ComplementFELCCForm;
