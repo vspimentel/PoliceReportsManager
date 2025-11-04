@@ -74,7 +74,7 @@ class ReadUtils
         }
 
         if (!empty($allowedReports)) {
-            $reports->orWhereIn('reports.id', $allowedReports);
+            $reports->whereIn('reports.id', $allowedReports);
         }
 
         return $reports;

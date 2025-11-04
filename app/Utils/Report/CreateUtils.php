@@ -6,9 +6,10 @@ use App\Http\Services\FELCCComplementService;
 use App\Http\Services\FELCVComplementService;
 use App\Utils\CommonUtils;
 use App\Models\Report;
-use App\Models\Unit;
 use Exception;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class CreateUtils
 {
@@ -56,6 +57,31 @@ class CreateUtils
             $report->complement()->associate($complement);
             $report->save();
             return $report;
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+
+    public static function createLog(Request $request, Report $report)
+    {
+        try {
+            $request = $request->all();
+            Auth::user()->logs()->create([
+                'action' => 'Registró la denuncia de la unidad ' . Report::REPORT_COMPLEMENTS[$report->report_unit]['name'] . ' con código ' . $report->report_code,
+                'description' => 'Datos: ' . json_encode($request),
+            ]);
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+
+    public static function createImportLog(array $logs, string $unit)
+    {
+        try {
+            Auth::user()->logs()->create([
+                'action' => 'Importó ' . count($logs) . ' denuncias de la unidad ' . $unit,
+                'description' => 'Códigos de denuncias importadas: ' . implode(', ', $logs),
+            ]);
         } catch (Exception $e) {
             throw $e;
         }

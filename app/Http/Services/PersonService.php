@@ -32,8 +32,8 @@ class PersonService
             );
 
         $people = PersonRead::joinWithCount($people);
-        $people = PersonRead::filterAuthorizedPeople($people);
         $people = PersonRead::filterPeople($people, $request);
+        $people = PersonRead::filterAuthorizedPeople($people);
 
         $people->orderBy($request->get('sortBy') ?? 'name', $request->get('order') ?? 'asc');
         return $people->paginate(20)->withQueryString()->onEachSide(1);
@@ -71,7 +71,7 @@ class PersonService
     {
         $reports = PersonRead::filterAuthorizedReports($person->reports())
             ->filter(fn($report) => !$report->deleted)
-            ->map(fn($report) => $report->load('complement.people'));
+            ->map(fn($report) => $report->load('complement.people'))->values();
         $person['reports'] = $reports;
         $person->load('units');
         return $person;
@@ -79,9 +79,7 @@ class PersonService
 
     public static function getPersonByCI($ci)
     {
-        $person = Person::where('ci', $ci)->first();
-        if ($person) return $person;
-        return null;
+        return Person::where('ci', $ci)->first();
     }
 
     public static function createPerson(Collection $data, int|null $index = null)
@@ -92,13 +90,13 @@ class PersonService
             $data->get('photo') && PersonCreate::savePhoto($person, $data->get("photo"));
             return $person;
         } catch (ValidationException $e) {
-            throw $index ? CommonUtils::addIndexToException($e, $index) : $e;
+            throw CommonUtils::addIndexToException($e, $index);
         } catch (Exception $e) {
             throw $e;
         }
     }
 
-    public static function updatePerson(Person $person, Collection $data, int|null $i = null)
+    public static function updatePerson(Person $person, Collection $data, int|null $index = null)
     {
         try {
             $data = Person::validate($data->all(), true);
@@ -108,7 +106,7 @@ class PersonService
             $person->touch();
             return $person;
         } catch (ValidationException $e) {
-            throw $i ? CommonUtils::addIndexToException($e, $i) : $e;
+            throw CommonUtils::addIndexToException($e, $index);
         } catch (Exception $e) {
             throw $e;
         }

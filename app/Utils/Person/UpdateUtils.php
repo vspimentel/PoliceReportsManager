@@ -3,10 +3,13 @@
 namespace App\Utils\Person;
 
 use App\Helpers\FileTracker;
+use App\Models\Log;
 use App\Utils\CommonUtils;
 use App\Models\Person;
 use App\Models\PersonSnapshot;
 use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UpdateUtils
 {
@@ -56,6 +59,19 @@ class UpdateUtils
                 $snapshot->save();
                 return $snapshot;
             }
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+
+    public static function createLog(Request $request, Person $person)
+    {
+        try {
+            $request = $request->except(['_method']);
+            Auth::user()->logs()->create([
+                'action' => 'Editó los datos de perfil con CI ' . $person->ci,
+                'description' => 'Datos: ' . json_encode($request),
+            ]);
         } catch (Exception $e) {
             throw $e;
         }

@@ -63,7 +63,7 @@ export function useAuth() {
         if (isReport(resource)) {
             return [resource.report_unit];
         } else if (isPerson(resource)) {
-            return [...resource.units.map(u => u.name)];
+            return [...resource.units.map(u => u.unit)];
         } else if (isUser(resource)) {
             return [resource.roles[0]?.unit.name];
         } else {

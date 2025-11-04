@@ -28,7 +28,6 @@ export default function Index({ errors }: { errors: Record<string, string> }) {
     });
 
     const onSubmit = useCallback(async (e: React.FormEvent<HTMLButtonElement>) => {
-        console.log(data);
         e.preventDefault();
         post(route('auth'));
     }, [data, post]);

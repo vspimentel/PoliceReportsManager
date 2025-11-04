@@ -27,8 +27,8 @@ class ReportService
             );
 
         $reports = ReportRead::joinWithComplements($reports, ['nature']);
-        $reports = ReportRead::filterAuthorizedReports($reports);
         $reports = ReportRead::filterReports($reports, $request);
+        $reports = ReportRead::filterAuthorizedReports($reports);
 
         if ($request->filled('bounds.sw') && $request->filled('bounds.ne')) {
             $bounds = $request->get('bounds');
@@ -48,8 +48,8 @@ class ReportService
                 'lat'
             );
         $reports = ReportRead::joinWithComplements($reports, ['nature']);
-        $reports = ReportRead::filterAuthorizedReports($reports);
         $reports = ReportRead::filterReports($reports, request());
+        $reports = ReportRead::filterAuthorizedReports($reports);
 
         return $reports->get();
     }
@@ -68,6 +68,7 @@ class ReportService
                     $query->orWhereRaw("UPPER($field) LIKE ?", ["%{$prompt}%"]);
                 }
             })
+            ->where('deleted', false)
             ->distinct()
             ->limit(5);
 
@@ -88,6 +89,7 @@ class ReportService
 
     public static function getReport(Report $report)
     {
+        if ($report->deleted) return null;
         $report = match ($report->report_unit) {
             'felcc' => FELCCComplementService::getFELCCReport($report),
             'felcv' => FELCVComplementService::getFELCVReport($report),

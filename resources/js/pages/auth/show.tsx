@@ -18,15 +18,11 @@ import { useAuth } from '@/lib/hooks/use-auth';
 import ChangePasswordAction from '@/components/users/edit/change-password-action';
 import Icon from '@/components/ui/icon';
 
-//TODO: Add user action logs
-
 export default function Show({ success, errors }: { success: string | null, errors: Record<string, any> }) {
 
     const timestamp = usePage().props.timestamp;
 
     const { user, isPerson, isReport, isUser } = useAuth();
-
-    console.log(user);
 
     useEffect(() => {
         if (success) showToast(success, 'success');
@@ -76,6 +72,10 @@ export default function Show({ success, errors }: { success: string | null, erro
         } else if (isUser(target)) {
             return `Usuario (CI: ${target.ci})`;
         }
+    };
+
+    const handleDownloadLogs = () => {
+        window.location.href = route('logs.index', { user: user!.id });
     };
 
     return (
@@ -159,25 +159,27 @@ export default function Show({ success, errors }: { success: string | null, erro
                                 </Table.Body>
                             </Table>
                         </Section>
-                        <Section
-                            title={"Últimas acciones"}
-                            action={
-                                <Button icon={Download} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Descargar registro</Button>
-                            }
-                        >
-                            <Field>
-                                <Field.Label className="w-1/4">16/02/2023 16:02 p.m.</Field.Label>
-                                <Field.Value className="w-3/4 text-sm">Creación de denuncia del tipo Caso de la FELCC con código 45</Field.Value>
-                            </Field>
-                            <Field>
-                                <Field.Label className="w-1/4">16/02/2023 16:02 p.m.</Field.Label>
-                                <Field.Value className="w-3/4 text-sm">Creación de denuncia del tipo Caso de la FELCC con código 45</Field.Value>
-                            </Field>
-                            <Field>
-                                <Field.Label className="w-1/4">16/02/2023 16:02 p.m.</Field.Label>
-                                <Field.Value className="w-3/4 text-sm">Creación de denuncia del tipo Caso de la FELCC con código 45</Field.Value>
-                            </Field>
-                        </Section>
+                        {user!.logs.length > 0 && (
+                            <Section
+                                title={"Últimas acciones"}
+                                action={
+                                    <Button
+                                        icon={Download}
+                                        className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs"
+                                        onClick={handleDownloadLogs}
+                                    >
+                                        Descargar registro
+                                    </Button>
+                                }
+                            >
+                                {user!.logs.slice(0, 5).map((log) => (
+                                    <Field key={log.id}>
+                                        <Field.Label className="w-1/4">{formatDateTime(log.created_at)}</Field.Label>
+                                        <Field.Value className="w-3/4 text-sm">{log.action}</Field.Value>
+                                    </Field>
+                                ))}
+                            </Section>
+                        )}
                         <Section title='Acciones'>
                             <div className='flex flex-col border border-primary-700 rounded-xs'>
                                 <ChangePasswordAction user={user!} />

@@ -7,6 +7,7 @@ import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import useLoader from "@/lib/hooks/use-loader";
 import { StatisticsContext } from "@/lib/contexts/statistics-context";
 import NatureTree from "./nature-tree";
+import { ControlPosition } from "@vis.gl/react-google-maps";
 
 const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures: NaturesCount[] }) => {
 
@@ -141,11 +142,10 @@ const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures
                 <div className="flex-1 border h-full aspect-video relative">
                     <GoogleMap
                         heatmapData={coords}
-                        mapTypeControl={false}
-                        streetViewControl={false}
                         zoomControl={false}
                         cameraControl={false}
                         controlSize={22}
+                        mapTypeControlOptions={{ position: ControlPosition.TOP_CENTER }}
                         clickableIcons={false}
                         onFullScreenChange={handleFullScreenChange}
                         ref={mapRef}

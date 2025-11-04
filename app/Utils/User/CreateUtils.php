@@ -5,6 +5,8 @@ namespace App\Utils\User;
 use App\Utils\CommonUtils;
 use App\Models\User;
 use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CreateUtils
 {
@@ -31,6 +33,19 @@ class CreateUtils
                 $user->assignPermission($name, $unit);
             }
             return $user;
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+
+    public static function createLog(Request $request, User $user)
+    {
+        try {
+            $request = $request->all();
+            Auth::user()->logs()->create([
+                'action' => 'Registró al usuario con CI ' . $user->ci,
+                'description' => 'Datos: ' . json_encode($request),
+            ]);
         } catch (Exception $e) {
             throw $e;
         }

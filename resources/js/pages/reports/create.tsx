@@ -218,7 +218,7 @@ export default function Create({ unit, errors, success }: { unit: string, errors
                                 <div className="font-inria text-2xl">Denuncia: {REPORT_TYPES[unit].type}</div>
                                 <InputLabel className='w-95' horizontal={true}>
                                     <InputLabel.Label htmlFor='report_code' className="font-inria text-xl">Cod. de la denuncia:</InputLabel.Label>
-                                    <InputLabel.Field name='report_code' error={!!errors.report_code} value={report.report_code} onChange={handleChange} />
+                                    <InputLabel.Field name='report_code' type='number' error={!!errors.report_code} value={report.report_code} onChange={handleChange} />
                                 </InputLabel>
                             </div>
                             <Section title="Datos temporales">

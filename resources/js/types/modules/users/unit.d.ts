@@ -4,3 +4,7 @@ export type Unit = {
     created_at: string;
     updated_at: string;
 };
+
+export type PersonUnit = {
+    unit: string;
+};

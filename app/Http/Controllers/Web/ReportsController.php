@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\DB;
 use Exception;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Validation\ValidationException;
-
+use App\Utils\Report\CreateUtils as ReportCreate;
+use App\Utils\Report\UpdateUtils as ReportUpdate;
+use App\Utils\Report\DeleteUtils as ReportDelete;
 
 class ReportsController extends Controller
 {
@@ -38,6 +40,8 @@ class ReportsController extends Controller
 
         $report = ReportService::getReport($report);
 
+        if (!$report) return redirect()->route('reports.index')->withErrors(['error' => 'La denuncia solicitada no existe o ha sido eliminada.']);
+
         return Inertia::render('reports/show', [
             'report' => $report,
         ]);
@@ -57,6 +61,7 @@ class ReportsController extends Controller
         DB::beginTransaction();
         try {
             $report = ReportService::createReport(collect($request->all()));
+            ReportCreate::createLog($request, $report);
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {
@@ -77,6 +82,8 @@ class ReportsController extends Controller
 
         $report = ReportService::getReport($report);
 
+        if (!$report) return redirect()->route('reports.index')->withErrors(['error' => 'La denuncia solicitada no existe o ha sido eliminada.']);
+
         return Inertia::render('reports/edit', [
             '_report' => $report,
         ]);
@@ -89,6 +96,7 @@ class ReportsController extends Controller
         DB::beginTransaction();
         try {
             $report = ReportService::updateReport(collect($request->all()), $report);
+            ReportUpdate::createLog($request, $report);
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {
@@ -110,6 +118,7 @@ class ReportsController extends Controller
         DB::beginTransaction();
         try {
             ReportService::deleteReport($report);
+            ReportDelete::createLog($report);
             DB::commit();
         } catch (Exception $e) {
             DB::rollback();

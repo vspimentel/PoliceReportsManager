@@ -11,6 +11,8 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Utils\TemporaryPermission\CreateUtils as PermissionCreate;
+use App\Utils\TemporaryPermission\DeleteUtils as PermissionDelete;
 
 class TemporaryPermissionsController extends Controller
 {
@@ -23,6 +25,7 @@ class TemporaryPermissionsController extends Controller
         DB::beginTransaction();
         try {
             TemporaryPermissionsService::assignTemporaryPermissions($user, collect($request->all()));
+            PermissionCreate::createLog($request, $user);
             DB::commit();
         } catch (ValidationException $e) {
             DB::rollback();
@@ -41,6 +44,7 @@ class TemporaryPermissionsController extends Controller
         DB::beginTransaction();
         try {
             TemporaryPermissionsService::removeTemporaryPermission($user, $request->get('id'));
+            PermissionDelete::createLog($user);
             DB::commit();
             FileTracker::commit();
         } catch (Exception $e) {

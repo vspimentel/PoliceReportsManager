@@ -6,13 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Services\UserService;
 use Exception;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use App\Utils\User\UpdateUtils as UserUpdate;
 
 class SessionController extends Controller
 {
@@ -38,6 +38,7 @@ class SessionController extends Controller
         DB::beginTransaction();
         try {
             $user = UserService::updatePassword(Auth::user(), collect($request->all()));
+            UserUpdate::createPasswordLog($user);
             DB::commit();
         } catch (ValidationException $e) {
             DB::rollback();

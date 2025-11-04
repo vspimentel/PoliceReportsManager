@@ -8,7 +8,9 @@ use App\Http\Services\FELCVComplementService;
 use App\Utils\CommonUtils;
 use App\Models\Report;
 use Exception;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class UpdateUtils
 {
@@ -64,6 +66,19 @@ class UpdateUtils
                 'felcv' => FELCVComplementService::updateFELCVComplement($report, $complement),
                 default => throw new Exception('Tipo de denuncia no existente.')
             };
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+
+    public static function createLog(Request $request, Report $report)
+    {
+        try {
+            $request = $request->except(['_method']);
+            Auth::user()->logs()->create([
+                'action' => 'Actualizó los datos de la denuncia de la unidad ' . Report::REPORT_COMPLEMENTS[$report->report_unit]['name'] . ' con código ' . $report->report_code,
+                'description' => 'Datos: ' . json_encode($request),
+            ]);
         } catch (Exception $e) {
             throw $e;
         }

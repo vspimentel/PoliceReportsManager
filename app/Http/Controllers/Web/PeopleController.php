@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use App\Utils\Person\UpdateUtils as PersonUpdate;
 
 class PeopleController extends Controller
 {
@@ -34,6 +35,8 @@ class PeopleController extends Controller
 
         $person = PersonService::getPerson($person);
 
+        if (count($person['reports']) === 0) return redirect()->route('people.index')->withErrors(['error' => 'La persona solicitada no existe o ha sido eliminada.']);
+
         return Inertia::render('people/show', [
             'person' => $person,
         ]);
@@ -46,6 +49,7 @@ class PeopleController extends Controller
         DB::beginTransaction();
         try {
             $person = PersonService::updatePerson($person, collect($request->all()));
+            PersonUpdate::createLog($request, $person);
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {

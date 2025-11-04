@@ -78,7 +78,7 @@ class User extends Authenticatable
     public static function validatePassword(array $data)
     {
         $rules = [
-            'password' => ['required', Password::min(8)->letters()->numbers()->symbols()],
+            'password' => ['required', isset($data['password_confirmation']) ? 'confirmed' : '', Password::min(8)->letters()->numbers()->symbols()],
         ];
 
         $attributes = [
@@ -91,6 +91,11 @@ class User extends Authenticatable
     public function reports()
     {
         return $this->hasMany(Report::class);
+    }
+
+    public function logs()
+    {
+        return $this->hasMany(Log::class)->orderBy('created_at', 'desc');
     }
 
     public function roles()

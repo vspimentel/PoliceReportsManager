@@ -16,6 +16,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
 {
     private $errors = [];
     private $people = [];
+    private $logs = [];
 
     public function chunkSize(): int
     {
@@ -181,6 +182,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
         if ($victim) $this->people[] = $victim->id;
         if ($syndicated) $this->people[] = $syndicated->id;
         PropertiesImport::createProperties($row, $complement);
+        $this->logs[] = $report->report_code;
     }
 
     public function __destruct()
@@ -221,5 +223,10 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
     public function getErrors(): array
     {
         return $this->errors;
+    }
+
+    public function getLogs(): array
+    {
+        return $this->logs;
     }
 }

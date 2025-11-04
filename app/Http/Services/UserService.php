@@ -74,7 +74,8 @@ class UserService
             'roles.permissions.unit',
             'permissions.unit',
             'activeTemporaryPermissions.permission.unit',
-            'activeTemporaryPermissions.target'
+            'activeTemporaryPermissions.target',
+            'logs'
         ]);
 
         return $user;
@@ -84,7 +85,10 @@ class UserService
     {
         try {
             $data = User::validate($data->all());
-            $data->put('password', bcrypt($data->get('ci')));
+            $ci = $data->get('ci');
+            $names = explode(' ', $data->get('name'));
+            $firstLetters = strtoupper(implode('', array_map(fn($name) => $name[0], $names)));
+            $data->put('password', bcrypt("{$firstLetters}-{$ci}"));
             $user = User::create($data->except("photo")->toArray());
             $user->assignRole($data->get('role'), $data->get('unit'));
             !empty($data->get('permissions')) && UserCreate::assignPermissions($user, $data->get('permissions'));

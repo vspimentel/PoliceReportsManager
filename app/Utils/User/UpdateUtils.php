@@ -8,6 +8,8 @@ use App\Models\Report;
 use App\Utils\CommonUtils;
 use App\Models\User;
 use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UpdateUtils
 {
@@ -56,5 +58,30 @@ class UpdateUtils
             'people' => Person::query()->find($id),
             default => null,
         };
+    }
+
+    public static function createLog(Request $request, User $user)
+    {
+        try {
+            $request = $request->except(['_method']);
+            Auth::user()->logs()->create([
+                'action' => 'Actualizó los datos del usuario con CI ' . $user->ci,
+                'description' => 'Datos: ' . json_encode($request),
+            ]);
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+
+    public static function createPasswordLog(User $user)
+    {
+        try {
+
+            Auth::user()->logs()->create([
+                'action' => Auth::id() === $user->id ? 'Modificó su contraseña' : 'Reinició la contraseña del usuario con CI ' . $user->ci,
+            ]);
+        } catch (Exception $e) {
+            throw $e;
+        }
     }
 }

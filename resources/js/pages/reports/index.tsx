@@ -17,13 +17,22 @@ import { Link, useForm, usePage } from '@inertiajs/react';
 import { File, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
-export default function Index({ reports, coords, filters, success }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters, success: string | null }) {
+export default function Index({ reports, coords, filters, success, errors }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters, success: string | null, errors: Record<string, string> }) {
 
     const timestamp = usePage().props.timestamp;
 
     useEffect(() => {
         if (success) {
             showToast(success, 'success');
+        }
+    }, [timestamp]);
+
+    useEffect(() => {
+        const keys = Object.keys(errors);
+        if (keys.length > 0) {
+            const error = errors[keys[0]];
+            const length = keys.length;
+            showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
         }
     }, [timestamp]);
 

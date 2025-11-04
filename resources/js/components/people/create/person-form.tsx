@@ -187,6 +187,9 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
                                             setQuery(e.currentTarget.value);
                                         }
                                     }}
+                                    onBlur={(e) => {
+                                        setQuery(e.currentTarget.value);
+                                    }}
                                     value={person.ci}
                                 />
                                 <div className="absolute top-1.5 right-2">{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={IdCard} className={cn(errors[`ci_${index}`] && 'text-red-500')} />}</div>

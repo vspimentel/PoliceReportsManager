@@ -21,12 +21,12 @@ class CommonUtils
         }
     }
 
-    public static function addIndexToException(ValidationException $e, int $i): ValidationException
+    public static function addIndexToException(ValidationException $e, int $index): ValidationException
     {
-        if ($i ===  null) return $e;
+        if ($index ===  null) return $e;
         $errors = [];
         foreach ($e->errors() as $key => $error) {
-            $errors["{$key}_{$i}"] = $error;
+            $errors["{$key}_{$index}"] = $error;
         }
         return $e->withMessages($errors);
     }

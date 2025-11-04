@@ -7,6 +7,7 @@ use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvid
 use App\Models\Report;
 use App\Models\User;
 use App\Policies\ImportPolicy;
+use App\Policies\LogPolicy;
 use App\Policies\PeoplePolicy;
 use App\Policies\ReportPolicy;
 use App\Policies\StatisticsPolicy;
@@ -33,6 +34,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         Gate::define('importReports', [ImportPolicy::class, 'importReports']);
         Gate::define('viewStatistics', [StatisticsPolicy::class, 'viewStatistics']);
+        Gate::define('readLogs', [LogPolicy::class, 'readLogs']);
         $this->registerPolicies();
     }
 }

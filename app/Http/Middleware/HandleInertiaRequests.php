@@ -48,7 +48,8 @@ class HandleInertiaRequests extends Middleware
                     'roles.permissions.unit',
                     'permissions.unit',
                     'activeTemporaryPermissions.permission.unit',
-                    'activeTemporaryPermissions.target'
+                    'activeTemporaryPermissions.target',
+                    'logs'
                 ]),
             ],
             'ziggy' => fn(): array => [

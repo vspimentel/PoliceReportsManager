@@ -12,6 +12,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use App\Utils\User\CreateUtils as UserCreate;
+use App\Utils\User\UpdateUtils as UserUpdate;
+use App\Utils\User\DeleteUtils as UserDelete;
 
 class UsersController extends Controller
 {
@@ -46,6 +49,7 @@ class UsersController extends Controller
         DB::beginTransaction();
         try {
             $user = UserService::createUser(collect($request->all()));
+            UserCreate::createLog($request, $user);
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {
@@ -69,6 +73,9 @@ class UsersController extends Controller
             $user = $request->has('password') ?
                 UserService::updatePassword($user, collect($request->all())) :
                 UserService::updateUser($user, collect($request->all()));
+            $request->has('password') ?
+                UserUpdate::createPasswordLog($user) :
+                UserUpdate::createLog($request, $user);
             DB::commit();
             FileTracker::commit();
         } catch (ValidationException $e) {
@@ -90,6 +97,7 @@ class UsersController extends Controller
         DB::beginTransaction();
         try {
             UserService::deleteUser($user);
+            UserDelete::createBanLog($user);
             DB::commit();
             FileTracker::commit();
         } catch (Exception $e) {
@@ -107,6 +115,7 @@ class UsersController extends Controller
         DB::beginTransaction();
         try {
             UserService::restoreUser($user);
+            UserDelete::createUnbanLog($user);
             DB::commit();
             FileTracker::commit();
         } catch (Exception $e) {

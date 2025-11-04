@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\StatisticsController;
 use App\Http\Controllers\Web\ImportController;
 use App\Http\Controllers\Web\TemporaryPermissionsController;
 use App\Http\Controllers\Web\UsersController;
+use App\Http\Controllers\Web\LogController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -62,6 +63,10 @@ Route::middleware('auth')->group(
         Route::controller(TemporaryPermissionsController::class)->group(function () {
             Route::post('/permission/{user}', 'store')->name('permissions.store');
             Route::delete('/permission/{user}', 'destroy')->name('permissions.destroy');
+        });
+
+        Route::controller(LogController::class)->group(function () {
+            Route::get('/logs/{user}', 'index')->name('logs.index');
         });
     }
 );

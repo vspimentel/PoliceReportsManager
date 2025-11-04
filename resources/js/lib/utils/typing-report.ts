@@ -44,6 +44,7 @@ export function getComplementForm(type: string, complement: AnyComplement | null
 
 function formatUpdatedPerson(person: Person<AnyPivot>): PersonForm<AnyPivot> {
     const snapshot = person.pivot ? person.pivot.snapshot : null;
+    console.log(person);
     return {
         id: person.id,
         birthday: snapshot ? snapshot.birthday : person.birthday,

@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Utils\Report\CreateUtils as ReportCreate;
 
 class ImportController extends Controller
 {
@@ -27,6 +28,8 @@ class ImportController extends Controller
             $errors = $import->getErrors();
 
             DB::connection()->enableQueryLog();
+
+            ReportCreate::createImportLog($import->getLogs(), $unit);
 
             return response()->json([
                 'success' => true,

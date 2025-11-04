@@ -22,6 +22,7 @@ export type User = {
     roles: Role[];
     permissions: Permission[];
     active_temporary_permissions: TemporaryPermission[];
+    logs: Log[];
 };
 
 export type UserForm = {

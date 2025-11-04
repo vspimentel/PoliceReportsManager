@@ -34,18 +34,20 @@ class Report extends Model
     ];
 
     public const REPORT_COMPLEMENTS = [
-        'FELCC' => [
+        'felcc' => [
             'class' => FELCCComplement::class,
             'table' => 'felcc_complements',
             'people_relation_table' => 'felcc_complement_person',
             'people_relation_id' => 'felcc_complement_id',
+            'name' => 'FELCC',
         ],
 
-        'FELCV' => [
+        'felcv' => [
             'class' => FELCVComplement::class,
             'table' => 'felcv_complements',
             'people_relation_table' => 'felcv_complement_person',
             'people_relation_id' => 'felcv_complement_id',
+            'name' => 'FELCV',
         ]
     ];
 
@@ -53,7 +55,7 @@ class Report extends Model
     {
         $rules = [
             'report_unit' => 'required|string|max:50',
-            'report_code' => 'required|string|max:50|unique:reports,report_code' . ($update ? ",{$data['id']}" : ''),
+            'report_code' => 'required|numeric|unique:reports,report_code' . ($update ? ",{$data['id']}" : ''),
             'register_datetime' => 'required|date',
             'report_datetime' => 'required|date',
             'event_datetime' => 'required|date',
@@ -83,7 +85,7 @@ class Report extends Model
 
         $attributes = [
             'report_unit' => 'unidad de la denuncia',
-            'report_code' => 'n° de denuncia',
+            'report_code' => 'código de denuncia',
             'register_datetime' => 'fecha y hora de registro',
             'report_datetime' => 'fecha y hora de la denuncia',
             'event_datetime' => 'fecha y hora del evento',
