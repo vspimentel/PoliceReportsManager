@@ -33,6 +33,9 @@ import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 import * as XLSX from 'xlsx';
 
+//TODO: Add templates for Excel import files
+//TODO: Add FELCV import functionality
+
 export default function Create({ unit, errors, success }: { unit: string, errors: Record<string, string>, success: string | null }) {
 
     const timestamp = usePage().props.timestamp;
