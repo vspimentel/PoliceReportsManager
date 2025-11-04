@@ -26,6 +26,6 @@ export default defineConfig({
         },
     },
     build: {
-        rollupOptions: { external: ['react', 'react-dom', 'axios', '@tanstack/react-query', '@inertiajs/react'] },
+        //rollupOptions: { external: ['react', 'react-dom', 'axios', '@tanstack/react-query', '@inertiajs/react'] },
     },
 });
