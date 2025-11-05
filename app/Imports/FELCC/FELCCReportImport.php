@@ -22,7 +22,6 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
     {
         return 2000;
     }
-
     public function startRow(): int
     {
         return 3;

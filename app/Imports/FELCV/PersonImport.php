@@ -51,7 +51,7 @@ class PersonImport
             "education" => $row[34],
             "occupation" => $row[33],
             "is_disabled" => $isDisabled,
-            "disability" => $isDisabled ? null : 'NINGUNA',
+            "disability" => $isDisabled ? 'INDETERMINADA' : 'NINGUNA',
             "is_anonymous" => $isAnonymous,
             "is_military" => false,
         ] : [
