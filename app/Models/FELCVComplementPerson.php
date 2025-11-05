@@ -62,7 +62,7 @@ class FELCVComplementPerson extends Pivot
         return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
-    public static function normalizeTemperance(string $temperance): string
+    public static function normalizeTemperance(?string $temperance): string
     {
         if (!$temperance) return 'SOBRIO';
 

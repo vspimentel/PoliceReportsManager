@@ -68,7 +68,7 @@ class Person extends Model
         return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
-    public static function normalizeSex(string $sex): string
+    public static function normalizeSex(?string $sex): string
     {
         if (!$sex) return 'HOMBRE';
 
@@ -83,7 +83,7 @@ class Person extends Model
         }
     }
 
-    public static function normalizeCivilStatus(string $civilStatus): string
+    public static function normalizeCivilStatus(?string $civilStatus): string
     {
         if (!$civilStatus) return 'SOLTERO';
 
@@ -102,7 +102,7 @@ class Person extends Model
         }
     }
 
-    public static function normalizeBranch(string $branch): string
+    public static function normalizeBranch(?string $branch): string
     {
         if (!$branch) return 'EJÉRCITO';
 

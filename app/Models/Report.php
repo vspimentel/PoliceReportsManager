@@ -113,7 +113,7 @@ class Report extends Model
         return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
-    public static function normalizeReportType(string $reportType): string
+    public static function normalizeReportType(?string $reportType): string
     {
         if (!$reportType) return 'QUERELLA';
 
