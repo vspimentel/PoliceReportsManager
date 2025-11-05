@@ -51,6 +51,8 @@ class ReadUtils
 
     public static function filterReports($reports, Request $request)
     {
+        //dd($request->all());
+
         $reports->where('deleted', false);
 
         if ($request->filled('prompt')) {

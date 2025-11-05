@@ -17,9 +17,11 @@ import { Link, useForm, usePage } from '@inertiajs/react';
 import { File, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
-export default function Index({ reports, coords, filters, success, errors }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters, success: string | null, errors: Record<string, string> }) {
+export default function Index({ reports, coords, filters }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters }) {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     useEffect(() => {
         if (success) {
@@ -101,7 +103,7 @@ export default function Index({ reports, coords, filters, success, errors }: { r
     const handleCheckbox = (name: 'units', checked: string | boolean, value: string) => {
         setData((data) => ({
             ...data,
-            types: checked ? [...data.units, value] : data.units.filter((type: string) => type !== value),
+            [name]: checked ? [...data.units, value] : data.units.filter((type: string) => type !== value),
         }));
     };
 

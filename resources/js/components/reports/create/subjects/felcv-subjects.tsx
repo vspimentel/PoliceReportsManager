@@ -79,6 +79,21 @@ const FELCVSubjectsForm = () => {
             <Section title={'Datos de los sindicados'}>
                 {syndicated.map(({ person, index }) => (
                     <PersonForm key={person.id} index={index} id={person.id} person={person}>
+                        <div className="border-primary-900 w-full rounded-sm border p-3">
+                            <CheckboxLabel>
+                                <CheckboxLabel.Box
+                                    id={`protection_given_${person.id}`}
+                                    onChange={(event) => {
+                                        handleChange(event, person.id);
+                                    }}
+                                    name="protection_given"
+                                    value={person.pivot.protection_given}
+                                />
+                                <CheckboxLabel.Label htmlFor={`protection_given_${person.id}`}>
+                                    Se otorgaron medidas de protección al sindicado
+                                </CheckboxLabel.Label>
+                            </CheckboxLabel>
+                        </div>
                         <div className="border-primary-900 flex w-full flex-col gap-2 rounded-sm border p-3">
                             <CheckboxLabel>
                                 <CheckboxLabel.Box
@@ -155,21 +170,6 @@ const FELCVSubjectsForm = () => {
             <Section title={'Datos de las víctimas'}>
                 {victims.map(({ person, index }) => (
                     <PersonForm key={person.id} index={index} id={person.id} person={person}>
-                        <div className="border-primary-900 w-full rounded-sm border p-3">
-                            <CheckboxLabel>
-                                <CheckboxLabel.Box
-                                    id={`protection_given_${person.id}`}
-                                    onChange={(event) => {
-                                        handleChange(event, person.id);
-                                    }}
-                                    name="protection_given"
-                                    value={person.pivot.protection_given}
-                                />
-                                <CheckboxLabel.Label htmlFor={`protection_given_${person.id}`}>
-                                    Se otorgaron medidas de protección a la víctima
-                                </CheckboxLabel.Label>
-                            </CheckboxLabel>
-                        </div>
                         <div className="border-primary-900 w-full rounded-sm border p-3">
                             <CheckboxLabel>
                                 <CheckboxLabel.Box

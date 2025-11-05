@@ -29,9 +29,11 @@ import { fromLatLng, OutputFormat, setDefaults } from 'react-geocode';
 import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 
-export default function Create({ _report, errors, success }: { _report: Report<AnyComplement>, errors: Record<string, string>, success: string | null }) {
+export default function Create({ _report }: { _report: Report<AnyComplement> }) {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     useEffect(() => {
         if (success) {

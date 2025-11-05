@@ -1,5 +1,5 @@
 import GoogleMap from '@/components/maps/google-map';
-import ImportModal from '@/components/modals/import-modal';
+import ImportModal from '@/components/reports/create/import-modal';
 import RelatedReportsForm from '@/components/reports/create/related-reports-form';
 import SubjectsComplementForm from '@/components/reports/create/subjects-complement-form';
 import Button from '@/components/ui/button';
@@ -16,7 +16,7 @@ import Select from '@/components/ui/select';
 import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { REPORT_TYPES } from '@/lib/constants';
+import { APP_DOCS_PATH, REPORT_TYPES } from '@/lib/constants';
 import { ReportContextProvider } from '@/lib/contexts/report-context';
 import useLoader from '@/lib/hooks/use-loader';
 import { cn, extractValueFromEvent, formatDateTimeIO, showToast } from '@/lib/utils/common';
@@ -36,9 +36,11 @@ import * as XLSX from 'xlsx';
 //TODO: Add templates for Excel import files
 //TODO: Add FELCV import functionality
 
-export default function Create({ unit, errors, success }: { unit: string, errors: Record<string, string>, success: string | null }) {
+export default function Create({ unit }: { unit: string }) {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     useEffect(() => {
         if (success) {
@@ -179,6 +181,10 @@ export default function Create({ unit, errors, success }: { unit: string, errors
         [],
     );
 
+    const handleDownloadTemplate = () => {
+        window.location.href = `${APP_DOCS_PATH}/${unit}_report_import.xlsx`;
+    }
+
     return (
         <>
             <AppLayout title="Registrar denuncia" page="reports">
@@ -209,9 +215,12 @@ export default function Create({ unit, errors, success }: { unit: string, errors
                             <div className="font-inria text-2xl leading-none">Importar denuncias</div>
                             <div className="text-sm">Importar registros de denuncias</div>
                         </div>
-                        <FileButton ref={importRef} onChange={handleFileChange} className="border-primary-700 text-primary-700 border bg-white px-2 w-full" icon={FileSpreadsheet}>
-                            Importar desde Excel
-                        </FileButton>
+                        <div className='flex flex-col gap-1'>
+                            <FileButton ref={importRef} onChange={handleFileChange} className="border-primary-700 text-primary-700 border bg-white px-2 w-full" icon={FileSpreadsheet}>
+                                Importar desde Excel
+                            </FileButton>
+                            <div onClick={handleDownloadTemplate} className='text-primary-700 text-xs cursor-pointer hover:underline'>Descargar formato de planilla de Excel</div>
+                        </div>
                     </div>
                 </AppLayout.Sidebar>
                 <AppLayout.Content>

@@ -8,7 +8,7 @@ import { useCallback, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import { MoonLoader } from 'react-spinners';
 import { REPORT_TYPES } from '@/lib/constants';
-import Icon from '../ui/icon';
+import Icon from '../../ui/icon';
 
 type ImportModalProps = {
 

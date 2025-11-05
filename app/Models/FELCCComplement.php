@@ -50,19 +50,6 @@ class FELCCComplement extends Model
         return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
-    public static function normalizeTemperance(string $temperance): string
-    {
-        $normalized = trim(strtoupper($temperance));
-
-        if (preg_match('/\bSOBRIO(O|A)\b/i', $normalized)) {
-            return 'SOBRIO';
-        } elseif (preg_match('/\bEBRIO(O|A)\b/i', $normalized)) {
-            return 'EBRIO';
-        } else {
-            return 'SOBRIO';
-        }
-    }
-
     public function report()
     {
         return $this->morphOne(Report::class, 'complement');

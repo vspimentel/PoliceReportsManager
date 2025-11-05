@@ -3,6 +3,7 @@
 namespace App\Imports\FELCC;
 
 use App\Models\Report;
+use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
 
 class ReportImport
@@ -27,8 +28,6 @@ class ReportImport
             "zone"  => $row[12],
             "street" => $row[13],
             "place" => $row[14],
-            "district" => null,
-            "complainant_name" => null,
             "unit" => $row[22],
             "report_type" => Report::normalizeReportType($row[23]),
             "investigator"  => $row[60],
@@ -36,10 +35,10 @@ class ReportImport
             "referral" => $row[61],
             "prosecutor" => $row[63],
             "observation" => $row[64],
-            "user_id" => 1
         ];
 
         $report = new Report($report);
+        $report->user()->associate(Auth::user());
         return $report;
     }
 }

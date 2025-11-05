@@ -70,6 +70,8 @@ class Person extends Model
 
     public static function normalizeSex(string $sex): string
     {
+        if (!$sex) return 'HOMBRE';
+
         $normalized = trim(strtoupper($sex));
 
         if (in_array($normalized, ['HOMBRE', 'MASCULINO', 'M', 'VARON', 'VARÓN'])) {
@@ -83,6 +85,8 @@ class Person extends Model
 
     public static function normalizeCivilStatus(string $civilStatus): string
     {
+        if (!$civilStatus) return 'SOLTERO';
+
         $normalized = trim(strtoupper($civilStatus));
 
         if (preg_match('/\bSOLTER(O|A)\b/i', $normalized)) {
@@ -100,6 +104,8 @@ class Person extends Model
 
     public static function normalizeBranch(string $branch): string
     {
+        if (!$branch) return 'EJÉRCITO';
+
         $normalized = trim(strtoupper($branch));
 
         if (preg_match('/\bEJ(E|É)RCITO\b/i', $normalized)) {

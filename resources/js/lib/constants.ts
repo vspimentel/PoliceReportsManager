@@ -1,7 +1,8 @@
 import { CarFront, Flame, Globe, House, LucideProps, ShieldBan, Target, TrafficCone, TreePine } from 'lucide-react';
 import { transparentize } from './utils/common';
 
-export const APP_IMAGE_PATH = '/images/app';
+export const APP_IMAGE_PATH = '/images';
+export const APP_DOCS_PATH = '/docs';
 export const DB_IMAGE_PATH = '/storage/database';
 export const API_URL = '/api';
 
@@ -43,7 +44,17 @@ export const ROLES: Record<string, RoleLabels> = {
     },
     Administrador: {
         name: 'Administrador',
-        permissions: [],
+        permissions: [
+            'reports.view',
+            'reports.create',
+            'reports.delete',
+            'people.view',
+            'people.edit',
+            'statistics.view',
+            'users.view',
+            'users.create',
+            'users.edit',
+        ],
     },
 };
 

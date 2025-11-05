@@ -38,7 +38,6 @@ class ImportController extends Controller
             ]);
         } catch (Exception $e) {
             DB::connection()->enableQueryLog();
-
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage(),

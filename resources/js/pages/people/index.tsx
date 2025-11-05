@@ -14,9 +14,11 @@ import { PeopleFilters, PeopleResponse } from '@/types/modules/people/people';
 import Icon from '@/components/ui/icon';
 import InputLabel from '@/components/ui/input-label';
 
-export default function Index({ people, filters, success, errors }: { people: PeopleResponse, filters: PeopleFilters, success: string | null, errors: Record<string, string> }) {
+export default function Index({ people, filters }: { people: PeopleResponse, filters: PeopleFilters }) {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     useEffect(() => {
         if (success) {

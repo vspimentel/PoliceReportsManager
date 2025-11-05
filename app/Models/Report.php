@@ -115,6 +115,8 @@ class Report extends Model
 
     public static function normalizeReportType(string $reportType): string
     {
+        if (!$reportType) return 'QUERELLA';
+
         $normalized = trim(strtoupper($reportType));
 
         if (preg_match('/\bQUERELLA\b/i', $normalized)) {

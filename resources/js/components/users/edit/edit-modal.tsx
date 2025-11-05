@@ -1,4 +1,5 @@
 import Button from "@/components/ui/button";
+import CanDo from "@/components/ui/can-do";
 import { confirm } from "@/components/ui/confirmation";
 import FileButton from "@/components/ui/file-button";
 import Icon from "@/components/ui/icon";
@@ -6,6 +7,7 @@ import InputLabel from "@/components/ui/input-label";
 import Modal from "@/components/ui/modal"
 import Select from "@/components/ui/select";
 import { ACTIONS, DB_IMAGE_PATH, MODULES, ROLES, UNITS } from "@/lib/constants";
+import { useAuth } from "@/lib/hooks/use-auth";
 import useLoader from "@/lib/hooks/use-loader";
 import { cn, extractValueFromEvent } from "@/lib/utils/common";
 import { User, UserForm } from "@/types/modules/users/user";
@@ -15,6 +17,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 
 const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolean, onClose: () => void, errors: Record<string, any> }) => {
+
+    const { user: auth } = useAuth();
 
     const { data: user, setData, post, processing } = useForm<UserForm>({
         _method: 'put',
@@ -76,7 +80,7 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
             permissions: [
                 ...data.permissions,
                 {
-                    unit: 'central',
+                    unit: auth!.roles[0].unit.name,
                     module: 'reports',
                     action: 'view',
                 }
@@ -269,7 +273,9 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                                     value={user.unit}
                                 >
                                     {Object.entries(UNITS).map(([key, unit]) => (
-                                        <Select.Option key={key} value={key}>{unit.personnel}</Select.Option>
+                                        <CanDo permission="users.create" unit={key}>
+                                            <Select.Option key={key} value={key}>{unit.personnel}</Select.Option>
+                                        </CanDo>
                                     ))}
                                 </Select>
                             </InputLabel>
@@ -298,77 +304,75 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                         <Button onClick={handleAddPermission} icon={Plus} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Agregar</Button>
                     </div>
                     <div className={cn("w-full border bg-white border-b-primary-900 h-50 overflow-y-scroll flex flex-col gap-2 p-3", !!errors.permissions && 'border-red-500')}>
-                        {user.role == 'Administrador' ? (
-                            <div className="flex w-full h-full justify-center items-center text-lg font-semibold">
-                                Todos los permisos
-                            </div>
-                        ) : (
-                            <>
-                                {ROLES[user.role].permissions.map((permission, index) => (
-                                    <div className="flex gap-2 items-end justify-between" key={index}>
-                                        <div className="flex-1 grid grid-cols-3 gap-2">
-                                            <Select disabled={true} value={user.unit}>
-                                                {Object.entries(UNITS).map(([key, unit]) => (
+                        {<>
+                            {ROLES[user.role].permissions.map((permission, index) => (
+                                <div className="flex gap-2 items-end justify-between" key={index}>
+                                    <div className="flex-1 grid grid-cols-3 gap-2">
+                                        <Select disabled={true} value={user.unit}>
+                                            {Object.entries(UNITS).map(([key, unit]) => (
+                                                <CanDo permission="users.create" unit={key}>
                                                     <Select.Option key={key} value={key}>{unit.name}</Select.Option>
-                                                ))}
-                                            </Select>
-                                            <Select disabled={true} value={permission.split('.')[0]}>
-                                                {Object.entries(MODULES).map(([key, module]) => (
-                                                    <Select.Option key={key} value={key}>{module.name}</Select.Option>
-                                                ))}
-                                            </Select>
-                                            <Select disabled={true} value={permission.split('.')[1]}>
-                                                {MODULES[permission.split('.')[0]].actions.map((action) => (
-                                                    <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
-                                                ))}
-                                            </Select>
-                                        </div>
-                                        <div className="flex items-center justify-center h-7 w-7 border rounded-sm bg-gray-400">
-                                            <Icon iconNode={X} className="w-5 h-5 text-white" />
-                                        </div>
+                                                </CanDo>
+                                            ))}
+                                        </Select>
+                                        <Select disabled={true} value={permission.split('.')[0]}>
+                                            {Object.entries(MODULES).map(([key, module]) => (
+                                                <Select.Option key={key} value={key}>{module.name}</Select.Option>
+                                            ))}
+                                        </Select>
+                                        <Select disabled={true} value={permission.split('.')[1]}>
+                                            {MODULES[permission.split('.')[0]].actions.map((action) => (
+                                                <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
+                                            ))}
+                                        </Select>
                                     </div>
-                                ))}
-                                {user.permissions.map((permission, index) => (
-                                    <div className="flex gap-2 items-end justify-between" key={index}>
-                                        <div className="flex-1 grid grid-cols-3 gap-2">
-                                            <Select
-                                                name="unit"
-                                                onChange={(e) => handleChangePermission(e, index)}
-                                                value={permission.unit}
-                                            >
-                                                {Object.entries(UNITS).map(([key, unit]) => (
-                                                    <Select.Option key={key} value={key}>{unit.name}</Select.Option>
-                                                ))}
-                                            </Select>
-                                            <Select
-                                                name="module"
-                                                onChange={(e) => handleChangePermission(e, index)}
-                                                value={permission.module}
-                                            >
-                                                {Object.entries(MODULES).map(([key, module]) => (
-                                                    <Select.Option key={key} value={key}>{module.name}</Select.Option>
-                                                ))}
-                                            </Select>
-                                            <Select
-                                                name="action"
-                                                onChange={(e) => handleChangePermission(e, index)}
-                                                value={permission.action}
-                                            >
-                                                {MODULES[permission.module].actions.map((action) => (
-                                                    <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
-                                                ))}
-                                            </Select>
-                                        </div>
-                                        <div
-                                            className="flex items-center justify-center cursor-pointer h-7 w-7 border rounded-sm bg-primary-600 hover:bg-primary-400 transition-all duration-200"
-                                            onClick={() => handleRemovePermission(index)}
+                                    <div className="flex items-center justify-center h-7 w-7 border rounded-sm bg-gray-400">
+                                        <Icon iconNode={X} className="w-5 h-5 text-white" />
+                                    </div>
+                                </div>
+                            ))}
+                            {user.permissions.map((permission, index) => (
+                                <div className="flex gap-2 items-end justify-between" key={index}>
+                                    <div className="flex-1 grid grid-cols-3 gap-2">
+                                        <Select
+                                            name="unit"
+                                            onChange={(e) => handleChangePermission(e, index)}
+                                            value={permission.unit}
                                         >
-                                            <Icon iconNode={X} className="w-5 h-5 text-white" />
-                                        </div>
+                                            {Object.entries(UNITS).map(([key, unit]) => (
+                                                <CanDo permission="users.create" unit={key}>
+                                                    <Select.Option key={key} value={key}>{unit.name}</Select.Option>
+                                                </CanDo>
+                                            ))}
+                                        </Select>
+                                        <Select
+                                            name="module"
+                                            onChange={(e) => handleChangePermission(e, index)}
+                                            value={permission.module}
+                                        >
+                                            {Object.entries(MODULES).map(([key, module]) => (
+                                                <Select.Option key={key} value={key}>{module.name}</Select.Option>
+                                            ))}
+                                        </Select>
+                                        <Select
+                                            name="action"
+                                            onChange={(e) => handleChangePermission(e, index)}
+                                            value={permission.action}
+                                        >
+                                            {MODULES[permission.module].actions.map((action) => (
+                                                <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
+                                            ))}
+                                        </Select>
                                     </div>
-                                ))}
-                            </>
-                        )}
+                                    <div
+                                        className="flex items-center justify-center cursor-pointer h-7 w-7 border rounded-sm bg-primary-600 hover:bg-primary-400 transition-all duration-200"
+                                        onClick={() => handleRemovePermission(index)}
+                                    >
+                                        <Icon iconNode={X} className="w-5 h-5 text-white" />
+                                    </div>
+                                </div>
+                            ))}
+                        </>}
                     </div>
                 </div>
                 <div className="flex justify-end gap-2">

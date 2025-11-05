@@ -1,6 +1,6 @@
 import { Gallery } from '@/components/gallery';
 import GoogleMap from '@/components/maps/google-map';
-import GalleryModal from '@/components/modals/gallery-modal';
+import GalleryModal from '@/components/reports/show/gallery-modal';
 import PeopleComplementData from '@/components/reports/show/subjects-complement-data';
 import Button from '@/components/ui/button';
 import { confirm } from '@/components/ui/confirmation';
@@ -23,12 +23,25 @@ import useLoader from '@/lib/hooks/use-loader';
 import CanAccess from '@/components/ui/can-access';
 import Icon from '@/components/ui/icon';
 
-export default function Show({ report, success }: { report: Report<AnyComplement>, success: string | null }) {
+export default function Show({ report }: { report: Report<AnyComplement> }) {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     useEffect(() => {
-        if (success) showToast(success, 'success');
+        if (success) {
+            showToast(success, 'success');
+        }
+    }, [timestamp]);
+
+    useEffect(() => {
+        const keys = Object.keys(errors);
+        if (keys.length > 0) {
+            const error = errors[keys[0]];
+            const length = keys.length;
+            showToast(`${error} ${length > 2 ? `(Y otros ${length - 1} errores)` : length === 2 ? '(Y otro error)' : ''}`, 'error');
+        }
     }, [timestamp]);
 
     const marker = {

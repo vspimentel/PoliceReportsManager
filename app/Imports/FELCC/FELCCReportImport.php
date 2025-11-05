@@ -43,12 +43,21 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '13' => 'nullable|string|max:70', // Street
             '14' => 'nullable|string|max:70', // Place
             '15' => 'required|string|regex:/^-?\d{1,4}\.\d{1,8},\s*-?\d{1,4}\.\d{1,8}$/', // Coordinates (lng,lat)
+            '22' => 'nullable|string|max:100', // Unit
+            '23' => 'required|string|max:50', // Report type
+            '60' => 'nullable|string|max:150', // Investigator
+            '61' => 'nullable|string|max:50', // Referral
+            '63' => 'nullable|string|max:150', // Prosecutor
+            '64' => 'nullable|string', // Observation
+
+            // Complement fields
             '16' => 'nullable|string|max:200', // Nature
             '18' => 'nullable|string|max:200', // Death cause/Trafficking purpose
             '20' => 'nullable|string|max:100', // Division
             '21' => 'nullable|string|max:100', // FELCC Unit
-            '22' => 'nullable|string|max:100', // Unit
-            '23' => 'required|string|max:50', // Report type
+            '52' => 'nullable|string|max:200', // Cause
+            '54' => 'nullable|string|max:100', // Means
+            '55' => 'nullable|string|max:100', // Instrument
 
             // Victim fields
             '28' => 'nullable|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Victim CI
@@ -78,18 +87,12 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '44' => 'nullable|string|max:20', // Syndicated temperance
             '48' => 'nullable|string|max:200', // Syndicated modus operandi
 
-            // Other fields
-            '52' => 'nullable|string|max:200', // Cause
-            '54' => 'nullable|string|max:100', // Means
-            '55' => 'nullable|string|max:100', // Instrument
+            // Property fields
             '56' => 'nullable|string|max:100', // State Property
             '57' => 'nullable|string|max:100', // Car Property
             '58' => 'nullable|string|max:100', // Currency Property
             '59' => 'nullable|string|max:100', // Other Property
-            '60' => 'nullable|string|max:150', // Investigator
-            '61' => 'nullable|string|max:50', // Referral
-            '63' => 'nullable|string|max:150', // Prosecutor
-            '64' => 'nullable|string', // Observation
+
         ];
     }
 
@@ -113,8 +116,8 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             // Report fields
             '2' => 'código de denuncia',
             '5' => 'fecha de denuncia',
-            '6' => 'fecha del evento',
-            '7' => 'hora del evento',
+            '6' => 'fecha del hecho',
+            '7' => 'hora del hecho',
             '8' => 'departamento',
             '9' => 'provincia',
             '10' => 'municipio',
@@ -122,14 +125,23 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '13' => 'calle',
             '14' => 'lugar',
             '15' => 'coordenadas',
-            '16' => 'naturaleza',
-            '18' => 'causa de muerte/propósito de trata',
-            '20' => 'división',
-            '21' => 'unidad FELCC',
             '22' => 'unidad',
             '23' => 'tipo de denuncia',
+            '60' => 'investigador',
+            '61' => 'remisión',
+            '63' => 'fiscal',
+            '64' => 'observación',
 
-            // Victim fields
+            // Campos complementarios
+            '16' => 'naturaleza',
+            '18' => 'causa de muerte/fin de trata y tráfico',
+            '20' => 'división',
+            '21' => 'unidad de la FELCC',
+            '52' => 'causa',
+            '54' => 'medio',
+            '55' => 'instrumento',
+
+            // Campos de la víctima
             '28' => 'CI de la víctima',
             '24' => 'nombre de la víctima',
             '25' => 'sexo de la víctima',
@@ -139,9 +151,9 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '31' => 'temperancia de la víctima',
             '32' => 'ocupación de la víctima',
             '33' => 'discapacidad de la víctima',
-            '34' => 'relación de la víctima',
+            '34' => 'relación con el sindicado',
 
-            // Syndicated fields
+            // Campos del sindicado
             '41' => 'CI del sindicado',
             '35' => 'nombre del sindicado',
             '38' => 'sexo del sindicado',
@@ -149,26 +161,19 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '42' => 'nacionalidad del sindicado',
             '43' => 'estado civil del sindicado',
             '45' => 'ocupación del sindicado',
-            '46' => 'situación jurídica',
-            '49' => 'grado jerárquico',
-            '50' => 'fuerza militar',
-            '51' => 'unidad militar',
-            '37' => 'alias',
+            '46' => 'estatus legal del sindicado',
+            '49' => 'grado del sindicado',
+            '50' => 'rama militar del sindicado',
+            '51' => 'unidad militar del sindicado',
+            '37' => 'alias del sindicado',
             '44' => 'temperancia del sindicado',
-            '48' => 'modus operandi',
+            '48' => 'modus operandi del sindicado',
 
-            // Other fields
-            '52' => 'causa',
-            '54' => 'medios',
-            '55' => 'instrumento',
+            // Campos de bienes
             '56' => 'inmueble',
             '57' => 'vehículo',
             '58' => 'divisas',
-            '59' => 'otros',
-            '60' => 'investigador',
-            '61' => 'remisión al caso',
-            '63' => 'fiscal asignado',
-            '64' => 'observaciones',
+            '59' => 'otros bienes',
         ];
     }
 

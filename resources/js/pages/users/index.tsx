@@ -17,9 +17,11 @@ import CanDo from '@/components/ui/can-do';
 import InputLabel from '@/components/ui/input-label';
 import Icon from '@/components/ui/icon';
 
-export default function Index({ users, filters, success, errors }: { users: UsersResponse, filters: UsersFilters, success: string | null, errors: Record<string, any> }) {
+export default function Index({ users, filters }: { users: UsersResponse, filters: UsersFilters }) {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     useEffect(() => {
         if (success) {

@@ -18,9 +18,11 @@ import { useAuth } from '@/lib/hooks/use-auth';
 import ChangePasswordAction from '@/components/users/edit/change-password-action';
 import Icon from '@/components/ui/icon';
 
-export default function Show({ success, errors }: { success: string | null, errors: Record<string, any> }) {
+export default function Show() {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     const { user, isPerson, isReport, isUser } = useAuth();
 

@@ -5,6 +5,7 @@ namespace App\Models;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
 
 class User extends Authenticatable
@@ -127,6 +128,9 @@ class User extends Authenticatable
 
     public function assignRole(string $role, string $unit)
     {
+        if (Auth::check() && !Auth::user()->canDo('users.create', $unit))
+            throw new Exception('El usuario no tiene permiso para asignar roles de esta unidad.');
+
         $role = Unit::where('name', $unit)
             ->first()->roles()
             ->where('name', $role)->first();
@@ -136,6 +140,9 @@ class User extends Authenticatable
 
     public function assignPermission(string $permission, string $unit)
     {
+        if (Auth::check() && !Auth::user()->canDo('users.create', $unit))
+            throw new Exception('El usuario no tiene permiso para asignar permisos de esta unidad.');
+
         $permission = Unit::where('name', $unit)
             ->first()->permissions()
             ->where('name', $permission)->first();

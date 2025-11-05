@@ -237,7 +237,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                                 <ToggleButton.Option text="Lineal" value="line" />
                                 <ToggleButton.Option text="Barras" value="bar" />
                             </ToggleButton>
-                            {filters.reports?.nature !== '' &&
+                            {filters.reports?.nature &&
                                 <Button onClick={() => { handleUnselectNature() }} className="px-2 py-0 border border-primary-700 text-primary-700 bg-white">
                                     Desmarcar naturaleza
                                 </Button>

@@ -18,9 +18,11 @@ import { AnyPivot, FELCCPivot } from '@/types/modules/people/pivots';
 import CanAccess from '@/components/ui/can-access';
 import Icon from '@/components/ui/icon';
 
-export default function Show({ person, success, errors }: { person: Person<AnyPivot>, success: string | null, errors: Record<string, any> }) {
+export default function Show({ person }: { person: Person<AnyPivot> }) {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     useEffect(() => {
         if (success) showToast(success, 'success');

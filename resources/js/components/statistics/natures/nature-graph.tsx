@@ -62,7 +62,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                     ...data.graph,
                     reports: {
                         ...data.graph?.reports,
-                        nature: nature,
+                        nature: nature === data.graph?.reports?.nature ? undefined : nature,
                     },
                 },
             }));
@@ -71,7 +71,10 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                 ...data,
                 graphs: data.graphs?.map(graph => graph.id === filters.id ? {
                     ...graph,
-                    reports: { ...graph.reports, nature: nature }
+                    reports: {
+                        ...graph.reports,
+                        nature: nature === graph.reports?.nature ? undefined : nature
+                    }
                 } : graph)
             }));
         }

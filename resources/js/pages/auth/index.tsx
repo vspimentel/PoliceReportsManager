@@ -9,8 +9,9 @@ import { Lock, User } from "lucide-react";
 import { useCallback, useEffect } from "react";
 import { ToastContainer } from "react-toastify";
 
-export default function Index({ errors }: { errors: Record<string, string> }) {
+export default function Index() {
 
+    const errors = usePage().props.errors as Record<string, string>;
     const timestamp = usePage().props.timestamp;
 
     useEffect(() => {

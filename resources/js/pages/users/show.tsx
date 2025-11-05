@@ -25,9 +25,11 @@ import { useAuth } from '@/lib/hooks/use-auth';
 import CanDo from '@/components/ui/can-do';
 import Icon from '@/components/ui/icon';
 
-export default function Show({ user, success, errors }: { user: User, success: string | null, errors: Record<string, any> }) {
+export default function Show({ user }: { user: User }) {
 
     const timestamp = usePage().props.timestamp;
+    const errors = usePage().props.errors as Record<string, string>;
+    const success = usePage().props.success as string | null;
 
     useEffect(() => {
         if (success) showToast(success, 'success');
