@@ -104,7 +104,7 @@ class UserService
     {
         try {
             $data = User::validate($data->all(), true);
-            $oldPhoto = $user->get('photo');
+            $oldPhoto = $user->photo;
             $user->update($data->except("photo")->toArray());
             UserUpdate::updatePhoto($user, $data->get("photo"), $oldPhoto);
             if (Auth::id() !== $user->id) {

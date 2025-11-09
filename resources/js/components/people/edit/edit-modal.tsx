@@ -127,30 +127,6 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
     const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, noClick: true });
 
     const handleClose = () => {
-        setData((data: PersonForm<AnyPivot>) => ({
-            ...data,
-            name: _person.name || '',
-            ci: _person.ci || '',
-            photo: _person.photo ? {
-                filename: _person.photo,
-                type: 'existing' as const
-            } : null,
-            birthday: _person.birthday || '',
-            sex: _person.sex,
-            nationality: _person.nationality || '',
-            civil_status: _person.civil_status || '',
-            education: _person.education || '',
-            occupation: _person.occupation || '',
-            is_military: _person.is_military || false,
-            military_branch: _person.military_branch || '',
-            military_unit: _person.military_unit || '',
-            disability: _person.disability || '',
-            is_anonymous: _person.is_anonymous || false,
-            is_disabled: _person.is_disabled || false,
-            grade: _person.grade || '',
-            pivot: _person.pivot || null,
-        }));
-        setPhotoPreview(_person.photo ? `${DB_IMAGE_PATH}/${_person.photo}` : null);
         onClose();
     };
 

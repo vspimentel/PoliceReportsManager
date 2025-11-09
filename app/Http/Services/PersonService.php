@@ -104,7 +104,7 @@ class PersonService
     {
         try {
             $data = Person::validate($data->all(), true);
-            $oldPhoto = $person->get('photo');
+            $oldPhoto = $person->photo;
             $person->update($data->except("photo")->toArray());
             PersonUpdate::updatePhoto($person, $data->get("photo"), $oldPhoto);
             $person->touch();

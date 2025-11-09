@@ -146,26 +146,6 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
     const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, noClick: true });
 
     const handleClose = () => {
-        setData((data: UserForm) => ({
-            ...data,
-            name: _user.name,
-            email: _user.email,
-            photo: _user.photo ? {
-                type: 'existing' as const,
-                filename: _user.photo,
-            } : null,
-            phone: _user.phone,
-            ci: _user.ci,
-            rank: _user.rank,
-            unit: _user.roles[0]?.unit.name,
-            role: _user.roles[0]?.name,
-            permissions: _user.permissions.map(permission => ({
-                unit: permission.unit.name,
-                module: permission.name.split('.')[0],
-                action: permission.name.split('.')[1],
-            })),
-        }))
-        setPhotoPreview(_user.photo ? `${DB_IMAGE_PATH}/${_user.photo}` : null);
         onClose();
     };
 
