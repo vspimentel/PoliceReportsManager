@@ -177,7 +177,7 @@ export default function Index({ users, filters }: { users: UsersResponse, filter
                                         <Link href={route('users.show', user.id)} className='flex items-center gap-2 group'>
                                             <div className='w-12 aspect-square border rounded-full border-primary-900 flex items-center justify-center bg-gray-300'>
                                                 {user.photo ? (
-                                                    <img src={`${DB_IMAGE_PATH}/${user.photo}`} className="h-full w-full object-cover" />
+                                                    <img src={`${DB_IMAGE_PATH}/${user.photo}`} className="h-full w-full object-cover rounded-full" />
                                                 ) : (
                                                     <Icon iconNode={User2} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
                                                 )}

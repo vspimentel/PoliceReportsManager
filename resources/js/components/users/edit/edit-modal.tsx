@@ -271,6 +271,7 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                                     name="unit"
                                     error={!!errors.unit}
                                     value={user.unit}
+                                    disabled={auth!.id === _user.id}
                                 >
                                     {Object.entries(UNITS).map(([key, unit]) => (
                                         <CanDo permission="users.create" unit={key}>
@@ -292,6 +293,7 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                                 name="role"
                                 error={!!errors.role}
                                 value={user.role}
+                                disabled={auth!.id === _user.id}
                             >
                                 {Object.entries(ROLES).map(([key, role]) => (
                                     <Select.Option key={key} value={key}>{role.name}</Select.Option>
@@ -301,7 +303,7 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                     </div>
                     <div className="flex justify-between items-center">
                         <InputLabel.Label htmlFor="permissions">Permisos del usuario</InputLabel.Label>
-                        <Button onClick={handleAddPermission} icon={Plus} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Agregar</Button>
+                        <Button onClick={handleAddPermission} icon={Plus} disabled={auth!.id === _user.id} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Agregar</Button>
                     </div>
                     <div className={cn("w-full border bg-white border-b-primary-900 h-50 overflow-y-scroll flex flex-col gap-2 p-3", !!errors.permissions && 'border-red-500')}>
                         {<>
@@ -338,6 +340,7 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                                             name="unit"
                                             onChange={(e) => handleChangePermission(e, index)}
                                             value={permission.unit}
+                                            disabled={auth!.id === _user.id}
                                         >
                                             {Object.entries(UNITS).map(([key, unit]) => (
                                                 <CanDo permission="users.create" unit={key}>
@@ -349,6 +352,7 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                                             name="module"
                                             onChange={(e) => handleChangePermission(e, index)}
                                             value={permission.module}
+                                            disabled={auth!.id === _user.id}
                                         >
                                             {Object.entries(MODULES).map(([key, module]) => (
                                                 <Select.Option key={key} value={key}>{module.name}</Select.Option>
@@ -358,6 +362,7 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                                             name="action"
                                             onChange={(e) => handleChangePermission(e, index)}
                                             value={permission.action}
+                                            disabled={auth!.id === _user.id}
                                         >
                                             {MODULES[permission.module].actions.map((action) => (
                                                 <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
@@ -365,7 +370,7 @@ const EditModal = ({ _user, show, onClose, errors }: { _user: User, show: boolea
                                         </Select>
                                     </div>
                                     <div
-                                        className="flex items-center justify-center cursor-pointer h-7 w-7 border rounded-sm bg-primary-600 hover:bg-primary-400 transition-all duration-200"
+                                        className={cn("flex items-center justify-center h-7 w-7 border rounded-sm", auth!.id === _user.id ? 'bg-gray-400' : 'bg-primary-600 hover:bg-primary-400 transition-all duration-200 cursor-pointer')}
                                         onClick={() => handleRemovePermission(index)}
                                     >
                                         <Icon iconNode={X} className="w-5 h-5 text-white" />

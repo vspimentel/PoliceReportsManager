@@ -10,6 +10,7 @@ use App\Utils\User\CreateUtils as UserCreate;
 use App\Utils\User\UpdateUtils as UserUpdate;
 use App\Utils\User\ReadUtils as UserRead;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class UserService
 {
@@ -105,10 +106,12 @@ class UserService
             $data = User::validate($data->all(), true);
             $oldPhoto = $user->get('photo');
             $user->update($data->except("photo")->toArray());
-            $user->roles()->detach();
-            $user->assignRole($data->get('role'), $data->get('unit'));
-            UserUpdate::updatePermissions($user, $data->get("permissions"));
             UserUpdate::updatePhoto($user, $data->get("photo"), $oldPhoto);
+            if (Auth::id() !== $user->id) {
+                $user->roles()->detach();
+                $user->assignRole($data->get('role'), $data->get('unit'));
+                UserUpdate::updatePermissions($user, $data->get("permissions"));
+            }
             return $user;
         } catch (Exception $e) {
             throw $e;
