@@ -71,7 +71,11 @@ class PersonService
     {
         $reports = PersonRead::filterAuthorizedReports($person->reports())
             ->filter(fn($report) => !$report->deleted)
-            ->map(fn($report) => $report->load('complement.people'))->values();
+            ->map(function ($report) {
+                $report->load('complement.people');
+                $report->complement->people = $report->complement->people->filter(fn($p) => !$p->is_anonymous);
+                return $report;
+            })->values();
         $person['reports'] = $reports;
         $person->load('units');
         return $person;

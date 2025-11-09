@@ -13,15 +13,17 @@ class ReportImport
         $eventDate = ExcelDate::excelToDateTimeObject($row[6])->format('Y-m-d');
         $eventTime = $row[7] ? ExcelDate::excelToDateTimeObject($row[7])->format('H:i:s') : '00:00:00';
         $eventDateTime = "$eventDate $eventTime";
+        $lng = explode(',', $row[15])[1];
+        $lat = explode(',', $row[15])[0];
 
         $report = [
-            "report_code" => $row[2],
+            "report_code" => Report::normalizeReportCode($row[2]),
             "report_unit" => 'felcc',
             "register_datetime" => now()->format('Y-m-d H:i:s'),
             "report_datetime" => ExcelDate::excelToDateTimeObject($row[5])->format('Y-m-d H:i:s'),
             "event_datetime" => $eventDateTime,
-            "lng" => explode(',', $row[15])[1],
-            "lat" => explode(',', $row[15])[0],
+            "lng" => $lng,
+            "lat" => $lat,
             "department" => $row[8],
             "province" => $row[9],
             "municipality"  => $row[10],

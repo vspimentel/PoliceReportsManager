@@ -113,6 +113,13 @@ class Report extends Model
         return collect(validator($data, $rules, [], $attributes)->validate());
     }
 
+    public static function normalizeReportCode($code)
+    {
+        $code = trim($code);
+        if (preg_match('/-(\d+)\.?$/', $code, $matches)) return $matches[1];
+        return rtrim($code, '.');
+    }
+
     public static function normalizeReportType(?string $reportType): string
     {
         if (!$reportType) return 'QUERELLA';

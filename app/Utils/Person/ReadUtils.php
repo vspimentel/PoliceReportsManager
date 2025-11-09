@@ -15,7 +15,8 @@ class ReadUtils
 {
     public static function filterPeople($people, Request $request)
     {
-        $people->where('reports', '>', 0);
+        $people->where('reports', '>', 0)
+            ->where('is_anonymous', false);
 
         if ($request->filled('prompt'))
             $people->where('name', 'like', "%{$request->prompt}%")
@@ -87,11 +88,15 @@ class ReadUtils
             $reports = DB::table($complement['people_relation_table'])
                 ->select('person_id', 'deleted')
                 ->join($complement['table'], "{$complement['table']}.id", '=', "{$complement['people_relation_table']}.{$complement['people_relation_id']}")
-                ->join('reports', 'reports.complement_id', '=', "{$complement['table']}.id");
+                ->join('reports', function ($join) use ($complement) {
+                    $join->on('reports.complement_id', '=', "{$complement['table']}.id");
+                    $join->where('reports.complement_type', '=', $complement['class']);
+                });
             return $acc ? $acc->unionAll($reports) : $reports;
         }, null);
 
-        $complements = DB::table(DB::raw("({$allReports?->toSql()}) as reports_count"))
+        $complements = DB::query()
+            ->fromSub($allReports, 'reports_count')
             ->select('person_id', DB::raw('COUNT(*) as reports'))
             ->where('deleted', false)
             ->groupBy('person_id');
