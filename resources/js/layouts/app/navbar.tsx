@@ -1,7 +1,7 @@
 import CanDo from '@/components/ui/can-do';
 import Icon from '@/components/ui/icon';
 import Logo from '@/components/ui/logo';
-import { UNITS } from '@/lib/constants';
+import { DB_IMAGE_PATH, UNITS } from '@/lib/constants';
 import { useAuth } from '@/lib/hooks/use-auth';
 import { Link, router } from '@inertiajs/react';
 import { ChevronDown, LogOut, User, User2 } from 'lucide-react';
@@ -88,8 +88,11 @@ const Navbar = ({ page }: { page: string }) => {
                         <div className='text-xs'>{user?.roles[0].name} ({user?.roles?.[0]?.unit?.name ? UNITS[user?.roles?.[0]?.unit?.name].name : 'Sin Unidad'})</div>
                     </div>
                     <div className='aspect-square rounded-full border-primary-900 bg-gray-300 text-gray-600 h-10 flex items-center justify-center border'>
-                        <Icon iconNode={User2} className=" h-6 w-6 text-gray-600" />
-                    </div>
+                        {user?.photo ? (
+                            <img src={`${DB_IMAGE_PATH}/${user?.photo}`} className="h-full w-full object-cover rounded-full" />
+                        ) : (
+                            <Icon iconNode={User2} className="h-6 w-6 text-gray-600" strokeWidth={1.5} />
+                        )}                    </div>
                     <Icon iconNode={ChevronDown} onClick={handleShowMenu} className="h-5 w-5 text-black cursor-pointer" strokeWidth={2} />
                 </div>
                 {showMenu && (
