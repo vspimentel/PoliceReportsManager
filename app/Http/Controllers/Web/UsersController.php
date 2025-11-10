@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Web;
 
 use App\Helpers\FileTracker;
-use App\Http\Controllers\Controller;
 use App\Http\Services\UserService;
 use App\Models\User;
 use Exception;
@@ -16,7 +15,7 @@ use App\Utils\User\CreateUtils as UserCreate;
 use App\Utils\User\UpdateUtils as UserUpdate;
 use App\Utils\User\DeleteUtils as UserDelete;
 
-class UsersController extends Controller
+class UsersController
 {
     use AuthorizesRequests;
     public function index(Request $request)

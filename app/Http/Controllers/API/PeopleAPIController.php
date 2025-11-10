@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\API;
 
-use App\Http\Controllers\Controller;
 use App\Http\Services\PersonService;
 use Illuminate\Http\Request;
 
-class PeopleAPIController extends Controller
+class PeopleAPIController
 {
 
     public function index(Request $request)

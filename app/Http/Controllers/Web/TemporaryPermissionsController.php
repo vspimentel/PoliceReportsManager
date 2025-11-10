@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Web;
 
 use App\Helpers\FileTracker;
-use App\Http\Controllers\Controller;
 use App\Http\Services\TemporaryPermissionsService;
 use App\Models\User;
 use Exception;
@@ -14,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 use App\Utils\TemporaryPermission\CreateUtils as PermissionCreate;
 use App\Utils\TemporaryPermission\DeleteUtils as PermissionDelete;
 
-class TemporaryPermissionsController extends Controller
+class TemporaryPermissionsController
 {
     use AuthorizesRequests;
 

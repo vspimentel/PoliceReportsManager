@@ -7,9 +7,9 @@ import InputLabel from "@/components/ui/input-label";
 import Modal from "@/components/ui/modal"
 import Select from "@/components/ui/select";
 import ToggleButton from "@/components/ui/toggle-button";
-import { DB_IMAGE_PATH } from "@/lib/constants";
 import useLoader from "@/lib/hooks/use-loader";
 import { extractValueFromEvent } from "@/lib/utils/common";
+import { DB_IMAGE_PATH } from "@/lib/utils/constants";
 import { Person, PersonForm } from "@/types/modules/people/people";
 import { AnyPivot } from "@/types/modules/people/pivots";
 import { useForm } from "@inertiajs/react";

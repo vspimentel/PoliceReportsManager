@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Web;
 
-use App\Http\Controllers\Controller;
 use App\Imports\Imports;
 use Exception;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -11,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Utils\Report\CreateUtils as ReportCreate;
 
-class ImportController extends Controller
+class ImportController
 {
     use AuthorizesRequests;
 

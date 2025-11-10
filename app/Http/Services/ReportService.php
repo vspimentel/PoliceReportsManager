@@ -131,7 +131,7 @@ class ReportService
     public static function deleteReport(Report $report)
     {
         try {
-            $report->delete();
+            $report->deleted = true;
             $report->save();
         } catch (Exception $e) {
             throw $e;

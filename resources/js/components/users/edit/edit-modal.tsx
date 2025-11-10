@@ -6,10 +6,10 @@ import Icon from "@/components/ui/icon";
 import InputLabel from "@/components/ui/input-label";
 import Modal from "@/components/ui/modal"
 import Select from "@/components/ui/select";
-import { ACTIONS, DB_IMAGE_PATH, MODULES, ROLES, UNITS } from "@/lib/constants";
 import { useAuth } from "@/lib/hooks/use-auth";
 import useLoader from "@/lib/hooks/use-loader";
 import { cn, extractValueFromEvent } from "@/lib/utils/common";
+import { ACTIONS, DB_IMAGE_PATH, MODULES, ROLES, UNITS } from "@/lib/utils/constants";
 import { User, UserForm } from "@/types/modules/users/user";
 import { useForm } from "@inertiajs/react";
 import { Plus, User2, X } from "lucide-react";

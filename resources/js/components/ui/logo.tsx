@@ -1,5 +1,5 @@
-import { APP_IMAGE_PATH } from "@/lib/constants"
 import { cn } from "@/lib/utils/common"
+import { APP_IMAGE_PATH } from "@/lib/utils/constants";
 
 const Logo = ({ className }: { className?: string }) => {
     return (

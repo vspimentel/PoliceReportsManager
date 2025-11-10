@@ -50,8 +50,6 @@ return new class extends Migration
             $table->index(['model_id', 'model_type'], 'model_has_permissions_model_id_model_type_index');
         });
 
-
-
         Schema::create('model_has_roles', static function (Blueprint $table) {
             $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
             $table->morphs('model');

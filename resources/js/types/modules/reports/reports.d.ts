@@ -1,11 +1,11 @@
 import { GalleryImage, InputImage } from '@/types/components/images';
+import { Bounds } from '@/types/components/map';
 import { PageLink } from '@/types/components/pagination';
 import { User } from '../users/user';
 
 export type Report<T> = {
     area: string;
     complainant_name: string;
-    created_at: string;
     deleted: boolean;
     department: string;
     district: string;
@@ -29,7 +29,6 @@ export type Report<T> = {
     report_type: string;
     street: string;
     unit: string;
-    updated_at: string;
     user_id: number;
     zone: string;
     created_at: string;

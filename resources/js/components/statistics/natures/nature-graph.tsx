@@ -3,11 +3,11 @@ import InputLabel from "../../ui/input-label";
 import Select from "../../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useMemo, useRef } from "react";
-import { MONTHS, PALLETTE } from "@/lib/constants";
 import { Chart, ArcElement, Tooltip, Legend, ChartDataset } from 'chart.js';
 import { Doughnut, getElementAtEvent } from 'react-chartjs-2';
 import { getDaysInMonth, transparentize } from "@/lib/utils/common";
 import { useGraphContext } from "@/lib/hooks/use-graph-context";
+import { MONTHS, PALLETTE } from "@/lib/utils/constants";
 
 Chart.register(ArcElement, Tooltip, Legend);
 

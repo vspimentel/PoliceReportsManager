@@ -9,34 +9,22 @@ class UserPolicy
 {
     use HandlesAuthorization;
 
-    /**
-     * Determine whether the user can view any models.
-     */
     public function viewAny(User $user): bool
     {
         return $user->hasAnyPermissionTo('users.view');
     }
 
-    /**
-     * Determine whether the user can view the model.
-     */
     public function view(User $user, User $target): bool
     {
         return $user->hasAnyPermissionTo('users.view')
             && $user->canAccessResource('users.view', $target);
     }
 
-    /**
-     * Determine whether the user can create models.
-     */
     public function create(User $user): bool
     {
         return $user->hasAnyPermissionTo('users.create');
     }
 
-    /**
-     * Determine whether the user can update the model.
-     */
     public function update(User $user, User $target): bool
     {
         return $user->hasAnyPermissionTo('users.update')

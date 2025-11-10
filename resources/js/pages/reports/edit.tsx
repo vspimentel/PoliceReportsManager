@@ -13,7 +13,7 @@ import Select from '@/components/ui/select';
 import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { REPORT_TYPES } from '@/lib/constants';
+import { REPORT_TYPES } from "@/lib/utils/constants";
 import { ReportContextProvider } from '@/lib/contexts/report-context';
 import useLoader from '@/lib/hooks/use-loader';
 import { extractValueFromEvent, formatDateTimeLiteral, showToast } from '@/lib/utils/common';

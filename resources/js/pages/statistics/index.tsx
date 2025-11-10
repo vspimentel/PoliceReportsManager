@@ -1,6 +1,6 @@
 import CountsStatistics from "@/components/statistics/count/counts-statistics";
 import GraphsStatistics from "@/components/statistics/graphs/graph-statistics";
-import HeatmapStatistics from "@/components/statistics/heatmap/heatmap-statisctics";
+import HeatmapStatistics from "@/components/statistics/heatmap/heatmap-statistics";
 import AppLayout from "@/layouts/app-layout";
 import { StatisticsContextProvider } from "@/lib/contexts/statistics-context";
 import { HeatmapData } from "@/types/components/map";

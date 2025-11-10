@@ -15,7 +15,7 @@ const HeatmapLayer = ({ data }: { data: HeatmapData[] }) => {
         if (!heatmap || !map) return;
 
         heatmap.setMap(map);
-        heatmap.setData(data.map((report) => ({ location: new google.maps.LatLng(report.lat, report.lng), weight: 1 })));
+        heatmap.setData(data.map((report) => ({ location: new google.maps.LatLng(parseFloat(report.lat), parseFloat(report.lng)), weight: 1 })));
         heatmap.setOptions({ maxIntensity: 1 });
     }, [heatmap, data, map]);
 

@@ -1,5 +1,5 @@
 import { CarFront, Flame, Globe, House, LucideProps, ShieldBan, Target, TrafficCone, TreePine } from 'lucide-react';
-import { transparentize } from './utils/common';
+import { transparentize } from './common';
 
 export const APP_IMAGE_PATH = '/images';
 export const APP_DOCS_PATH = '/docs';

@@ -218,18 +218,6 @@ class User extends Authenticatable
         return $units->toArray();
     }
 
-    public function hasAccessToResources(string $permission, string $class)
-    {
-        $temporaryPermissions = $this->activeTemporaryPermissions()->get()
-            ->map(fn($tempPerm) => $tempPerm->permission)
-            ->where('name', $permission)
-            ->where('target_type', $class);
-
-        $resources = $temporaryPermissions->map(fn($perm) => $perm->target->id);
-
-        return $resources->toArray();
-    }
-
     public function getUnits()
     {
         return collect([$this->roles()->first()->unit]);

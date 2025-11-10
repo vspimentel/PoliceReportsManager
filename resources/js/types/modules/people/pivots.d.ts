@@ -1,8 +1,6 @@
 import { Snapshot } from './snapshot';
 
-export type AnyPivot = {
-    snapshot: Snapshot;
-} & (FELCCPivot | FELCVPivot);
+export type AnyPivot = FELCCPivot | FELCVPivot;
 
 export type FELCCPivot = {
     snapshot: Snapshot;

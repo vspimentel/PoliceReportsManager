@@ -16,7 +16,6 @@
     --font-inria: 'Inria Serif', serif;
 }
 
-/* Map Info Window classes to remove padding */
 .gm-style-iw-c {
     padding: 0 !important;
 }

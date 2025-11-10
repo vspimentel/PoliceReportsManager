@@ -3,9 +3,9 @@ import { ChevronLeft, ChevronRight, PlusCircle, X } from "lucide-react";
 import { useCallback, useRef } from "react";
 import { useDropzone } from "react-dropzone";
 import Slider from "react-slick";
-import { DB_IMAGE_PATH } from "@/lib/constants";
 import { useReportContext } from "@/lib/hooks/use-report-context";
 import Icon from "./icon";
+import { DB_IMAGE_PATH } from "@/lib/utils/constants";
 
 const ImagesInput = () => {
 

@@ -18,8 +18,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
-
         $middleware->alias([
             'auth' => HandleAuthentication::class,
         ]);
@@ -35,8 +33,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 return match ($response->getStatusCode()) {
                     403 => response()->json(['message' => 'No tienes permiso para realizar esta acción.'], 403),
                     404 => response()->json(['message' => 'Recurso no encontrado.'], 404),
-                    500 => response()->json(['message' => 'Error interno del servidor.'], 500),
                     419 => response()->json(['message' => 'La sesión ha expirado. Por favor, recarga la página e inténtalo de nuevo.'], 419),
+                    500 => response()->json(['message' => 'Error interno del servidor.'], 500),
                     default => response()->json(['message' => 'Error desconocido.'], $response->getStatusCode()),
                 };
             }

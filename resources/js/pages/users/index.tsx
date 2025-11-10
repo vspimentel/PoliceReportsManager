@@ -7,7 +7,7 @@ import { Link, useForm, usePage } from '@inertiajs/react';
 import { IdCard, Mail, Phone, Search, User, User2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import ToggleButton from '@/components/ui/toggle-button';
-import { DB_IMAGE_PATH, ROLES, UNITS } from '@/lib/constants';
+import { DB_IMAGE_PATH, ROLES, UNITS } from "@/lib/utils/constants";
 import useLoader from '@/lib/hooks/use-loader';
 import { UsersFilters, UsersResponse } from '@/types/modules/users/user';
 import CheckboxLabel from '@/components/ui/checkbox-label';

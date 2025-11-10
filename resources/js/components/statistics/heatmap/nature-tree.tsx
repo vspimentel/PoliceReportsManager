@@ -3,8 +3,8 @@ import { TypeNatures } from "@/types/modules/statistics/heatmap";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import CheckboxLabel from "../../ui/checkbox-label";
-import { REPORT_TYPES } from "@/lib/constants";
 import Icon from "@/components/ui/icon";
+import { REPORT_TYPES } from "@/lib/utils/constants";
 
 const NatureTree = ({ type, natures }: { type: string; natures: TypeNatures }) => {
 

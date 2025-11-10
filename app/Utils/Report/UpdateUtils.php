@@ -14,8 +14,6 @@ use Illuminate\Support\Facades\Auth;
 
 class UpdateUtils
 {
-
-
     public static function updateImages(Report $report, array $images)
     {
         try {
@@ -45,7 +43,6 @@ class UpdateUtils
             throw $e;
         }
     }
-
 
     public static function updateRelatedReports(Report $report, array $relatedReports)
     {

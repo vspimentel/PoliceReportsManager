@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Web;
 
 use App\Helpers\FileTracker;
-use App\Http\Controllers\Controller;
 use App\Http\Services\PersonService;
 use App\Models\Person;
 use Exception;
@@ -14,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use App\Utils\Person\UpdateUtils as PersonUpdate;
 
-class PeopleController extends Controller
+class PeopleController
 {
     use AuthorizesRequests;
     public function index(Request $request)

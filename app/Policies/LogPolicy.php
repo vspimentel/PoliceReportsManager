@@ -9,9 +9,6 @@ class LogPolicy
 {
     use HandlesAuthorization;
 
-    /**
-     * Determine whether the user can import models.
-     */
     public function readLogs(User $user, User $target): bool
     {
         if ($user->id === $target->id) return true;

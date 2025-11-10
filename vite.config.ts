@@ -25,7 +25,4 @@ export default defineConfig({
             '@inertiajs/react': path.resolve(__dirname, './node_modules/@inertiajs/react'),
         },
     },
-    build: {
-        //rollupOptions: { external: ['react', 'react-dom', 'axios', '@tanstack/react-query', '@inertiajs/react'] },
-    },
 });

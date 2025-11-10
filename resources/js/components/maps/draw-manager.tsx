@@ -3,7 +3,7 @@ import { useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
 import { useEffect, useMemo, useState } from 'react';
 import Button from '../ui/button';
 
-const DrawManager = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds; onBoundsChange: (bounds: Bounds) => void }) => {
+const DrawManager = ({ defaultMapBounds, onBoundsChange }: { defaultMapBounds?: Bounds; onBoundsChange: (bounds: Bounds) => void }) => {
     const map = useMap();
     const drawing = useMapsLibrary('drawing');
     const [filter, setFilter] = useState<google.maps.Rectangle | null>(null);
@@ -41,9 +41,9 @@ const DrawManager = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds
         if (!map) return;
         if (filter) return;
 
-        if (defaultBounds && defaultBounds.ne && defaultBounds.sw) {
-            const ne = new google.maps.LatLng(defaultBounds.ne.lat, defaultBounds.ne.lng);
-            const sw = new google.maps.LatLng(defaultBounds.sw.lat, defaultBounds.sw.lng);
+        if (defaultMapBounds && defaultMapBounds.ne && defaultMapBounds.sw) {
+            const ne = new google.maps.LatLng(defaultMapBounds.ne.lat, defaultMapBounds.ne.lng);
+            const sw = new google.maps.LatLng(defaultMapBounds.sw.lat, defaultMapBounds.sw.lng);
             const rectangle = new google.maps.Rectangle({
                 bounds: new google.maps.LatLngBounds(sw, ne),
                 editable: true,
@@ -53,7 +53,7 @@ const DrawManager = ({ defaultBounds, onBoundsChange }: { defaultBounds?: Bounds
             map.fitBounds(rectangle.getBounds() as google.maps.LatLngBounds);
             setFilter(rectangle);
         }
-    }, [defaultBounds, map, filter]);
+    }, [defaultMapBounds, map, filter]);
 
     useEffect(() => {
         if (!drawingManager || !map) return;

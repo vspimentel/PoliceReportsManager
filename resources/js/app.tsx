@@ -21,7 +21,5 @@ createInertiaApp({
             </QueryClientProvider>
         );
     },
-    progress: {
-        color: '#7BCE9D',
-    },
+    progress: { color: '#7BCE9D' },
 });

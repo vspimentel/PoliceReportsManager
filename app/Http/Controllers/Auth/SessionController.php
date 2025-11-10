@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Services\UserService;
 use Exception;
@@ -14,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use App\Utils\User\UpdateUtils as UserUpdate;
 
-class SessionController extends Controller
+class SessionController
 {
     public function index()
     {

@@ -8,7 +8,7 @@ import { Link, useForm, usePage } from '@inertiajs/react';
 import { File, Search, User2Icon } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
 import ToggleButton from '@/components/ui/toggle-button';
-import { DB_IMAGE_PATH } from '@/lib/constants';
+import { DB_IMAGE_PATH } from "@/lib/utils/constants";
 import useLoader from '@/lib/hooks/use-loader';
 import { PeopleFilters, PeopleResponse } from '@/types/modules/people/people';
 import Icon from '@/components/ui/icon';

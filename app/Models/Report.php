@@ -193,9 +193,4 @@ class Report extends Model
     {
         return collect([$this->report_unit]);
     }
-
-    public function delete()
-    {
-        $this->deleted = true;
-    }
 };

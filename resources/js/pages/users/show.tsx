@@ -7,7 +7,7 @@ import Section from '@/components/ui/section';
 import { User } from '@/types/modules/users/user';
 import UserData from '@/components/users/show/user-data';
 import Table from '@/components/ui/table';
-import { ACTIONS, MODULES, UNITS } from '@/lib/constants';
+import { ACTIONS, MODULES, UNITS } from "@/lib/utils/constants";
 import Field from '@/components/ui/field';
 import EditModal from '@/components/users/edit/edit-modal';
 import { router, usePage } from '@inertiajs/react';

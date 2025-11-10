@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\API;
 
-use App\Http\Controllers\Controller;
 use App\Http\Services\ReportService;
 use Illuminate\Http\Request;
 
-class ReportsAPIController extends Controller
+class ReportsAPIController
 {
 
     public function index(Request $request)

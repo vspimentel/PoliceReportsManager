@@ -9,9 +9,6 @@ class StatisticsPolicy
 {
     use HandlesAuthorization;
 
-    /**
-     * Determine whether the user can view any models.
-     */
     public function viewStatistics(User $user): bool
     {
         return $user->hasAnyPermissionTo('statistics.view');

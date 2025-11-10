@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\Web;
 
-use App\Http\Controllers\Controller;
 use App\Http\Services\LogService;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
-class LogController extends Controller
+class LogController
 {
     use AuthorizesRequests;
 

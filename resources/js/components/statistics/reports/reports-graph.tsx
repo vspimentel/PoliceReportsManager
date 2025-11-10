@@ -4,13 +4,13 @@ import Select from "../../ui/select";
 import ToggleButton from "../../ui/toggle-button";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useEffect, useMemo } from "react";
-import { MONTHS, REPORT_TYPES, WEEKDAYS } from "@/lib/constants";
 import { Bar, Line } from 'react-chartjs-2';
 import { Chart, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Tooltip, Legend } from 'chart.js';
 import { getDaysInMonth } from "@/lib/utils/common";
 import { useGraphsContext } from "@/lib/hooks/use-graphs-context";
 import { useGraphContext } from "@/lib/hooks/use-graph-context";
 import Button from "../../ui/button";
+import { MONTHS, REPORT_TYPES, WEEKDAYS } from "@/lib/utils/constants";
 
 Chart.register(CategoryScale, BarElement, LinearScale, PointElement, LineElement, Tooltip, Legend);
 

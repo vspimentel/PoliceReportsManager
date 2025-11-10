@@ -7,7 +7,7 @@ import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
-import { REPORT_TYPES } from '@/lib/constants';
+import { REPORT_TYPES } from "@/lib/utils/constants";
 import { useAuth } from '@/lib/hooks/use-auth';
 import useLoader from '@/lib/hooks/use-loader';
 import { formatDateTime, showToast } from '@/lib/utils/common';
@@ -137,7 +137,7 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                     <GoogleMap
                         heatmapData={coords}
                         drawable={true}
-                        defaultBounds={data.bounds}
+                        defaultMapBounds={data.bounds}
                         onBoundsChange={handleBoundsChange}
                         mapTypeControl={false}
                         streetViewControl={false}

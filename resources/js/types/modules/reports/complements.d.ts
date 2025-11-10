@@ -1,5 +1,6 @@
-import { FELCCPivot, FELCVPivot, Person, PersonDataForm } from '../people/people';
-import { FELCCPropertyForm } from './additional';
+import { Person, PersonForm } from '../people/people';
+import { FELCCPivot, FELCVPivot } from '../people/pivots';
+import { FELCCProperty, FELCCPropertyForm } from './additional';
 
 export type AnyComplement = FELCCComplement | FELCVComplement;
 export type AnyComplementForm = FELCCComplementForm | FELCVComplementForm;
@@ -30,7 +31,7 @@ export type FELCCComplementForm = {
     means: string;
     nature: string;
     trafficking_purpose: string;
-    people: PersonDataForm<FELCCPivot>[];
+    people: PersonForm<FELCCPivot>[];
     properties: FELCCPropertyForm[];
 };
 
@@ -54,5 +55,5 @@ export type FELCVComplementForm = {
     violence_type: string;
     minors_situation: string;
     teenage_pregnancy: boolean;
-    people: PersonDataForm<FELCVPivot>[];
+    people: PersonForm<FELCVPivot>[];
 };

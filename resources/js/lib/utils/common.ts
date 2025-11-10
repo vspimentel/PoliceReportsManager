@@ -3,7 +3,7 @@ import axios from 'axios';
 import { type ClassValue, clsx } from 'clsx';
 import { toast } from 'react-toastify';
 import { twMerge } from 'tailwind-merge';
-import { DAYS_MONTH } from '../constants';
+import { DAYS_MONTH } from './constants';
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));

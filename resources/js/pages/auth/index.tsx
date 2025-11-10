@@ -2,7 +2,7 @@ import Button from "@/components/ui/button";
 import Icon from "@/components/ui/icon";
 import InputLabel from "@/components/ui/input-label";
 import InputPassword from "@/components/ui/input-password";
-import { APP_IMAGE_PATH } from "@/lib/constants";
+import { APP_IMAGE_PATH } from "@/lib/utils/constants";
 import { cn, extractValueFromEvent, showToast } from "@/lib/utils/common";
 import { Head, useForm, usePage } from "@inertiajs/react";
 import { Lock, User } from "lucide-react";

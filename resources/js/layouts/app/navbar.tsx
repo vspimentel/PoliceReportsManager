@@ -1,7 +1,7 @@
 import CanDo from '@/components/ui/can-do';
 import Icon from '@/components/ui/icon';
 import Logo from '@/components/ui/logo';
-import { DB_IMAGE_PATH, UNITS } from '@/lib/constants';
+import { DB_IMAGE_PATH, UNITS } from "@/lib/utils/constants";
 import { useAuth } from '@/lib/hooks/use-auth';
 import { Link, router } from '@inertiajs/react';
 import { ChevronDown, LogOut, User, User2 } from 'lucide-react';

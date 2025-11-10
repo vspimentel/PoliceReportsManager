@@ -9,7 +9,7 @@ import FieldCol from '@/components/ui/field-col';
 import Section from '@/components/ui/section';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
-import { DB_IMAGE_PATH, REPORT_TYPES } from '@/lib/constants';
+import { DB_IMAGE_PATH, REPORT_TYPES } from "@/lib/utils/constants";
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';

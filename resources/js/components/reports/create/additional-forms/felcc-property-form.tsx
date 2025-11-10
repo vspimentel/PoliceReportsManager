@@ -56,9 +56,9 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
 
     useEffect(() => {
         if (property.type !== 'DIVISAS') return;
-        const currency = property.currency.toLocaleLowerCase();
-        if (!rates?.bob[currency]) return;
-        const rate = rates.bob[currency];
+        const currency = property.currency?.toLocaleLowerCase();
+        if (!currency || !rates?.bob[currency]) return;
+        const rate = rates?.bob[currency];
         const conversion = property.amount ? Math.round(property.amount / rate).toFixed(2) : 0.00;
         setReport((data) => ({
             ...data,

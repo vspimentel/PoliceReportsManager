@@ -7,11 +7,10 @@ import { Check, CircleAlert, FileSpreadsheet, Import } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { usePage } from '@inertiajs/react';
 import { MoonLoader } from 'react-spinners';
-import { REPORT_TYPES } from '@/lib/constants';
 import Icon from '../../ui/icon';
+import { REPORT_TYPES } from '@/lib/utils/constants';
 
 type ImportModalProps = {
-
     show: boolean;
     onClose: () => void;
     file: { bin: File, name: string, rows: number } | null;

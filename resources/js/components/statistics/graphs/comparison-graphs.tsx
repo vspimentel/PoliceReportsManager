@@ -1,4 +1,3 @@
-import { GRAPH_DISTRIBUTIONS, REPORT_TYPES } from "@/lib/constants";
 import InputLabel from "../../ui/input-label";
 import Select from "../../ui/select";
 import { GraphFilters } from "@/types/modules/statistics/graphs";
@@ -13,6 +12,7 @@ import { ReportsCount } from "@/types/modules/statistics/counts";
 import { getGraphStatistics, getGraphStatisticsFilters } from "@/lib/utils/api";
 import { GraphContextProvider } from "@/lib/contexts/graph-context";
 import Icon from "@/components/ui/icon";
+import { GRAPH_DISTRIBUTIONS, REPORT_TYPES } from "@/lib/utils/constants";
 
 const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: ReportsCount[] }) => {
 

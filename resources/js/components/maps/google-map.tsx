@@ -16,12 +16,12 @@ export type GoogleMapProps = {
     heatmapData?: HeatmapData[];
     drawable?: boolean;
     showInfoWindows?: boolean;
-    defaultBounds?: Bounds;
+    defaultMapBounds?: Bounds;
     onBoundsChange?: (bounds: Bounds) => void;
     onFullScreenChange?: (isFullScreen: boolean) => void;
 };
 
-export const GoogleMap = forwardRef<MapRef, GoogleMapProps & MapProps>(({ heatmapData, markersData, showInfoWindows = true, drawable = false, defaultBounds, onBoundsChange = () => { }, onFullScreenChange = () => { }, ...props }, ref) => {
+export const GoogleMap = forwardRef<MapRef, GoogleMapProps & MapProps>(({ heatmapData, markersData, showInfoWindows = true, drawable = false, defaultMapBounds, onBoundsChange = () => { }, onFullScreenChange = () => { }, ...props }, ref) => {
 
     const apiKey = usePage().props.maps_api_key as string;
 
@@ -38,7 +38,7 @@ export const GoogleMap = forwardRef<MapRef, GoogleMapProps & MapProps>(({ heatma
             </Map>
             <EventManager onFullScreenChange={onFullScreenChange} ref={eventManagerRef} />
             {heatmapData && <HeatmapLayer data={heatmapData} />}
-            {drawable && <DrawManager onBoundsChange={onBoundsChange} defaultBounds={defaultBounds} />}
+            {drawable && <DrawManager onBoundsChange={onBoundsChange} defaultMapBounds={defaultMapBounds} />}
         </APIProvider>
     );
 });

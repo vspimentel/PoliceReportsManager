@@ -1,5 +1,5 @@
 import Icon from "@/components/ui/icon";
-import { REPORT_TYPES } from "@/lib/constants";
+import { REPORT_TYPES } from "@/lib/utils/constants";
 import { ReportsCount as ReportsCountType } from "@/types/modules/statistics/counts";
 
 const ReportsCount = ({ count }: { count: ReportsCountType }) => {

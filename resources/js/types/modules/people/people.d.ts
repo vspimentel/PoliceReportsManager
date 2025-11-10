@@ -1,5 +1,5 @@
-import { PageLink } from '@/components/ui/pagination';
 import { InputImage } from '@/types/components/images';
+import { PageLink } from '@/types/components/pagination';
 import { AnyComplement } from '../reports/complements';
 import { Report } from '../reports/reports';
 import { PersonUnit } from '../users/unit';
@@ -9,12 +9,10 @@ export type Person<T> = {
     birthday: string;
     ci: string;
     civil_status: string;
-    created_at: string;
     deleted: boolean;
     disability: string;
     education: string;
     grade: string;
-    id: number;
     is_anonymous: boolean;
     is_disabled: boolean;
     is_military: boolean;
@@ -48,7 +46,7 @@ export type PersonForm<T> = {
     name: string;
     nationality: string;
     occupation: string;
-    photo: InputImage?;
+    photo: InputImage | null;
     sex: string;
     pivot: T;
 };

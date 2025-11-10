@@ -1,7 +1,7 @@
 import CustomSlider from '@/components/ui/custom-slider';
 import DownloadButton from '@/components/ui/download-button';
 import Modal from '@/components/ui/modal';
-import { DB_IMAGE_PATH } from '@/lib/constants';
+import { DB_IMAGE_PATH } from '@/lib/utils/constants';
 import { GalleryImage } from '@/types/components/images';
 
 type GalleryModalProps = {

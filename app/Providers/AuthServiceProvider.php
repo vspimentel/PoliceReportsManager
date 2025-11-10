@@ -16,20 +16,12 @@ use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
-    /**
-     * The policy mappings for the application.
-     *
-     * @var array<class-string, class-string>
-     */
     protected $policies = [
         Report::class => ReportPolicy::class,
         Person::class => PeoplePolicy::class,
         User::class => UserPolicy::class,
     ];
 
-    /**
-     * Register any authentication / authorization services.
-     */
     public function boot(): void
     {
         Gate::define('importReports', [ImportPolicy::class, 'importReports']);

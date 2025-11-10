@@ -16,7 +16,7 @@ import Select from '@/components/ui/select';
 import TextArea from '@/components/ui/textarea';
 import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import { APP_DOCS_PATH, REPORT_TYPES } from '@/lib/constants';
+import { APP_DOCS_PATH, REPORT_TYPES } from "@/lib/utils/constants";
 import { ReportContextProvider } from '@/lib/contexts/report-context';
 import useLoader from '@/lib/hooks/use-loader';
 import { cn, extractValueFromEvent, formatDateTimeIO, showToast } from '@/lib/utils/common';

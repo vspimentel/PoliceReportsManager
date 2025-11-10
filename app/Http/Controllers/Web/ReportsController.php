@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Web;
 
 use App\Helpers\FileTracker;
-use App\Http\Controllers\Controller;
 use App\Http\Services\ReportService;
 use App\Models\Report;
 use Illuminate\Http\Request;
@@ -16,7 +15,7 @@ use App\Utils\Report\CreateUtils as ReportCreate;
 use App\Utils\Report\UpdateUtils as ReportUpdate;
 use App\Utils\Report\DeleteUtils as ReportDelete;
 
-class ReportsController extends Controller
+class ReportsController
 {
     use AuthorizesRequests;
 

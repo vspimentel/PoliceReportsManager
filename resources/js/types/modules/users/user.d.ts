@@ -1,5 +1,6 @@
 import { InputImage } from '@/types/components/images';
 import { PageLink } from '@/types/components/pagination';
+import { Log } from './log';
 import { Permission, PermissionForm, TemporaryPermission } from './permission';
 import { Role } from './role';
 
@@ -28,7 +29,7 @@ export type User = {
 export type UserForm = {
     name: string;
     email: string;
-    photo: InputImage?;
+    photo: InputImage | null;
     phone: string;
     ci: string;
     rank: string;

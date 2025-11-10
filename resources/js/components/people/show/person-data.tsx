@@ -2,7 +2,6 @@ import { calculateAge, cn, formatDate } from '@/lib/utils/common';
 import { Person } from '@/types/modules/people/people';
 import Field from '../../ui/field';
 import { User2Icon } from 'lucide-react';
-import { DB_IMAGE_PATH } from '@/lib/constants';
 import PivotData from './pivots/pivot-data';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
@@ -10,6 +9,7 @@ import ToggleButton from '@/components/ui/toggle-button';
 import { useCallback, useMemo, useState } from 'react';
 import { AnyPivot } from '@/types/modules/people/pivots';
 import Icon from '@/components/ui/icon';
+import { DB_IMAGE_PATH } from '@/lib/utils/constants';
 
 const PersonData = ({ person, showMilitaryData = false, report }: { person: Person<AnyPivot>, showMilitaryData?: boolean, report?: Report<AnyComplement> }) => {
 

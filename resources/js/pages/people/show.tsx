@@ -9,7 +9,7 @@ import PersonData from '@/components/people/show/person-data';
 import GoogleMap from '@/components/maps/google-map';
 import { ControlPosition } from '@vis.gl/react-google-maps';
 import { MarkerData } from '@/types/components/map';
-import { REPORT_TYPES } from '@/lib/constants';
+import { REPORT_TYPES } from "@/lib/utils/constants";
 import Table from '@/components/ui/table';
 import { Link, usePage } from '@inertiajs/react';
 import PivotData from '@/components/people/show/pivots/pivot-data';

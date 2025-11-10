@@ -1,8 +1,6 @@
 import Select from '@/components/ui/select';
-import { DB_IMAGE_PATH } from '@/lib/constants';
 import { getPersonByCI } from '@/lib/utils/api';
 import { cn, extractValueFromEvent } from '@/lib/utils/common';
-import { PersonForm as PersonFormType } from '@/types/modules/people/people';
 import { useQuery } from '@tanstack/react-query';
 import { IdCard, User2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
@@ -17,8 +15,10 @@ import { usePage } from '@inertiajs/react';
 import { useReportContext } from '@/lib/hooks/use-report-context';
 import { AnyPivot } from '@/types/modules/people/pivots';
 import Icon from '@/components/ui/icon';
+import { DB_IMAGE_PATH } from '@/lib/utils/constants';
+import type { PersonForm } from '@/types/modules/people/people';
 
-const PersonForm = ({ children, index, id, person }: { children?: React.ReactNode; index: number | string; id: number | string; person: PersonFormType<AnyPivot>; }) => {
+const PersonForm = ({ children, index, id, person }: { children?: React.ReactNode; index: number | string; id: number | string; person: PersonForm<AnyPivot>; }) => {
 
     const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
     const [query, setQuery] = useState('');
@@ -39,9 +39,9 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
                 ...data,
                 complement: {
                     ...data.complement,
-                    people: data.complement.people.map((person: PersonFormType<AnyPivot>) =>
+                    people: data.complement.people.map((person: PersonForm<AnyPivot>) =>
                         person.id === id ? { ...result, pivot: person.pivot } : person,
-                    ),
+                    ) as any,
                 },
             }));
             if (result.photo) setPhotoPreview(`${DB_IMAGE_PATH}/${result.photo}`);
@@ -54,7 +54,7 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.filter((person: any) => person.id !== id) as PersonFormType<AnyPivot>[],
+                people: data.complement.people.filter((person: PersonForm<AnyPivot>) => person.id !== id) as any,
             },
         }));
     }, [id]);
@@ -66,7 +66,7 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.map((person: any) => (person.id === id ? { ...person, [name]: value } : person)),
+                people: data.complement.people.map((person: PersonForm<AnyPivot>) => (person.id === id ? { ...person, [name]: value } : person)) as any,
             },
         }));
     }, []);
@@ -83,14 +83,14 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
                 ...data,
                 complement: {
                     ...data.complement,
-                    people: data.complement.people.map((person: any) =>
+                    people: data.complement.people.map((person: PersonForm<AnyPivot>) =>
                     (person.id === id ? {
                         ...person,
                         photo: {
                             type: "new",
                             file: file,
                         }
-                    } : person)),
+                    } : person)) as any,
                 },
             }));
 

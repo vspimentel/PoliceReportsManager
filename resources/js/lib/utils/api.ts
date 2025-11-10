@@ -1,7 +1,7 @@
 import { PersonForm } from '@/types/modules/people/people';
 import { AnyPivot } from '@/types/modules/people/pivots';
 import axios from 'axios';
-import { API_URL } from '../constants';
+import { API_URL } from './constants';
 
 export async function searchRecordsField(prompt: string, fields: string[], search: string[], route: string, unit: string = 'all') {
     if (!prompt || !fields) return [];

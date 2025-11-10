@@ -1,4 +1,3 @@
-import { GRAPH_DISTRIBUTIONS, REPORT_TYPES } from "@/lib/constants";
 import InputLabel from "../../ui/input-label";
 import Select from "../../ui/select";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
@@ -10,6 +9,7 @@ import { ReportsCount } from "@/types/modules/statistics/counts";
 import { getGraphStatisticsFilters } from "@/lib/utils/api";
 import { GraphsData } from "@/types/modules/statistics/graphs";
 import { GraphContextProvider } from "@/lib/contexts/graph-context";
+import { GRAPH_DISTRIBUTIONS, REPORT_TYPES } from "@/lib/utils/constants";
 
 const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsData }) => {
 

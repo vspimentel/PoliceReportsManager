@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Web;
 
-use App\Http\Controllers\Controller;
 use App\Http\Services\StatisticsService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 
-class StatisticsController extends Controller
+class StatisticsController
 {
     use AuthorizesRequests;
 

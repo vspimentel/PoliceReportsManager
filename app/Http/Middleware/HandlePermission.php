@@ -8,14 +8,13 @@ use Illuminate\Support\Facades\Auth;
 
 class HandlePermission
 {
-
     public function handle(Request $request, Closure $next, string $permission)
     {
         if (!Auth::user()) return redirect()->route('login');
 
         $user = Auth::user();
 
-        if (!$user->hasAnyPermissionTo($permission)) abort(403, 'Unauthorized action.');
+        if (!$user->hasAnyPermissionTo($permission)) abort(403, 'No autorizado.');
 
         return $next($request);
     }
