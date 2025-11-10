@@ -120,22 +120,6 @@ export async function getCurrentCurrencyRates() {
     return res.data;
 }
 
-export const currencyNames: Record<string, string> = {
-    BOB: 'BOLIVIANOS',
-    USD: 'DÓLARES',
-    EUR: 'EUROS',
-    GBP: 'LIBRAS',
-    PEN: 'SOLES',
-    ARS: 'PESOS ARGENTINOS',
-    BRL: 'REALES',
-    CLP: 'PESOS CHILENOS',
-    COP: 'PESOS COLOMBIANOS',
-    PYG: 'GUARANÍES',
-    UYU: 'PESOS URUGUAYOS',
-    VES: 'BOLÍVARES',
-    MXN: 'PESOS MEXICANOS',
-};
-
 export function countArrayWhere(array: any[], condition: (item: any) => boolean): number {
     return array.reduce((count, item) => (condition(item) ? count + 1 : count), 0);
 }

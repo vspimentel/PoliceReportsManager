@@ -13,7 +13,7 @@ const InputLabel = ({ children, className, horizontal = false }: { children: Rea
 
 const Label = ({ htmlFor, children, className }: { htmlFor: string; children: React.ReactNode; className?: string }) => {
     return (
-        <label htmlFor={htmlFor} className={cn('text-sm text-gray-700 whitespace-nowrap', className)}>
+        <label htmlFor={htmlFor} className={cn('text-sm text-gray-700 whitespace-nowrap flex items-center', className)}>
             {children}
         </label>
     );

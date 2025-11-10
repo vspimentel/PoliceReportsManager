@@ -15,7 +15,7 @@ export type FELCCPropertyForm = {
     value?: number;
     description?: string;
     plate?: string;
-    amount?: number;
+    amount: number | null;
     car_type?: string;
     currency?: string;
 };

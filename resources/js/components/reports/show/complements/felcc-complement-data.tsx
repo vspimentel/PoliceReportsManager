@@ -3,8 +3,9 @@ import { Report } from '@/types/modules/reports/reports';
 import Field from '../../../ui/field';
 import Section from '../../../ui/section';
 import { FELCCProperty } from '@/types/modules/reports/additional';
-import { countArrayWhere, currencyNames, sumArrayWhere } from '@/lib/utils/common';
+import { countArrayWhere, sumArrayWhere } from '@/lib/utils/common';
 import Table from '@/components/ui/table';
+import { CURRENCY_NAMES } from '@/lib/utils/constants';
 
 const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) => {
     return (
@@ -94,7 +95,7 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                                     <div className='col-span-2 flex'>
                                         <Field>
                                             <Field.Label className="w-1/2">Divisa</Field.Label>
-                                            <Field.Value className="w-1/2 uppercase">{currencyNames[property.currency]}</Field.Value>
+                                            <Field.Value className="w-1/2 uppercase">{CURRENCY_NAMES[property.currency]}</Field.Value>
                                         </Field>
                                         <Field>
                                             <Field.Label className="w-1/2">Monto</Field.Label>

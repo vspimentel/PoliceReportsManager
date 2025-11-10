@@ -18,6 +18,22 @@ export const GRAPH_DISTRIBUTIONS: Record<string, Distribution> = {
     hourly: { label: 'Por Hora' },
 };
 
+export const CURRENCY_NAMES: Record<string, string> = {
+    BOB: 'BOLIVIANOS',
+    USD: 'DÓLARES',
+    EUR: 'EUROS',
+    GBP: 'LIBRAS',
+    PEN: 'SOLES',
+    ARS: 'PESOS ARGENTINOS',
+    BRL: 'REALES',
+    CLP: 'PESOS CHILENOS',
+    COP: 'PESOS COLOMBIANOS',
+    PYG: 'GUARANÍES',
+    UYU: 'PESOS URUGUAYOS',
+    VES: 'BOLÍVARES',
+    MXN: 'PESOS MEXICANOS',
+};
+
 export const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 export const DAYS_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 export const WEEKDAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
