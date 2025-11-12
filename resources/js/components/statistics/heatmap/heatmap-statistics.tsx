@@ -68,22 +68,22 @@ const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures
                 <div className="flex flex-col gap-1">
                     <InputLabel>
                         <InputLabel.Label htmlFor='since'>Desde el:</InputLabel.Label>
-                        <InputLabel.Field name='sinceDate' type="date" onChange={handleChange} defaultValue={filters.heatmap?.sinceDate} />
+                        <InputLabel.Field name='sinceDate' type="date" onChange={handleChange} defaultValue={filters.heatmap.sinceDate} />
                     </InputLabel>
                     <InputLabel>
                         <InputLabel.Label htmlFor='until'>Hasta el:</InputLabel.Label>
-                        <InputLabel.Field name='untilDate' type="date" onChange={handleChange} defaultValue={filters.heatmap?.untilDate} />
+                        <InputLabel.Field name='untilDate' type="date" onChange={handleChange} defaultValue={filters.heatmap.untilDate} />
                     </InputLabel>
                 </div>
                 <div className="text-base">Hora</div>
                 <div className="flex flex-col gap-1">
                     <InputLabel>
                         <InputLabel.Label htmlFor='since'>Desde las:</InputLabel.Label>
-                        <InputLabel.Field name='sinceTime' type="time" onChange={handleChange} defaultValue={filters.heatmap?.sinceTime} />
+                        <InputLabel.Field name='sinceTime' type="time" onChange={handleChange} defaultValue={filters.heatmap.sinceTime} />
                     </InputLabel>
                     <InputLabel>
                         <InputLabel.Label htmlFor='until'>Hasta las:</InputLabel.Label>
-                        <InputLabel.Field name='untilTime' type="time" onChange={handleChange} defaultValue={filters.heatmap?.untilTime} />
+                        <InputLabel.Field name='untilTime' type="time" onChange={handleChange} defaultValue={filters.heatmap.untilTime} />
                     </InputLabel>
                 </div>
                 <div className="text-base">Naturaleza/Tipo</div>
@@ -118,22 +118,22 @@ const HeatmapStatistics = ({ coords, natures }: { coords: HeatmapData[]; natures
                             <div className="flex flex-col gap-1">
                                 <InputLabel >
                                     <InputLabel.Label htmlFor='since'>Desde el:</InputLabel.Label>
-                                    <InputLabel.Field name='sinceDate' type="date" onChange={handleChange} defaultValue={filters.heatmap?.sinceDate} />
+                                    <InputLabel.Field name='sinceDate' type="date" onChange={handleChange} defaultValue={filters.heatmap.sinceDate} />
                                 </InputLabel>
                                 <InputLabel>
                                     <InputLabel.Label htmlFor='until'>Hasta el:</InputLabel.Label>
-                                    <InputLabel.Field name='untilDate' type="date" onChange={handleChange} defaultValue={filters.heatmap?.untilDate} />
+                                    <InputLabel.Field name='untilDate' type="date" onChange={handleChange} defaultValue={filters.heatmap.untilDate} />
                                 </InputLabel>
                             </div>
                             <div>Hora</div>
                             <div className="flex flex-col gap-1">
                                 <InputLabel >
                                     <InputLabel.Label htmlFor='since'>Desde las:</InputLabel.Label>
-                                    <InputLabel.Field name='sinceTime' type="time" onChange={handleChange} defaultValue={filters.heatmap?.sinceTime} />
+                                    <InputLabel.Field name='sinceTime' type="time" onChange={handleChange} defaultValue={filters.heatmap.sinceTime} />
                                 </InputLabel>
                                 <InputLabel>
                                     <InputLabel.Label htmlFor='until'>Hasta las:</InputLabel.Label>
-                                    <InputLabel.Field name='untilTime' type="time" onChange={handleChange} defaultValue={filters.heatmap?.untilTime} />
+                                    <InputLabel.Field name='untilTime' type="time" onChange={handleChange} defaultValue={filters.heatmap.untilTime} />
                                 </InputLabel>
                             </div>
                         </div>

@@ -49,7 +49,7 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
         page: filters.page || 1,
         sortBy: filters.sortBy || 'event_datetime',
         order: filters.order || 'desc',
-    });
+    } as ReportFilters);
 
     const { showLoader, hideLoader } = useLoader('Buscando...');
 

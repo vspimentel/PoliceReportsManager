@@ -1,4 +1,4 @@
-import { PersonForm } from '@/types/modules/people/people';
+import { Person, PersonForm } from '@/types/modules/people/people';
 import { AnyPivot } from '@/types/modules/people/pivots';
 import axios from 'axios';
 import { API_URL } from './constants';
@@ -18,7 +18,7 @@ export async function searchRecordsField(prompt: string, fields: string[], searc
 
 export async function getPersonByCI(ci: string) {
     const res = await axios.get(`${API_URL}/people/${ci}`);
-    const data = res.data as PersonForm<AnyPivot>;
+    const data = res.data as Person<AnyPivot>;
     const person = {
         id: data.id,
         birthday: data.birthday,

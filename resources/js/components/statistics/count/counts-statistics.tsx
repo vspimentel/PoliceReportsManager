@@ -54,11 +54,11 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
                 <div className="flex gap-3">
                     <InputLabel horizontal={true}>
                         <InputLabel.Label htmlFor='since'>Desde el:</InputLabel.Label>
-                        <InputLabel.Field onChange={handleChange} defaultValue={filters.counts?.since} name='since' type="date" />
+                        <InputLabel.Field onChange={handleChange} defaultValue={filters.counts.since} name='since' type="date" />
                     </InputLabel>
                     <InputLabel horizontal={true}>
                         <InputLabel.Label htmlFor='until'>Hasta el:</InputLabel.Label>
-                        <InputLabel.Field onChange={handleChange} defaultValue={filters.counts?.until} name='until' type="date" />
+                        <InputLabel.Field onChange={handleChange} defaultValue={filters.counts.until} name='until' type="date" />
                     </InputLabel>
                 </div>
             </div>

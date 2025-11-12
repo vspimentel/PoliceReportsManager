@@ -109,7 +109,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
         const finalLabels = other > 0 ? [...filtered, 'OTROS'] : filtered;
         const finalValues = other > 0 ? [...values.filter(d => d !== 0), other] : values;
 
-        const selectedNature = filters.reports?.nature;
+        const selectedNature = filters.reports.nature;
 
         return {
             labels: finalLabels,
@@ -159,9 +159,9 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>
-                                <Select name="year" value={filters.natures?.year} onChange={handleChange}>
+                                <Select name="year" value={filters.natures.year} onChange={handleChange}>
                                     <Select.Option value="">Todos</Select.Option>
-                                    {ranges && ranges.natures.years?.map(year => (
+                                    {ranges && ranges.natures.years.map(year => (
                                         <Select.Option key={year} value={year.toString()}>{year}</Select.Option>
                                     ))}
                                 </Select>
@@ -172,8 +172,8 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="month">Mes:</InputLabel.Label>
-                                <Select name="month" value={filters.natures?.month} onChange={handleChange}>
-                                    {ranges && ranges.natures.months?.map(month => (
+                                <Select name="month" value={filters.natures.month} onChange={handleChange}>
+                                    {ranges && ranges.natures.months.map(month => (
                                         <Select.Option key={month} value={month.toString()}>{MONTHS[month - 1]}</Select.Option>
                                     ))}
                                 </Select>
@@ -187,10 +187,10 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                                 <InputLabel.Field
                                     type="date"
                                     name="sinceDay"
-                                    value={filters.natures?.sinceDay}
+                                    value={filters.natures.sinceDay}
                                     onChange={handleChange}
-                                    min={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-01`}
-                                    max={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-${getDaysInMonth(filters.reports?.year, filters.reports?.month)}`}
+                                    min={`${filters.reports.year}-${filters.reports.month.toString().padStart(2, '0')}-01`}
+                                    max={`${filters.reports.year}-${filters.reports.month.toString().padStart(2, '0')}-${getDaysInMonth(filters.reports.year, filters.reports.month)}`}
                                 />
                             </InputLabel>
                             <InputLabel horizontal={true}>
@@ -200,8 +200,8 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                                     name="untilDay"
                                     value={filters.natures?.untilDay}
                                     onChange={handleChange}
-                                    min={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-01`}
-                                    max={`${filters.reports?.year}-${filters.reports?.month?.toString().padStart(2, '0')}-${getDaysInMonth(filters.reports?.year, filters.reports?.month)}`}
+                                    min={`${filters.reports.year}-${filters.reports.month.toString().padStart(2, '0')}-01`}
+                                    max={`${filters.reports.year}-${filters.reports.month.toString().padStart(2, '0')}-${getDaysInMonth(filters.reports.year, filters.reports.month)}`}
                                 />
                             </InputLabel>
                         </>
@@ -210,7 +210,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="month">Día:</InputLabel.Label>
-                                <Select name="weekday" value={filters.natures?.weekday} onChange={handleChange}>
+                                <Select name="weekday" value={filters.natures.weekday} onChange={handleChange}>
                                     <Select.Option value="0">Domingo</Select.Option>
                                     <Select.Option value="1">Lunes</Select.Option>
                                     <Select.Option value="2">Martes</Select.Option>
@@ -226,11 +226,11 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="sinceTime">Desde:</InputLabel.Label>
-                                <InputLabel.Field type="time" name="sinceTime" value={filters.natures?.sinceTime} onChange={handleChange} />
+                                <InputLabel.Field type="time" name="sinceTime" value={filters.natures.sinceTime} onChange={handleChange} />
                             </InputLabel>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="untilTime">Hasta:</InputLabel.Label>
-                                <InputLabel.Field type="time" name="untilTime" value={filters.natures?.untilTime} onChange={handleChange} />
+                                <InputLabel.Field type="time" name="untilTime" value={filters.natures.untilTime} onChange={handleChange} />
                             </InputLabel>
                         </>
                     }

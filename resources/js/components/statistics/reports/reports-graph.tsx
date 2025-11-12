@@ -84,7 +84,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
 
             const scale = chart.scales?.y;
 
-            if (!scale || !filters?.id) return;
+            if (!scale || !filters.id) return;
 
             const max = scale.max;
 
@@ -98,8 +98,8 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
     }
 
     const options = useMemo(() => {
-        const calculated = !!scaleLimits?.find(item => item.id === filters.id);
-        const other = scaleLimits?.filter(item => item.distribution === filters.distribution);
+        const calculated = !!scaleLimits.find(item => item.id === filters.id);
+        const other = scaleLimits.filter(item => item.distribution === filters.distribution);
         let limit = calculated ? Math.max(...other.map(item => item.max)) : undefined;
         limit = (limit == Infinity || limit == -Infinity) ? undefined : limit;
 
@@ -182,33 +182,33 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
             const raw = graph.filter(item => item.unit === unit).map(item => ({ data: item.data, label: item.label }));
             let data;
             if (filters.distribution === 'yearly') {
-                data = labels?.map(label => {
+                data = labels.map(label => {
                     const item = raw.find(r => r.label === label);
                     return item ? item.data : 0;
                 });
             }
             if (filters.distribution === 'monthly') {
-                data = labels?.map(label => {
+                data = labels.map(label => {
                     const month = MONTHS.indexOf(label) + 1;
                     const item = raw.find(r => r.label === month.toString());
                     return item ? item.data : 0;
                 });
             }
             if (filters.distribution === 'weekly') {
-                data = labels?.map(label => {
+                data = labels.map(label => {
                     const weekday = WEEKDAYS.indexOf(label);
                     const item = raw.find(r => r.label === weekday.toString());
                     return item ? item.data : 0;
                 });
             }
             if (filters.distribution === 'daily') {
-                data = labels?.map(label => {
+                data = labels.map(label => {
                     const item = raw.find(r => r.label === label);
                     return item ? item.data : 0;
                 });
             }
             if (filters.distribution === 'hourly') {
-                data = labels?.map(label => {
+                data = labels.map(label => {
                     const item = raw.find(r => r.label === label);
                     return item ? item.data : 0;
                 });
@@ -216,7 +216,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
             acc.push({
                 backgroundColor: REPORT_TYPES[unit].soft,
                 borderColor: REPORT_TYPES[unit].color,
-                label: filters.reports?.nature ? filters.reports.nature : REPORT_TYPES[unit].plural.toUpperCase(),
+                label: filters.reports.nature ? filters.reports.nature : REPORT_TYPES[unit].plural.toUpperCase(),
                 data: data || [],
             })
             return acc;
@@ -233,7 +233,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                 ) : (
                     <div className="w-full p-3 flex justify-between border-b bg-gray-100">
                         <div className="flex gap-2">
-                            <ToggleButton defaultSelected={filters.reports?.type} onChange={handleChange} type='FILTER' name="type" className="w-fit">
+                            <ToggleButton defaultSelected={filters.reports.type} onChange={handleChange} type='FILTER' name="type" className="w-fit">
                                 <ToggleButton.Option text="Lineal" value="line" />
                                 <ToggleButton.Option text="Barras" value="bar" />
                             </ToggleButton>
@@ -248,8 +248,8 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                                 <>
                                     <InputLabel horizontal={true}>
                                         <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>
-                                        <Select name="year" value={filters.reports?.year} onChange={handleChange}>
-                                            {ranges && ranges.reports.years?.map(year => (
+                                        <Select name="year" value={filters.reports.year} onChange={handleChange}>
+                                            {ranges && ranges.reports.years.map(year => (
                                                 <Select.Option key={year} value={year.toString()}>{year}</Select.Option>
                                             ))}
                                         </Select>
@@ -260,16 +260,16 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                                 <>
                                     <InputLabel horizontal={true}>
                                         <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>
-                                        <Select name="year" value={filters.reports?.year} onChange={handleChange}>
-                                            {ranges && ranges.reports.years?.map(year => (
+                                        <Select name="year" value={filters.reports.year} onChange={handleChange}>
+                                            {ranges && ranges.reports.years.map(year => (
                                                 <Select.Option key={year} value={year.toString()}>{year}</Select.Option>
                                             ))}
                                         </Select>
                                     </InputLabel>
                                     <InputLabel horizontal={true}>
                                         <InputLabel.Label htmlFor="month">Mes:</InputLabel.Label>
-                                        <Select name="month" value={filters.reports?.month} onChange={handleChange}>
-                                            {ranges && ranges.reports.months?.map(month => (
+                                        <Select name="month" value={filters.reports.month} onChange={handleChange}>
+                                            {ranges && ranges.reports.months.map(month => (
                                                 <Select.Option key={month} value={month.toString()}>{MONTHS[month - 1]}</Select.Option>
                                             ))}
                                         </Select>
@@ -280,11 +280,11 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                                 <>
                                     <InputLabel horizontal={true}>
                                         <InputLabel.Label htmlFor="year">Del:</InputLabel.Label>
-                                        <InputLabel.Field type="date" name="since" value={filters.reports?.since} onChange={handleChange} />
+                                        <InputLabel.Field type="date" name="since" value={filters.reports.since} onChange={handleChange} />
                                     </InputLabel>
                                     <InputLabel horizontal={true}>
                                         <InputLabel.Label htmlFor="month">Al:</InputLabel.Label>
-                                        <InputLabel.Field type="date" name="until" value={filters.reports?.until} onChange={handleChange} />
+                                        <InputLabel.Field type="date" name="until" value={filters.reports.until} onChange={handleChange} />
                                     </InputLabel>
                                 </>
                             }
@@ -299,7 +299,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?:
                             Cargando...
                         </div>
                     ) : (
-                        filters.reports?.type === 'line' ? (
+                        filters.reports.type === 'line' ? (
                             <Line options={options} data={{ labels, datasets }} plugins={[updatePlugin]} />
                         ) : (
                             <Bar options={options} data={{ labels, datasets }} plugins={[updatePlugin]} />

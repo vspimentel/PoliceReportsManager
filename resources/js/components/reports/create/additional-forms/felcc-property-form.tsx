@@ -94,7 +94,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 type="text"
                                 name="description"
                                 error={!!errors[`description_${index}`]}
-                                value={property.description!}
+                                value={property.description}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -118,7 +118,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 onChange={(e) => handleChange(e, index)}
                                 error={!!errors[`currency_${index}`]}
                                 name="currency"
-                                value={property.currency!}
+                                value={property.currency}
                             >
                                 <Select.Option value="BOB">BOLIVIANOS (BOB)</Select.Option>
                                 <Select.Option value="USD">DÓLARES (USD)</Select.Option>
@@ -165,7 +165,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 type="text"
                                 name="car_type"
                                 error={!!errors[`car_type_${index}`]}
-                                value={property.car_type!}
+                                value={property.car_type}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -175,7 +175,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 type="text"
                                 name="plate"
                                 error={!!errors[`plate_${index}`]}
-                                value={property.plate!}
+                                value={property.plate}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>

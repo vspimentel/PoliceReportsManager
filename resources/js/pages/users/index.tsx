@@ -46,7 +46,7 @@ export default function Index({ users, filters }: { users: UsersResponse, filter
         sortBy: filters.sortBy || 'name',
         order: filters.order || 'asc',
         page: filters.page || 1,
-    });
+    } as UsersFilters);
 
     const { showLoader, hideLoader } = useLoader('Buscando...');
 

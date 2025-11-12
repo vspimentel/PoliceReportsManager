@@ -23,7 +23,10 @@ class StatisticsController
             'filters' => [
                 'counts' => $request->input('counts', []),
                 'heatmap' => $request->input('heatmap', []),
-                'graph' => $request->input('graph', [])
+                'graph' => $request->input('graph', [
+                    'reports' => [],
+                    'natures' => []
+                ])
             ],
         ]);
     }

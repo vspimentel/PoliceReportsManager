@@ -10,20 +10,20 @@ const NatureTree = ({ type, natures }: { type: string; natures: TypeNatures }) =
 
     const { setFilters, filters } = useStatisticsContext();
 
-    const [isExpanded, setIsExpanded] = useState<boolean>((filters.heatmap?.natures?.some(n => natures.natures.map(n => n.nature).includes(n))
-        || filters.heatmap?.types?.includes(type)) || false);
-    const [parentChecked, setParentChecked] = useState<boolean>(filters.heatmap?.types?.includes(type) || false);
-    const [childrenChecked, setChildrenChecked] = useState<string[]>(filters.heatmap?.types?.includes(type)
+    const [isExpanded, setIsExpanded] = useState<boolean>((filters.heatmap.natures.some(n => natures.natures.map(n => n.nature).includes(n))
+        || filters.heatmap.types.includes(type)) || false);
+    const [parentChecked, setParentChecked] = useState<boolean>(filters.heatmap.types.includes(type) || false);
+    const [childrenChecked, setChildrenChecked] = useState<string[]>(filters.heatmap.types.includes(type)
         ? natures.natures.map(n => n.nature)
-        : filters.heatmap?.natures || []);
+        : filters.heatmap.natures || []);
 
     useEffect(() => {
-        setParentChecked(filters.heatmap?.types?.includes(type) || false);
-        setChildrenChecked(filters.heatmap?.types?.includes(type)
+        setParentChecked(filters.heatmap.types.includes(type) || false);
+        setChildrenChecked(filters.heatmap.types.includes(type)
             ? natures.natures.map(n => n.nature)
-            : filters.heatmap?.natures || []);
-        setIsExpanded((filters.heatmap?.natures?.some(n => natures.natures.map(n => n.nature).includes(n))
-            || filters.heatmap?.types?.includes(type)) || false);
+            : filters.heatmap.natures || []);
+        setIsExpanded((filters.heatmap.natures.some(n => natures.natures.map(n => n.nature).includes(n))
+            || filters.heatmap.types.includes(type)) || false);
     }, [filters.heatmap]);
 
     const handleToggle = () => setIsExpanded(!isExpanded)
@@ -49,21 +49,21 @@ const NatureTree = ({ type, natures }: { type: string; natures: TypeNatures }) =
             const checkedNatures = checked ? [...prev, value] : prev.filter(n => n !== value);
             const allChecked = checkedNatures.length === natures.natures.length;
             setParentChecked(allChecked);
-            const parentChecked = filters.heatmap?.types?.includes(type);
+            const parentChecked = filters.heatmap.types.includes(type);
             setFilters((data) => ({
                 ...data,
                 heatmap: {
                     ...data.heatmap,
                     types: allChecked
-                        ? [...data.heatmap?.types || [], type]
-                        : (data.heatmap?.types || []).filter(t => t !== type),
+                        ? [...data.heatmap.types || [], type]
+                        : (data.heatmap.types || []).filter(t => t !== type),
                     natures: allChecked
-                        ? (data.heatmap?.natures || []).filter(nature => !natures.natures.map(n => n.nature).includes(nature))
+                        ? (data.heatmap.natures || []).filter(nature => !natures.natures.map(n => n.nature).includes(nature))
                         : (checked
-                            ? [...data.heatmap?.natures || [], value]
+                            ? [...data.heatmap.natures || [], value]
                             : (parentChecked
-                                ? [...(data.heatmap?.natures || []), ...natures.natures.map(n => n.nature).filter(n => n !== value)]
-                                : (data.heatmap?.natures || []).filter(nature => nature !== value)
+                                ? [...(data.heatmap.natures || []), ...natures.natures.map(n => n.nature).filter(n => n !== value)]
+                                : (data.heatmap.natures || []).filter(nature => nature !== value)
                             )
                         )
                 }

@@ -27,7 +27,7 @@ const GraphsStatistics = ({ counts, graph }: { counts: ReportsCount[], graph: Gr
             </div>
             <GraphsContextProvider>
                 <MainGraphs counts={counts} graph={graph} />
-                {filters.graphs?.map((filters) => (
+                {filters.graphs.map((filters) => (
                     <ComparisonGraphs key={filters.id} filters={filters} counts={counts} />
                 ))}
             </GraphsContextProvider>

@@ -45,7 +45,7 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
             const params = new URLSearchParams();
             params.append('distribution', filters.graph.distribution || '');
             if (filters.graph.distribution === 'monthly' || filters.graph.distribution === 'daily')
-                params.append('year', filters.graph.reports.year?.toString() || '');
+                params.append('year', filters.graph.reports.year.toString() || '');
             if (filters.graph.unit !== 'all') params.append('unit', filters.graph.unit || '');
             return getGraphStatisticsFilters(params)
         },

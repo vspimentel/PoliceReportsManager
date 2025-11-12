@@ -42,7 +42,7 @@ export default function Index({ people, filters }: { people: PeopleResponse, fil
         sortBy: filters.sortBy || 'name',
         order: filters.order || 'asc',
         page: filters.page || 1,
-    });
+    } as PeopleFilters);
 
     const { showLoader, hideLoader } = useLoader('Buscando...');
 

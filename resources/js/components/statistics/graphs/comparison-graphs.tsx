@@ -20,8 +20,8 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
 
     const [filterChanged, setFilterChanged] = useState(false);
 
-    const others = allFilters.graphs?.filter(graph => graph.distribution === filters.distribution) || [];
-    const index = others.findIndex(g => g.id === filters.id) + (allFilters.graph?.distribution === filters.distribution ? 1 : 0);
+    const others = allFilters.graphs.filter(graph => graph.distribution === filters.distribution) || [];
+    const index = others.findIndex(g => g.id === filters.id) + (allFilters.graph.distribution === filters.distribution ? 1 : 0);
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -37,7 +37,7 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
     const handleDelete = useCallback(() => {
         setFilters((data) => ({
             ...data,
-            graphs: data.graphs?.filter(graph => graph.id !== filters.id)
+            graphs: data.graphs.filter(graph => graph.id !== filters.id)
         }));
     }, [setFilters, allFilters.graphs, filters.id]);
 
@@ -57,12 +57,12 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
     });
 
     const { data: ranges, isLoading: rangesLoading } = useQuery<FilterRanges>({
-        queryKey: ['ranges', filters.distribution, filters.reports?.year, filters.unit],
+        queryKey: ['ranges', filters.distribution, filters.reports.year, filters.unit],
         queryFn: async () => {
             const params = new URLSearchParams();
             params.append('distribution', filters.distribution || '');
             if (filters.distribution === 'monthly' || filters.distribution === 'daily')
-                params.append('year', filters.reports?.year?.toString() || '');
+                params.append('year', filters.reports.year.toString() || '');
             if (filters.unit !== 'all') params.append('unit', filters.unit || '');
             return getGraphStatisticsFilters(params)
         },
@@ -83,7 +83,7 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
         setFilters((data) => {
             const newYear = filters.distribution !== prevDistribution
                 ? ranges.reports?.years ? ranges.reports.years[0] : ''
-                : filters.reports?.year || '';
+                : filters.reports.year || '';
             setPrevDistribution(filters.distribution || '');
             return {
                 ...data,
