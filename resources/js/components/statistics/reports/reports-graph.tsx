@@ -14,7 +14,7 @@ import { MONTHS, REPORT_TYPES, WEEKDAYS } from "@/lib/utils/constants";
 
 Chart.register(CategoryScale, BarElement, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
-const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: GraphsData, filters: GraphFilters, ranges: FilterRanges, isLoading: boolean, isMain: boolean }) => {
+const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?: GraphsData, filters: GraphFilters, ranges?: FilterRanges, isLoading: boolean, isMain: boolean }) => {
 
     const graph = isLoading || !graphs ? null : graphs.reports;
 
@@ -134,7 +134,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
 
     const labels = useMemo(() => {
         if (!graph || graph.length === 0) return [];
-        if (filters.distribution === 'yearly' && ranges.natures) {
+        if (filters.distribution === 'yearly' && ranges?.natures) {
             const max = ranges.natures.years?.[0];
             const min = ranges.natures.years?.[ranges.natures.years.length - 1];
             if (!min || !max) return [];
@@ -144,7 +144,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
             }
             return years;
         }
-        if (filters.distribution === 'monthly' && ranges.natures) {
+        if (filters.distribution === 'monthly' && ranges?.natures) {
             const max = ranges.natures.months?.[0];
             if (!max) return [];
             const months = [];
@@ -244,7 +244,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                             }
                         </div>
                         <div className="flex gap-2">
-                            {filters.distribution == 'monthly' && ranges.reports &&
+                            {filters.distribution == 'monthly' && ranges?.reports &&
                                 <>
                                     <InputLabel horizontal={true}>
                                         <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>
@@ -256,7 +256,7 @@ const ReportsGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                                     </InputLabel>
                                 </>
                             }
-                            {filters.distribution == 'daily' && ranges.reports &&
+                            {filters.distribution == 'daily' && ranges?.reports &&
                                 <>
                                     <InputLabel horizontal={true}>
                                         <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>

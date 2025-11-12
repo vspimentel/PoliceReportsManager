@@ -1,12 +1,19 @@
-import { PersonForm } from '@/types/modules/people/people';
+import { Person, PersonForm } from '@/types/modules/people/people';
 import { AnyPivot, FELCCPivot, FELCVPivot } from '@/types/modules/people/pivots';
-import { AnyComplement, AnyComplementForm, FELCCComplementForm, FELCVComplementForm } from '@/types/modules/reports/complements';
+import {
+    AnyComplement,
+    AnyComplementForm,
+    FELCCComplement,
+    FELCCComplementForm,
+    FELCVComplement,
+    FELCVComplementForm,
+} from '@/types/modules/reports/complements';
 import { getPeopleForm } from './typing-person';
 
-export function getComplementForm(type: string, complement: AnyComplement | null = null): AnyComplementForm {
+export function getComplementForm(type: string, complement?: AnyComplement): AnyComplementForm {
     switch (type) {
         case 'felcc': {
-            const _complement = complement as FELCCComplementForm | null;
+            const _complement = complement as FELCCComplement;
             return {
                 cause: _complement?.cause ?? '',
                 death_cause: _complement?.death_cause ?? '',
@@ -23,7 +30,7 @@ export function getComplementForm(type: string, complement: AnyComplement | null
             } as FELCCComplementForm;
         }
         case 'felcv': {
-            const _complement = complement as FELCVComplementForm | null;
+            const _complement = complement as FELCVComplement;
             return {
                 nature: _complement?.nature ?? '',
                 division: _complement?.division ?? '',
@@ -42,7 +49,7 @@ export function getComplementForm(type: string, complement: AnyComplement | null
     }
 }
 
-function formatUpdatedPerson(person: any): PersonForm<AnyPivot> {
+function formatUpdatedPerson(person: Person<AnyPivot>): PersonForm<AnyPivot> {
     const snapshot = person.pivot ? person.pivot.snapshot : null;
     return {
         id: person.id,

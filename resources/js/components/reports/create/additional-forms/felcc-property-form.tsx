@@ -27,7 +27,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.map((property: any) => (property.id === index ? { ...property, [name]: value } : property)),
+                properties: data.complement.properties.map((property: FELCCPropertyForm) => (property.id === index ? { ...property, [name]: value } : property)),
             },
         }));
     }, []);
@@ -37,7 +37,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.filter((property: any) => property.id !== index),
+                properties: data.complement.properties.filter((property: FELCCPropertyForm) => property.id !== index),
             },
         }));
     }, [index]);
@@ -48,7 +48,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.map((property: any) => (property.id === index ? getFELCCPropertyForm(property.type) : property)),
+                properties: data.complement.properties.map((property: FELCCPropertyForm) => (property.id === index ? getFELCCPropertyForm(property.type) : property)),
             },
         }));
     }, [property.type]);
@@ -59,12 +59,12 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
         const currency = property.currency?.toLocaleLowerCase();
         if (!currency || !rates?.bob[currency]) return;
         const rate = rates?.bob[currency];
-        const conversion = property.amount ? Math.round(property.amount / rate).toFixed(2) : 0.00;
+        const conversion = property.amount ? Math.round(property.amount / rate) : 0.00;
         setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.map((property: any, i: number) => (i === index ? { ...property, value: conversion } : property)),
+                properties: data.complement.properties.map((property: FELCCPropertyForm) => (property.id === index ? { ...property, value: conversion } : property)),
             },
         }));
     }, [property.amount, property.currency]);
@@ -94,7 +94,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 type="text"
                                 name="description"
                                 error={!!errors[`description_${index}`]}
-                                value={property.description}
+                                value={property.description!}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -118,7 +118,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 onChange={(e) => handleChange(e, index)}
                                 error={!!errors[`currency_${index}`]}
                                 name="currency"
-                                value={property.currency}
+                                value={property.currency!}
                             >
                                 <Select.Option value="BOB">BOLIVIANOS (BOB)</Select.Option>
                                 <Select.Option value="USD">DÓLARES (USD)</Select.Option>
@@ -165,7 +165,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 type="text"
                                 name="car_type"
                                 error={!!errors[`car_type_${index}`]}
-                                value={property.car_type}
+                                value={property.car_type!}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -175,7 +175,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 type="text"
                                 name="plate"
                                 error={!!errors[`plate_${index}`]}
-                                value={property.plate}
+                                value={property.plate!}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>

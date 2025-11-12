@@ -10,10 +10,10 @@ export type TypeNatures = {
 };
 
 export type HeatmapFilters = {
-    types?: string[];
-    natures?: string[];
-    sinceDate?: string;
-    untilDate?: string;
-    sinceTime?: string;
-    untilTime?: string;
+    types: string[];
+    natures: string[];
+    sinceDate: string;
+    untilDate: string;
+    sinceTime: string;
+    untilTime: string;
 };

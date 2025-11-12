@@ -26,7 +26,7 @@ export type Person<T> = {
     sex: string;
     created_at: string;
     updated_at: string;
-    reports?: Report<AnyComplement>[];
+    reports: Report<AnyComplement>[];
     units: PersonUnit[];
 };
 

@@ -7,7 +7,7 @@ import NaturesGraph from "../natures/nature-graph";
 import { useQuery } from "@tanstack/react-query";
 import { ReportsCount } from "@/types/modules/statistics/counts";
 import { getGraphStatisticsFilters } from "@/lib/utils/api";
-import { GraphsData } from "@/types/modules/statistics/graphs";
+import { FilterRanges, GraphsData } from "@/types/modules/statistics/graphs";
 import { GraphContextProvider } from "@/lib/contexts/graph-context";
 import { GRAPH_DISTRIBUTIONS, REPORT_TYPES } from "@/lib/utils/constants";
 
@@ -39,17 +39,17 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
         }));
     }, [setFilters]);
 
-    const { data: ranges, isLoading: rangesLoading } = useQuery({
-        queryKey: ['ranges', filters.graph?.distribution, filters.graph?.reports?.year, filters.graph?.unit],
+    const { data: ranges, isLoading: rangesLoading } = useQuery<FilterRanges>({
+        queryKey: ['ranges', filters.graph.distribution, filters.graph.reports.year, filters.graph.unit],
         queryFn: async () => {
             const params = new URLSearchParams();
-            params.append('distribution', filters.graph?.distribution || '');
-            if (filters.graph?.distribution === 'monthly' || filters.graph?.distribution === 'daily')
-                params.append('year', filters.graph?.reports?.year?.toString() || '');
-            if (filters.graph?.unit !== 'all') params.append('unit', filters.graph?.unit || '');
+            params.append('distribution', filters.graph.distribution || '');
+            if (filters.graph.distribution === 'monthly' || filters.graph.distribution === 'daily')
+                params.append('year', filters.graph.reports.year?.toString() || '');
+            if (filters.graph.unit !== 'all') params.append('unit', filters.graph.unit || '');
             return getGraphStatisticsFilters(params)
         },
-        enabled: !!filters.graph?.distribution && !!filters.graph?.unit,
+        enabled: !!filters.graph.distribution && !!filters.graph.unit,
         staleTime: Infinity,
         refetchOnWindowFocus: false,
         refetchOnMount: false,
@@ -60,21 +60,21 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
     useEffect(() => {
         if (!ranges) return;
         setFilters((data) => {
-            const newYear = data.graph?.distribution !== prevDistribution
+            const newYear = data.graph.distribution !== prevDistribution
                 ? ranges.reports?.years ? ranges.reports.years[0] : ''
-                : data.graph?.reports?.year || '';
-            setPrevDistribution(data.graph?.distribution || '');
+                : data.graph.reports.year || '';
+            setPrevDistribution(data.graph.distribution || '');
             return {
                 ...data,
                 graph: {
                     ...data.graph,
                     reports: {
-                        ...data.graph?.reports,
+                        ...data.graph.reports,
                         year: newYear,
                         month: ranges.reports?.months ? ranges.reports.months[0] : '',
                     },
                     natures: {
-                        ...data.graph?.natures,
+                        ...data.graph.natures,
                         month: ranges.natures?.months ? ranges.natures.months[0] : '',
                     },
                 }
@@ -86,11 +86,11 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
     return (
         <div className="w-full flex gap-3 p-3 flex-col border-b last:border-b-0">
             <div className="w-full flex justify-between">
-                <div className="font-inria text-xl">Gráfico {GRAPH_DISTRIBUTIONS[filters.graph?.distribution || 'yearly'].label} #1</div>
+                <div className="font-inria text-xl">Gráfico {GRAPH_DISTRIBUTIONS[filters.graph.distribution || 'yearly'].label} #1</div>
                 <div className="flex gap-3">
                     <InputLabel horizontal={true}>
                         <InputLabel.Label htmlFor="distribution">Distribución:</InputLabel.Label>
-                        <Select name="distribution" value={filters.graph?.distribution} onChange={handleChange}>
+                        <Select name="distribution" value={filters.graph.distribution} onChange={handleChange}>
                             {Object.entries(GRAPH_DISTRIBUTIONS).map(([key, value]) => (
                                 <Select.Option key={key} value={key}>{value.label}</Select.Option>
                             ))}
@@ -98,7 +98,7 @@ const MainGraphs = ({ counts, graph }: { counts: ReportsCount[], graph: GraphsDa
                     </InputLabel>
                     <InputLabel horizontal={true}>
                         <InputLabel.Label htmlFor="unit">Tipo de denuncia:</InputLabel.Label>
-                        <Select name="unit" value={filters.graph?.unit} onChange={handleChange}>
+                        <Select name="unit" value={filters.graph.unit} onChange={handleChange}>
                             <Select.Option key="all" value="all">Todos</Select.Option>
                             {Object.entries(REPORT_TYPES).map(([key, value]) => {
                                 if (!counts.some(count => count.report_unit === key)) return null;

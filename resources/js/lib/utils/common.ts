@@ -102,28 +102,28 @@ export function convertToParams(params: URLSearchParams, obj: any, prefix: strin
     return params;
 }
 
-export function transparentize(value: string, opacity: number = 0.5): string {
+export function transparentize(value: string, opacity: number = 0.5) {
     return colorLib(value)
         .alpha(1 - opacity)
         .rgbString();
 }
 
-export const getDaysInMonth = (year?: number | string, month?: number | string): number => {
+export function getDaysInMonth(year?: number | string, month?: number | string) {
     if (!year || !month) return 30;
     year = typeof year === 'string' ? parseInt(year) : year;
     month = typeof month === 'string' ? parseInt(month) : month;
     return month === 2 ? (year % 4 === 0 ? 29 : 28) : DAYS_MONTH[month - 1];
-};
+}
 
 export async function getCurrentCurrencyRates() {
     const res = await axios.get(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/bob.json`);
     return res.data;
 }
 
-export function countArrayWhere(array: any[], condition: (item: any) => boolean): number {
+export function countArrayWhere(array: any[], condition: (item: any) => boolean) {
     return array.reduce((count, item) => (condition(item) ? count + 1 : count), 0);
 }
-export function sumArrayWhere(array: any[], condition: (item: any) => boolean, key: string): number {
+export function sumArrayWhere(array: any[], condition: (item: any) => boolean, key: string) {
     return array.reduce((sum, item) => (condition(item) ? sum + (parseFloat(item[key]) || 0) : sum), 0);
 }
 

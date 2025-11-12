@@ -16,42 +16,39 @@ export async function searchRecordsField(prompt: string, fields: string[], searc
     return res.data;
 }
 
-export async function getPersonByCI(ci: string): Promise<PersonForm<AnyPivot> | null> {
-    if (!ci) return null;
+export async function getPersonByCI(ci: string) {
     const res = await axios.get(`${API_URL}/people/${ci}`);
-    if (!res.data.ci) return null;
+    const data = res.data as PersonForm<AnyPivot>;
     const person = {
-        id: res.data.id,
-        birthday: res.data.birthday,
-        ci: res.data.ci,
-        civil_status: res.data.civil_status,
-        disability: res.data.disability,
-        education: res.data.education,
-        grade: res.data.grade,
-        is_anonymous: res.data.is_anonymous,
-        is_disabled: res.data.is_disabled,
-        is_military: res.data.is_military,
-        military_branch: res.data.military_branch,
-        military_unit: res.data.military_unit,
-        name: res.data.name,
-        nationality: res.data.nationality,
-        occupation: res.data.occupation,
-        photo: res.data.photo
+        id: data.id,
+        birthday: data.birthday,
+        ci: data.ci,
+        civil_status: data.civil_status,
+        disability: data.disability,
+        education: data.education,
+        grade: data.grade,
+        is_anonymous: data.is_anonymous,
+        is_disabled: data.is_disabled,
+        is_military: data.is_military,
+        military_branch: data.military_branch,
+        military_unit: data.military_unit,
+        name: data.name,
+        nationality: data.nationality,
+        occupation: data.occupation,
+        photo: data.photo
             ? {
-                  filename: res.data.photo,
+                  filename: data.photo,
                   type: 'existing',
               }
             : null,
-        sex: res.data.sex,
+        sex: data.sex,
     } as PersonForm<AnyPivot>;
     return person;
 }
 
 export async function importExcel(data: FormData) {
     const res = await axios.post(route('reports.import'), data, {
-        headers: {
-            'Content-Type': 'multipart/form-data',
-        },
+        headers: { 'Content-Type': 'multipart/form-data' },
     });
     return res.data;
 }

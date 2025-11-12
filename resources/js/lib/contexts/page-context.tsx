@@ -21,7 +21,7 @@ export const PageContextProvider = ({ children }: { children: ReactNode }) => {
     const [showLoader, setShowLoader] = useState(false);
     const [loaderText, setLoaderText] = useState('Cargando...');
 
-    const { data: rates } = useQuery({
+    const { data: rates } = useQuery<CurrencyRates>({
         queryKey: ['currency'],
         queryFn: async () => getCurrentCurrencyRates(),
         staleTime: Infinity,

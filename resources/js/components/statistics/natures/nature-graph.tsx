@@ -8,10 +8,11 @@ import { Doughnut, getElementAtEvent } from 'react-chartjs-2';
 import { getDaysInMonth, transparentize } from "@/lib/utils/common";
 import { useGraphContext } from "@/lib/hooks/use-graph-context";
 import { MONTHS, PALLETTE } from "@/lib/utils/constants";
+import { StatisticsFilters } from "@/types/modules/statistics/general";
 
 Chart.register(ArcElement, Tooltip, Legend);
 
-const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: GraphsData, filters: GraphFilters, ranges: FilterRanges, isLoading: boolean, isMain: boolean }) => {
+const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs?: GraphsData, filters: GraphFilters, ranges?: FilterRanges, isLoading: boolean, isMain: boolean }) => {
 
     const graph = isLoading || !graphs ? null : graphs.natures;
 
@@ -56,24 +57,24 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
         if (nature === 'OTROS') return;
 
         if (isMain) {
-            setFilters((data) => ({
+            setFilters((data: StatisticsFilters) => ({
                 ...data,
                 graph: {
                     ...data.graph,
                     reports: {
-                        ...data.graph?.reports,
-                        nature: nature === data.graph?.reports?.nature ? undefined : nature,
+                        ...data.graph.reports,
+                        nature: nature === data.graph.reports.nature ? null : nature,
                     },
                 },
             }));
         } else {
             setFilters((data) => ({
                 ...data,
-                graphs: data.graphs?.map(graph => graph.id === filters.id ? {
+                graphs: data.graphs.map(graph => graph.id === filters.id ? {
                     ...graph,
                     reports: {
                         ...graph.reports,
-                        nature: nature === graph.reports?.nature ? undefined : nature
+                        nature: nature === graph.reports.nature ? null : nature
                     }
                 } : graph)
             }));
@@ -154,7 +155,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                         Cargando filtros...
                     </div>
                 ) : (<div className="w-full p-3 gap-2 flex justify-end border-b bg-gray-100">
-                    {filters.distribution == 'yearly' && ranges.natures &&
+                    {filters.distribution == 'yearly' && ranges?.natures &&
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="year">Año:</InputLabel.Label>
@@ -167,7 +168,7 @@ const NaturesGraph = ({ graphs, filters, ranges, isLoading, isMain }: { graphs: 
                             </InputLabel>
                         </>
                     }
-                    {filters.distribution == 'monthly' && ranges.natures &&
+                    {filters.distribution == 'monthly' && ranges?.natures &&
                         <>
                             <InputLabel horizontal={true}>
                                 <InputLabel.Label htmlFor="month">Mes:</InputLabel.Label>

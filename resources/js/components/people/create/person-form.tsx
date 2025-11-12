@@ -27,7 +27,7 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
 
     const { setReport } = useReportContext()
 
-    const { data: result, isLoading } = useQuery({
+    const { data: result, isLoading } = useQuery<PersonForm<AnyPivot>>({
         queryKey: ['search_person', query],
         queryFn: async () => getPersonByCI(query),
         enabled: !!query,

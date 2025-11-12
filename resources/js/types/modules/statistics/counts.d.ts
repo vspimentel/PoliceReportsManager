@@ -4,6 +4,6 @@ export type ReportsCount = {
 };
 
 export type ReportsCountFilters = {
-    since?: string;
-    until?: string;
+    since: string;
+    until: string;
 };

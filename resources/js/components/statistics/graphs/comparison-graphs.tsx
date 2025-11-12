@@ -1,6 +1,6 @@
 import InputLabel from "../../ui/input-label";
 import Select from "../../ui/select";
-import { GraphFilters } from "@/types/modules/statistics/graphs";
+import { FilterRanges, GraphFilters, GraphsData } from "@/types/modules/statistics/graphs";
 import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
 import { useCallback, useEffect, useState } from "react";
 import { XCircle } from "lucide-react";
@@ -42,7 +42,7 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
     }, [setFilters, allFilters.graphs, filters.id]);
 
 
-    const { data: graph, isLoading: graphLoading } = useQuery({
+    const { data: graph, isLoading: graphLoading } = useQuery<GraphsData>({
         queryKey: ['graphs', filters],
         queryFn: async () => {
             let params = new URLSearchParams();
@@ -56,7 +56,7 @@ const ComparisonGraphs = ({ counts, filters }: { filters: GraphFilters, counts: 
         placeholderData: (prev) => prev
     });
 
-    const { data: ranges, isLoading: rangesLoading } = useQuery({
+    const { data: ranges, isLoading: rangesLoading } = useQuery<FilterRanges>({
         queryKey: ['ranges', filters.distribution, filters.reports?.year, filters.unit],
         queryFn: async () => {
             const params = new URLSearchParams();

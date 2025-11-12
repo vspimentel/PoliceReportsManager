@@ -1,4 +1,6 @@
 import { Person } from '../people/people';
+import { AnyPivot } from '../people/pivots';
+import { AnyComplement } from '../reports/complements';
 import { Report } from '../reports/reports';
 import { Unit } from './unit';
 import { User } from './user';
@@ -19,7 +21,7 @@ export type TemporaryPermission = {
     granted_at: string;
     expires_at: string;
     permission: Permission;
-    target: Report | Person | User;
+    target: Report<AnyComplement> | Person<AnyPivot> | User;
     target_type: string;
     target_id: number;
 };

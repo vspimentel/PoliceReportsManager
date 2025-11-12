@@ -2,7 +2,7 @@ import { PersonForm } from '@/types/modules/people/people';
 import { AnyPivot, FELCCPivot, FELCVPivot } from '@/types/modules/people/pivots';
 import { v4 as getId } from 'uuid';
 
-export function getPeopleForm(reportType: string, role: string): PersonForm<AnyPivot> {
+export function getPeopleForm(unit: string, role: string): PersonForm<AnyPivot> {
     const person = {
         id: getId(),
         birthday: '',
@@ -24,12 +24,12 @@ export function getPeopleForm(reportType: string, role: string): PersonForm<AnyP
     };
     return {
         ...person,
-        pivot: getPivotForm(reportType, role),
+        pivot: getPivotForm(unit, role),
     } as PersonForm<AnyPivot>;
 }
 
-export function getPivotForm(reportType: string, role: string): AnyPivot {
-    switch (reportType) {
+export function getPivotForm(unit: string, role: string): AnyPivot {
+    switch (unit) {
         case 'felcc':
             return {
                 alias: '',
@@ -51,6 +51,6 @@ export function getPivotForm(reportType: string, role: string): AnyPivot {
                 role: role,
             } as FELCVPivot;
         default:
-            throw new Error(`Tipo de denuncia desconocido: ${reportType}`);
+            throw new Error(`Unidad desconocida: ${unit}`);
     }
 }
