@@ -39,7 +39,7 @@ class FELCVComplementPerson extends Pivot
     {
         $rules = [
             'role' => 'required|in:VICTIMA,SINDICADO',
-            'temperance' => 'required|in:SOBRIO,EBRIO',
+            'temperance' => 'nullable|in:SOBRIO,EBRIO',
             'days_off' => 'nullable|string|max:30',
             'victim_relation' => 'nullable|string',
             'legal_status' => 'nullable|string|max:50',

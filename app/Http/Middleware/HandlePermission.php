@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,6 +13,7 @@ class HandlePermission
     {
         if (!Auth::user()) return redirect()->route('login');
 
+        /** @var  User */
         $user = Auth::user();
 
         if (!$user->hasAnyPermissionTo($permission)) abort(403, 'No autorizado.');

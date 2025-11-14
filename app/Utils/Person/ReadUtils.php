@@ -43,7 +43,7 @@ class ReadUtils
 
         $allowedUnits = $user ? $user->hasPermissionToIn('people.view') : [];
 
-        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : [];
+        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : collect();
         $allowedPeople = $temporaryPermissions->filter(fn($p) => $p->permission->name == 'people.view')
             ->map(fn($p) => $p->target_id)->toArray();
 
@@ -66,7 +66,7 @@ class ReadUtils
 
         $allowedUnits = $user ? $user->hasPermissionToIn('reports.view') : [];
 
-        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : [];
+        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : collect();
         $allowedReports = $temporaryPermissions->filter(fn($p) => $p->permission->name == 'reports.view')
             ->map(fn($p) => $p->target_id)->toArray();
 

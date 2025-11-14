@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 
 class UsersAPIController
 {
-
     public function index(Request $request)
     {
         $results = UserService::searchUser($request);

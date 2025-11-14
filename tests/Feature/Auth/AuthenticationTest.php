@@ -4,51 +4,145 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_screen_can_be_rendered()
+    #[Test]
+    public function login_page_can_be_rendered()
     {
-        $response = $this->get('/login');
+        $response = $this->get(route('login'));
 
         $response->assertStatus(200);
     }
 
-    public function test_users_can_authenticate_using_the_login_screen()
+    #[Test]
+    public function users_can_authenticate_with_valid_credentials()
     {
-        $user = User::factory()->create();
+        User::factory()->create([
+            'email' => 'test@example.com',
+            'password' => bcrypt('password123'),
+        ]);
 
-        $response = $this->post('/login', [
-            'email' => $user->email,
-            'password' => 'password',
+        $response = $this->post(route('auth'), [
+            'email' => 'test@example.com',
+            'password' => 'password123',
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('reports.index'));
     }
 
-    public function test_users_can_not_authenticate_with_invalid_password()
+    #[Test]
+    public function users_cannot_authenticate_with_invalid_password()
     {
-        $user = User::factory()->create();
+        User::factory()->create([
+            'email' => 'test@example.com',
+            'password' => bcrypt('password123'),
+        ]);
 
-        $this->post('/login', [
-            'email' => $user->email,
+        $this->post(route('auth'), [
+            'email' => 'test@example.com',
             'password' => 'wrong-password',
         ]);
 
         $this->assertGuest();
     }
 
-    public function test_users_can_logout()
+    #[Test]
+    public function users_cannot_authenticate_with_invalid_email()
     {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->post('/logout');
+        $this->post(route('auth'), [
+            'email' => 'nonexistent@example.com',
+            'password' => 'password123',
+        ]);
 
         $this->assertGuest();
-        $response->assertRedirect('/');
+    }
+
+    #[Test]
+    public function authenticated_users_can_logout()
+    {
+        /** @var User */
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post(route('logout'));
+
+        $this->assertGuest();
+        $response->assertRedirect(route('login'));
+    }
+
+    #[Test]
+    public function profile_page_can_be_rendered_for_authenticated_users()
+    {
+        /** @var User */
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('profile'));
+
+        $response->assertStatus(200);
+    }
+
+    #[Test]
+    public function profile_page_redirects_guests_to_login()
+    {
+        $response = $this->get(route('profile'));
+
+        $response->assertRedirect(route('login'));
+    }
+
+    #[Test]
+    public function authenticated_users_can_update_password()
+    {
+        /** @var User */
+        $user = User::factory()->create([
+            'password' => bcrypt('old-password'),
+        ]);
+
+        $response = $this->actingAs($user)->put(route('password'), [
+            'password' => 'new-password123',
+            'password_confirmation' => 'new-password123',
+        ]);
+
+        $response->assertRedirect(route('profile'));
+        $response->assertSessionHas('success');
+    }
+
+    #[Test]
+    public function password_update_requires_confirmation()
+    {
+        /** @var User */
+        $user = User::factory()->create([
+            'password' => bcrypt('old-password'),
+        ]);
+
+        $response = $this->actingAs($user)->put(route('password'), [
+            'password' => 'new-password123',
+            'password_confirmation' => 'new-password12',
+        ]);
+
+        $response->assertSessionHasErrors();
+    }
+
+    #[Test]
+    public function root_redirects_to_login_for_guests()
+    {
+        $response = $this->get('/');
+
+        $response->assertRedirect(route('login'));
+    }
+
+    #[Test]
+    public function root_redirects_to_reports_for_authenticated_users()
+    {
+        /** @var User */
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/');
+
+        $response->assertRedirect(route('reports.index'));
     }
 }

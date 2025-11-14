@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 
 class RangesAPIController
 {
-
     public function index(Request $request)
     {
         $filters = StatisticsService::getFiltersRanges($request);

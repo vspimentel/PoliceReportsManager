@@ -13,10 +13,9 @@ class LogService
 
         $content = "REGISTRO DE ACCIONES DEL USUARIO\n";
         $content .= "================================\n\n";
-        $content .= "Usuario: {$user->name}\n";
+        $content .= "Usuario: {$user->rank} {$user->name}\n";
         $content .= "CI/Pasaporte: {$user->ci}\n";
         $content .= "Correo electrónico: {$user->email}\n";
-        $content .= "Grado: {$user->rank}\n";
         $content .= "Rol: {$user->roles()->first()->name}\n";
         $content .= "Unidad: {$user->roles()->first()->unit->name}\n";
         $content .= "Fecha de registro: {$user->created_at->format('d/m/Y H:i:s')}\n";

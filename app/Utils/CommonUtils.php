@@ -21,7 +21,7 @@ class CommonUtils
         }
     }
 
-    public static function addIndexToException(ValidationException $e, int $index): ValidationException
+    public static function addIndexToException(ValidationException $e, int|null $index = null): ValidationException
     {
         if ($index ===  null) return $e;
         $errors = [];

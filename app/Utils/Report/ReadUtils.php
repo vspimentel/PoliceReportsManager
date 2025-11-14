@@ -34,7 +34,7 @@ class ReadUtils
 
         $allowedUnits = $user ? $user->hasPermissionToIn('reports.view') : [];
 
-        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : [];
+        $temporaryPermissions = $user ? $user->activeTemporaryPermissions()->get() : collect();
         $allowedReports = $temporaryPermissions->filter(fn($p) => $p->permission->name == 'reports.view')
             ->map(fn($p) => $p->target_id)->toArray();
 

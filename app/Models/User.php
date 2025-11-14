@@ -29,6 +29,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $casts = [
+        'status' => 'boolean',
+    ];
+
     private static function validatePermissions($attribute, $value, $fail, $data)
     {
         $rolePermissions = Role::where('name', $data['role'])
@@ -128,7 +132,7 @@ class User extends Authenticatable
 
     public function assignRole(string $role, string $unit)
     {
-        if (Auth::check() && !Auth::user()->canDo('users.create', $unit))
+        if (Auth::check() && !(Auth::user()->canDo('users.create', $unit) || Auth::user()->canDo('users.update', $unit)))
             throw new Exception('El usuario no tiene permiso para asignar roles de esta unidad.');
 
         $role = Unit::where('name', $unit)
@@ -140,7 +144,7 @@ class User extends Authenticatable
 
     public function assignPermission(string $permission, string $unit)
     {
-        if (Auth::check() && !Auth::user()->canDo('users.create', $unit))
+        if (Auth::check() && !(Auth::user()->canDo('users.create', $unit) || Auth::user()->canDo('users.update', $unit)))
             throw new Exception('El usuario no tiene permiso para asignar permisos de esta unidad.');
 
         $permission = Unit::where('name', $unit)
@@ -176,6 +180,7 @@ class User extends Authenticatable
     public function hasTemporaryPermissionTo(string $permission, string $unit, Report | Person | User | null $target = null)
     {
         $unit = Unit::where('name', $unit)->first();
+
         $permissions = $this->activeTemporaryPermissions()
             ->whereHas('permission', fn($query) => $query->where('name', $permission)->where('unit_id', $unit->id));
 

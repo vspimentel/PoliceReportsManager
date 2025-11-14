@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\LoginRequest;
 use App\Http\Services\UserService;
+use App\Utils\User\UpdateUtils as UserUpdate;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
-use App\Utils\User\UpdateUtils as UserUpdate;
 
 class SessionController
 {
@@ -25,7 +25,7 @@ class SessionController
         return Inertia::render('auth/show');
     }
 
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request)
     {
         $request->authenticate();
         $request->session()->regenerate();
@@ -46,10 +46,10 @@ class SessionController
             DB::rollback();
             return redirect()->back()->withErrors(['error' => $e->getMessage()]);
         }
-        return redirect()->route('profile', $user->id)->with('success', 'Contraseña actualizada correctamente.');
+        return redirect()->route('profile')->with('success', 'Contraseña actualizada correctamente.');
     }
 
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Request $request)
     {
         Auth::guard('web')->logout();
         $request->session()->invalidate();

@@ -16,6 +16,11 @@ class ImportController
 
     public function store(Request $request)
     {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv',
+            'unit' => 'required|string',
+        ]);
+
         $this->authorize('importReports', $request->input('unit'));
 
         try {

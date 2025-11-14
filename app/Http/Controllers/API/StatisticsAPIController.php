@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 
 class StatisticsAPIController
 {
-
     public function index(Request $request)
     {
         $statistics = StatisticsService::getGraphStatistics($request);

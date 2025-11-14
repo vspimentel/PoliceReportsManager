@@ -11,8 +11,8 @@ return new class extends Migration
         Schema::create('felcv_complements', function (Blueprint $table) {
             $table->id();
             $table->string('nature', 200);
-            $table->string('division', 100);
-            $table->string('felcv_unit', 100);
+            $table->string('division', 100)->nullable();
+            $table->string('felcv_unit', 100)->nullable();
             $table->string('aggression_type', 50)->nullable();
             $table->string('violence_type', 50)->nullable();
             $table->string('minors_situation', 100)->nullable();

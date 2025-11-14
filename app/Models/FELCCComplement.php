@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class FELCCComplement extends Model
 {
+    use HasFactory;
+
     protected $table = 'felcc_complements';
 
     protected $fillable = [

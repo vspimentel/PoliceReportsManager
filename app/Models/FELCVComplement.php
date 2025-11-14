@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class FELCVComplement extends Model
 {
+    use HasFactory;
+
     protected $table = 'felcv_complements';
 
     protected $fillable = [
@@ -21,14 +24,14 @@ class FELCVComplement extends Model
     public static function validate(array $data)
     {
         $rules = [
-            'nature' => ['required', 'string', 'max:200'],
-            'division' => ['required', 'string', 'max:100'],
-            'felcv_unit' => ['required', 'string', 'max:100'],
-            'aggression_type' => ['nullable', 'string', 'max:50'],
-            'violence_type' => ['nullable', 'string', 'max:50'],
-            'minors_situation' => ['nullable', 'string', 'max:100'],
-            'teenage_pregnancy' => ['boolean'],
-            'people' => ['nullable', 'array'],
+            'nature' => 'required|string|max:200',
+            'division' => 'nullable|string|max:100',
+            'felcv_unit' => 'nullable|string|max:100',
+            'aggression_type' => 'nullable|string|max:50',
+            'violence_type' => 'nullable|string|max:50',
+            'minors_situation' => 'nullable|string|max:100',
+            'teenage_pregnancy' => 'boolean',
+            'people' => 'nullable|array',
         ];
 
         $attributes = [

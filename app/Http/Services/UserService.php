@@ -37,7 +37,7 @@ class UserService
         $users = UserRead::filterAuthorizedUsers($users);
         $users = UserRead::filterUsers($users, $request);
 
-        $users->orderBy($request->sortBy ?? 'name', $request->order ?? 'asc');
+        $users->orderBy($request->sortBy ?? 'users.name', $request->order ?? 'asc');
         return $users->paginate(20)->withQueryString()->onEachSide(1);
     }
 

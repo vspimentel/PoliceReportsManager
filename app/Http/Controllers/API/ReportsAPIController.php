@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 
 class ReportsAPIController
 {
-
     public function index(Request $request)
     {
         $results = ReportService::searchReports($request);

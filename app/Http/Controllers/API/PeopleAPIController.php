@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 
 class PeopleAPIController
 {
-
     public function index(Request $request)
     {
         $results = PersonService::searchPeople($request);

@@ -20,8 +20,10 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        DB::unprepared("CREATE RULE logs_upd_protect AS ON UPDATE TO logs DO INSTEAD NOTHING;");
-        DB::unprepared("CREATE RULE logs_del_protect AS ON DELETE TO logs DO INSTEAD NOTHING;");
+        if (DB::getDriverName() === 'pgsql') {
+            DB::unprepared("CREATE RULE logs_upd_protect AS ON UPDATE TO logs DO INSTEAD NOTHING;");
+            DB::unprepared("CREATE RULE logs_del_protect AS ON DELETE TO logs DO INSTEAD NOTHING;");
+        }
     }
 
     /**
@@ -29,8 +31,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::unprepared("DROP RULE IF EXISTS logs_upd_protect ON logs");
-        DB::unprepared("DROP RULE IF EXISTS logs_del_protect ON logs");
+        if (DB::getDriverName() === 'pgsql') {
+            DB::unprepared("DROP RULE IF EXISTS logs_upd_protect ON logs");
+            DB::unprepared("DROP RULE IF EXISTS logs_del_protect ON logs");
+        }
         Schema::dropIfExists('logs');
     }
 };
