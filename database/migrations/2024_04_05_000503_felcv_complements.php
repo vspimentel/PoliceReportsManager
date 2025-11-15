@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('aggression_type', 50)->nullable();
             $table->string('violence_type', 50)->nullable();
             $table->string('minors_situation', 100)->nullable();
-            $table->boolean('teenage_pregnancy')->default(false);
+            $table->boolean('teenage_pregnancy')->default(false)->nullable();
             $table->timestamps();
         });
     }

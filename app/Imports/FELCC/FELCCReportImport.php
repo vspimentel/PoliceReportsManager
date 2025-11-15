@@ -10,7 +10,7 @@ use Maatwebsite\Excel\Concerns\WithStartRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 use Maatwebsite\Excel\Row;
 use Maatwebsite\Excel\Validators\Failure;
-
+use Throwable;
 
 class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, WithValidation, WithChunkReading
 {
@@ -50,7 +50,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '64' => 'nullable|string', // Observation
 
             // Complement fields
-            '16' => 'nullable|string|max:200', // Nature
+            '16' => 'required|string|max:200', // Nature
             '18' => 'nullable|string|max:200', // Death cause/Trafficking purpose
             '20' => 'nullable|string|max:100', // Division
             '21' => 'nullable|string|max:100', // FELCC Unit
@@ -191,7 +191,10 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
 
     public function __destruct()
     {
-        if (!empty($this->people)) $this->attachUnitsInBulk(array_unique($this->people), 'felcc');
+        try {
+            if (!empty($this->people)) $this->attachUnitsInBulk(array_unique($this->people), 'felcc');
+        } catch (Throwable $e) {
+        }
     }
 
     private function attachUnitsInBulk(array $people, string $unit)
