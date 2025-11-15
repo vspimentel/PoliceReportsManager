@@ -11,11 +11,11 @@ trait UsesPostgresDatabase
     protected function setUpUsesPostgresDatabase(): void
     {
         Config::set('database.connections.pgsql.driver', 'pgsql');
-        Config::set('database.connections.pgsql.host', '127.0.0.1');
-        Config::set('database.connections.pgsql.port', '5432');
-        Config::set('database.connections.pgsql.database', 'policia_app');
-        Config::set('database.connections.pgsql.username', 'postgres');
-        Config::set('database.connections.pgsql.password', '1234');
+        Config::set('database.connections.pgsql.host', env('DB_HOST', '127.0.0.1'));
+        Config::set('database.connections.pgsql.port', env('DB_PORT', '5432'));
+        Config::set('database.connections.pgsql.database', env('TEST_POSTGRES_DATABASE', 'policia-app'));
+        Config::set('database.connections.pgsql.username', env('DB_USERNAME', 'postgres'));
+        Config::set('database.connections.pgsql.password', env('DB_PASSWORD', '1234'));
 
         Config::set('database.default', 'pgsql');
 

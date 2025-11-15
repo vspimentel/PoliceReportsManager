@@ -12,8 +12,7 @@ class GenerateTestExcelFilesFELCV extends Command
     protected $signature = 'test:generate-excel-felcv';
     protected $description = 'Generate test Excel files for FELCV report imports';
 
-    // Todas las columnas que el importador espera (índices 0-66)
-    private const REQUIRED_COLUMNS = 67; // Hasta columna BO (índice 66)
+    private const REQUIRED_COLUMNS = 67;
 
     public function handle()
     {
@@ -40,6 +39,9 @@ class GenerateTestExcelFilesFELCV extends Command
         $this->generateWithPeople();
         $this->info('✓ felcv_with_people.xlsx');
 
+        $this->generateLargeFile();
+        $this->info('✓ felcv_large_file.xlsx');
+
         $this->newLine();
         $this->info('✓ FELCV test Excel files generated successfully in tests/Fixtures/');
 
@@ -53,15 +55,12 @@ class GenerateTestExcelFilesFELCV extends Command
     {
         $sheet = $spreadsheet->getActiveSheet();
 
-        // Crear array con todas las columnas necesarias, inicializadas en ''
         $fullRow = array_fill(0, self::REQUIRED_COLUMNS, '');
 
-        // Sobrescribir con los valores proporcionados
         foreach ($values as $index => $value) {
             $fullRow[$index] = $value;
         }
 
-        // Escribir todas las celdas
         foreach ($fullRow as $colIndex => $value) {
             $columnLetter = Coordinate::stringFromColumnIndex($colIndex + 1);
             $sheet->setCellValue("{$columnLetter}{$rowNumber}", $value);
@@ -77,24 +76,24 @@ class GenerateTestExcelFilesFELCV extends Command
         $sheet->setCellValue('A2', 'DATOS DE LAS DENUNCIAS');
 
         $this->fillRow($spreadsheet, 3, [
-            2 => 'FELCV-2024-001',   // C: report_code
-            5 => 45261,              // F: report_date
-            6 => 45260,              // G: event_date
-            7 => 0.5,                // H: event_time
-            8 => 'LA PAZ',           // I: department
-            9 => 'MURILLO',          // J: province
-            10 => 'LA PAZ',          // K: municipality
-            12 => 'SOPOCACHI',       // M: zone
-            13 => 'AV. ARCE',        // N: street
-            14 => 'EDIFICIO X',      // O: place
-            15 => '-68.1193, -16.5000', // P: coordinates
-            16 => 'VIOLENCIA FISICA', // Q: nature
-            18 => 'FISICA',          // S: violence_type
-            20 => 'VIOLENCIA DOMESTICA', // U: division
-            21 => 'FELCV LA PAZ',    // V: felcv_unit
-            23 => 'MARIA LOPEZ',     // X: complainant_name
-            24 => 'FELCV CENTRAL',   // Y: unit
-            25 => 'DENUNCIA VERBAL O ESCRITA', // Z: type
+            2 => 'FELCV-2024-001',
+            5 => 45261,
+            6 => 45260,
+            7 => 0.5,
+            8 => 'LA PAZ',
+            9 => 'MURILLO',
+            10 => 'LA PAZ',
+            12 => 'SOPOCACHI',
+            13 => 'AV. ARCE',
+            14 => 'EDIFICIO X',
+            15 => '-68.1193, -16.5000',
+            16 => 'VIOLENCIA FISICA',
+            18 => 'FISICA',
+            20 => 'VIOLENCIA DOMESTICA',
+            21 => 'FELCV LA PAZ',
+            23 => 'MARIA LOPEZ',
+            24 => 'FELCV CENTRAL',
+            25 => 'DENUNCIA VERBAL O ESCRITA',
         ]);
 
         $writer = new Xlsx($spreadsheet);
@@ -113,7 +112,7 @@ class GenerateTestExcelFilesFELCV extends Command
             8 => 'LA PAZ',
             9 => 'MURILLO',
             10 => 'LA PAZ',
-            15 => 'COORDENADAS INVALIDAS', // Formato inválido
+            15 => 'COORDENADAS INVALIDAS', // Invalid format
             16 => 'VIOLENCIA FISICA',
             20 => 'VIOLENCIA DOMESTICA',
             21 => 'FELCV LA PAZ',
@@ -144,7 +143,7 @@ class GenerateTestExcelFilesFELCV extends Command
             23 => 'MARIA LOPEZ',
             25 => 'DENUNCIA VERBAL O ESCRITA',
             26 => 'JUAN PEREZ',
-            30 => 'ABC123XYZ', // CI inválido
+            30 => 'ABC123XYZ', // Invalid CI
         ]);
 
         $writer = new Xlsx($spreadsheet);
@@ -170,7 +169,7 @@ class GenerateTestExcelFilesFELCV extends Command
             23 => 'MARIA LOPEZ',
             25 => 'DENUNCIA VERBAL O ESCRITA',
             26 => 'JUAN PEREZ',
-            29 => 150, // Edad inválida (> 110)
+            29 => 150, // Invalid age
         ]);
 
         $writer = new Xlsx($spreadsheet);
@@ -182,7 +181,7 @@ class GenerateTestExcelFilesFELCV extends Command
         $spreadsheet = new Spreadsheet();
 
         $this->fillRow($spreadsheet, 3, [
-            2 => '001', // Mismo código que el primero
+            2 => '001', // Duplicate code
             5 => 45261,
             6 => 45260,
             7 => 0.5,
@@ -235,5 +234,44 @@ class GenerateTestExcelFilesFELCV extends Command
 
         $writer = new Xlsx($spreadsheet);
         $writer->save(base_path('tests/Fixtures/felcv_with_people.xlsx'));
+    }
+
+    private function generateLargeFile()
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        $sheet->setCellValue('A1', 'DENUNCIAS FELCV');
+        $sheet->setCellValue('A2', 'DATOS DE LAS DENUNCIAS');
+
+        $data = [
+            2 => 'FELCV-2024-001',
+            5 => 45261,
+            6 => 45260,
+            7 => 0.5,
+            8 => 'LA PAZ',
+            9 => 'MURILLO',
+            10 => 'LA PAZ',
+            12 => 'SOPOCACHI',
+            13 => 'AV. ARCE',
+            14 => 'EDIFICIO X',
+            15 => '-68.1193, -16.5000',
+            16 => 'VIOLENCIA FISICA',
+            18 => 'FISICA',
+            20 => 'VIOLENCIA DOMESTICA',
+            21 => 'FELCV LA PAZ',
+            23 => 'MARIA LOPEZ',
+            24 => 'FELCV CENTRAL',
+            25 => 'DENUNCIA VERBAL O ESCRITA',
+        ];
+
+        // Generate 10 rows
+        for ($row = 3; $row <= 12; $row++) {
+            $data[2] = "00{$row}";
+            $this->fillRow($spreadsheet, $row, $data);
+        }
+
+        $writer = new Xlsx($spreadsheet);
+        $writer->save(base_path('tests/Fixtures/felcv_large_file.xlsx'));
     }
 }

@@ -7,9 +7,9 @@ use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
-class GenerateTestExcelFiles extends Command
+class GenerateTestExcelFilesFELCC extends Command
 {
-    protected $signature = 'test:generate-excel';
+    protected $signature = 'test:generate-excel-felcc';
     protected $description = 'Generate test Excel files for FELCC report imports';
     private const REQUIRED_COLUMNS = 65;
 

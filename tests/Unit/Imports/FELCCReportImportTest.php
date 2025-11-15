@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Import;
+namespace Tests\Unit\Imports;
 
 use App\Imports\FELCC\FELCCReportImport;
 use App\Models\FELCCComplement;
@@ -35,6 +35,9 @@ class FELCCReportImportTest extends TestCase
     {
         $filePath = base_path('tests/Fixtures/felcc_valid_report.xlsx');
 
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
+
+
         $import = new FELCCReportImport();
         Excel::import($import, $filePath);
 
@@ -51,6 +54,8 @@ class FELCCReportImportTest extends TestCase
     public function it_imports_report_with_victim_and_syndicated()
     {
         $filePath = base_path('tests/Fixtures/felcc_with_people.xlsx');
+
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
 
         Excel::import(new FELCCReportImport(), $filePath);
 
@@ -89,6 +94,8 @@ class FELCCReportImportTest extends TestCase
     {
         $filePath = base_path('tests/Fixtures/felcc_invalid_coordinates.xlsx');
 
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
+
         $import = new FELCCReportImport();
         Excel::import($import, $filePath);
 
@@ -106,6 +113,8 @@ class FELCCReportImportTest extends TestCase
 
         $filePath = base_path('tests/Fixtures/felcc_duplicate_code.xlsx');
 
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
+
         $import = new FELCCReportImport();
         Excel::import($import, $filePath);
 
@@ -118,6 +127,8 @@ class FELCCReportImportTest extends TestCase
     public function it_validates_coordinates_format()
     {
         $filePath = base_path('tests/Fixtures/felcc_invalid_coordinates.xlsx');
+
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
 
         $import = new FELCCReportImport();
         Excel::import($import, $filePath);
@@ -132,6 +143,8 @@ class FELCCReportImportTest extends TestCase
     {
         $filePath = base_path('tests/Fixtures/felcc_invalid_ci.xlsx');
 
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
+
         $import = new FELCCReportImport();
         Excel::import($import, $filePath);
 
@@ -144,6 +157,8 @@ class FELCCReportImportTest extends TestCase
     public function it_validates_age_range()
     {
         $filePath = base_path('tests/Fixtures/felcc_invalid_age.xlsx');
+
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
 
         $import = new FELCCReportImport();
         Excel::import($import, $filePath);
@@ -158,6 +173,8 @@ class FELCCReportImportTest extends TestCase
     {
         $filePath = base_path('tests/Fixtures/felcc_with_people.xlsx');
 
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
+
         $import = new FELCCReportImport();
         Excel::import($import, $filePath);
 
@@ -167,9 +184,11 @@ class FELCCReportImportTest extends TestCase
     }
 
     #[Test]
-    public function it_processes_chunks_correctly()
+    public function it_imports_multiple_rows()
     {
         $filePath = base_path('tests/Fixtures/felcc_large_file.xlsx');
+
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
 
         $import = new FELCCReportImport();
 

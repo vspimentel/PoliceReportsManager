@@ -103,7 +103,7 @@ class ImportControllerTest extends TestCase
     {
         $filePath = base_path('tests/Fixtures/felcc_valid_report.xlsx');
 
-        if (!file_exists($filePath)) $this->markTestSkipped('FELCC test file not found');
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
 
         $file = new UploadedFile($filePath, 'felcc_valid_report.xlsx', null, null, true);
 
@@ -121,7 +121,7 @@ class ImportControllerTest extends TestCase
     {
         $filePath = base_path('tests/Fixtures/felcc_invalid_coordinates.xlsx');
 
-        if (!file_exists($filePath)) $this->markTestSkipped('FELCC invalid test file not found');
+        if (!file_exists($filePath)) $this->markTestSkipped('Test file not found. Run php artisan test:generate-excel-felcc');
 
         $file = new UploadedFile($filePath, 'felcc_invalid_coordinates.xlsx', null, null, true);
 
