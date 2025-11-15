@@ -1,5 +1,5 @@
-import { useContext } from "react";
-import { GraphsContext, GraphsContextType } from "../contexts/graphs-context";
+import { useContext } from 'react';
+import { GraphsContext, GraphsContextType } from '../contexts/graphs-context';
 
 export const useGraphsContext = (): GraphsContextType => {
     const context = useContext(GraphsContext);

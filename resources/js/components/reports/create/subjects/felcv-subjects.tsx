@@ -1,27 +1,26 @@
 import PersonForm from '@/components/people/create/person-form';
 import CheckboxLabel from '@/components/ui/checkbox-label';
+import Icon from '@/components/ui/icon';
 import InputLabel from '@/components/ui/input-label';
 import Select from '@/components/ui/select';
+import { useReportContext } from '@/lib/hooks/use-report-context';
 import { extractValueFromEvent } from '@/lib/utils/common';
+import { getPeopleForm } from '@/lib/utils/typing-person';
 import { PersonForm as PersonFormType } from '@/types/modules/people/people';
+import { FELCVPivot } from '@/types/modules/people/pivots';
 import { FELCVComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
+import { SetDataAction, usePage } from '@inertiajs/react';
 import { PlusCircleIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo } from 'react';
 import Section from '../../../ui/section';
-import { SetDataAction, usePage } from '@inertiajs/react';
-import { getPeopleForm } from '@/lib/utils/typing-person';
-import { useReportContext } from '@/lib/hooks/use-report-context';
-import { FELCVPivot } from '@/types/modules/people/pivots';
-import Icon from '@/components/ui/icon';
 
 const FELCVSubjectsForm = () => {
-
     const errors = usePage().props.errors as Record<string, string>;
 
     const { report, setReport } = useReportContext() as {
-        report: ReportForm<FELCVComplementForm>,
-        setReport: SetDataAction<ReportForm<FELCVComplementForm>>
+        report: ReportForm<FELCVComplementForm>;
+        setReport: SetDataAction<ReportForm<FELCVComplementForm>>;
     };
 
     const people = report.complement.people;
@@ -36,7 +35,9 @@ const FELCVSubjectsForm = () => {
             complement: {
                 ...data.complement,
                 people: data.complement.people.map((person: any) =>
-                    !person.is_military ? { ...person, grade: '', military_branch: '', military_unit: '' } : { ...person, military_branch: 'EJÉRCITO' },
+                    !person.is_military
+                        ? { ...person, grade: '', military_branch: '', military_unit: '' }
+                        : { ...person, military_branch: 'EJÉRCITO' },
                 ),
             },
         }));
@@ -65,13 +66,11 @@ const FELCVSubjectsForm = () => {
     }, []);
 
     const syndicated = useMemo(() => {
-        return people.map((person, index) => ({ index, person }))
-            .filter(({ person }) => person.pivot.role === 'SINDICADO');
+        return people.map((person, index) => ({ index, person })).filter(({ person }) => person.pivot.role === 'SINDICADO');
     }, [people]);
 
     const victims = useMemo(() => {
-        return people.map((person, index) => ({ index, person }))
-            .filter(({ person }) => person.pivot.role === 'VICTIMA');
+        return people.map((person, index) => ({ index, person })).filter(({ person }) => person.pivot.role === 'VICTIMA');
     }, [people]);
 
     return (
@@ -100,7 +99,6 @@ const FELCVSubjectsForm = () => {
                                     id={`military_data_${person.id}`}
                                     onChange={(e) => {
                                         handleChange(e, person.id);
-
                                     }}
                                     name="is_military"
                                     value={person.is_military}
@@ -129,7 +127,6 @@ const FELCVSubjectsForm = () => {
                                             onChange={(e) => {
                                                 handleChange(e, person.id);
                                             }}
-
                                             error={!!errors[`military_branch_${person.id}`]}
                                             name="military_branch"
                                             defaultValue={person.military_branch}
@@ -199,7 +196,6 @@ const FELCVSubjectsForm = () => {
             </Section>
         </>
     );
-}
-
+};
 
 export default FELCVSubjectsForm;

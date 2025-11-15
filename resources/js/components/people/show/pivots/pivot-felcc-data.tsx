@@ -21,7 +21,9 @@ const PivotFELCCData = ({ person }: { person: Person<FELCCPivot> }) => {
                     <div className="grid grid-cols-2 gap-1">
                         <Field>
                             <Field.Label className="w-1/2">Discapacitado</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{snapshot ? (snapshot.is_disabled ? 'SÍ' : 'NO') : (person.is_disabled ? 'SÍ' : 'NO')}</Field.Value>
+                            <Field.Value className="w-1/2 uppercase">
+                                {snapshot ? (snapshot.is_disabled ? 'SÍ' : 'NO') : person.is_disabled ? 'SÍ' : 'NO'}
+                            </Field.Value>
                         </Field>
                         <Field>
                             <Field.Label className="w-1/2">{''}</Field.Label>
@@ -56,6 +58,6 @@ const PivotFELCCData = ({ person }: { person: Person<FELCCPivot> }) => {
             )}
         </>
     );
-}
+};
 
 export default PivotFELCCData;

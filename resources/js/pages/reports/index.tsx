@@ -7,10 +7,10 @@ import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
-import { REPORT_TYPES } from "@/lib/utils/constants";
 import { useAuth } from '@/lib/hooks/use-auth';
 import useLoader from '@/lib/hooks/use-loader';
 import { formatDateTime, showToast } from '@/lib/utils/common';
+import { REPORT_TYPES } from '@/lib/utils/constants';
 import { Bounds, HeatmapData } from '@/types/components/map';
 import { ReportFilters, ReportResponse } from '@/types/modules/reports/reports';
 import { Link, useForm, usePage } from '@inertiajs/react';
@@ -18,7 +18,6 @@ import { File, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
 export default function Index({ reports, coords, filters }: { reports: ReportResponse; coords: HeatmapData[]; filters: ReportFilters }) {
-
     const timestamp = usePage().props.timestamp;
     const errors = usePage().props.errors as Record<string, string>;
     const success = usePage().props.success as string | null;
@@ -165,10 +164,18 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
             </AppLayout.Sidebar>
             <AppLayout.Content>
                 <div className="flex flex-col gap-4">
-                    <div className="flex justify-between items-center">
+                    <div className="flex items-center justify-between">
                         <div className="font-inria text-3xl">Lista de denuncias</div>
                         <CanDo permission="reports.create">
-                            <Link href={route('reports.create', { unit: user?.roles?.[0]?.unit?.name ? (user.roles[0].unit.name === 'central' ? 'felcc' : user.roles[0].unit.name) : '' })}>
+                            <Link
+                                href={route('reports.create', {
+                                    unit: user?.roles?.[0]?.unit?.name
+                                        ? user.roles[0].unit.name === 'central'
+                                            ? 'felcc'
+                                            : user.roles[0].unit.name
+                                        : '',
+                                })}
+                            >
                                 <Button className="border-primary-700 text-primary-700 border bg-white px-2" icon={File}>
                                     Formulario de denuncias
                                 </Button>
@@ -176,33 +183,49 @@ export default function Index({ reports, coords, filters }: { reports: ReportRes
                         </CanDo>
                     </div>
                     <Table>
-                        <Table.Header
-                            filters={data}
-                            setFilters={setData}
-                        >
-                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'report_code'}>Código</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'event_datetime'}>Fecha y hora</Table.HeaderCell>
-                            <Table.HeaderCell className="w-2/5" sortable={true} columnName={'street'}>Lugar del hecho</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'nature'}>Naturaleza del caso</Table.HeaderCell>
+                        <Table.Header filters={data} setFilters={setData}>
+                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'report_code'}>
+                                Código
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'event_datetime'}>
+                                Fecha y hora
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-2/5" sortable={true} columnName={'street'}>
+                                Lugar del hecho
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/5" sortable={true} columnName={'nature'}>
+                                Naturaleza del caso
+                            </Table.HeaderCell>
                         </Table.Header>
                         <Table.Body>
-                            {reports.data.length > 0 ? (reports.data.map((report, index) => (
-                                <Table.Row key={index}>
-                                    <Table.BodyCell>
-                                        <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
-                                            <Icon iconNode={File} className='text-primary-700' />
-                                            <div className="flex-1 truncate text-primary-700 uppercase min-w-0 hover:underline">{report.report_code}</div>
-                                        </Link>
-                                    </Table.BodyCell>
-                                    <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
-                                    <Table.BodyCell className={'uppercase'} title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}>
-                                        {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
-                                    </Table.BodyCell>
-                                    <Table.BodyCell className={'uppercase'} title={report.nature}>{report.nature}</Table.BodyCell>
-                                </Table.Row>
-                            ))) : (
+                            {reports.data.length > 0 ? (
+                                reports.data.map((report, index) => (
+                                    <Table.Row key={index}>
+                                        <Table.BodyCell>
+                                            <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
+                                                <Icon iconNode={File} className="text-primary-700" />
+                                                <div className="text-primary-700 min-w-0 flex-1 truncate uppercase hover:underline">
+                                                    {report.report_code}
+                                                </div>
+                                            </Link>
+                                        </Table.BodyCell>
+                                        <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
+                                        <Table.BodyCell
+                                            className={'uppercase'}
+                                            title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
+                                        >
+                                            {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
+                                        </Table.BodyCell>
+                                        <Table.BodyCell className={'uppercase'} title={report.nature}>
+                                            {report.nature}
+                                        </Table.BodyCell>
+                                    </Table.Row>
+                                ))
+                            ) : (
                                 <Table.Row>
-                                    <Table.BodyCell colSpan={4} className="text-center">No se encontraron resultados</Table.BodyCell>
+                                    <Table.BodyCell colSpan={4} className="text-center">
+                                        No se encontraron resultados
+                                    </Table.BodyCell>
                                 </Table.Row>
                             )}
                         </Table.Body>

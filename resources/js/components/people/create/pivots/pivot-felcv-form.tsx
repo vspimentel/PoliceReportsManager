@@ -10,12 +10,11 @@ import { ReportForm } from '@/types/modules/reports/reports';
 import { SetDataAction, usePage } from '@inertiajs/react';
 import { useCallback } from 'react';
 
-const PivotFELCVForm = ({ index, id, person, }: { index: number | string; id: number | string; person: PersonForm<FELCVPivot>; }) => {
-
+const PivotFELCVForm = ({ index, id, person }: { index: number | string; id: number | string; person: PersonForm<FELCVPivot> }) => {
     const errors = usePage().props.errors as Record<string, string>;
 
     const { setReport } = useReportContext() as {
-        setReport: SetDataAction<ReportForm<FELCVComplementForm>>
+        setReport: SetDataAction<ReportForm<FELCVComplementForm>>;
     };
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>, id: number | string) => {
@@ -28,12 +27,12 @@ const PivotFELCVForm = ({ index, id, person, }: { index: number | string; id: nu
                 people: data.complement.people.map((person: any) =>
                     person.id === id
                         ? {
-                            ...person,
-                            pivot: {
-                                ...person.pivot,
-                                [name]: value,
-                            },
-                        }
+                              ...person,
+                              pivot: {
+                                  ...person.pivot,
+                                  [name]: value,
+                              },
+                          }
                         : person,
                 ),
             },
@@ -154,6 +153,6 @@ const PivotFELCVForm = ({ index, id, person, }: { index: number | string; id: nu
             )}
         </>
     );
-}
+};
 
 export default PivotFELCVForm;

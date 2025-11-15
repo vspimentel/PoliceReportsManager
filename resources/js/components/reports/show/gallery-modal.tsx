@@ -10,7 +10,7 @@ type GalleryModalProps = {
     images: GalleryImage[];
     currentImage: number;
     onImageChange: (index: number) => void;
-}
+};
 
 const GalleryModal = ({ show, onClose, images, currentImage, onImageChange }: GalleryModalProps) => {
     return (
@@ -22,11 +22,7 @@ const GalleryModal = ({ show, onClose, images, currentImage, onImageChange }: Ga
                 Descargar
             </DownloadButton>
             <div className="bg-gray-200 px-9 py-5">
-                <CustomSlider
-                    images={images}
-                    initialSlide={currentImage}
-                    onChange={onImageChange}
-                />
+                <CustomSlider images={images} initialSlide={currentImage} onChange={onImageChange} />
             </div>
             <div className="bg-primary-500 flex flex-col items-center justify-center p-5">
                 <div className="font-inria text-lg select-none">Imágenes</div>
@@ -36,6 +32,6 @@ const GalleryModal = ({ show, onClose, images, currentImage, onImageChange }: Ga
             </div>
         </Modal>
     );
-}
+};
 
 export default GalleryModal;

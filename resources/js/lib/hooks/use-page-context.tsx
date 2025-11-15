@@ -1,5 +1,5 @@
-import { useContext } from "react";
-import { PageContext, PageContextType } from "../contexts/page-context";
+import { useContext } from 'react';
+import { PageContext, PageContextType } from '../contexts/page-context';
 
 export const usePageContext = (): PageContextType => {
     const context = useContext(PageContext);

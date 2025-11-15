@@ -1,16 +1,15 @@
-import { useCallback, useState } from "react";
-import Searchbar from "../../ui/searchbar";
-import Section from "../../ui/section";
-import Table from "../../ui/table";
-import { searchRecordsField } from "@/lib/utils/api";
-import { CircleX } from "lucide-react";
-import { formatDateTime } from "@/lib/utils/common";
-import { ReportRow } from "@/types/modules/reports/reports";
-import { useReportContext } from "@/lib/hooks/use-report-context";
-import Icon from "@/components/ui/icon";
+import Icon from '@/components/ui/icon';
+import { useReportContext } from '@/lib/hooks/use-report-context';
+import { searchRecordsField } from '@/lib/utils/api';
+import { formatDateTime } from '@/lib/utils/common';
+import { ReportRow } from '@/types/modules/reports/reports';
+import { CircleX } from 'lucide-react';
+import { useCallback, useState } from 'react';
+import Searchbar from '../../ui/searchbar';
+import Section from '../../ui/section';
+import Table from '../../ui/table';
 
 const RelatedReportsForm = ({ reports }: { reports: ReportRow[] }) => {
-
     const { setReport } = useReportContext();
     const [relatedReports, setRelatedReports] = useState<ReportRow[]>(reports);
 
@@ -19,9 +18,9 @@ const RelatedReportsForm = ({ reports }: { reports: ReportRow[] }) => {
             prompt,
             ['reports.id', 'report_code', 'event_datetime', 'municipality', 'street', 'complements.nature'],
             ['report_code'],
-            'reports'
+            'reports',
         );
-    }, [])
+    }, []);
 
     const onSelect = useCallback((result: any) => {
         setRelatedReports((prev) => {
@@ -38,7 +37,7 @@ const RelatedReportsForm = ({ reports }: { reports: ReportRow[] }) => {
                 ...prev,
                 related_reports: [...prev.related_reports, result.id],
             };
-        })
+        });
     }, []);
 
     const resultFormatter = useCallback((result: any) => {
@@ -51,15 +50,15 @@ const RelatedReportsForm = ({ reports }: { reports: ReportRow[] }) => {
             related_reports: prev.related_reports.filter((r) => r !== report.id),
         }));
         setRelatedReports((prev) => prev.filter((r) => r.id !== report.id));
-    }
+    };
 
     return (
         <>
             <Section title="Delitos conexos">
-                <div className='grid grid-cols-9'>
+                <div className="grid grid-cols-9">
                     <Searchbar
-                        classname='col-span-4'
-                        placeholder='Buscar por código de reporte...'
+                        classname="col-span-4"
+                        placeholder="Buscar por código de reporte..."
                         searchFunction={searchFunction}
                         onSelect={onSelect}
                         resultFormatter={resultFormatter}
@@ -73,21 +72,32 @@ const RelatedReportsForm = ({ reports }: { reports: ReportRow[] }) => {
                         <Table.HeaderCell className="w-1/5">Naturaleza del caso</Table.HeaderCell>
                     </Table.Header>
                     <Table.Body>
-                        {relatedReports.length > 0 ? (relatedReports.map((report, index) => (
-                            <Table.Row key={index}>
-                                <Table.BodyCell>
-                                    <div className="flex items-center gap-1.5">
-                                        <Icon iconNode={CircleX} className="cursor-pointer text-gray-500 hover:text-red-500" onClick={() => handleRemoveReport(report)} />
-                                        <div className="flex-1 min-w-0 truncate">{report.report_code}</div>
-                                    </div>
-                                </Table.BodyCell>
-                                <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
-                                <Table.BodyCell className={'uppercase'} title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}>
-                                    {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
-                                </Table.BodyCell>
-                                <Table.BodyCell className={'uppercase'} title={report.nature}>{report.nature}</Table.BodyCell>
-                            </Table.Row>
-                        ))) : (
+                        {relatedReports.length > 0 ? (
+                            relatedReports.map((report, index) => (
+                                <Table.Row key={index}>
+                                    <Table.BodyCell>
+                                        <div className="flex items-center gap-1.5">
+                                            <Icon
+                                                iconNode={CircleX}
+                                                className="cursor-pointer text-gray-500 hover:text-red-500"
+                                                onClick={() => handleRemoveReport(report)}
+                                            />
+                                            <div className="min-w-0 flex-1 truncate">{report.report_code}</div>
+                                        </div>
+                                    </Table.BodyCell>
+                                    <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
+                                    <Table.BodyCell
+                                        className={'uppercase'}
+                                        title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
+                                    >
+                                        {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
+                                    </Table.BodyCell>
+                                    <Table.BodyCell className={'uppercase'} title={report.nature}>
+                                        {report.nature}
+                                    </Table.BodyCell>
+                                </Table.Row>
+                            ))
+                        ) : (
                             <Table.Row>
                                 <Table.BodyCell colSpan={4} className="text-center">
                                     No se registraron delitos conexos.
@@ -98,7 +108,7 @@ const RelatedReportsForm = ({ reports }: { reports: ReportRow[] }) => {
                 </Table>
             </Section>
         </>
-    )
-}
+    );
+};
 
 export default RelatedReportsForm;

@@ -1,19 +1,19 @@
-import { StatisticsFilters } from "@/types/modules/statistics/general"
-import { VisitOptions } from "@inertiajs/core"
-import { SetDataAction, useForm } from "@inertiajs/react";
-import { createContext, ReactNode } from "react";
+import { StatisticsFilters } from '@/types/modules/statistics/general';
+import { VisitOptions } from '@inertiajs/core';
+import { SetDataAction, useForm } from '@inertiajs/react';
+import { createContext, ReactNode } from 'react';
 import { v4 as getId } from 'uuid';
 
 export type StatisticsContextType = {
-    filters: StatisticsFilters,
-    setFilters: SetDataAction<StatisticsFilters>,
-    action: (url: string, options?: Omit<VisitOptions, 'data'>) => void,
-    processing: boolean,
-}
+    filters: StatisticsFilters;
+    setFilters: SetDataAction<StatisticsFilters>;
+    action: (url: string, options?: Omit<VisitOptions, 'data'>) => void;
+    processing: boolean;
+};
 
 export const StatisticsContext = createContext<StatisticsContextType | undefined>(undefined);
 
-export const StatisticsContextProvider = ({ children, filters }: { children: ReactNode, filters: StatisticsFilters }) => {
+export const StatisticsContextProvider = ({ children, filters }: { children: ReactNode; filters: StatisticsFilters }) => {
     const { data, setData, get, processing } = useForm({
         counts: {
             since: filters.counts.since || '',

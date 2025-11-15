@@ -1,18 +1,18 @@
-import Icon from "@/components/ui/icon";
-import InputLabel from "@/components/ui/input-label";
-import Select from "@/components/ui/select";
-import { usePageContext } from "@/lib/hooks/use-page-context";
-import { useReportContext } from "@/lib/hooks/use-report-context";
-import { extractValueFromEvent } from "@/lib/utils/common";
-import { getFELCCPropertyForm } from "@/lib/utils/typing-additional";
-import { FELCCPropertyForm } from "@/types/modules/reports/additional";
-import { FELCCComplementForm } from "@/types/modules/reports/complements";
-import { ReportForm } from "@/types/modules/reports/reports";
-import { SetDataAction, usePage } from "@inertiajs/react";
-import { X } from "lucide-react";
-import { useCallback, useEffect, useRef } from "react";
+import Icon from '@/components/ui/icon';
+import InputLabel from '@/components/ui/input-label';
+import Select from '@/components/ui/select';
+import { usePageContext } from '@/lib/hooks/use-page-context';
+import { useReportContext } from '@/lib/hooks/use-report-context';
+import { extractValueFromEvent } from '@/lib/utils/common';
+import { getFELCCPropertyForm } from '@/lib/utils/typing-additional';
+import { FELCCPropertyForm } from '@/types/modules/reports/additional';
+import { FELCCComplementForm } from '@/types/modules/reports/complements';
+import { ReportForm } from '@/types/modules/reports/reports';
+import { SetDataAction, usePage } from '@inertiajs/react';
+import { X } from 'lucide-react';
+import { useCallback, useEffect, useRef } from 'react';
 
-const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, index: number | string }) => {
+const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm; index: number | string }) => {
     const errors = usePage().props.errors as Record<string, string>;
 
     const { currencyRates: rates } = usePageContext();
@@ -27,7 +27,9 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.map((property: FELCCPropertyForm) => (property.id === index ? { ...property, [name]: value } : property)),
+                properties: data.complement.properties.map((property: FELCCPropertyForm) =>
+                    property.id === index ? { ...property, [name]: value } : property,
+                ),
             },
         }));
     }, []);
@@ -48,38 +50,36 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.map((property: FELCCPropertyForm) => (property.id === index ? getFELCCPropertyForm(property.type) : property)),
+                properties: data.complement.properties.map((property: FELCCPropertyForm) =>
+                    property.id === index ? getFELCCPropertyForm(property.type) : property,
+                ),
             },
         }));
     }, [property.type]);
-
 
     useEffect(() => {
         if (property.type !== 'DIVISAS') return;
         const currency = property.currency?.toLocaleLowerCase();
         if (!currency || !rates?.bob[currency]) return;
         const rate = rates?.bob[currency];
-        const conversion = property.amount ? Math.round(property.amount / rate) : 0.00;
+        const conversion = property.amount ? Math.round(property.amount / rate) : 0.0;
         setReport((data) => ({
             ...data,
             complement: {
                 ...data.complement,
-                properties: data.complement.properties.map((property: FELCCPropertyForm) => (property.id === index ? { ...property, value: conversion } : property)),
+                properties: data.complement.properties.map((property: FELCCPropertyForm) =>
+                    property.id === index ? { ...property, value: conversion } : property,
+                ),
             },
         }));
     }, [property.amount, property.currency]);
 
     return (
-        <div className="flex gap-2 items-end justify-between">
-            <div className="flex-1 grid grid-cols-4 gap-2">
+        <div className="flex items-end justify-between gap-2">
+            <div className="grid flex-1 grid-cols-4 gap-2">
                 <InputLabel className="col-span-1">
                     <InputLabel.Label htmlFor="type">Tipo</InputLabel.Label>
-                    <Select
-                        onChange={(e) => handleChange(e, index)}
-                        error={!!errors[`type_${index}`]}
-                        name="type"
-                        value={property.type}
-                    >
+                    <Select onChange={(e) => handleChange(e, index)} error={!!errors[`type_${index}`]} name="type" value={property.type}>
                         <Select.Option value="OTROS">OTROS</Select.Option>
                         <Select.Option value="VEHÍCULOS">VEHÍCULOS</Select.Option>
                         <Select.Option value="INMUEBLES">INMUEBLES</Select.Option>
@@ -98,7 +98,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
-                        <InputLabel className="col-span-1" >
+                        <InputLabel className="col-span-1">
                             <InputLabel.Label htmlFor="value">Valor (Bs.)</InputLabel.Label>
                             <InputLabel.Field
                                 type="number"
@@ -110,7 +110,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                         </InputLabel>
                     </>
                 )}
-                {(property.type === 'DIVISAS') && (
+                {property.type === 'DIVISAS' && (
                     <>
                         <InputLabel className="col-span-1">
                             <InputLabel.Label htmlFor="currency">Moneda</InputLabel.Label>
@@ -141,7 +141,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                                 type="number"
                                 name="amount"
                                 error={!!errors[`amount_${index}`]}
-                                value={property.amount ?? ""}
+                                value={property.amount ?? ''}
                                 onChange={(e) => handleChange(e, index)}
                             />
                         </InputLabel>
@@ -157,7 +157,7 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                         </InputLabel>
                     </>
                 )}
-                {(property.type === 'VEHÍCULOS') && (
+                {property.type === 'VEHÍCULOS' && (
                     <>
                         <InputLabel className="col-span-1">
                             <InputLabel.Label htmlFor="car_type">Tipo</InputLabel.Label>
@@ -193,13 +193,13 @@ const PropertyFELCCForm = ({ property, index }: { property: FELCCPropertyForm, i
                 )}
             </div>
             <div
-                className="flex items-center justify-center cursor-pointer h-7 w-7 border rounded-sm bg-primary-600 hover:bg-primary-400 transition-all duration-200"
+                className="bg-primary-600 hover:bg-primary-400 flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm border transition-all duration-200"
                 onClick={handleRemoveProperty}
             >
-                <Icon iconNode={X} className="w-5 h-5 text-white" />
+                <Icon iconNode={X} className="h-5 w-5 text-white" />
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default PropertyFELCCForm;

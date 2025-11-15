@@ -1,21 +1,25 @@
-import Button from "@/components/ui/button";
-import { confirm } from "@/components/ui/confirmation";
-import InputLabel from "@/components/ui/input-label";
-import Modal from "@/components/ui/modal";
-import Searchbar, { SearchbarRef } from "@/components/ui/searchbar";
-import Select from "@/components/ui/select";
-import useLoader from "@/lib/hooks/use-loader";
-import { searchRecordsField } from "@/lib/utils/api";
-import { extractValueFromEvent } from "@/lib/utils/common";
-import { ACTIONS, MODULES, UNITS } from "@/lib/utils/constants";
-import { TemporaryPermissionForm } from "@/types/modules/users/permission";
-import { User } from "@/types/modules/users/user";
-import { useForm } from "@inertiajs/react";
-import { useCallback, useEffect, useRef } from "react";
+import Button from '@/components/ui/button';
+import { confirm } from '@/components/ui/confirmation';
+import InputLabel from '@/components/ui/input-label';
+import Modal from '@/components/ui/modal';
+import Searchbar, { SearchbarRef } from '@/components/ui/searchbar';
+import Select from '@/components/ui/select';
+import useLoader from '@/lib/hooks/use-loader';
+import { searchRecordsField } from '@/lib/utils/api';
+import { extractValueFromEvent } from '@/lib/utils/common';
+import { ACTIONS, MODULES, UNITS } from '@/lib/utils/constants';
+import { TemporaryPermissionForm } from '@/types/modules/users/permission';
+import { User } from '@/types/modules/users/user';
+import { useForm } from '@inertiajs/react';
+import { useCallback, useEffect, useRef } from 'react';
 
-const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean, onClose: () => void, user: User }) => {
-
-    const { data: permission, setData, post, processing } = useForm<TemporaryPermissionForm>({
+const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean; onClose: () => void; user: User }) => {
+    const {
+        data: permission,
+        setData,
+        post,
+        processing,
+    } = useForm<TemporaryPermissionForm>({
         unit: 'central',
         module: 'reports',
         action: 'view',
@@ -28,7 +32,7 @@ const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean, onCl
         e.preventDefault();
         const confirmed = await confirm({
             title: 'Otorgar permiso temporal',
-            message: "¿Está seguro de que desea otorgar este permiso temporal?",
+            message: '¿Está seguro de que desea otorgar este permiso temporal?',
             action: 'Registrar',
             type: 'warning',
         });
@@ -37,7 +41,7 @@ const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean, onCl
             preserveScroll: true,
             onSuccess: handleClose,
         });
-    }
+    };
 
     const { showLoader, hideLoader } = useLoader('Registrando...');
 
@@ -47,66 +51,74 @@ const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean, onCl
         return () => hideLoader();
     }, [processing]);
 
-
-    const searchFunction = useCallback((prompt: string) => {
-        switch (permission.module) {
-            case 'reports':
-                return searchRecordsField(
-                    prompt,
-                    ['reports.id', 'report_code', 'complements.nature'],
-                    ['report_code'],
-                    'reports',
-                    permission.unit !== 'central' ? permission.unit : 'all'
-                );
-            case 'people':
-                return searchRecordsField(
-                    prompt,
-                    ['people.id', 'ci', 'people.name'],
-                    ['ci', 'people.name'],
-                    'people',
-                    permission.unit !== 'central' ? permission.unit : 'all'
-                );
-            case 'users':
-                return searchRecordsField(
-                    prompt,
-                    ['users.id', 'ci', 'users.name'],
-                    ['ci', 'users.name'],
-                    'users',
-                    permission.unit !== 'central' ? permission.unit : 'all'
-                );
-            default:
-                return Promise.resolve([]);
-        }
-    }, [permission.module])
+    const searchFunction = useCallback(
+        (prompt: string) => {
+            switch (permission.module) {
+                case 'reports':
+                    return searchRecordsField(
+                        prompt,
+                        ['reports.id', 'report_code', 'complements.nature'],
+                        ['report_code'],
+                        'reports',
+                        permission.unit !== 'central' ? permission.unit : 'all',
+                    );
+                case 'people':
+                    return searchRecordsField(
+                        prompt,
+                        ['people.id', 'ci', 'people.name'],
+                        ['ci', 'people.name'],
+                        'people',
+                        permission.unit !== 'central' ? permission.unit : 'all',
+                    );
+                case 'users':
+                    return searchRecordsField(
+                        prompt,
+                        ['users.id', 'ci', 'users.name'],
+                        ['ci', 'users.name'],
+                        'users',
+                        permission.unit !== 'central' ? permission.unit : 'all',
+                    );
+                default:
+                    return Promise.resolve([]);
+            }
+        },
+        [permission.module],
+    );
 
     const placeholders: Record<string, string> = {
         reports: 'Buscar por código de reporte...',
         people: 'Buscar por CI o nombre...',
         users: 'Buscar por CI o nombre...',
-    }
+    };
 
-    const resultFormatter = useCallback((result: any) => {
-        switch (permission.module) {
-            case 'reports':
-                return `${result.report_code} - ${result.nature}`;
-            case 'people':
-                return `${result.ci} - ${result.name}`;
-            case 'users':
-                return `${result.ci} - ${result.name}`;
-            default:
-                return '';
-        }
-    }, [permission.module]);
+    const resultFormatter = useCallback(
+        (result: any) => {
+            switch (permission.module) {
+                case 'reports':
+                    return `${result.report_code} - ${result.nature}`;
+                case 'people':
+                    return `${result.ci} - ${result.name}`;
+                case 'users':
+                    return `${result.ci} - ${result.name}`;
+                default:
+                    return '';
+            }
+        },
+        [permission.module],
+    );
 
     const searchbarRef = useRef<SearchbarRef>(null);
 
-    const onSelect = useCallback((result: any) => {
-        setData((data: TemporaryPermissionForm) => ({
-            ...data,
-            target: result.id,
-        }));
-        searchbarRef.current?.setValue(resultFormatter(result));
-    }, [setData, resultFormatter]);
+    const onSelect = useCallback(
+        (result: any) => {
+            setData((data: TemporaryPermissionForm) => ({
+                ...data,
+                target: result.id,
+            }));
+            searchbarRef.current?.setValue(resultFormatter(result));
+        },
+        [setData, resultFormatter],
+    );
 
     useEffect(() => {
         setData((data: TemporaryPermissionForm) => ({
@@ -137,40 +149,34 @@ const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean, onCl
         } as TemporaryPermissionForm);
         searchbarRef.current?.setValue('');
         onClose();
-    }
+    };
 
     return (
         <Modal show={show} onClose={handleClose} maxWidth="sm" className="overflow-y-visible">
-            <div className='bg-primary-500 w-full p-7 flex gap-2 flex-col'>
-                <div className='font-inria text-xl'>Otorgar permisos temporales</div>
+            <div className="bg-primary-500 flex w-full flex-col gap-2 p-7">
+                <div className="font-inria text-xl">Otorgar permisos temporales</div>
                 <InputLabel>
                     <InputLabel.Label htmlFor="role">Permiso</InputLabel.Label>
-                    <div className="flex-1 grid grid-cols-3 gap-2">
-                        <Select
-                            name="unit"
-                            onChange={handleChange}
-                            value={permission.unit}
-                        >
+                    <div className="grid flex-1 grid-cols-3 gap-2">
+                        <Select name="unit" onChange={handleChange} value={permission.unit}>
                             {Object.entries(UNITS).map(([key, unit]) => (
-                                <Select.Option key={key} value={key}>{unit.name}</Select.Option>
+                                <Select.Option key={key} value={key}>
+                                    {unit.name}
+                                </Select.Option>
                             ))}
                         </Select>
-                        <Select
-                            name="module"
-                            onChange={handleChange}
-                            value={permission.module}
-                        >
+                        <Select name="module" onChange={handleChange} value={permission.module}>
                             {Object.entries(MODULES).map(([key, module]) => (
-                                <Select.Option key={key} value={key}>{module.name}</Select.Option>
+                                <Select.Option key={key} value={key}>
+                                    {module.name}
+                                </Select.Option>
                             ))}
                         </Select>
-                        <Select
-                            name="action"
-                            onChange={handleChange}
-                            value={permission.action}
-                        >
+                        <Select name="action" onChange={handleChange} value={permission.action}>
                             {MODULES[permission.module].temporal.map((action) => (
-                                <Select.Option key={action} value={action}>{ACTIONS[action].name}</Select.Option>
+                                <Select.Option key={action} value={action}>
+                                    {ACTIONS[action].name}
+                                </Select.Option>
                             ))}
                         </Select>
                     </div>
@@ -178,11 +184,7 @@ const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean, onCl
                 <div className="grid grid-cols-2 gap-2">
                     <InputLabel>
                         <InputLabel.Label htmlFor="time">Tiempo</InputLabel.Label>
-                        <Select
-                            name="time"
-                            onChange={handleChange}
-                            value={permission.time}
-                        >
+                        <Select name="time" onChange={handleChange} value={permission.time}>
                             <Select.Option value="1_hours">1 hora</Select.Option>
                             <Select.Option value="3_hours">3 horas</Select.Option>
                             <Select.Option value="6_hours">6 horas</Select.Option>
@@ -216,25 +218,21 @@ const TemporaryPermissionModal = ({ show, onClose, user }: { show: boolean, onCl
                         ref={searchbarRef}
                     />
                 </InputLabel>
-                <div className="w-full mt-1 flex gap-2 justify-end">
+                <div className="mt-1 flex w-full justify-end gap-2">
                     <Button
                         onClick={handleClose}
-                        className='w-20 px-2 py-1 text-sm bg-white text-primary-700 border border-primary-700 rounded-xs'
+                        className="text-primary-700 border-primary-700 w-20 rounded-xs border bg-white px-2 py-1 text-sm"
                         disabled={processing}
                     >
                         Cancelar
                     </Button>
-                    <Button
-                        onClick={handleSubmit}
-                        className="w-20 px-2 py-1 text-sm text-white bg-primary-700 rounded-xs"
-                        disabled={processing}
-                    >
+                    <Button onClick={handleSubmit} className="bg-primary-700 w-20 rounded-xs px-2 py-1 text-sm text-white" disabled={processing}>
                         Otorgar
                     </Button>
                 </div>
             </div>
         </Modal>
     );
-}
+};
 
 export default TemporaryPermissionModal;

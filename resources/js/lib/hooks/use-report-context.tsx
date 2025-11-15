@@ -1,5 +1,5 @@
-import { useContext } from "react";
-import { ReportContext, ReportContextType } from "../contexts/report-context";
+import { useContext } from 'react';
+import { ReportContext, ReportContextType } from '../contexts/report-context';
 
 export const useReportContext = (): ReportContextType => {
     const context = useContext(ReportContext);

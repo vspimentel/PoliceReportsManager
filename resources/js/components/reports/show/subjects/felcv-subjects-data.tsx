@@ -1,11 +1,11 @@
-import { Person } from '@/types/modules/people/people';
-import Section from '../../../ui/section';
 import PersonData from '@/components/people/show/person-data';
+import { Person } from '@/types/modules/people/people';
+import { FELCVPivot } from '@/types/modules/people/pivots';
 import { FELCVComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
-import { FELCVPivot } from '@/types/modules/people/pivots';
+import Section from '../../../ui/section';
 
-const FELCVSubjectsData = ({ people, report }: { people: Person<FELCVPivot>[], report: Report<FELCVComplement> }) => {
+const FELCVSubjectsData = ({ people, report }: { people: Person<FELCVPivot>[]; report: Report<FELCVComplement> }) => {
     return (
         <>
             {people.some((person) => person.pivot.role === 'SINDICADO') && (
@@ -28,6 +28,6 @@ const FELCVSubjectsData = ({ people, report }: { people: Person<FELCVPivot>[], r
             )}
         </>
     );
-}
+};
 
 export default FELCVSubjectsData;

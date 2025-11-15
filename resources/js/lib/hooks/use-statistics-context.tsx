@@ -1,5 +1,5 @@
-import { useContext } from "react";
-import { StatisticsContext, StatisticsContextType } from "../contexts/statistics-context";
+import { useContext } from 'react';
+import { StatisticsContext, StatisticsContextType } from '../contexts/statistics-context';
 
 export const useStatisticsContext = (): StatisticsContextType => {
     const context = useContext(StatisticsContext);

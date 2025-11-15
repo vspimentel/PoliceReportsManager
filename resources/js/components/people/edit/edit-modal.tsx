@@ -1,32 +1,44 @@
-import Button from "@/components/ui/button";
-import { confirm } from "@/components/ui/confirmation";
-import FileButton from "@/components/ui/file-button";
-import Icon from "@/components/ui/icon";
-import InputAutocomplete from "@/components/ui/input-autocomplete";
-import InputLabel from "@/components/ui/input-label";
-import Modal from "@/components/ui/modal"
-import Select from "@/components/ui/select";
-import ToggleButton from "@/components/ui/toggle-button";
-import useLoader from "@/lib/hooks/use-loader";
-import { extractValueFromEvent } from "@/lib/utils/common";
-import { DB_IMAGE_PATH } from "@/lib/utils/constants";
-import { Person, PersonForm } from "@/types/modules/people/people";
-import { AnyPivot } from "@/types/modules/people/pivots";
-import { useForm } from "@inertiajs/react";
-import { User2, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
-import { useDropzone } from "react-dropzone";
+import Button from '@/components/ui/button';
+import { confirm } from '@/components/ui/confirmation';
+import FileButton from '@/components/ui/file-button';
+import Icon from '@/components/ui/icon';
+import InputAutocomplete from '@/components/ui/input-autocomplete';
+import InputLabel from '@/components/ui/input-label';
+import Modal from '@/components/ui/modal';
+import Select from '@/components/ui/select';
+import ToggleButton from '@/components/ui/toggle-button';
+import useLoader from '@/lib/hooks/use-loader';
+import { extractValueFromEvent } from '@/lib/utils/common';
+import { DB_IMAGE_PATH } from '@/lib/utils/constants';
+import { Person, PersonForm } from '@/types/modules/people/people';
+import { AnyPivot } from '@/types/modules/people/pivots';
+import { useForm } from '@inertiajs/react';
+import { User2, X } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { useDropzone } from 'react-dropzone';
 
-const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose: () => void, _person: Person<AnyPivot>, errors: Record<string, any> }) => {
-
-    const { data: person, setData, post, processing } = useForm<PersonForm<AnyPivot>>({
+const EditModal = ({
+    show,
+    onClose,
+    _person,
+    errors,
+}: {
+    show: boolean;
+    onClose: () => void;
+    _person: Person<AnyPivot>;
+    errors: Record<string, any>;
+}) => {
+    const {
+        data: person,
+        setData,
+        post,
+        processing,
+    } = useForm<PersonForm<AnyPivot>>({
         _method: 'put',
         id: _person.id,
         name: _person.name || '',
         ci: _person.ci || '',
-        photo: _person.photo
-            ? { filename: _person.photo, type: 'existing' }
-            : null,
+        photo: _person.photo ? { filename: _person.photo, type: 'existing' } : null,
         birthday: _person.birthday || '',
         sex: _person.sex,
         nationality: _person.nationality || '',
@@ -47,16 +59,16 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
         e.preventDefault();
         const confirmed = await confirm({
             title: 'Actualizar perfil',
-            message: "¿Está seguro de que desea actualizar este perfil?",
+            message: '¿Está seguro de que desea actualizar este perfil?',
             action: 'Actualizar',
             type: 'warning',
         });
         if (!confirmed) return;
         post(route('people.update', { id: person.id }), {
             preserveScroll: true,
-            onSuccess: onClose
+            onSuccess: onClose,
         });
-    }
+    };
 
     const { showLoader, hideLoader } = useLoader('Editando...');
 
@@ -72,7 +84,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                 ...data,
                 grade: '',
                 military_branch: 'EJÉRCITO',
-                military_unit: ''
+                military_unit: '',
             }));
     }, [person.is_military]);
 
@@ -85,26 +97,25 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
         }));
     }, []);
 
-    const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
-
-    const handlePhotoChange = useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>) => {
-            const file = e.target.files?.[0];
-            if (!file) {
-                setPhotoPreview(null);
-                return;
-            }
-            setPhotoPreview(URL.createObjectURL(file));
-            setData((data: PersonForm<AnyPivot>) => ({
-                ...data,
-                photo: {
-                    type: "new" as const,
-                    file: file,
-                }
-            }));
-        },
-        [],
+    const [photoPreview, setPhotoPreview] = useState<string | null>(
+        person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null,
     );
+
+    const handlePhotoChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) {
+            setPhotoPreview(null);
+            return;
+        }
+        setPhotoPreview(URL.createObjectURL(file));
+        setData((data: PersonForm<AnyPivot>) => ({
+            ...data,
+            photo: {
+                type: 'new' as const,
+                file: file,
+            },
+        }));
+    }, []);
 
     const onDrop = useCallback((acceptedFiles: File[]) => {
         const dataTransfer = new DataTransfer();
@@ -130,15 +141,14 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
         onClose();
     };
 
-
     return (
         <Modal show={show} onClose={handleClose} maxWidth="2xl">
-            <div className='bg-primary-500 w-full p-7 flex gap-2 flex-col'>
-                <div className='font-inria text-2xl'>Editar perfil: 415615465</div>
-                <div className='flex gap-3'>
+            <div className="bg-primary-500 flex w-full flex-col gap-2 p-7">
+                <div className="font-inria text-2xl">Editar perfil: 415615465</div>
+                <div className="flex gap-3">
                     <div className="flex flex-col gap-2">
                         <div
-                            className="border-primary-900 flex aspect-square h-33.5 items-center justify-center rounded-xs border bg-gray-300 relative"
+                            className="border-primary-900 relative flex aspect-square h-33.5 items-center justify-center rounded-xs border bg-gray-300"
                             {...getRootProps()}
                         >
                             <input {...getInputProps()} />
@@ -152,10 +162,13 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                                         onClick={(e) => {
                                             e.preventDefault();
                                             e.stopPropagation();
-                                            onRemoveImage()
+                                            onRemoveImage();
                                         }}
                                     >
-                                        <Icon iconNode={X} className="h-5 w-5 text-red-500 cursor-pointer p-0.5 bg-white rounded-full transition-all duration-200 hover:bg-red-500 hover:text-white" />
+                                        <Icon
+                                            iconNode={X}
+                                            className="h-5 w-5 cursor-pointer rounded-full bg-white p-0.5 text-red-500 transition-all duration-200 hover:bg-red-500 hover:text-white"
+                                        />
                                     </div>
                                 </>
                             ) : (
@@ -177,31 +190,15 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                         <div className="grid w-full grid-cols-3 gap-2">
                             <InputLabel>
                                 <InputLabel.Label htmlFor="ci">CI/Pasaporte</InputLabel.Label>
-                                <InputLabel.Field
-                                    type="text"
-                                    name="ci"
-                                    error={!!errors[`ci`]}
-                                    onChange={handleChange}
-                                    value={person.ci}
-                                />
+                                <InputLabel.Field type="text" name="ci" error={!!errors[`ci`]} onChange={handleChange} value={person.ci} />
                             </InputLabel>
                             <InputLabel>
                                 <InputLabel.Label htmlFor="name">Nombres y apellidos</InputLabel.Label>
-                                <InputLabel.Field
-                                    type="text"
-                                    name="name"
-                                    error={!!errors[`name`]}
-                                    onChange={handleChange}
-                                    value={person.name}
-                                />
+                                <InputLabel.Field type="text" name="name" error={!!errors[`name`]} onChange={handleChange} value={person.name} />
                             </InputLabel>
                             <InputLabel>
                                 <InputLabel.Label htmlFor="sex">Sexo</InputLabel.Label>
-                                <ToggleButton
-                                    defaultSelected={person.sex?.toUpperCase()}
-                                    onChange={handleChange}
-                                    name="sex"
-                                >
+                                <ToggleButton defaultSelected={person.sex?.toUpperCase()} onChange={handleChange} name="sex">
                                     <ToggleButton.Option text="HOMBRE" value="HOMBRE" />
                                     <ToggleButton.Option text="MUJER" value="MUJER" />
                                 </ToggleButton>
@@ -230,12 +227,7 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                             </InputLabel>
                             <InputLabel>
                                 <InputLabel.Label htmlFor="civil_status">Estado civil</InputLabel.Label>
-                                <Select
-                                    error={!!errors[`civil_status`]}
-                                    name="civil_status"
-                                    onChange={handleChange}
-                                    value={person.civil_status}
-                                >
+                                <Select error={!!errors[`civil_status`]} name="civil_status" onChange={handleChange} value={person.civil_status}>
                                     <Select.Option value="SOLTERO">SOLTERO</Select.Option>
                                     <Select.Option value="CASADO">CASADO</Select.Option>
                                     <Select.Option value="VIUDO">VIUDO</Select.Option>
@@ -256,20 +248,11 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                             </InputLabel>
                             <InputLabel>
                                 <InputLabel.Label htmlFor="occupation">Ocupación</InputLabel.Label>
-                                <InputAutocomplete
-                                    route="people"
-                                    name="occupation"
-                                    error={!!errors[`occupation`]}
-                                    value={person.occupation}
-                                />
+                                <InputAutocomplete route="people" name="occupation" error={!!errors[`occupation`]} value={person.occupation} />
                             </InputLabel>
                             <InputLabel>
                                 <InputLabel.Label htmlFor="is_military">Militar/Policía</InputLabel.Label>
-                                <ToggleButton
-                                    defaultSelected={person.is_military}
-                                    onChange={handleChange}
-                                    name="is_military"
-                                >
+                                <ToggleButton defaultSelected={person.is_military} onChange={handleChange} name="is_military">
                                     <ToggleButton.Option text="SÍ" value={true} />
                                     <ToggleButton.Option text="NO" value={false} />
                                 </ToggleButton>
@@ -277,59 +260,35 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                         </div>
                     </div>
                 </div>
-                <div className="w-full grid grid-cols-3 gap-2">
+                <div className="grid w-full grid-cols-3 gap-2">
                     <InputLabel>
                         <InputLabel.Label htmlFor="is_disabled">Discapacitado</InputLabel.Label>
-                        <ToggleButton
-                            defaultSelected={person.is_disabled}
-                            onChange={handleChange}
-                            name="is_disabled"
-                        >
+                        <ToggleButton defaultSelected={person.is_disabled} onChange={handleChange} name="is_disabled">
                             <ToggleButton.Option text="SÍ" value={true} />
                             <ToggleButton.Option text="NO" value={false} />
                         </ToggleButton>
                     </InputLabel>
                     <InputLabel>
                         <InputLabel.Label htmlFor="disability">Discapacidad</InputLabel.Label>
-                        <InputAutocomplete
-                            route="people"
-                            name="disability"
-                            error={!!errors[`disability`]}
-                            value={person.disability}
-                        />
+                        <InputAutocomplete route="people" name="disability" error={!!errors[`disability`]} value={person.disability} />
                     </InputLabel>
                     <InputLabel>
                         <InputLabel.Label htmlFor="is_anonymous">Anónimo</InputLabel.Label>
-                        <ToggleButton
-                            defaultSelected={person.is_anonymous}
-                            onChange={handleChange}
-                            name="is_anonymous"
-                        >
+                        <ToggleButton defaultSelected={person.is_anonymous} onChange={handleChange} name="is_anonymous">
                             <ToggleButton.Option text="SÍ" value={true} />
                             <ToggleButton.Option text="NO" value={false} />
                         </ToggleButton>
                     </InputLabel>
                 </div>
                 {person.is_military && (
-                    <div className="w-full grid grid-cols-3 gap-2">
+                    <div className="grid w-full grid-cols-3 gap-2">
                         <InputLabel>
                             <InputLabel.Label htmlFor="grade">Grado jerárquico</InputLabel.Label>
-                            <InputLabel.Field
-                                type="text"
-                                name="grade"
-                                error={!!errors[`grade`]}
-                                onChange={handleChange}
-                                value={person.grade}
-                            />
+                            <InputLabel.Field type="text" name="grade" error={!!errors[`grade`]} onChange={handleChange} value={person.grade} />
                         </InputLabel>
                         <InputLabel>
                             <InputLabel.Label htmlFor="military_branch">Fuerza militar</InputLabel.Label>
-                            <Select
-                                onChange={handleChange}
-                                error={!!errors[`military_branch`]}
-                                name="military_branch"
-                                value={person.military_branch}
-                            >
+                            <Select onChange={handleChange} error={!!errors[`military_branch`]} name="military_branch" value={person.military_branch}>
                                 <Select.Option value="EJÉRCITO">EJÉRCITO</Select.Option>
                                 <Select.Option value="FUERZA AÉREA">FUERZA AÉREA</Select.Option>
                                 <Select.Option value="ARMADA BOLIVIANA">ARMADA BOLIVIANA</Select.Option>
@@ -348,25 +307,21 @@ const EditModal = ({ show, onClose, _person, errors }: { show: boolean, onClose:
                         </InputLabel>
                     </div>
                 )}
-                <div className="w-full mt-1 flex gap-2 justify-end">
+                <div className="mt-1 flex w-full justify-end gap-2">
                     <Button
                         onClick={handleClose}
-                        className='w-20 px-2 py-1 text-sm bg-white text-primary-700 border border-primary-700 rounded-xs'
+                        className="text-primary-700 border-primary-700 w-20 rounded-xs border bg-white px-2 py-1 text-sm"
                         disabled={processing}
                     >
                         Cancelar
                     </Button>
-                    <Button
-                        onClick={handleSubmit}
-                        className="w-20 px-2 py-1 text-sm text-white bg-primary-700 rounded-xs"
-                        disabled={processing}
-                    >
+                    <Button onClick={handleSubmit} className="bg-primary-700 w-20 rounded-xs px-2 py-1 text-sm text-white" disabled={processing}>
                         Editar
                     </Button>
                 </div>
             </div>
         </Modal>
-    )
-}
+    );
+};
 
 export default EditModal;

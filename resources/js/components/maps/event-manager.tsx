@@ -1,6 +1,6 @@
-import { useMap } from "@vis.gl/react-google-maps";
-import { forwardRef, ReactNode, useEffect, useImperativeHandle, useRef } from "react";
-import { createRoot, Root } from "react-dom/client";
+import { useMap } from '@vis.gl/react-google-maps';
+import { forwardRef, ReactNode, useEffect, useImperativeHandle, useRef } from 'react';
+import { createRoot, Root } from 'react-dom/client';
 
 interface EventManagerProps {
     onFullScreenChange: (isFullScreen: boolean) => void;
@@ -11,19 +11,22 @@ export interface EventManagerRef {
 }
 
 const EventManager = forwardRef<EventManagerRef, EventManagerProps>(({ onFullScreenChange }, ref) => {
-
     const map = useMap();
 
     const extraDivRef = useRef<HTMLDivElement | null>(null);
     const rootRef = useRef<Root | null>(null);
 
-    useImperativeHandle(ref, () => ({
-        append: (component: ReactNode) => {
-            if (extraDivRef.current && rootRef.current) {
-                rootRef.current.render(component);
-            }
-        },
-    }), []);
+    useImperativeHandle(
+        ref,
+        () => ({
+            append: (component: ReactNode) => {
+                if (extraDivRef.current && rootRef.current) {
+                    rootRef.current.render(component);
+                }
+            },
+        }),
+        [],
+    );
 
     useEffect(() => {
         if (!map) return;
@@ -31,8 +34,7 @@ const EventManager = forwardRef<EventManagerRef, EventManagerProps>(({ onFullScr
         const mapDiv = map.getDiv().children[0] as HTMLElement;
 
         const listener = map.addListener('bounds_changed', () => {
-            const isFullScreen = mapDiv.offsetHeight == window.innerHeight
-                && mapDiv.offsetWidth == window.innerWidth;
+            const isFullScreen = mapDiv.offsetHeight == window.innerHeight && mapDiv.offsetWidth == window.innerWidth;
 
             const innerDiv = mapDiv.getElementsByClassName('gm-style')[0] as HTMLElement;
 
@@ -53,7 +55,6 @@ const EventManager = forwardRef<EventManagerRef, EventManagerProps>(({ onFullScr
         });
 
         return () => listener.remove();
-
     }, [map]);
 
     return null;

@@ -1,25 +1,24 @@
 import Button from '@/components/ui/button';
+import Field from '@/components/ui/field';
+import Icon from '@/components/ui/icon';
+import Section from '@/components/ui/section';
+import Table from '@/components/ui/table';
+import ChangePasswordAction from '@/components/users/edit/change-password-action';
+import UserData from '@/components/users/show/user-data';
 import AppLayout from '@/layouts/app-layout';
+import { useAuth } from '@/lib/hooks/use-auth';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
+import { ACTIONS, MODULES, UNITS } from '@/lib/utils/constants';
+import { Person } from '@/types/modules/people/people';
+import { AnyPivot } from '@/types/modules/people/pivots';
+import { AnyComplement } from '@/types/modules/reports/complements';
+import { Report } from '@/types/modules/reports/reports';
+import { User } from '@/types/modules/users/user';
+import { usePage } from '@inertiajs/react';
 import { ArrowLeft, Download } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
-import Section from '@/components/ui/section';
-import { User } from '@/types/modules/users/user';
-import UserData from '@/components/users/show/user-data';
-import Table from '@/components/ui/table';
-import { ACTIONS, MODULES, UNITS } from "@/lib/utils/constants";
-import Field from '@/components/ui/field';
-import { usePage } from '@inertiajs/react';
-import { Person } from '@/types/modules/people/people';
-import { Report } from '@/types/modules/reports/reports';
-import { AnyComplement } from '@/types/modules/reports/complements';
-import { AnyPivot } from '@/types/modules/people/pivots';
-import { useAuth } from '@/lib/hooks/use-auth';
-import ChangePasswordAction from '@/components/users/edit/change-password-action';
-import Icon from '@/components/ui/icon';
 
 export default function Show() {
-
     const timestamp = usePage().props.timestamp;
     const errors = usePage().props.errors as Record<string, string>;
     const success = usePage().props.success as string | null;
@@ -40,31 +39,33 @@ export default function Show() {
     }, [timestamp]);
 
     const permissions = useMemo(() => {
-        if (!user) return []
+        if (!user) return [];
         return [
-            ...user.roles.flatMap(role => role.permissions.map(permission => ({
-                ...permission,
-                granted_at: role.pivot.granted_at,
-                type: 'Permiso del rol',
-            }))),
-            ...user.permissions.map(permission => ({
+            ...user.roles.flatMap((role) =>
+                role.permissions.map((permission) => ({
+                    ...permission,
+                    granted_at: role.pivot.granted_at,
+                    type: 'Permiso del rol',
+                })),
+            ),
+            ...user.permissions.map((permission) => ({
                 ...permission,
                 granted_at: permission.pivot.granted_at,
                 type: 'Permiso directo',
-            }))
-        ]
-    }, [user])
+            })),
+        ];
+    }, [user]);
 
     const temporaryPermissions = useMemo(() => {
-        if (!user) return []
-        return user.active_temporary_permissions.map(tempPermission => ({
+        if (!user) return [];
+        return user.active_temporary_permissions.map((tempPermission) => ({
             ...tempPermission.permission,
             id: tempPermission.id,
             target: tempPermission.target,
             granted_at: tempPermission.granted_at,
             expires_at: tempPermission.expires_at,
-        }))
-    }, [user])
+        }));
+    }, [user]);
 
     const getTargetName = (target: Report<AnyComplement> | Person<AnyPivot> | User) => {
         if (isReport(target)) {
@@ -106,10 +107,10 @@ export default function Show() {
                 <AppLayout.Content>
                     <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
                         <div className="font-inria text-3xl">Usuario ({user!.ci})</div>
-                        <Section title={"Datos del usuario"}>
+                        <Section title={'Datos del usuario'}>
                             <UserData user={user!} />
                         </Section>
-                        <Section title={"Permisos concedidos"}>
+                        <Section title={'Permisos concedidos'}>
                             <Table>
                                 <Table.Header>
                                     <Table.HeaderCell>Permiso</Table.HeaderCell>
@@ -118,26 +119,26 @@ export default function Show() {
                                     <Table.HeaderCell>Concedido el</Table.HeaderCell>
                                 </Table.Header>
                                 <Table.Body>
-                                    {
-                                        permissions.map((permission) => (
-                                            <Table.Row key={permission.id}>
-                                                <Table.BodyCell>{ACTIONS[permission.name.split('.')[1]].name} {MODULES[permission.name.split('.')[0]].name}</Table.BodyCell>
-                                                <Table.BodyCell>{UNITS[permission.unit.name].name}</Table.BodyCell>
-                                                <Table.BodyCell>{permission.type}</Table.BodyCell>
-                                                <Table.BodyCell>{formatDateTime(permission.granted_at)}</Table.BodyCell>
-                                            </Table.Row>
-                                        ))
-                                    }
+                                    {permissions.map((permission) => (
+                                        <Table.Row key={permission.id}>
+                                            <Table.BodyCell>
+                                                {ACTIONS[permission.name.split('.')[1]].name} {MODULES[permission.name.split('.')[0]].name}
+                                            </Table.BodyCell>
+                                            <Table.BodyCell>{UNITS[permission.unit.name].name}</Table.BodyCell>
+                                            <Table.BodyCell>{permission.type}</Table.BodyCell>
+                                            <Table.BodyCell>{formatDateTime(permission.granted_at)}</Table.BodyCell>
+                                        </Table.Row>
+                                    ))}
                                 </Table.Body>
                             </Table>
                         </Section>
-                        <Section title={"Permisos temporales"}>
+                        <Section title={'Permisos temporales'}>
                             <Table>
                                 <Table.Header>
-                                    <Table.HeaderCell className='w-2/8'>Permiso</Table.HeaderCell>
-                                    <Table.HeaderCell className='w-1/8'>Unidad</Table.HeaderCell>
-                                    <Table.HeaderCell className='w-3/8'>Recurso</Table.HeaderCell>
-                                    <Table.HeaderCell className='w-2/8'>Vigente hasta</Table.HeaderCell>
+                                    <Table.HeaderCell className="w-2/8">Permiso</Table.HeaderCell>
+                                    <Table.HeaderCell className="w-1/8">Unidad</Table.HeaderCell>
+                                    <Table.HeaderCell className="w-3/8">Recurso</Table.HeaderCell>
+                                    <Table.HeaderCell className="w-2/8">Vigente hasta</Table.HeaderCell>
                                 </Table.Header>
                                 <Table.Body>
                                     {temporaryPermissions.length > 0 ? (
@@ -147,15 +148,15 @@ export default function Show() {
                                                     {ACTIONS[permission.name.split('.')[1]].name} {MODULES[permission.name.split('.')[0]].name}
                                                 </Table.BodyCell>
                                                 <Table.BodyCell>{UNITS[permission.unit.name].name}</Table.BodyCell>
-                                                <Table.BodyCell>
-                                                    {permission.target ? getTargetName(permission.target) : 'Todos'}
-                                                </Table.BodyCell>
+                                                <Table.BodyCell>{permission.target ? getTargetName(permission.target) : 'Todos'}</Table.BodyCell>
                                                 <Table.BodyCell>{formatDateTime(permission.expires_at)}</Table.BodyCell>
                                             </Table.Row>
                                         ))
                                     ) : (
                                         <Table.Row>
-                                            <Table.BodyCell colSpan={4} className="text-center">No se otorgaron permisos temporales</Table.BodyCell>
+                                            <Table.BodyCell colSpan={4} className="text-center">
+                                                No se otorgaron permisos temporales
+                                            </Table.BodyCell>
                                         </Table.Row>
                                     )}
                                 </Table.Body>
@@ -163,11 +164,11 @@ export default function Show() {
                         </Section>
                         {user!.logs.length > 0 && (
                             <Section
-                                title={"Últimas acciones"}
+                                title={'Últimas acciones'}
                                 action={
                                     <Button
                                         icon={Download}
-                                        className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs"
+                                        className="border-primary-700 text-primary-700 border bg-white px-2 py-1 text-xs"
                                         onClick={handleDownloadLogs}
                                     >
                                         Descargar registro
@@ -182,8 +183,8 @@ export default function Show() {
                                 ))}
                             </Section>
                         )}
-                        <Section title='Acciones'>
-                            <div className='flex flex-col border border-primary-700 rounded-xs'>
+                        <Section title="Acciones">
+                            <div className="border-primary-700 flex flex-col rounded-xs border">
                                 <ChangePasswordAction user={user!} />
                             </div>
                         </Section>

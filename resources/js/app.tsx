@@ -18,7 +18,7 @@ createInertiaApp({
                 <PageContextProvider>
                     <App {...props} />
                 </PageContextProvider>
-            </QueryClientProvider>
+            </QueryClientProvider>,
         );
     },
     progress: { color: '#7BCE9D' },

@@ -3,28 +3,27 @@ import GoogleMap from '@/components/maps/google-map';
 import GalleryModal from '@/components/reports/show/gallery-modal';
 import PeopleComplementData from '@/components/reports/show/subjects-complement-data';
 import Button from '@/components/ui/button';
+import CanAccess from '@/components/ui/can-access';
 import { confirm } from '@/components/ui/confirmation';
 import Field from '@/components/ui/field';
 import FieldCol from '@/components/ui/field-col';
+import Icon from '@/components/ui/icon';
 import Section from '@/components/ui/section';
 import Table from '@/components/ui/table';
 import AppLayout from '@/layouts/app-layout';
-import { DB_IMAGE_PATH, REPORT_TYPES } from "@/lib/utils/constants";
+import useLoader from '@/lib/hooks/use-loader';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
+import { DB_IMAGE_PATH, REPORT_TYPES } from '@/lib/utils/constants';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { ControlPosition } from '@vis.gl/react-google-maps';
-import { ArrowLeft, Delete, Download, Edit, File } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import axios from 'axios';
 import JSZip from 'jszip';
-import useLoader from '@/lib/hooks/use-loader';
-import CanAccess from '@/components/ui/can-access';
-import Icon from '@/components/ui/icon';
+import { ArrowLeft, Delete, Download, Edit, File } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export default function Show({ report }: { report: Report<AnyComplement> }) {
-
     const timestamp = usePage().props.timestamp;
     const errors = usePage().props.errors as Record<string, string>;
     const success = usePage().props.success as string | null;
@@ -67,7 +66,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
     const handleDelete = async () => {
         const confirmed = await confirm({
             title: 'Eliminar denuncia',
-            message: "¿Está seguro de que desea eliminar esta denuncia? Esta acción no se puede deshacer.",
+            message: '¿Está seguro de que desea eliminar esta denuncia? Esta acción no se puede deshacer.',
             action: 'Eliminar',
             type: 'error',
         });
@@ -102,7 +101,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-    }
+    };
 
     return (
         <>
@@ -119,7 +118,9 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Registrado por:</div>
-                            <div className="text-sm">{report.user.rank} {report.user.name}</div>
+                            <div className="text-sm">
+                                {report.user.rank} {report.user.name}
+                            </div>
                         </div>
                         <div className="flex flex-col gap-1">
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
@@ -133,11 +134,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                             </Link>
                         </CanAccess>
                         <CanAccess permission="reports.delete" resource={report}>
-                            <Button
-                                className="w-full border border-red-500 bg-white text-red-500"
-                                icon={Delete}
-                                onClick={handleDelete}
-                            >
+                            <Button className="w-full border border-red-500 bg-white text-red-500" icon={Delete} onClick={handleDelete}>
                                 Eliminar denuncia
                             </Button>
                         </CanAccess>
@@ -222,15 +219,20 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                                             <Table.Row key={report.id}>
                                                 <Table.BodyCell>
                                                     <Link className="flex items-center gap-1.5" href={route('reports.show', report.id)}>
-                                                        <Icon iconNode={File} className='text-primary-700' />
-                                                        <div className="flex-1 truncate text-primary-700 hover:underline">{report.report_code}</div>
+                                                        <Icon iconNode={File} className="text-primary-700" />
+                                                        <div className="text-primary-700 flex-1 truncate hover:underline">{report.report_code}</div>
                                                     </Link>
                                                 </Table.BodyCell>
                                                 <Table.BodyCell>{formatDateTime(report.event_datetime)}</Table.BodyCell>
-                                                <Table.BodyCell className="uppercase" title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}>
+                                                <Table.BodyCell
+                                                    className="uppercase"
+                                                    title={[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
+                                                >
                                                     {[report.department, report.municipality, report.street].filter(Boolean).join(', ')}
                                                 </Table.BodyCell>
-                                                <Table.BodyCell className="uppercase" title={report.complement.nature}>{report.complement.nature}</Table.BodyCell>
+                                                <Table.BodyCell className="uppercase" title={report.complement.nature}>
+                                                    {report.complement.nature}
+                                                </Table.BodyCell>
                                             </Table.Row>
                                         ))
                                     ) : (
@@ -274,12 +276,12 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                         <PeopleComplementData report={report} />
                         <Section title={'Misceláneo'}>
                             <FieldCol>
-                                <FieldCol.Label className='flex justify-between items-center'>
+                                <FieldCol.Label className="flex items-center justify-between">
                                     <div>Imágenes</div>
                                     {report.images.length > 0 && (
                                         <Button
                                             icon={Download}
-                                            className='border border-primary-700 bg-white text-primary-700 px-2 py-1'
+                                            className="border-primary-700 text-primary-700 border bg-white px-2 py-1"
                                             onClick={handleDownloadAll}
                                         >
                                             Descarga todos

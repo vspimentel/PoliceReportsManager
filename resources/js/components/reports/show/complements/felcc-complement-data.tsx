@@ -1,11 +1,11 @@
+import Table from '@/components/ui/table';
+import { countArrayWhere, sumArrayWhere } from '@/lib/utils/common';
+import { CURRENCY_NAMES } from '@/lib/utils/constants';
+import { FELCCProperty } from '@/types/modules/reports/additional';
 import { FELCCComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
 import Field from '../../../ui/field';
 import Section from '../../../ui/section';
-import { FELCCProperty } from '@/types/modules/reports/additional';
-import { countArrayWhere, sumArrayWhere } from '@/lib/utils/common';
-import Table from '@/components/ui/table';
-import { CURRENCY_NAMES } from '@/lib/utils/constants';
 
 const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) => {
     return (
@@ -47,10 +47,10 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
             {report.complement.properties.length > 0 && (
                 <Section title={'Bienes y Divisas Secuestrados'}>
                     {report.complement.properties.map((property: FELCCProperty) => (
-                        <div className='grid grid-cols-3 gap-1' key={property.id}>
+                        <div className="grid grid-cols-3 gap-1" key={property.id}>
                             {property.type == 'OTROS' && (
                                 <>
-                                    <Field className='col-span-2'>
+                                    <Field className="col-span-2">
                                         <Field.Label className="w-1/4">Otro</Field.Label>
                                         <Field.Value className="w-3/4 uppercase">{property.description}</Field.Value>
                                     </Field>
@@ -62,7 +62,7 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                             )}
                             {property.type == 'INMUEBLES' && (
                                 <>
-                                    <Field className='col-span-2'>
+                                    <Field className="col-span-2">
                                         <Field.Label className="w-1/4">Inmueble</Field.Label>
                                         <Field.Value className="w-3/4 uppercase">{property.description}</Field.Value>
                                     </Field>
@@ -74,7 +74,7 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                             )}
                             {property.type == 'VEHÍCULOS' && (
                                 <>
-                                    <div className='flex col-span-2'>
+                                    <div className="col-span-2 flex">
                                         <Field>
                                             <Field.Label className="w-1/2">Vehículo</Field.Label>
                                             <Field.Value className="w-1/2 uppercase">{property.car_type}</Field.Value>
@@ -92,14 +92,16 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                             )}
                             {property.type == 'DIVISAS' && (
                                 <>
-                                    <div className='col-span-2 flex'>
+                                    <div className="col-span-2 flex">
                                         <Field>
                                             <Field.Label className="w-1/2">Divisa</Field.Label>
                                             <Field.Value className="w-1/2 uppercase">{CURRENCY_NAMES[property.currency]}</Field.Value>
                                         </Field>
                                         <Field>
                                             <Field.Label className="w-1/2">Monto</Field.Label>
-                                            <Field.Value className="w-1/2 uppercase">{property.amount} {property.currency}</Field.Value>
+                                            <Field.Value className="w-1/2 uppercase">
+                                                {property.amount} {property.currency}
+                                            </Field.Value>
                                         </Field>
                                     </div>
                                     <Field>
@@ -130,10 +132,18 @@ const FELCCComplementData = ({ report }: { report: Report<FELCCComplement> }) =>
                             </Table.Row>
                             <Table.Row>
                                 <Table.HeaderCell>Valor</Table.HeaderCell>
-                                <Table.BodyCell>{sumArrayWhere(report.complement.properties, (item) => item.type === 'DIVISAS', 'value')}</Table.BodyCell>
-                                <Table.BodyCell>{sumArrayWhere(report.complement.properties, (item) => item.type === 'VEHÍCULOS', 'value')}</Table.BodyCell>
-                                <Table.BodyCell>{sumArrayWhere(report.complement.properties, (item) => item.type === 'INMUEBLES', 'value')}</Table.BodyCell>
-                                <Table.BodyCell>{sumArrayWhere(report.complement.properties, (item) => item.type === 'OTROS', 'value')}</Table.BodyCell>
+                                <Table.BodyCell>
+                                    {sumArrayWhere(report.complement.properties, (item) => item.type === 'DIVISAS', 'value')}
+                                </Table.BodyCell>
+                                <Table.BodyCell>
+                                    {sumArrayWhere(report.complement.properties, (item) => item.type === 'VEHÍCULOS', 'value')}
+                                </Table.BodyCell>
+                                <Table.BodyCell>
+                                    {sumArrayWhere(report.complement.properties, (item) => item.type === 'INMUEBLES', 'value')}
+                                </Table.BodyCell>
+                                <Table.BodyCell>
+                                    {sumArrayWhere(report.complement.properties, (item) => item.type === 'OTROS', 'value')}
+                                </Table.BodyCell>
                                 <Table.BodyCell>{sumArrayWhere(report.complement.properties, (_) => true, 'value')}</Table.BodyCell>
                             </Table.Row>
                         </Table.Body>

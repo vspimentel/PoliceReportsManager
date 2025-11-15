@@ -1,7 +1,7 @@
+import { FELCVComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
 import Field from '../../../ui/field';
 import Section from '../../../ui/section';
-import { FELCVComplement } from '@/types/modules/reports/complements';
 
 const FELCVComplementData = ({ report }: { report: Report<FELCVComplement> }) => {
     return (

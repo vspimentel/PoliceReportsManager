@@ -1,14 +1,13 @@
-import { ReportsCount as ReportsCountType } from "@/types/modules/statistics/counts";
-import InputLabel from "../../ui/input-label";
-import useLoader from "@/lib/hooks/use-loader";
-import { useCallback, useEffect, useMemo } from "react";
-import { useStatisticsContext } from "@/lib/hooks/use-statistics-context";
-import ReportsCount from "./reports-count";
-import CanDo from "../../ui/can-do";
-import { REPORT_TYPES } from "@/lib/utils/constants";
+import useLoader from '@/lib/hooks/use-loader';
+import { useStatisticsContext } from '@/lib/hooks/use-statistics-context';
+import { REPORT_TYPES } from '@/lib/utils/constants';
+import { ReportsCount as ReportsCountType } from '@/types/modules/statistics/counts';
+import { useCallback, useEffect, useMemo } from 'react';
+import CanDo from '../../ui/can-do';
+import InputLabel from '../../ui/input-label';
+import ReportsCount from './reports-count';
 
 const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
-
     const { filters, setFilters, action, processing } = useStatisticsContext();
 
     const { showLoader, hideLoader } = useLoader('Cargando...');
@@ -39,40 +38,47 @@ const CountsStatistics = ({ counts }: { counts: ReportsCountType[] }) => {
         }));
     }, []);
 
-    const list = useMemo(() => Object.keys(REPORT_TYPES).map((key) => {
-        const count = counts.find(c => c.report_unit === key);
-        return {
-            report_unit: key,
-            count: count ? count.count : 0,
-        }
-    }), [counts]);
+    const list = useMemo(
+        () =>
+            Object.keys(REPORT_TYPES).map((key) => {
+                const count = counts.find((c) => c.report_unit === key);
+                return {
+                    report_unit: key,
+                    count: count ? count.count : 0,
+                };
+            }),
+        [counts],
+    );
 
     return (
-        <div className="w-full border border-black rounded-xs bg-primary-500 flex flex-col">
-            <div className="w-full flex justify-between p-3 border-b border-black">
+        <div className="bg-primary-500 flex w-full flex-col rounded-xs border border-black">
+            <div className="flex w-full justify-between border-b border-black p-3">
                 <div className="font-inria text-xl">Estadísticas generales</div>
                 <div className="flex gap-3">
                     <InputLabel horizontal={true}>
-                        <InputLabel.Label htmlFor='since'>Desde el:</InputLabel.Label>
-                        <InputLabel.Field onChange={handleChange} defaultValue={filters.counts.since} name='since' type="date" />
+                        <InputLabel.Label htmlFor="since">Desde el:</InputLabel.Label>
+                        <InputLabel.Field onChange={handleChange} defaultValue={filters.counts.since} name="since" type="date" />
                     </InputLabel>
                     <InputLabel horizontal={true}>
-                        <InputLabel.Label htmlFor='until'>Hasta el:</InputLabel.Label>
-                        <InputLabel.Field onChange={handleChange} defaultValue={filters.counts.until} name='until' type="date" />
+                        <InputLabel.Label htmlFor="until">Hasta el:</InputLabel.Label>
+                        <InputLabel.Field onChange={handleChange} defaultValue={filters.counts.until} name="until" type="date" />
                     </InputLabel>
                 </div>
             </div>
-            <div className="p-3 grid grid-cols-8 gap-1">
+            <div className="grid grid-cols-8 gap-1 p-3">
                 {list.map((count) => (
-                    <CanDo permission={`statistics.view`} unit={count.report_unit} key={count.report_unit} fallback={<ReportsCount.Fallback count={count} />}>
+                    <CanDo
+                        permission={`statistics.view`}
+                        unit={count.report_unit}
+                        key={count.report_unit}
+                        fallback={<ReportsCount.Fallback count={count} />}
+                    >
                         <ReportsCount key={count.report_unit} count={count} />
                     </CanDo>
                 ))}
             </div>
         </div>
     );
-}
-
-
+};
 
 export default CountsStatistics;

@@ -57,12 +57,9 @@ const MarkersManager = ({ markersData, showInfoWindows }: { markersData: MarkerD
                 })}
             {showInfoWindows && infoShown && selectedMarker && (
                 <InfoWindow anchor={selectedMarker} headerDisabled={true} onClose={handleWindowClose}>
-                    <div className='flex flex-col gap-1 p-2 bg-primary-300'>
-                        {markersData
-                            .find((marker) => marker.lat === selectedMarker.position?.lat &&
-                                marker.lng === selectedMarker.position?.lng)?.infoWindow
-                            || (<div className="font-bold">Sin información</div>)
-                        }
+                    <div className="bg-primary-300 flex flex-col gap-1 p-2">
+                        {markersData.find((marker) => marker.lat === selectedMarker.position?.lat && marker.lng === selectedMarker.position?.lng)
+                            ?.infoWindow || <div className="font-bold">Sin información</div>}
                     </div>
                 </InfoWindow>
             )}

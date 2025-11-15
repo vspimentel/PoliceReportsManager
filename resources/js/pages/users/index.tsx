@@ -1,24 +1,23 @@
+import Button from '@/components/ui/button';
+import CanDo from '@/components/ui/can-do';
+import CheckboxLabel from '@/components/ui/checkbox-label';
+import Icon from '@/components/ui/icon';
+import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
+import ToggleButton from '@/components/ui/toggle-button';
+import CreateModal from '@/components/users/create/create-modal';
 import AppLayout from '@/layouts/app-layout';
-import 'react-range-slider-input/dist/style.css';
+import useLoader from '@/lib/hooks/use-loader';
 import { cn, formatDateTime, showToast } from '@/lib/utils/common';
+import { DB_IMAGE_PATH, ROLES, UNITS } from '@/lib/utils/constants';
+import { UsersFilters, UsersResponse } from '@/types/modules/users/user';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { IdCard, Mail, Phone, Search, User, User2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import ToggleButton from '@/components/ui/toggle-button';
-import { DB_IMAGE_PATH, ROLES, UNITS } from "@/lib/utils/constants";
-import useLoader from '@/lib/hooks/use-loader';
-import { UsersFilters, UsersResponse } from '@/types/modules/users/user';
-import CheckboxLabel from '@/components/ui/checkbox-label';
-import Button from '@/components/ui/button';
-import CreateModal from '@/components/users/create/create-modal';
-import CanDo from '@/components/ui/can-do';
-import InputLabel from '@/components/ui/input-label';
-import Icon from '@/components/ui/icon';
+import 'react-range-slider-input/dist/style.css';
 
-export default function Index({ users, filters }: { users: UsersResponse, filters: UsersFilters }) {
-
+export default function Index({ users, filters }: { users: UsersResponse; filters: UsersFilters }) {
     const timestamp = usePage().props.timestamp;
     const errors = usePage().props.errors as Record<string, string>;
     const success = usePage().props.success as string | null;
@@ -101,7 +100,6 @@ export default function Index({ users, filters }: { users: UsersResponse, filter
         setShowCreate(false);
     };
 
-
     return (
         <AppLayout title="Usuarios" page="users">
             <AppLayout.Sidebar>
@@ -117,20 +115,20 @@ export default function Index({ users, filters }: { users: UsersResponse, filter
                     />
                 </InputLabel>
                 <div className="text-lg">Roles</div>
-                <div className='w-full grid grid-cols-2 gap-1'>
+                <div className="grid w-full grid-cols-2 gap-1">
                     {Object.entries(ROLES).map(([key, role]) => (
                         <CheckboxLabel key={key}>
                             <CheckboxLabel.Box
                                 id={key}
-                                onChange={(event) => handleCheckbox("roles", event.target.checked, key)}
+                                onChange={(event) => handleCheckbox('roles', event.target.checked, key)}
                                 defaultValue={data.roles.includes(key)}
                             />
                             <CheckboxLabel.Label htmlFor={key}>{role.name}</CheckboxLabel.Label>
                         </CheckboxLabel>
                     ))}
                 </div>
-                <div className='text-lg'>Estado</div>
-                <ToggleButton defaultSelected={data.status} type='FILTER' name="status" onChange={handleChange}>
+                <div className="text-lg">Estado</div>
+                <ToggleButton defaultSelected={data.status} type="FILTER" name="status" onChange={handleChange}>
                     <ToggleButton.Option text="AMBOS" value="AMBOS" />
                     <ToggleButton.Option text="HABILITADO" value="HABILITADO" />
                     <ToggleButton.Option text="INHABILITADO" value="INHABILITADO" />
@@ -138,16 +136,14 @@ export default function Index({ users, filters }: { users: UsersResponse, filter
                 <div className="text-lg">Unidades</div>
                 <div className="flex flex-col gap-1">
                     {Object.entries(UNITS).map(([key, value]) => (
-                        <CanDo permission='users.view' key={key}>
+                        <CanDo permission="users.view" key={key}>
                             <CheckboxLabel>
                                 <CheckboxLabel.Box
                                     id={key}
-                                    onChange={(event) => handleCheckbox("units", event.target.checked, key)}
+                                    onChange={(event) => handleCheckbox('units', event.target.checked, key)}
                                     defaultValue={data.units.includes(key)}
                                 />
-                                <CheckboxLabel.Label htmlFor={key}>
-                                    {value.personnel}
-                                </CheckboxLabel.Label>
+                                <CheckboxLabel.Label htmlFor={key}>{value.personnel}</CheckboxLabel.Label>
                             </CheckboxLabel>
                         </CanDo>
                     ))}
@@ -155,74 +151,102 @@ export default function Index({ users, filters }: { users: UsersResponse, filter
             </AppLayout.Sidebar>
             <AppLayout.Content>
                 <div className="flex flex-col gap-4">
-                    <div className="flex justify-between items-center">
+                    <div className="flex items-center justify-between">
                         <div className="font-inria text-3xl">Lista de usuarios</div>
-                        <CanDo permission='users.create' >
-                            <Button onClick={() => { handleOpenCreate() }} className="border-primary-700 text-primary-700 border bg-white px-2" icon={User}>
+                        <CanDo permission="users.create">
+                            <Button
+                                onClick={() => {
+                                    handleOpenCreate();
+                                }}
+                                className="border-primary-700 text-primary-700 border bg-white px-2"
+                                icon={User}
+                            >
                                 Crear usuario
                             </Button>
                         </CanDo>
                     </div>
                     <Table>
                         <Table.Header filters={data} setFilters={setData}>
-                            <Table.HeaderCell className='w-4/12' sortable={true} columnName={'name'}>Rango y nombre</Table.HeaderCell>
-                            <Table.HeaderCell className='w-5/12' sortable={true} columnName={'email'}>Correo, CI y celular</Table.HeaderCell>
-                            <Table.HeaderCell className='w-3/12' sortable={true} columnName={'role'}>Rol y unidad</Table.HeaderCell>
-                            <Table.HeaderCell className='w-4/12' sortable={true} columnName={'status'}>Estado</Table.HeaderCell>
+                            <Table.HeaderCell className="w-4/12" sortable={true} columnName={'name'}>
+                                Rango y nombre
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-5/12" sortable={true} columnName={'email'}>
+                                Correo, CI y celular
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-3/12" sortable={true} columnName={'role'}>
+                                Rol y unidad
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-4/12" sortable={true} columnName={'status'}>
+                                Estado
+                            </Table.HeaderCell>
                         </Table.Header>
                         <Table.Body>
-                            {users.data.length > 0 ? (users.data.map((user, index) => (
-                                <Table.Row key={index}>
-                                    <Table.BodyCell>
-                                        <Link href={route('users.show', user.id)} className='flex items-center gap-2 group'>
-                                            <div className='w-12 aspect-square border rounded-full border-primary-900 flex items-center justify-center bg-gray-300'>
-                                                {user.photo ? (
-                                                    <img src={`${DB_IMAGE_PATH}/${user.photo}`} className="h-full w-full object-cover rounded-full" />
-                                                ) : (
-                                                    <Icon iconNode={User2} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
-                                                )}
+                            {users.data.length > 0 ? (
+                                users.data.map((user, index) => (
+                                    <Table.Row key={index}>
+                                        <Table.BodyCell>
+                                            <Link href={route('users.show', user.id)} className="group flex items-center gap-2">
+                                                <div className="border-primary-900 flex aspect-square w-12 items-center justify-center rounded-full border bg-gray-300">
+                                                    {user.photo ? (
+                                                        <img
+                                                            src={`${DB_IMAGE_PATH}/${user.photo}`}
+                                                            className="h-full w-full rounded-full object-cover"
+                                                        />
+                                                    ) : (
+                                                        <Icon iconNode={User2} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
+                                                    )}
+                                                </div>
+                                                <div className="flex min-w-0 flex-1 flex-col" title={user.name}>
+                                                    <div className="w-full truncate text-xs text-gray-500 group-hover:underline">{user.rank}</div>
+                                                    <div className="text-primary-700 w-full truncate text-sm group-hover:underline">{user.name}</div>
+                                                </div>
+                                            </Link>
+                                        </Table.BodyCell>
+                                        <Table.BodyCell>
+                                            <div className="flex flex-col gap-1 py-1 text-xs">
+                                                <div className="flex items-center gap-1">
+                                                    <Icon iconNode={Mail} />
+                                                    <div className="truncate">{user.email}</div>
+                                                </div>
+                                                <div className="flex items-center gap-1">
+                                                    <Icon iconNode={IdCard} />
+                                                    <div className="truncate">{user.ci}</div>
+                                                </div>
+                                                <div className="flex items-center gap-1">
+                                                    <Icon iconNode={Phone} />
+                                                    <div className="truncate">{user.phone}</div>
+                                                </div>
                                             </div>
-                                            <div className='flex flex-1 flex-col min-w-0' title={user.name}>
-                                                <div className='text-xs w-full truncate text-gray-500 group-hover:underline'>{user.rank}</div>
-                                                <div className='text-sm w-full truncate text-primary-700 group-hover:underline'>{user.name}</div>
+                                        </Table.BodyCell>
+                                        <Table.BodyCell>
+                                            <div className="flex flex-col gap-1">
+                                                <div className="w-full truncate text-xs text-black">{user.role}</div>
+                                                <div className="w-full truncate text-xs text-gray-500">{UNITS[user.unit].personnel}</div>
                                             </div>
-                                        </Link>
-                                    </Table.BodyCell>
-                                    <Table.BodyCell>
-                                        <div className='flex flex-col text-xs gap-1 py-1'>
-                                            <div className='flex gap-1 items-center'>
-                                                <Icon iconNode={Mail} />
-                                                <div className='truncate'>{user.email}</div>
+                                        </Table.BodyCell>
+                                        <Table.BodyCell>
+                                            <div className="flex flex-col gap-1">
+                                                <div className="flex items-center gap-1 text-xs">
+                                                    <div
+                                                        className={cn(
+                                                            'h-2.5 w-2.5 rounded-full border border-black',
+                                                            user.status ? 'bg-green-500' : 'bg-red-500',
+                                                        )}
+                                                    ></div>
+                                                    <div>{user.status ? 'Habilitado' : 'Inhabilitado'}</div>
+                                                </div>
+                                                <div className="w-full truncate text-xs text-gray-500">
+                                                    Ult. conexión {formatDateTime(user.last_login)}
+                                                </div>
                                             </div>
-                                            <div className='flex gap-1 items-center'>
-                                                <Icon iconNode={IdCard} />
-                                                <div className='truncate'>{user.ci}</div>
-                                            </div>
-                                            <div className='flex gap-1 items-center'>
-                                                <Icon iconNode={Phone} />
-                                                <div className='truncate'>{user.phone}</div>
-                                            </div>
-                                        </div>
-                                    </Table.BodyCell>
-                                    <Table.BodyCell>
-                                        <div className='flex flex-col gap-1'>
-                                            <div className='text-xs w-full truncate text-black'>{user.role}</div>
-                                            <div className='text-xs w-full truncate text-gray-500'>{UNITS[user.unit].personnel}</div>
-                                        </div>
-                                    </Table.BodyCell>
-                                    <Table.BodyCell>
-                                        <div className='flex flex-col gap-1'>
-                                            <div className='flex gap-1 items-center text-xs'>
-                                                <div className={cn('w-2.5 h-2.5 rounded-full border border-black', user.status ? 'bg-green-500' : 'bg-red-500')}></div>
-                                                <div>{user.status ? 'Habilitado' : 'Inhabilitado'}</div>
-                                            </div>
-                                            <div className='text-xs w-full truncate text-gray-500'>Ult. conexión {formatDateTime(user.last_login)}</div>
-                                        </div>
-                                    </Table.BodyCell>
-                                </Table.Row>
-                            ))) : (
+                                        </Table.BodyCell>
+                                    </Table.Row>
+                                ))
+                            ) : (
                                 <Table.Row>
-                                    <Table.BodyCell colSpan={6} className="text-center">No se encontraron resultados</Table.BodyCell>
+                                    <Table.BodyCell colSpan={6} className="text-center">
+                                        No se encontraron resultados
+                                    </Table.BodyCell>
                                 </Table.Row>
                             )}
                         </Table.Body>
@@ -230,12 +254,7 @@ export default function Index({ users, filters }: { users: UsersResponse, filter
                     <Pagination data={users} />
                 </div>
             </AppLayout.Content>
-            <CreateModal
-                show={showCreate}
-                onClose={handleCloseCreate}
-                errors={errors}
-            />
+            <CreateModal show={showCreate} onClose={handleCloseCreate} errors={errors} />
         </AppLayout>
-
     );
 }

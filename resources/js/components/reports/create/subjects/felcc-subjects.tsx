@@ -1,27 +1,26 @@
 import PersonForm from '@/components/people/create/person-form';
 import CheckboxLabel from '@/components/ui/checkbox-label';
+import Icon from '@/components/ui/icon';
 import InputLabel from '@/components/ui/input-label';
 import Select from '@/components/ui/select';
+import { useReportContext } from '@/lib/hooks/use-report-context';
 import { extractValueFromEvent } from '@/lib/utils/common';
+import { getPeopleForm } from '@/lib/utils/typing-person';
 import { PersonForm as PersonFormType } from '@/types/modules/people/people';
+import { FELCCPivot } from '@/types/modules/people/pivots';
 import { FELCCComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
+import { SetDataAction, usePage } from '@inertiajs/react';
 import { PlusCircleIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo } from 'react';
 import Section from '../../../ui/section';
-import { SetDataAction, usePage } from '@inertiajs/react';
-import { getPeopleForm } from '@/lib/utils/typing-person';
-import { useReportContext } from '@/lib/hooks/use-report-context';
-import { FELCCPivot } from '@/types/modules/people/pivots';
-import Icon from '@/components/ui/icon';
 
 const FELCCSubjectsForm = () => {
-
     const errors = usePage().props.errors as Record<string, string>;
 
     const { report, setReport } = useReportContext() as {
-        report: ReportForm<FELCCComplementForm>,
-        setReport: SetDataAction<ReportForm<FELCCComplementForm>>
+        report: ReportForm<FELCCComplementForm>;
+        setReport: SetDataAction<ReportForm<FELCCComplementForm>>;
     };
 
     const people = report.complement.people;
@@ -61,13 +60,11 @@ const FELCCSubjectsForm = () => {
     }, []);
 
     const syndicated = useMemo(() => {
-        return people.map((person, index) => ({ index, person }))
-            .filter(({ person }) => person.pivot.role === 'SINDICADO');
+        return people.map((person, index) => ({ index, person })).filter(({ person }) => person.pivot.role === 'SINDICADO');
     }, [people]);
 
     const victims = useMemo(() => {
-        return people.map((person, index) => ({ index, person }))
-            .filter(({ person }) => person.pivot.role === 'VICTIMA');
+        return people.map((person, index) => ({ index, person })).filter(({ person }) => person.pivot.role === 'VICTIMA');
     }, [people]);
 
     return (
@@ -109,7 +106,6 @@ const FELCCSubjectsForm = () => {
                                             onChange={(e) => {
                                                 handleChange(e, person.id);
                                             }}
-
                                             error={!!errors[`military_branch_${person.id}`]}
                                             name="military_branch"
                                             defaultValue={person.military_branch}
@@ -179,6 +175,6 @@ const FELCCSubjectsForm = () => {
             </Section>
         </>
     );
-}
+};
 
 export default FELCCSubjectsForm;

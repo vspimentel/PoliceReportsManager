@@ -1,41 +1,50 @@
+import Icon from '@/components/ui/icon';
+import ToggleButton from '@/components/ui/toggle-button';
 import { calculateAge, cn, formatDate } from '@/lib/utils/common';
+import { DB_IMAGE_PATH } from '@/lib/utils/constants';
 import { Person } from '@/types/modules/people/people';
-import Field from '../../ui/field';
-import { User2Icon } from 'lucide-react';
-import PivotData from './pivots/pivot-data';
+import { AnyPivot } from '@/types/modules/people/pivots';
 import { AnyComplement } from '@/types/modules/reports/complements';
 import { Report } from '@/types/modules/reports/reports';
-import ToggleButton from '@/components/ui/toggle-button';
+import { User2Icon } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
-import { AnyPivot } from '@/types/modules/people/pivots';
-import Icon from '@/components/ui/icon';
-import { DB_IMAGE_PATH } from '@/lib/utils/constants';
+import Field from '../../ui/field';
+import PivotData from './pivots/pivot-data';
 
-const PersonData = ({ person, showMilitaryData = false, report }: { person: Person<AnyPivot>, showMilitaryData?: boolean, report?: Report<AnyComplement> }) => {
-
+const PersonData = ({
+    person,
+    showMilitaryData = false,
+    report,
+}: {
+    person: Person<AnyPivot>;
+    showMilitaryData?: boolean;
+    report?: Report<AnyComplement>;
+}) => {
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const { value } = e.target;
-        setShowSnapshot(value === "true");
+        setShowSnapshot(value === 'true');
     }, []);
 
     const [showSnapshot, setShowSnapshot] = useState<boolean>(true);
 
     const snapshot = useMemo(() => {
-        return person.pivot && showSnapshot ? person.pivot.snapshot : null
+        return person.pivot && showSnapshot ? person.pivot.snapshot : null;
     }, [person.pivot, showSnapshot]);
 
     return (
         <>
             <div className="flex w-full gap-1">
-                <div className="border-primary-900 flex aspect-square w-52 items-center justify-center rounded-xs border bg-gray-300 relative overflow-hidden">
-                    {person.pivot && <div className='absolute top-3 left-1/2 -translate-x-1/2 z-20 w-30'>
-                        <ToggleButton type='FILTER' onChange={handleChange} defaultSelected={"true"}>
-                            <ToggleButton.Option text="Registro" value="true" />
-                            <ToggleButton.Option text="Actual" value="false" />
-                        </ToggleButton>
-                    </div>}
+                <div className="border-primary-900 relative flex aspect-square w-52 items-center justify-center overflow-hidden rounded-xs border bg-gray-300">
+                    {person.pivot && (
+                        <div className="absolute top-3 left-1/2 z-20 w-30 -translate-x-1/2">
+                            <ToggleButton type="FILTER" onChange={handleChange} defaultSelected={'true'}>
+                                <ToggleButton.Option text="Registro" value="true" />
+                                <ToggleButton.Option text="Actual" value="false" />
+                            </ToggleButton>
+                        </div>
+                    )}
                     {(snapshot ? snapshot.photo : person.photo) ? (
-                        <img src={`${DB_IMAGE_PATH}/${(snapshot ? snapshot.photo : person.photo)}`} className="h-full w-full object-cover" />
+                        <img src={`${DB_IMAGE_PATH}/${snapshot ? snapshot.photo : person.photo}`} className="h-full w-full object-cover" />
                     ) : (
                         <Icon iconNode={User2Icon} className="h-35 w-35 text-gray-600" strokeWidth={1.5} />
                     )}
@@ -43,12 +52,18 @@ const PersonData = ({ person, showMilitaryData = false, report }: { person: Pers
                 <div className="flex flex-1 flex-col gap-2">
                     <Field>
                         <Field.Label className="w-1/4">Nombre</Field.Label>
-                        <Field.Value className={cn("w-3/4 uppercase", (snapshot ? snapshot.is_anonymous : person.is_anonymous) && 'text-gray-500')}>{(snapshot ? snapshot.is_anonymous : person.is_anonymous) ? '(ANÓNIMO)' : person.name}</Field.Value>
+                        <Field.Value className={cn('w-3/4 uppercase', (snapshot ? snapshot.is_anonymous : person.is_anonymous) && 'text-gray-500')}>
+                            {(snapshot ? snapshot.is_anonymous : person.is_anonymous) ? '(ANÓNIMO)' : person.name}
+                        </Field.Value>
                     </Field>
                     <div className="grid grid-cols-2 gap-1">
                         <Field>
                             <Field.Label className="w-1/2">Cédula de identidad</Field.Label>
-                            <Field.Value className={cn("w-1/2 uppercase", (snapshot ? snapshot.is_anonymous : person.is_anonymous) && 'text-gray-500')}>{(snapshot ? snapshot.is_anonymous : person.is_anonymous) ? '(ANÓNIMO)' : person.ci}</Field.Value>
+                            <Field.Value
+                                className={cn('w-1/2 uppercase', (snapshot ? snapshot.is_anonymous : person.is_anonymous) && 'text-gray-500')}
+                            >
+                                {(snapshot ? snapshot.is_anonymous : person.is_anonymous) ? '(ANÓNIMO)' : person.ci}
+                            </Field.Value>
                         </Field>
                         <Field>
                             <Field.Label className="w-1/2">Sexo</Field.Label>
@@ -62,7 +77,9 @@ const PersonData = ({ person, showMilitaryData = false, report }: { person: Pers
                         </Field>
                         <Field>
                             <Field.Label className="w-1/2">Edad</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{calculateAge(snapshot ? snapshot.birthday : person.birthday, report?.event_datetime)} AÑOS</Field.Value>
+                            <Field.Value className="w-1/2 uppercase">
+                                {calculateAge(snapshot ? snapshot.birthday : person.birthday, report?.event_datetime)} AÑOS
+                            </Field.Value>
                         </Field>
                     </div>
                     <div className="grid grid-cols-2 gap-1">
@@ -88,7 +105,7 @@ const PersonData = ({ person, showMilitaryData = false, report }: { person: Pers
                 </div>
             </div>
             {report && (
-                <div className='flex flex-col gap-2'>
+                <div className="flex flex-col gap-2">
                     <PivotData person={person} type={report.report_unit} />
                 </div>
             )}
@@ -97,8 +114,8 @@ const PersonData = ({ person, showMilitaryData = false, report }: { person: Pers
                     <Field>
                         <Field.Label className="w-full">Datos referentes al cargo militar</Field.Label>
                     </Field>
-                    <div className='flex flex-col gap-2'>
-                        <div className="grid grid-cols-2 ">
+                    <div className="flex flex-col gap-2">
+                        <div className="grid grid-cols-2">
                             <Field>
                                 <Field.Label className="w-1/2">Grado jerárquico</Field.Label>
                                 <Field.Value className="w-1/2 uppercase">{snapshot ? snapshot.grade : person.grade}</Field.Value>
@@ -116,8 +133,7 @@ const PersonData = ({ person, showMilitaryData = false, report }: { person: Pers
                 </>
             )}
         </>
-
     );
-}
+};
 
 export default PersonData;

@@ -1,21 +1,20 @@
+import Icon from '@/components/ui/icon';
+import InputLabel from '@/components/ui/input-label';
 import Pagination from '@/components/ui/pagination';
 import Table from '@/components/ui/table';
+import ToggleButton from '@/components/ui/toggle-button';
 import AppLayout from '@/layouts/app-layout';
-import RangeSlider from "react-range-slider-input";
-import 'react-range-slider-input/dist/style.css';
+import useLoader from '@/lib/hooks/use-loader';
 import { calculateAge, formatDate, showToast } from '@/lib/utils/common';
+import { DB_IMAGE_PATH } from '@/lib/utils/constants';
+import { PeopleFilters, PeopleResponse } from '@/types/modules/people/people';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { File, Search, User2Icon } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
-import ToggleButton from '@/components/ui/toggle-button';
-import { DB_IMAGE_PATH } from "@/lib/utils/constants";
-import useLoader from '@/lib/hooks/use-loader';
-import { PeopleFilters, PeopleResponse } from '@/types/modules/people/people';
-import Icon from '@/components/ui/icon';
-import InputLabel from '@/components/ui/input-label';
+import RangeSlider from 'react-range-slider-input';
+import 'react-range-slider-input/dist/style.css';
 
-export default function Index({ people, filters }: { people: PeopleResponse, filters: PeopleFilters }) {
-
+export default function Index({ people, filters }: { people: PeopleResponse; filters: PeopleFilters }) {
     const timestamp = usePage().props.timestamp;
     const errors = usePage().props.errors as Record<string, string>;
     const success = usePage().props.success as string | null;
@@ -104,19 +103,23 @@ export default function Index({ people, filters }: { people: PeopleResponse, fil
                         defaultValue={data.prompt}
                     />
                 </InputLabel>
-                <div className='flex w-full justify-between items-baseline'>
-                    <div className='text-lg'>Edad</div>
-                    <div className='text-xs italic' ref={ageRef}>0 - 120 años</div>
+                <div className="flex w-full items-baseline justify-between">
+                    <div className="text-lg">Edad</div>
+                    <div className="text-xs italic" ref={ageRef}>
+                        0 - 120 años
+                    </div>
                 </div>
-                <RangeSlider min={0} max={120}
-                    id='age-range-slider'
+                <RangeSlider
+                    min={0}
+                    max={120}
+                    id="age-range-slider"
                     defaultValue={data.age}
-                    onInput={(value) => ageRef.current!.textContent = `${value[0]} - ${value[1]} años`}
+                    onInput={(value) => (ageRef.current!.textContent = `${value[0]} - ${value[1]} años`)}
                     onRangeDragEnd={handleAgeChanged}
                     onThumbDragEnd={handleAgeChanged}
                 />
-                <div className='text-lg'>Sexo</div>
-                <ToggleButton defaultSelected={data.sex} type='FILTER' name="sex" onChange={handleChange}>
+                <div className="text-lg">Sexo</div>
+                <ToggleButton defaultSelected={data.sex} type="FILTER" name="sex" onChange={handleChange}>
                     <ToggleButton.Option text="AMBOS" value="AMBOS" />
                     <ToggleButton.Option text="HOMBRE" value="HOMBRE" />
                     <ToggleButton.Option text="MUJER" value="MUJER" />
@@ -129,58 +132,86 @@ export default function Index({ people, filters }: { people: PeopleResponse, fil
                     </div>
                     <Table>
                         <Table.Header filters={data} setFilters={setData}>
-                            <Table.HeaderCell className="w-3/12" sortable={true} columnName={'name'}>Nombre - CI/Pasaporte</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'birthday'}>Edad</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'sex'}>Sexo</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'nationality'}>Nacionalidad</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'occupation'}>Ocupación</Table.HeaderCell>
-                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'reports'}>Denuncias</Table.HeaderCell>
+                            <Table.HeaderCell className="w-3/12" sortable={true} columnName={'name'}>
+                                Nombre - CI/Pasaporte
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'birthday'}>
+                                Edad
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'sex'}>
+                                Sexo
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'nationality'}>
+                                Nacionalidad
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'occupation'}>
+                                Ocupación
+                            </Table.HeaderCell>
+                            <Table.HeaderCell className="w-1/10" sortable={true} columnName={'reports'}>
+                                Denuncias
+                            </Table.HeaderCell>
                         </Table.Header>
                         <Table.Body>
-                            {people.data.length > 0 ? (people.data.map((person, index) => (
-                                <Table.Row key={index}>
-                                    <Table.BodyCell>
-                                        <Link href={route('people.show', person.id)} className='flex items-center gap-2 group'>
-                                            <div className='w-13 aspect-square border border-primary-900 flex items-center justify-center bg-gray-300'>
-                                                {person.photo ? (
-                                                    <img src={`${DB_IMAGE_PATH}/${person.photo}`} className="h-full w-full object-cover" />
-                                                ) : (
-                                                    <Icon iconNode={User2Icon} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
-                                                )}
+                            {people.data.length > 0 ? (
+                                people.data.map((person, index) => (
+                                    <Table.Row key={index}>
+                                        <Table.BodyCell>
+                                            <Link href={route('people.show', person.id)} className="group flex items-center gap-2">
+                                                <div className="border-primary-900 flex aspect-square w-13 items-center justify-center border bg-gray-300">
+                                                    {person.photo ? (
+                                                        <img src={`${DB_IMAGE_PATH}/${person.photo}`} className="h-full w-full object-cover" />
+                                                    ) : (
+                                                        <Icon iconNode={User2Icon} className="h-9 w-9 text-gray-600" strokeWidth={1.5} />
+                                                    )}
+                                                </div>
+                                                <div className="flex min-w-0 flex-1 flex-col" title={person.name}>
+                                                    <div className="text-primary-700 w-full truncate text-sm uppercase group-hover:underline">
+                                                        {person.name}
+                                                    </div>
+                                                    <div className="w-full truncate text-xs text-gray-500 uppercase group-hover:underline">
+                                                        CI: {person.ci}
+                                                    </div>
+                                                </div>
+                                            </Link>
+                                        </Table.BodyCell>
+                                        <Table.BodyCell>
+                                            <div className="flex flex-col">
+                                                <div className="text-sm">{person.birthday ? `${calculateAge(person.birthday)} AÑOS` : 'N/A'} </div>
+                                                <div className="text-xs text-gray-500">
+                                                    {person.birthday ? formatDate(person.birthday) : 'INDETERMINADO'}
+                                                </div>
                                             </div>
-                                            <div className='flex flex-1 flex-col min-w-0' title={person.name}>
-                                                <div className='text-sm uppercase w-full truncate text-primary-700 group-hover:underline'>{person.name}</div>
-                                                <div className='text-xs uppercase w-full truncate text-gray-500 group-hover:underline'>CI: {person.ci}</div>
+                                        </Table.BodyCell>
+                                        <Table.BodyCell>
+                                            <div className="flex flex-col">
+                                                <div className="text-sm">{person.sex ?? 'N/A'}</div>
+                                                <div className="text-xs text-gray-500">{person.civil_status ?? 'N/A'}</div>
                                             </div>
-                                        </Link>
-                                    </Table.BodyCell>
-                                    <Table.BodyCell>
-                                        <div className='flex flex-col'>
-                                            <div className='text-sm'>{person.birthday ? `${calculateAge(person.birthday)} AÑOS` : 'N/A'} </div>
-                                            <div className='text-xs text-gray-500'>{person.birthday ? formatDate(person.birthday) : 'INDETERMINADO'}</div>
-                                        </div>
-                                    </Table.BodyCell>
-                                    <Table.BodyCell>
-                                        <div className='flex flex-col'>
-                                            <div className='text-sm'>{person.sex ?? 'N/A'}</div>
-                                            <div className='text-xs text-gray-500'>{person.civil_status ?? 'N/A'}</div>
-                                        </div>
-                                    </Table.BodyCell>
-                                    <Table.BodyCell className='uppercase' title={person.nationality}>{person.nationality ?? 'N/A'}</Table.BodyCell>
-                                    <Table.BodyCell className='uppercase' title={person.occupation}>{person.occupation ?? 'N/A'}</Table.BodyCell>
-                                    <Table.BodyCell>
-                                        <div className='flex flex-col'>
-                                            <div className='text-xs text-gray-500'>Presente en:</div>
-                                            <div className='flex items-center gap-1.5 text-sm tracking-wide'>
-                                                <Icon iconNode={File} />
-                                                <div style={{ wordSpacing: '-1px' }}>{person.reports} {person.reports === 1 ? 'denuncia' : 'denuncias'}</div>
+                                        </Table.BodyCell>
+                                        <Table.BodyCell className="uppercase" title={person.nationality}>
+                                            {person.nationality ?? 'N/A'}
+                                        </Table.BodyCell>
+                                        <Table.BodyCell className="uppercase" title={person.occupation}>
+                                            {person.occupation ?? 'N/A'}
+                                        </Table.BodyCell>
+                                        <Table.BodyCell>
+                                            <div className="flex flex-col">
+                                                <div className="text-xs text-gray-500">Presente en:</div>
+                                                <div className="flex items-center gap-1.5 text-sm tracking-wide">
+                                                    <Icon iconNode={File} />
+                                                    <div style={{ wordSpacing: '-1px' }}>
+                                                        {person.reports} {person.reports === 1 ? 'denuncia' : 'denuncias'}
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </Table.BodyCell>
-                                </Table.Row>
-                            ))) : (
+                                        </Table.BodyCell>
+                                    </Table.Row>
+                                ))
+                            ) : (
                                 <Table.Row>
-                                    <Table.BodyCell colSpan={6} className="text-center">No se encontraron resultados</Table.BodyCell>
+                                    <Table.BodyCell colSpan={6} className="text-center">
+                                        No se encontraron resultados
+                                    </Table.BodyCell>
                                 </Table.Row>
                             )}
                         </Table.Body>

@@ -1,15 +1,15 @@
-import { formatDateTime } from '@/lib/utils/common';
-import Field from '../../ui/field';
-import { User2Icon } from 'lucide-react';
-import { DB_IMAGE_PATH, UNITS } from "@/lib/utils/constants";
-import { User } from '@/types/modules/users/user';
 import Icon from '@/components/ui/icon';
+import { formatDateTime } from '@/lib/utils/common';
+import { DB_IMAGE_PATH, UNITS } from '@/lib/utils/constants';
+import { User } from '@/types/modules/users/user';
+import { User2Icon } from 'lucide-react';
+import Field from '../../ui/field';
 
 const UserData = ({ user }: { user: User }) => {
     return (
         <>
             <div className="flex w-full gap-1">
-                <div className="border-primary-900 flex aspect-square w-52 items-center justify-center rounded-xs border bg-gray-300 relative overflow-hidden">
+                <div className="border-primary-900 relative flex aspect-square w-52 items-center justify-center overflow-hidden rounded-xs border bg-gray-300">
                     {user.photo ? (
                         <img src={`${DB_IMAGE_PATH}/${user.photo}`} className="h-full w-full object-cover" />
                     ) : (
@@ -19,7 +19,9 @@ const UserData = ({ user }: { user: User }) => {
                 <div className="flex flex-1 flex-col gap-2">
                     <Field>
                         <Field.Label className="w-1/4">Rango/Nombre</Field.Label>
-                        <Field.Value className="w-3/4">{user.rank} {user.name}</Field.Value>
+                        <Field.Value className="w-3/4">
+                            {user.rank} {user.name}
+                        </Field.Value>
                     </Field>
                     <Field>
                         <Field.Label className="w-1/4">Correo</Field.Label>
@@ -58,8 +60,7 @@ const UserData = ({ user }: { user: User }) => {
                 </div>
             </div>
         </>
-
     );
-}
+};
 
 export default UserData;

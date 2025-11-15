@@ -1,14 +1,13 @@
 import CanDo from '@/components/ui/can-do';
 import Icon from '@/components/ui/icon';
 import Logo from '@/components/ui/logo';
-import { DB_IMAGE_PATH, UNITS } from "@/lib/utils/constants";
 import { useAuth } from '@/lib/hooks/use-auth';
+import { DB_IMAGE_PATH, UNITS } from '@/lib/utils/constants';
 import { Link, router } from '@inertiajs/react';
 import { ChevronDown, LogOut, User, User2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 const Navbar = ({ page }: { page: string }) => {
-
     const { user } = useAuth();
     const [showMenu, setShowMenu] = useState(false);
 
@@ -24,11 +23,11 @@ const Navbar = ({ page }: { page: string }) => {
 
     const handleShowMenu = () => {
         setShowMenu(!showMenu);
-    }
+    };
 
     const handleLogout = () => {
         router.post(route('logout'));
-    }
+    };
 
     return (
         <div className="bg-primary-500 border-primary-900 fixed top-0 left-0 z-20 flex w-[calc(100vw-15px)] border-b">
@@ -36,7 +35,7 @@ const Navbar = ({ page }: { page: string }) => {
                 <Logo />
             </div>
             <div className="flex w-4/9">
-                <CanDo permission='reports.view'>
+                <CanDo permission="reports.view">
                     <Link
                         href={route('reports.index')}
                         className={
@@ -47,7 +46,7 @@ const Navbar = ({ page }: { page: string }) => {
                         Denuncias
                     </Link>
                 </CanDo>
-                <CanDo permission='people.view'>
+                <CanDo permission="people.view">
                     <Link
                         href={route('people.index')}
                         className={
@@ -58,7 +57,7 @@ const Navbar = ({ page }: { page: string }) => {
                         Perfiles
                     </Link>
                 </CanDo>
-                <CanDo permission='statistics.view'>
+                <CanDo permission="statistics.view">
                     <Link
                         href={route('statistics.index')}
                         className={
@@ -69,7 +68,7 @@ const Navbar = ({ page }: { page: string }) => {
                         Estadísticas
                     </Link>
                 </CanDo>
-                <CanDo permission='users.view'>
+                <CanDo permission="users.view">
                     <Link
                         href={route('users.index')}
                         className={
@@ -81,30 +80,35 @@ const Navbar = ({ page }: { page: string }) => {
                     </Link>
                 </CanDo>
             </div>
-            <div ref={menuRef} className="w-3/9 flex justify-end items-center relative">
-                <div className='flex items-center mr-4 gap-2 font-inria'>
-                    <div className='flex flex-col items-end'>
-                        <div className='text-sm font-semibold'>{user?.rank} {user?.name}</div>
-                        <div className='text-xs'>{user?.roles[0].name} ({user?.roles?.[0]?.unit?.name ? UNITS[user?.roles?.[0]?.unit?.name].name : 'Sin Unidad'})</div>
+            <div ref={menuRef} className="relative flex w-3/9 items-center justify-end">
+                <div className="font-inria mr-4 flex items-center gap-2">
+                    <div className="flex flex-col items-end">
+                        <div className="text-sm font-semibold">
+                            {user?.rank} {user?.name}
+                        </div>
+                        <div className="text-xs">
+                            {user?.roles[0].name} ({user?.roles?.[0]?.unit?.name ? UNITS[user?.roles?.[0]?.unit?.name].name : 'Sin Unidad'})
+                        </div>
                     </div>
-                    <div className='aspect-square rounded-full border-primary-900 bg-gray-300 text-gray-600 h-10 flex items-center justify-center border'>
+                    <div className="border-primary-900 flex aspect-square h-10 items-center justify-center rounded-full border bg-gray-300 text-gray-600">
                         {user?.photo ? (
-                            <img src={`${DB_IMAGE_PATH}/${user?.photo}`} className="h-full w-full object-cover rounded-full" />
+                            <img src={`${DB_IMAGE_PATH}/${user?.photo}`} className="h-full w-full rounded-full object-cover" />
                         ) : (
                             <Icon iconNode={User2} className="h-6 w-6 text-gray-600" strokeWidth={1.5} />
-                        )}                    </div>
-                    <Icon iconNode={ChevronDown} onClick={handleShowMenu} className="h-5 w-5 text-black cursor-pointer" strokeWidth={2} />
+                        )}{' '}
+                    </div>
+                    <Icon iconNode={ChevronDown} onClick={handleShowMenu} className="h-5 w-5 cursor-pointer text-black" strokeWidth={2} />
                 </div>
                 {showMenu && (
-                    <div className='absolute w-40 shadow-lg top-17 right-5 bg-white border border-primary-900 flex flex-col rounded-xs overflow-hidden'>
+                    <div className="border-primary-900 absolute top-17 right-5 flex w-40 flex-col overflow-hidden rounded-xs border bg-white shadow-lg">
                         <Link href={route('profile')}>
-                            <div className='w-full p-2 flex items-center gap-2 cursor-pointer hover:bg-gray-100 select-none'>
-                                <Icon iconNode={User} className='w-4 h-4' />
+                            <div className="flex w-full cursor-pointer items-center gap-2 p-2 select-none hover:bg-gray-100">
+                                <Icon iconNode={User} className="h-4 w-4" />
                                 <div>Mi perfil</div>
                             </div>
                         </Link>
-                        <div onClick={handleLogout} className='w-full p-2 flex items-center gap-2 cursor-pointer hover:bg-gray-100 select-none'>
-                            <Icon iconNode={LogOut} className='w-4 h-4' />
+                        <div onClick={handleLogout} className="flex w-full cursor-pointer items-center gap-2 p-2 select-none hover:bg-gray-100">
+                            <Icon iconNode={LogOut} className="h-4 w-4" />
                             <div>Cerrar sesión</div>
                         </div>
                     </div>
@@ -112,6 +116,6 @@ const Navbar = ({ page }: { page: string }) => {
             </div>
         </div>
     );
-}
+};
 
 export default Navbar;

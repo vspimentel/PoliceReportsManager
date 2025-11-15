@@ -1,32 +1,31 @@
 import Button from '@/components/ui/button';
+import CanDo from '@/components/ui/can-do';
+import { confirm } from '@/components/ui/confirmation';
+import Field from '@/components/ui/field';
+import Icon from '@/components/ui/icon';
+import Section from '@/components/ui/section';
+import Table from '@/components/ui/table';
+import TemporaryPermissionModal from '@/components/users/create/temporary-permission-modal';
+import BanUserAction from '@/components/users/edit/ban-user-action';
+import EditModal from '@/components/users/edit/edit-modal';
+import ResetPasswordAction from '@/components/users/edit/reset-password-action';
+import UnbanUserAction from '@/components/users/edit/unban-user-action';
+import UserData from '@/components/users/show/user-data';
 import AppLayout from '@/layouts/app-layout';
+import { useAuth } from '@/lib/hooks/use-auth';
+import useLoader from '@/lib/hooks/use-loader';
 import { formatDateLiteral, formatDateTime, showToast } from '@/lib/utils/common';
+import { ACTIONS, MODULES, UNITS } from '@/lib/utils/constants';
+import { Person } from '@/types/modules/people/people';
+import { AnyPivot } from '@/types/modules/people/pivots';
+import { AnyComplement } from '@/types/modules/reports/complements';
+import { Report } from '@/types/modules/reports/reports';
+import { User } from '@/types/modules/users/user';
+import { router, usePage } from '@inertiajs/react';
 import { ArrowLeft, CircleX, Download, Edit, Plus } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import Section from '@/components/ui/section';
-import { User } from '@/types/modules/users/user';
-import UserData from '@/components/users/show/user-data';
-import Table from '@/components/ui/table';
-import { ACTIONS, MODULES, UNITS } from "@/lib/utils/constants";
-import Field from '@/components/ui/field';
-import EditModal from '@/components/users/edit/edit-modal';
-import { router, usePage } from '@inertiajs/react';
-import BanUserAction from '@/components/users/edit/ban-user-action';
-import UnbanUserAction from '@/components/users/edit/unban-user-action';
-import ResetPasswordAction from '@/components/users/edit/reset-password-action';
-import TemporaryPermissionModal from '@/components/users/create/temporary-permission-modal';
-import useLoader from '@/lib/hooks/use-loader';
-import { confirm } from '@/components/ui/confirmation';
-import { Person } from '@/types/modules/people/people';
-import { Report } from '@/types/modules/reports/reports';
-import { AnyComplement } from '@/types/modules/reports/complements';
-import { AnyPivot } from '@/types/modules/people/pivots';
-import { useAuth } from '@/lib/hooks/use-auth';
-import CanDo from '@/components/ui/can-do';
-import Icon from '@/components/ui/icon';
 
 export default function Show({ user }: { user: User }) {
-
     const timestamp = usePage().props.timestamp;
     const errors = usePage().props.errors as Record<string, string>;
     const success = usePage().props.success as string | null;
@@ -46,35 +45,37 @@ export default function Show({ user }: { user: User }) {
 
     const permissions = useMemo(() => {
         return [
-            ...user.roles.flatMap(role => role.permissions.map(permission => ({
-                ...permission,
-                granted_at: role.pivot.granted_at,
-                type: 'Permiso del rol',
-            }))),
-            ...user.permissions.map(permission => ({
+            ...user.roles.flatMap((role) =>
+                role.permissions.map((permission) => ({
+                    ...permission,
+                    granted_at: role.pivot.granted_at,
+                    type: 'Permiso del rol',
+                })),
+            ),
+            ...user.permissions.map((permission) => ({
                 ...permission,
                 granted_at: permission.pivot.granted_at,
                 type: 'Permiso directo',
-            }))
-        ]
-    }, [user])
+            })),
+        ];
+    }, [user]);
 
     const temporaryPermissions = useMemo(() => {
-        return user.active_temporary_permissions.map(tempPermission => ({
+        return user.active_temporary_permissions.map((tempPermission) => ({
             ...tempPermission.permission,
             id: tempPermission.id,
             target: tempPermission.target,
             granted_at: tempPermission.granted_at,
             expires_at: tempPermission.expires_at,
-        }))
-    }, [user])
+        }));
+    }, [user]);
 
     const [processing, setProcessing] = useState(false);
 
     const handleDeleteTempPermission = async (id: number) => {
         const confirmed = await confirm({
             title: 'Eliminar permiso',
-            message: "¿Está seguro de que desea eliminar este permiso? Esta acción no se puede deshacer.",
+            message: '¿Está seguro de que desea eliminar este permiso? Esta acción no se puede deshacer.',
             action: 'Eliminar',
             type: 'error',
         });
@@ -85,7 +86,7 @@ export default function Show({ user }: { user: User }) {
             preserveScroll: true,
             onFinish: () => setProcessing(false),
         });
-    }
+    };
 
     const { showLoader, hideLoader } = useLoader('Eliminando...');
 
@@ -109,11 +110,11 @@ export default function Show({ user }: { user: User }) {
 
     const handleOpenTempPermission = () => {
         setShowTempPermission(true);
-    }
+    };
 
     const handleCloseTempPermission = () => {
         setShowTempPermission(false);
-    }
+    };
 
     const { isPerson, isReport, isUser } = useAuth();
 
@@ -152,7 +153,7 @@ export default function Show({ user }: { user: User }) {
                             <div className="font-inria text-xl leading-none">Fecha de registro:</div>
                             <div className="text-sm">{formatDateLiteral(user.created_at)}</div>
                         </div>
-                        <CanDo permission='users.update' >
+                        <CanDo permission="users.update">
                             <Button onClick={handleOpenEdit} className="border-primary-700 text-primary-700 w-full border bg-white" icon={Edit}>
                                 Editar usuario
                             </Button>
@@ -162,10 +163,10 @@ export default function Show({ user }: { user: User }) {
                 <AppLayout.Content>
                     <div className="border-primary-900 flex flex-col items-start justify-start gap-4 border p-6">
                         <div className="font-inria text-3xl">Usuario ({user.ci})</div>
-                        <Section title={"Datos del usuario"}>
+                        <Section title={'Datos del usuario'}>
                             <UserData user={user} />
                         </Section>
-                        <Section title={"Permisos concedidos"}>
+                        <Section title={'Permisos concedidos'}>
                             <Table>
                                 <Table.Header>
                                     <Table.HeaderCell>Permiso</Table.HeaderCell>
@@ -174,33 +175,39 @@ export default function Show({ user }: { user: User }) {
                                     <Table.HeaderCell>Concedido el</Table.HeaderCell>
                                 </Table.Header>
                                 <Table.Body>
-                                    {
-                                        permissions.map((permission) => (
-                                            <Table.Row key={permission.id}>
-                                                <Table.BodyCell>{ACTIONS[permission.name.split('.')[1]].name} {MODULES[permission.name.split('.')[0]].name}</Table.BodyCell>
-                                                <Table.BodyCell>{UNITS[permission.unit.name].name}</Table.BodyCell>
-                                                <Table.BodyCell>{permission.type}</Table.BodyCell>
-                                                <Table.BodyCell>{formatDateTime(permission.granted_at)}</Table.BodyCell>
-                                            </Table.Row>
-                                        ))
-                                    }
+                                    {permissions.map((permission) => (
+                                        <Table.Row key={permission.id}>
+                                            <Table.BodyCell>
+                                                {ACTIONS[permission.name.split('.')[1]].name} {MODULES[permission.name.split('.')[0]].name}
+                                            </Table.BodyCell>
+                                            <Table.BodyCell>{UNITS[permission.unit.name].name}</Table.BodyCell>
+                                            <Table.BodyCell>{permission.type}</Table.BodyCell>
+                                            <Table.BodyCell>{formatDateTime(permission.granted_at)}</Table.BodyCell>
+                                        </Table.Row>
+                                    ))}
                                 </Table.Body>
                             </Table>
                         </Section>
                         <Section
-                            title={"Permisos temporales"}
+                            title={'Permisos temporales'}
                             action={
-                                <CanDo permission='users.update' >
-                                    <Button icon={Plus} onClick={handleOpenTempPermission} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Otorgar permiso</Button>
+                                <CanDo permission="users.update">
+                                    <Button
+                                        icon={Plus}
+                                        onClick={handleOpenTempPermission}
+                                        className="border-primary-700 text-primary-700 border bg-white px-2 py-1 text-xs"
+                                    >
+                                        Otorgar permiso
+                                    </Button>
                                 </CanDo>
                             }
                         >
                             <Table>
                                 <Table.Header>
-                                    <Table.HeaderCell className='w-2/8'>Permiso</Table.HeaderCell>
-                                    <Table.HeaderCell className='w-1/8'>Unidad</Table.HeaderCell>
-                                    <Table.HeaderCell className='w-3/8'>Recurso</Table.HeaderCell>
-                                    <Table.HeaderCell className='w-2/8'>Vigente hasta</Table.HeaderCell>
+                                    <Table.HeaderCell className="w-2/8">Permiso</Table.HeaderCell>
+                                    <Table.HeaderCell className="w-1/8">Unidad</Table.HeaderCell>
+                                    <Table.HeaderCell className="w-3/8">Recurso</Table.HeaderCell>
+                                    <Table.HeaderCell className="w-2/8">Vigente hasta</Table.HeaderCell>
                                 </Table.Header>
                                 <Table.Body>
                                     {temporaryPermissions.length > 0 ? (
@@ -208,20 +215,29 @@ export default function Show({ user }: { user: User }) {
                                             <Table.Row key={permission.id}>
                                                 <Table.BodyCell>
                                                     <div className="flex items-center gap-1.5">
-                                                        <Icon onClick={() => { handleDeleteTempPermission(permission.id) }} iconNode={CircleX} className="cursor-pointer text-gray-500 hover:text-red-500" />
-                                                        <div className="flex-1 min-w-0 truncate">{ACTIONS[permission.name.split('.')[1]].name} {MODULES[permission.name.split('.')[0]].name}</div>
+                                                        <Icon
+                                                            onClick={() => {
+                                                                handleDeleteTempPermission(permission.id);
+                                                            }}
+                                                            iconNode={CircleX}
+                                                            className="cursor-pointer text-gray-500 hover:text-red-500"
+                                                        />
+                                                        <div className="min-w-0 flex-1 truncate">
+                                                            {ACTIONS[permission.name.split('.')[1]].name}{' '}
+                                                            {MODULES[permission.name.split('.')[0]].name}
+                                                        </div>
                                                     </div>
                                                 </Table.BodyCell>
                                                 <Table.BodyCell>{UNITS[permission.unit.name].name}</Table.BodyCell>
-                                                <Table.BodyCell>
-                                                    {permission.target ? getTargetName(permission.target) : 'Todos'}
-                                                </Table.BodyCell>
+                                                <Table.BodyCell>{permission.target ? getTargetName(permission.target) : 'Todos'}</Table.BodyCell>
                                                 <Table.BodyCell>{formatDateTime(permission.expires_at)}</Table.BodyCell>
                                             </Table.Row>
                                         ))
                                     ) : (
                                         <Table.Row>
-                                            <Table.BodyCell colSpan={4} className="text-center">No se otorgaron permisos temporales</Table.BodyCell>
+                                            <Table.BodyCell colSpan={4} className="text-center">
+                                                No se otorgaron permisos temporales
+                                            </Table.BodyCell>
                                         </Table.Row>
                                     )}
                                 </Table.Body>
@@ -229,9 +245,15 @@ export default function Show({ user }: { user: User }) {
                         </Section>
                         {user.logs.length > 0 && (
                             <Section
-                                title={"Últimas acciones"}
+                                title={'Últimas acciones'}
                                 action={
-                                    <Button icon={Download} onClick={handleDownloadLogs} className="border-primary-700 text-primary-700 border px-2 py-1 bg-white text-xs">Descargar registro</Button>
+                                    <Button
+                                        icon={Download}
+                                        onClick={handleDownloadLogs}
+                                        className="border-primary-700 text-primary-700 border bg-white px-2 py-1 text-xs"
+                                    >
+                                        Descargar registro
+                                    </Button>
                                 }
                             >
                                 {user.logs.slice(0, 5).map((log) => (
@@ -242,9 +264,9 @@ export default function Show({ user }: { user: User }) {
                                 ))}
                             </Section>
                         )}
-                        <CanDo permission='users.update'>
-                            <Section title='Acciones'>
-                                <div className='flex flex-col border border-primary-700 rounded-xs'>
+                        <CanDo permission="users.update">
+                            <Section title="Acciones">
+                                <div className="border-primary-700 flex flex-col rounded-xs border">
                                     <ResetPasswordAction user={user} />
                                     {user.status ? <BanUserAction user={user} /> : <UnbanUserAction user={user} />}
                                 </div>
@@ -252,17 +274,8 @@ export default function Show({ user }: { user: User }) {
                         </CanDo>
                     </div>
                 </AppLayout.Content>
-                <EditModal
-                    show={showEdit}
-                    onClose={handleCloseEdit}
-                    _user={user}
-                    errors={errors}
-                />
-                <TemporaryPermissionModal
-                    show={showTempPermission}
-                    onClose={handleCloseTempPermission}
-                    user={user}
-                />
+                <EditModal show={showEdit} onClose={handleCloseEdit} _user={user} errors={errors} />
+                <TemporaryPermissionModal show={showTempPermission} onClose={handleCloseTempPermission} user={user} />
             </AppLayout>
         </>
     );

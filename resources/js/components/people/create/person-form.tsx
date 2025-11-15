@@ -1,6 +1,12 @@
+import Icon from '@/components/ui/icon';
 import Select from '@/components/ui/select';
+import { useReportContext } from '@/lib/hooks/use-report-context';
 import { getPersonByCI } from '@/lib/utils/api';
 import { cn, extractValueFromEvent } from '@/lib/utils/common';
+import { DB_IMAGE_PATH } from '@/lib/utils/constants';
+import type { PersonForm } from '@/types/modules/people/people';
+import { AnyPivot } from '@/types/modules/people/pivots';
+import { usePage } from '@inertiajs/react';
 import { useQuery } from '@tanstack/react-query';
 import { IdCard, User2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
@@ -11,21 +17,26 @@ import InputAutocomplete from '../../ui/input-autocomplete';
 import InputLabel from '../../ui/input-label';
 import ToggleButton from '../../ui/toggle-button';
 import PivotForm from './pivots/pivot-form';
-import { usePage } from '@inertiajs/react';
-import { useReportContext } from '@/lib/hooks/use-report-context';
-import { AnyPivot } from '@/types/modules/people/pivots';
-import Icon from '@/components/ui/icon';
-import { DB_IMAGE_PATH } from '@/lib/utils/constants';
-import type { PersonForm } from '@/types/modules/people/people';
 
-const PersonForm = ({ children, index, id, person }: { children?: React.ReactNode; index: number | string; id: number | string; person: PersonForm<AnyPivot>; }) => {
-
-    const [photoPreview, setPhotoPreview] = useState<string | null>(person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null);
+const PersonForm = ({
+    children,
+    index,
+    id,
+    person,
+}: {
+    children?: React.ReactNode;
+    index: number | string;
+    id: number | string;
+    person: PersonForm<AnyPivot>;
+}) => {
+    const [photoPreview, setPhotoPreview] = useState<string | null>(
+        person.photo?.type == 'existing' ? `${DB_IMAGE_PATH}/${person.photo.filename}` : null,
+    );
     const [query, setQuery] = useState('');
 
     const errors = usePage().props.errors as Record<string, string>;
 
-    const { setReport } = useReportContext()
+    const { setReport } = useReportContext();
 
     const { data: result, isLoading } = useQuery<PersonForm<AnyPivot>>({
         queryKey: ['search_person', query],
@@ -66,37 +77,38 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
             ...data,
             complement: {
                 ...data.complement,
-                people: data.complement.people.map((person: PersonForm<AnyPivot>) => (person.id === id ? { ...person, [name]: value } : person)) as any,
+                people: data.complement.people.map((person: PersonForm<AnyPivot>) =>
+                    person.id === id ? { ...person, [name]: value } : person,
+                ) as any,
             },
         }));
     }, []);
 
-    const handlePhotoChange = useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>, id: number | string) => {
-            const file = e.target.files?.[0];
-            if (!file) {
-                setPhotoPreview(null);
-                return;
-            }
-            setPhotoPreview(URL.createObjectURL(file));
-            setReport((data) => ({
-                ...data,
-                complement: {
-                    ...data.complement,
-                    people: data.complement.people.map((person: PersonForm<AnyPivot>) =>
-                    (person.id === id ? {
-                        ...person,
-                        photo: {
-                            type: "new",
-                            file: file,
-                        }
-                    } : person)) as any,
-                },
-            }));
-
-        },
-        [],
-    );
+    const handlePhotoChange = useCallback((e: React.ChangeEvent<HTMLInputElement>, id: number | string) => {
+        const file = e.target.files?.[0];
+        if (!file) {
+            setPhotoPreview(null);
+            return;
+        }
+        setPhotoPreview(URL.createObjectURL(file));
+        setReport((data) => ({
+            ...data,
+            complement: {
+                ...data.complement,
+                people: data.complement.people.map((person: PersonForm<AnyPivot>) =>
+                    person.id === id
+                        ? {
+                              ...person,
+                              photo: {
+                                  type: 'new',
+                                  file: file,
+                              },
+                          }
+                        : person,
+                ) as any,
+            },
+        }));
+    }, []);
 
     const onDrop = useCallback((acceptedFiles: File[]) => {
         const dataTransfer = new DataTransfer();
@@ -108,25 +120,26 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
         handlePhotoChange(event, index);
     }, []);
 
-    const onRemoveImage = useCallback((id: number | string) => {
-        setPhotoPreview(null);
-        setReport((data) => ({
-            ...data,
-            complement: {
-                ...data.complement,
-                people: data.complement.people.map((person: any) =>
-                    person.id === id ? { ...person, photo: null } : person,
-                ),
-            },
-        }));
-    }, [index]);
+    const onRemoveImage = useCallback(
+        (id: number | string) => {
+            setPhotoPreview(null);
+            setReport((data) => ({
+                ...data,
+                complement: {
+                    ...data.complement,
+                    people: data.complement.people.map((person: any) => (person.id === id ? { ...person, photo: null } : person)),
+                },
+            }));
+        },
+        [index],
+    );
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, noClick: true });
 
     return (
         <div className="border-primary-900 relative rounded-sm border bg-white p-5 shadow-sm">
             <div
-                className="bg-primary-600 hover:bg-primary-500 transition-all duration-200 absolute top-0 right-0 cursor-pointer rounded-tr-xs p-1 text-white border-b border-l border-black"
+                className="bg-primary-600 hover:bg-primary-500 absolute top-0 right-0 cursor-pointer rounded-tr-xs border-b border-l border-black p-1 text-white transition-all duration-200"
                 onClick={handleRemovePerson}
             >
                 <Icon iconNode={X} className="h-4 w-4" />
@@ -134,7 +147,7 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
             <div className="flex items-stretch gap-3">
                 <div className="flex flex-col gap-2">
                     <div
-                        className="border-primary-900 flex aspect-square h-33.5 items-center justify-center rounded-xs border bg-gray-300 relative"
+                        className="border-primary-900 relative flex aspect-square h-33.5 items-center justify-center rounded-xs border bg-gray-300"
                         {...getRootProps()}
                     >
                         <input {...getInputProps()} />
@@ -148,10 +161,13 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
                                     onClick={(e) => {
                                         e.preventDefault();
                                         e.stopPropagation();
-                                        onRemoveImage(index)
+                                        onRemoveImage(index);
                                     }}
                                 >
-                                    <Icon iconNode={X} className="h-5 w-5 text-red-500 cursor-pointer p-0.5 bg-white rounded-full transition-all duration-200 hover:bg-red-500 hover:text-white" />
+                                    <Icon
+                                        iconNode={X}
+                                        className="h-5 w-5 cursor-pointer rounded-full bg-white p-0.5 text-red-500 transition-all duration-200 hover:bg-red-500 hover:text-white"
+                                    />
                                 </div>
                             </>
                         ) : (
@@ -192,7 +208,13 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
                                     }}
                                     value={person.ci}
                                 />
-                                <div className="absolute top-1.5 right-2">{isLoading ? <MoonLoader size={12} /> : <Icon iconNode={IdCard} className={cn(errors[`ci_${index}`] && 'text-red-500')} />}</div>
+                                <div className="absolute top-1.5 right-2">
+                                    {isLoading ? (
+                                        <MoonLoader size={12} />
+                                    ) : (
+                                        <Icon iconNode={IdCard} className={cn(errors[`ci_${index}`] && 'text-red-500')} />
+                                    )}
+                                </div>
                             </div>
                         </InputLabel>
                         <InputLabel>
@@ -293,6 +315,6 @@ const PersonForm = ({ children, index, id, person }: { children?: React.ReactNod
             <div className="mt-3 flex w-full flex-col gap-3">{children}</div>
         </div>
     );
-}
+};
 
 export default PersonForm;

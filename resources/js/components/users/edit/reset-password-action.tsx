@@ -1,14 +1,17 @@
-import Button from "@/components/ui/button";
-import { confirm } from "@/components/ui/confirmation";
-import useLoader from "@/lib/hooks/use-loader";
-import { User } from "@/types/modules/users/user";
-import { useForm } from "@inertiajs/react";
-import { Lock } from "lucide-react";
-import { useCallback, useEffect } from "react";
+import Button from '@/components/ui/button';
+import { confirm } from '@/components/ui/confirmation';
+import useLoader from '@/lib/hooks/use-loader';
+import { User } from '@/types/modules/users/user';
+import { useForm } from '@inertiajs/react';
+import { Lock } from 'lucide-react';
+import { useCallback, useEffect } from 'react';
 
 const ResetPasswordAction = ({ user }: { user: User }) => {
-
-    const firstLetters = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+    const firstLetters = user.name
+        .split(' ')
+        .map((n) => n[0])
+        .join('')
+        .toUpperCase();
 
     const { put, processing } = useForm({
         password: `${firstLetters}-${user.ci}`,
@@ -18,7 +21,7 @@ const ResetPasswordAction = ({ user }: { user: User }) => {
         e.preventDefault();
         const confirmed = await confirm({
             title: 'Reiniciar contraseña',
-            message: "¿Está seguro de que desea reiniciar la contraseña de este usuario?",
+            message: '¿Está seguro de que desea reiniciar la contraseña de este usuario?',
             action: 'Reiniciar',
             type: 'warning',
         });
@@ -37,20 +40,18 @@ const ResetPasswordAction = ({ user }: { user: User }) => {
     }, [processing]);
 
     return (
-        <div className='flex p-4 justify-between items-center border-b border-primary-700 last:border-none'>
-            <div className='flex flex-col gap-1'>
-                <div className='font-inria font-semibold text-sm'>
-                    Reiniciar contraseña
-                </div>
-                <div className='text-xs text-gray-600'>
+        <div className="border-primary-700 flex items-center justify-between border-b p-4 last:border-none">
+            <div className="flex flex-col gap-1">
+                <div className="font-inria text-sm font-semibold">Reiniciar contraseña</div>
+                <div className="text-xs text-gray-600">
                     Se asignará el las iniciales y el CI del usuario como contraseña temporal ({firstLetters}-{user.ci}).
                 </div>
             </div>
-            <Button icon={Lock} onClick={handleReset} className="border-primary-700 text-primary-700 border w-38 px-2 py-1 bg-white text-xs">
+            <Button icon={Lock} onClick={handleReset} className="border-primary-700 text-primary-700 w-38 border bg-white px-2 py-1 text-xs">
                 Reiniciar contraseña
             </Button>
         </div>
-    )
+    );
 };
 
 export default ResetPasswordAction;

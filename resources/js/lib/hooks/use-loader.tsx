@@ -1,4 +1,4 @@
-import { usePageContext } from "./use-page-context";
+import { usePageContext } from './use-page-context';
 
 export default function useLoader(text: string = 'Cargando...') {
     const { setShowLoader, setLoaderText } = usePageContext();
