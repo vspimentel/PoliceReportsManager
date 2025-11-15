@@ -22,7 +22,10 @@ export default defineConfig({
         alias: {
             '@VinSystems/ui-views-js': path.resolve(__dirname, '../../library/npm/ui-views-js/src'),
             '@tanstack/react-query': path.resolve(__dirname, './node_modules/@tanstack/react-query'),
-            '@inertiajs/react': path.resolve(__dirname, './node_modules/@inertiajs/react'),
+            'ziggy-js': path.resolve(__dirname, './vendor/tightenco/ziggy/dist/index.esm.js'),
         },
+    },
+    ssr: {
+        noExternal: ['ziggy-js', 'react-spinners'],
     },
 });

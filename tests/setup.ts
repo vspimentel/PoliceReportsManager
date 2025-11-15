@@ -6,6 +6,9 @@ afterEach(() => {
     cleanup();
 });
 
-(global as any).route = (name: string, params?: any) => {
+/* eslint-disable */
+// @ts-expect-error
+global.route<RouteName> = (name: string, params?: any) => {
     return `/${name}${params ? '?' + new URLSearchParams(params).toString() : ''}`;
 };
+/* eslint-enable */

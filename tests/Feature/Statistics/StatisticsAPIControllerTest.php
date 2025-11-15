@@ -2,8 +2,6 @@
 
 namespace Tests\Feature\Statistics;
 
-use App\Models\Permission;
-use App\Models\Report;
 use App\Models\User;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
