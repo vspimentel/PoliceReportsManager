@@ -10,7 +10,8 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatDate(dateString: string) {
-    const date = new Date(dateString);
+    const [year, month, day] = dateString.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
     return new Intl.DateTimeFormat('es-BO', {
         year: 'numeric',
         month: '2-digit',
@@ -30,7 +31,8 @@ export function formatDateTime(dateString: string) {
 }
 
 export function formatDateLiteral(dateString: string) {
-    const date = new Date(dateString);
+    const [year, month, day] = dateString.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
     return new Intl.DateTimeFormat('es-BO', {
         year: 'numeric',
         month: 'long',
@@ -49,16 +51,18 @@ export function formatDateTimeLiteral(dateString: string) {
     }).format(date);
 }
 
-export function formatDateTimeIO(date: Date) {
-    return date.toISOString().split('T').join(' ').slice(0, 19);
-}
-
 export function formatDateIO(date: Date) {
     return date.toISOString().split('T')[0];
 }
 
 export function formatTimeIO(date: Date) {
     return date.toTimeString().split(' ')[0].slice(0, 5);
+}
+
+export function formatDateTimeIO(date: Date) {
+    const day = formatDateIO(date);
+    const time = formatTimeIO(date);
+    return `${day} ${time}`;
 }
 
 export function calculateAge(birthDate: string, toDate?: string) {

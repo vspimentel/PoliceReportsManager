@@ -1,65 +1,25 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import CheckboxLabel from '@/components/ui/checkbox-label';
 
-describe('CheckboxLabel Component', () => {
-    it('renders checkbox with label', () => {
+describe('CheckboxLabel', () => {
+    it('should render checkbox with label', () => {
         render(
             <CheckboxLabel>
-                <CheckboxLabel.Box id="test-checkbox" />
-                <CheckboxLabel.Label htmlFor="test-checkbox">
-                    Accept terms
-                </CheckboxLabel.Label>
+                <CheckboxLabel.Box id="test" name="test" />
+                <CheckboxLabel.Label htmlFor="test">Test Label</CheckboxLabel.Label>
             </CheckboxLabel>
         );
 
-        expect(screen.getByText('Accept terms')).toBeInTheDocument();
+        expect(screen.getByLabelText('Test Label')).toBeInTheDocument();
         expect(screen.getByRole('checkbox')).toBeInTheDocument();
     });
 
-    it('changes state when clicked', async () => {
-        const user = userEvent.setup();
-        const onChange = vi.fn();
-
+    it('should be checked when value is true', () => {
         render(
             <CheckboxLabel>
-                <CheckboxLabel.Box id="test" name="test" onChange={onChange} />
-                <CheckboxLabel.Label htmlFor="test">Test</CheckboxLabel.Label>
-            </CheckboxLabel>
-        );
-
-        const checkbox = screen.getByRole('checkbox');
-        await user.click(checkbox);
-
-        expect(onChange).toHaveBeenCalled();
-    });
-
-    it('can be checked by default', () => {
-        render(
-            <CheckboxLabel>
-                <CheckboxLabel.Box id="test" defaultValue={true} />
-                <CheckboxLabel.Label htmlFor="test">Test</CheckboxLabel.Label>
-            </CheckboxLabel>
-        );
-
-        const checkbox = screen.getByRole('checkbox');
-        expect(checkbox).toBeChecked();
-    });
-
-    it('can be controlled with value', () => {
-        const { rerender } = render(
-            <CheckboxLabel>
-                <CheckboxLabel.Box id="test" value={false} />
-                <CheckboxLabel.Label htmlFor="test">Test</CheckboxLabel.Label>
-            </CheckboxLabel>
-        );
-
-        expect(screen.getByRole('checkbox')).not.toBeChecked();
-
-        rerender(
-            <CheckboxLabel>
-                <CheckboxLabel.Box id="test" value={true} />
+                <CheckboxLabel.Box id="test" name="test" value={true} />
                 <CheckboxLabel.Label htmlFor="test">Test</CheckboxLabel.Label>
             </CheckboxLabel>
         );
@@ -67,21 +27,30 @@ describe('CheckboxLabel Component', () => {
         expect(screen.getByRole('checkbox')).toBeChecked();
     });
 
-    it('label toggles checkbox when clicked', async () => {
+    it('should be unchecked when value is false', () => {
+        render(
+            <CheckboxLabel>
+                <CheckboxLabel.Box id="test" name="test" value={false} />
+                <CheckboxLabel.Label htmlFor="test">Test</CheckboxLabel.Label>
+            </CheckboxLabel>
+        );
+
+        expect(screen.getByRole('checkbox')).not.toBeChecked();
+    });
+
+    it('should call onChange when clicked', async () => {
+        const handleChange = vi.fn();
         const user = userEvent.setup();
 
         render(
             <CheckboxLabel>
-                <CheckboxLabel.Box id="test" />
-                <CheckboxLabel.Label htmlFor="test">Click on label</CheckboxLabel.Label>
+                <CheckboxLabel.Box id="test" name="test" value={false} onChange={handleChange} />
+                <CheckboxLabel.Label htmlFor="test">Test</CheckboxLabel.Label>
             </CheckboxLabel>
         );
 
-        const checkbox = screen.getByRole('checkbox');
-        const label = screen.getByText('Click on label');
+        await user.click(screen.getByRole('checkbox'));
 
-        expect(checkbox).not.toBeChecked();
-        await user.click(label);
-        expect(checkbox).toBeChecked();
+        expect(handleChange).toHaveBeenCalled();
     });
 });

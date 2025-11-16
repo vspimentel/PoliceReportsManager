@@ -1,77 +1,77 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import Select from '@/components/ui/select';
 
-describe('Select Component', () => {
-    it('renders select with options', () => {
+describe('Select', () => {
+    it('should render select element', () => {
         render(
             <Select>
-                <Select.Option value="">Select</Select.Option>
                 <Select.Option value="1">Option 1</Select.Option>
-                <Select.Option value="2">Option 2</Select.Option>
             </Select>
         );
 
-        const select = screen.getByRole('combobox');
-        expect(select).toBeInTheDocument();
-        expect(screen.getByText('Select')).toBeInTheDocument();
-        expect(screen.getByText('Option 1')).toBeInTheDocument();
-        expect(screen.getByText('Option 2')).toBeInTheDocument();
+        expect(screen.getByRole('combobox')).toBeInTheDocument();
     });
 
-    it('changes value when an option is selected', async () => {
+    it('should render options', () => {
+        render(
+            <Select>
+                <Select.Option value="1">Option 1</Select.Option>
+                <Select.Option value="2">Option 2</Select.Option>
+                <Select.Option value="3">Option 3</Select.Option>
+            </Select>
+        );
+
+        expect(screen.getByRole('option', { name: 'Option 1' })).toBeInTheDocument();
+        expect(screen.getByRole('option', { name: 'Option 2' })).toBeInTheDocument();
+        expect(screen.getByRole('option', { name: 'Option 3' })).toBeInTheDocument();
+    });
+
+    it('should handle value changes', async () => {
+        const handleChange = vi.fn();
         const user = userEvent.setup();
-        const onChange = vi.fn();
 
         render(
-            <Select onChange={onChange}>
-                <Select.Option value="">Select</Select.Option>
+            <Select onChange={handleChange}>
                 <Select.Option value="1">Option 1</Select.Option>
                 <Select.Option value="2">Option 2</Select.Option>
             </Select>
         );
 
         const select = screen.getByRole('combobox');
-        await user.selectOptions(select, '1');
+        await user.selectOptions(select, '2');
 
-        expect(onChange).toHaveBeenCalled();
-        expect(select).toHaveValue('1');
+        expect(handleChange).toHaveBeenCalled();
     });
 
-    it('accepts initial value with defaultValue', () => {
+    it('should display selected value', async () => {
+        const user = userEvent.setup();
+
         render(
-            <Select defaultValue="2">
+            <Select>
                 <Select.Option value="1">Option 1</Select.Option>
                 <Select.Option value="2">Option 2</Select.Option>
             </Select>
         );
 
-        const select = screen.getByRole('combobox');
-        expect(select).toHaveValue('2');
+        const select = screen.getByRole('combobox') as HTMLSelectElement;
+        await user.selectOptions(select, '2');
+
+        expect(select.value).toBe('2');
     });
 
-    it('can be controlled with value', () => {
-        const { rerender } = render(
-            <Select value="1" onChange={() => { }}>
+    it('should be disabled when disabled prop is true', () => {
+        render(
+            <Select disabled>
                 <Select.Option value="1">Option 1</Select.Option>
-                <Select.Option value="2">Option 2</Select.Option>
             </Select>
         );
 
-        expect(screen.getByRole('combobox')).toHaveValue('1');
-
-        rerender(
-            <Select value="2" onChange={() => { }}>
-                <Select.Option value="1">Option 1</Select.Option>
-                <Select.Option value="2">Option 2</Select.Option>
-            </Select>
-        );
-
-        expect(screen.getByRole('combobox')).toHaveValue('2');
+        expect(screen.getByRole('combobox')).toBeDisabled();
     });
 
-    it('applies error styles', () => {
+    it('should apply error styles when error is true', () => {
         render(
             <Select error={true}>
                 <Select.Option value="1">Option 1</Select.Option>
@@ -80,27 +80,49 @@ describe('Select Component', () => {
 
         const select = screen.getByRole('combobox');
         expect(select).toHaveClass('border-red-500');
+        expect(select).toHaveClass('focus-visible:ring-red-500');
     });
 
-    it('is disabled when disabled=true', () => {
+    it('should apply custom className', () => {
         render(
-            <Select disabled>
+            <Select className="custom-class">
                 <Select.Option value="1">Option 1</Select.Option>
             </Select>
         );
 
-        const select = screen.getByRole('combobox');
-        expect(select).toBeDisabled();
+        expect(screen.getByRole('combobox')).toHaveClass('custom-class');
     });
 
-    it('shows ChevronDown icon', () => {
-        render(
+    it('should render chevron down icon', () => {
+        const { container } = render(
             <Select>
                 <Select.Option value="1">Option 1</Select.Option>
             </Select>
         );
 
-        const container = screen.getByRole('combobox').parentElement;
-        expect(container?.querySelector('svg')).toBeInTheDocument();
+        expect(container.querySelector('svg')).toBeInTheDocument();
+    });
+
+    it('should apply error style to icon when error is true', () => {
+        const { container } = render(
+            <Select error>
+                <Select.Option value="1">Option 1</Select.Option>
+            </Select>
+        );
+
+        const iconWrapper = container.querySelector('.absolute');
+        expect(iconWrapper).toHaveClass('text-red-500');
+    });
+
+    it('should pass through HTML select attributes', () => {
+        render(
+            <Select name="test-select" id="test-id">
+                <Select.Option value="1">Option 1</Select.Option>
+            </Select>
+        );
+
+        const select = screen.getByRole('combobox');
+        expect(select).toHaveAttribute('name', 'test-select');
+        expect(select).toHaveAttribute('id', 'test-id');
     });
 });

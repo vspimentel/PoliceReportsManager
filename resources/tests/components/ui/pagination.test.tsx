@@ -3,7 +3,6 @@ import { describe, it, expect, vi } from 'vitest';
 import Pagination from '@/components/ui/pagination';
 import { PaginationData } from '@/types/components/pagination';
 
-// Mock de Inertia Link
 vi.mock('@inertiajs/react', () => ({
     Link: ({ children, href, className, dangerouslySetInnerHTML, preserveScroll }: any) => (
         <a
@@ -18,7 +17,7 @@ vi.mock('@inertiajs/react', () => ({
 }));
 
 describe('Pagination Component', () => {
-    const mockPaginationData: PaginationData = {
+    const data: PaginationData = {
         current_page: 2,
         from: 11,
         to: 20,
@@ -33,20 +32,20 @@ describe('Pagination Component', () => {
     };
 
     it('renders pagination information', () => {
-        render(<Pagination data={mockPaginationData} />);
+        render(<Pagination data={data} />);
 
-        expect(screen.getByText(/Mostrando de 11 a 20 de 50 resultados/i)).toBeInTheDocument();
+        expect(screen.getByText("Mostrando de 11 a 20 de 50 resultados")).toBeInTheDocument();
     });
 
     it('renders all pagination links', () => {
-        render(<Pagination data={mockPaginationData} />);
+        render(<Pagination data={data} />);
 
         const links = screen.getAllByRole('link');
         expect(links).toHaveLength(5);
     });
 
     it('applies active class to current page', () => {
-        render(<Pagination data={mockPaginationData} />);
+        render(<Pagination data={data} />);
 
         const links = screen.getAllByRole('link');
         const activePage = links[2];
@@ -56,7 +55,7 @@ describe('Pagination Component', () => {
     });
 
     it('renders links with correct URLs', () => {
-        render(<Pagination data={mockPaginationData} />);
+        render(<Pagination data={data} />);
 
         const links = screen.getAllByRole('link');
 
@@ -81,6 +80,6 @@ describe('Pagination Component', () => {
 
         render(<Pagination data={emptyData} />);
 
-        expect(screen.getByText(/Mostrando de 0 a 0 de 0 resultados/i)).toBeInTheDocument();
+        expect(screen.getByText("Mostrando de 0 a 0 de 0 resultados")).toBeInTheDocument();
     });
 });

@@ -1,60 +1,57 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { Search } from 'lucide-react';
+import { describe, expect, it, vi } from 'vitest';
+import { FileDown } from 'lucide-react';
 import Button from '@/components/ui/button';
 
-describe('Button Component', () => {
-    it('renders button with text', () => {
+describe('Button', () => {
+    it('should render button with children', () => {
         render(<Button>Click me</Button>);
-
-        const button = screen.getByRole('button', { name: /click me/i });
-        expect(button).toBeInTheDocument();
+        expect(screen.getByRole('button')).toHaveTextContent('Click me');
     });
 
-    it('executes onClick when clicked', async () => {
-        const user = userEvent.setup();
+    it('should render button with icon', () => {
+        render(<Button icon={FileDown}>Download</Button>);
+        const button = screen.getByRole('button');
+        expect(button).toHaveTextContent('Download');
+        expect(button.querySelector('svg')).toBeInTheDocument();
+    });
+
+    it('should apply custom className', () => {
+        render(<Button className="custom-class">Button</Button>);
+        const button = screen.getByRole('button');
+        expect(button).toHaveClass('custom-class');
+    });
+
+    it('should handle onClick event', async () => {
         const handleClick = vi.fn();
+        const user = userEvent.setup();
 
         render(<Button onClick={handleClick}>Click me</Button>);
-
-        const button = screen.getByRole('button', { name: /click me/i });
-        await user.click(button);
+        await user.click(screen.getByRole('button'));
 
         expect(handleClick).toHaveBeenCalledTimes(1);
     });
 
-    it('renders with icon', () => {
-        render(<Button icon={Search}>Search</Button>);
-
-        const button = screen.getByRole('button', { name: /search/i });
-        expect(button).toBeInTheDocument();
-        expect(button.querySelector('svg')).toBeInTheDocument();
-    });
-
-    it('applies custom className', () => {
-        render(<Button className="bg-red-500">Custom</Button>);
-
-        const button = screen.getByRole('button', { name: /custom/i });
-        expect(button).toHaveClass('bg-red-500');
-    });
-
-    it('is disabled when disabled=true', () => {
+    it('should be disabled when disabled prop is true', () => {
         render(<Button disabled>Disabled</Button>);
-
-        const button = screen.getByRole('button', { name: /disabled/i });
-        expect(button).toBeDisabled();
+        expect(screen.getByRole('button')).toBeDisabled();
     });
 
-    it('does not execute onClick when disabled', async () => {
-        const user = userEvent.setup();
+    it('should not trigger onClick when disabled', async () => {
         const handleClick = vi.fn();
+        const user = userEvent.setup();
 
         render(<Button onClick={handleClick} disabled>Disabled</Button>);
-
-        const button = screen.getByRole('button', { name: /disabled/i });
-        await user.click(button);
+        await user.click(screen.getByRole('button'));
 
         expect(handleClick).not.toHaveBeenCalled();
+    });
+
+    it('should pass through HTML button attributes', () => {
+        render(<Button type="submit" name="submit-btn">Submit</Button>);
+        const button = screen.getByRole('button');
+        expect(button).toHaveAttribute('type', 'submit');
+        expect(button).toHaveAttribute('name', 'submit-btn');
     });
 });

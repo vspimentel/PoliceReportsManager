@@ -12,7 +12,10 @@ export function useAuth() {
     const allPermissions = () => {
         if (!user) return [];
 
-        const permissions = [...user.roles.flatMap((r) => r.permissions.map((p) => ({ name: p.name, unit: p.unit.name }))), ...user.permissions];
+        const permissions = [
+            ...user.roles.flatMap((r) => r.permissions.map((p) => ({ name: p.name, unit: p.unit.name }))),
+            ...user.permissions.map((p) => ({ name: p.name, unit: p.unit.name })),
+        ];
 
         return permissions;
     };
@@ -33,7 +36,6 @@ export function useAuth() {
     const hasUnitPermission = (permission: string, unit: string) => {
         if (!user) return false;
 
-        if (allPermissions().some((p) => p.name === permission && p.unit === 'central')) return true;
         return allPermissions().some((p) => p.name === permission && p.unit === unit);
     };
 
@@ -103,6 +105,8 @@ export function useAuth() {
 
     return {
         user,
+        allPermissions,
+        allTemporaryPermissions,
         hasUnitPermission,
         hasTemporaryPermission,
         hasAnyPermissionTo,
@@ -111,5 +115,7 @@ export function useAuth() {
         isReport,
         isPerson,
         isUser,
+        getResourceUnits,
+        getResourceType,
     };
 }

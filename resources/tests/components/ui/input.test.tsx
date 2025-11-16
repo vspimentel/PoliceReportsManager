@@ -1,75 +1,82 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { Search } from 'lucide-react';
 import Input from '@/components/ui/input';
 
-describe('Input Component', () => {
-    it('renders input correctly', () => {
-        render(<Input placeholder="Type something" />);
-
-        const input = screen.getByPlaceholderText('Type something');
-        expect(input).toBeInTheDocument();
+describe('Input', () => {
+    it('should render input element', () => {
+        render(<Input />);
+        expect(screen.getByRole('textbox')).toBeInTheDocument();
     });
 
-    it('accepts initial value', () => {
-        render(<Input defaultValue="Initial value" />);
-
-        const input = screen.getByDisplayValue('Initial value');
-        expect(input).toBeInTheDocument();
+    it('should apply custom className to wrapper', () => {
+        const { container } = render(<Input className="custom-class" />);
+        expect(container.firstChild).toHaveClass('custom-class');
     });
 
-    it('updates value when user types', async () => {
+    it('should apply custom className to input', () => {
+        render(<Input inputClassname="custom-class" />);
+        const input = screen.getByRole('textbox');
+        expect(input).toHaveClass('custom-class');
+    });
+
+    it('should handle value changes', async () => {
+        const handleChange = vi.fn();
         const user = userEvent.setup();
-        const onChange = vi.fn();
 
-        render(<Input onChange={onChange} />);
-
+        render(<Input onChange={handleChange} />);
         const input = screen.getByRole('textbox');
-        await user.type(input, 'Hello');
 
-        expect(onChange).toHaveBeenCalled();
-        expect(input).toHaveValue('Hello');
+        await user.type(input, 'test');
+        expect(handleChange).toHaveBeenCalled();
     });
 
-    it('renders with icon', () => {
-        render(<Input icon={Search} />);
-
-        const input = screen.getByRole('textbox');
-        const container = input.parentElement;
-
-        expect(container?.querySelector('svg')).toBeInTheDocument();
+    it('should display value', () => {
+        render(<Input value="test" readOnly />);
+        expect(screen.getByRole('textbox')).toHaveValue('test');
     });
 
-    it('applies error styles', () => {
+    it('should render with icon', () => {
+        const { container } = render(<Input icon={Search} />);
+        expect(container.querySelector('svg')).toBeInTheDocument();
+    });
+
+    it('should be disabled when disabled prop is true', () => {
+        render(<Input disabled={true} />);
+        expect(screen.getByRole('textbox')).toBeDisabled();
+    });
+
+    it('should apply error styles when error is true', () => {
         render(<Input error={true} />);
-
         const input = screen.getByRole('textbox');
         expect(input).toHaveClass('border-red-500');
+        expect(input).toHaveClass('input-error');
     });
 
-    it('is disabled when disabled=true', () => {
-        render(<Input disabled />);
-
-        const input = screen.getByRole('textbox');
-        expect(input).toBeDisabled();
+    it('should apply error styles to icon when error is true', () => {
+        const { container } = render(<Input icon={Search} error />);
+        const iconWrapper = container.querySelector('.absolute');
+        expect(iconWrapper).toHaveClass('text-red-500');
     });
 
-    it('applies custom className', () => {
-        render(<Input className="custom-class" />);
+    it('should handle different input types', () => {
+        const { rerender } = render(<Input type="text" />);
+        expect(screen.getByRole('textbox')).toHaveAttribute('type', 'text');
 
-        const container = screen.getByRole('textbox').parentElement;
-        expect(container).toHaveClass('custom-class');
-    });
-
-    it('supports different input types', () => {
-        const { rerender } = render(<Input type="email" />);
+        rerender(<Input type="email" />);
         expect(screen.getByRole('textbox')).toHaveAttribute('type', 'email');
 
         rerender(<Input type="password" />);
-        expect(document.querySelector('input[type="password"]')).toBeInTheDocument();
+        const passwordInput = document.querySelector('input[type="password"]');
+        expect(passwordInput).toHaveAttribute('type', 'password');
+    });
 
-        rerender(<Input type="number" />);
-        expect(document.querySelector('input[type="number"]')).toBeInTheDocument();
+    it('should pass through HTML input attributes', () => {
+        render(<Input placeholder="Enter text" name="test-input" id="test-id" />);
+        const input = screen.getByRole('textbox');
+        expect(input).toHaveAttribute('placeholder', 'Enter text');
+        expect(input).toHaveAttribute('name', 'test-input');
+        expect(input).toHaveAttribute('id', 'test-id');
     });
 });

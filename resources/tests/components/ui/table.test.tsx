@@ -51,10 +51,10 @@ describe('Table Component', () => {
         expect(screen.getByText('User 3')).toBeInTheDocument();
     });
 
-    it('supports sortable columns', async () => {
+    it('supports sortable columns with ascending sort', async () => {
         const user = userEvent.setup();
         const setFilters = vi.fn();
-        const filters = { sortBy: 'name', order: 'asc', page: 1 };
+        const filters = { sortBy: '', order: 'asc', page: 1 };
 
         render(
             <Table>
@@ -76,6 +76,39 @@ describe('Table Component', () => {
 
         expect(icons).toHaveLength(2);
 
+        if (icons && icons[0]) {
+            await user.click(icons[0]);
+            expect(setFilters).toHaveBeenCalledWith({
+                sortBy: 'name',
+                order: 'asc',
+                page: 1
+            });
+        }
+    });
+
+    it('supports sortable columns with descending sort', async () => {
+        const user = userEvent.setup();
+        const setFilters = vi.fn();
+        const filters = { sortBy: '', order: 'asc', page: 1 };
+
+        render(
+            <Table>
+                <Table.Header filters={filters} setFilters={setFilters}>
+                    <Table.HeaderCell sortable columnName="name">
+                        Name
+                    </Table.HeaderCell>
+                </Table.Header>
+                <Table.Body>
+                    <Table.Row>
+                        <Table.BodyCell>John</Table.BodyCell>
+                    </Table.Row>
+                </Table.Body>
+            </Table>
+        );
+
+        const headerCell = screen.getByText('Name').parentElement;
+        const icons = headerCell?.querySelectorAll('svg');
+
         if (icons && icons[1]) {
             await user.click(icons[1]);
             expect(setFilters).toHaveBeenCalledWith({
@@ -83,6 +116,39 @@ describe('Table Component', () => {
                 order: 'desc',
                 page: 1
             });
+        }
+    });
+
+    it('resets page to 1 when sorting', async () => {
+        const user = userEvent.setup();
+        const setFilters = vi.fn();
+        const filters = { sortBy: '', order: 'asc', page: 5 };
+
+        render(
+            <Table>
+                <Table.Header filters={filters} setFilters={setFilters}>
+                    <Table.HeaderCell sortable columnName="name">
+                        Name
+                    </Table.HeaderCell>
+                </Table.Header>
+                <Table.Body>
+                    <Table.Row>
+                        <Table.BodyCell>John</Table.BodyCell>
+                    </Table.Row>
+                </Table.Body>
+            </Table>
+        );
+
+        const headerCell = screen.getByText('Name').parentElement;
+        const icons = headerCell?.querySelectorAll('svg');
+
+        if (icons && icons[0]) {
+            await user.click(icons[0]);
+            expect(setFilters).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    page: 1
+                })
+            );
         }
     });
 
