@@ -32,7 +32,7 @@ class PersonImport
         $isMilitary = $role == 'SINDICADO' && $row[49] !== null;
 
         $data = $role == 'VICTIMA' ? [
-            "ci" => $ci,
+            "ci" => trim($ci),
             "name" => trim($row[24]),
             "sex" => Person::normalizeSex($row[25]),
             "birthday" => $birthday,
@@ -44,7 +44,7 @@ class PersonImport
             "is_anonymous" => false,
             "is_military" => false,
         ] : [
-            "ci" => $ci,
+            "ci" => trim($ci),
             "name" => trim($row[35]),
             "sex" => Person::normalizeSex($row[38]),
             "birthday" => $birthday,

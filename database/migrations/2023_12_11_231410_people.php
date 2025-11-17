@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create("people", function (Blueprint $table) {
             $table->id();
-            $table->string("ci", 20)->unique();
+            $table->string("ci", 20)->unique()->nullable();
             $table->string("photo", 255)->nullable();
             $table->string("name", 150)->nullable();
             $table->enum("sex", ['HOMBRE', 'MUJER'])->default('HOMBRE')->nullable();

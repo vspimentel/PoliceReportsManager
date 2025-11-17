@@ -10,16 +10,17 @@ class PersonImport
 {
     public static function createPerson(array $row, string $role, FELCVComplement $complement)
     {
-        $ci = $role == 'VICTIMA' ? trim($row[30]) : trim($row[45]);
+        $ci = $role == 'VICTIMA' ? $row[30] : $row[45];
         if (!$ci) return null;
-        $name = $role == 'VICTIMA' ? trim($row[26]) : trim($row[41]);
+
+        $name = $role == 'VICTIMA' ? $row[26] : $row[41];
         $isAnonymous = false;
-        if ($role == 'VICTIMA' && ($ci === 'RESERVA DE IDENTIDAD' || preg_match('/^([A-Z]\.)+$/', $name))) {
+        if ($role == 'VICTIMA' && (trim($ci) === 'RESERVA DE IDENTIDAD' || preg_match('/^([A-Z]\.)+$/', trim($name)))) {
             $ci = null;
             $isAnonymous = true;
         }
 
-        $protectionGiven = $row[52] === 'SI' || $row[52] === 'SÍ';
+        $protectionGiven = preg_match('/\bS[IÍ]\b/i', $row[52]);
 
         $pivot = $role == 'VICTIMA' ? [
             'role' => 'VICTIMA',
@@ -42,8 +43,8 @@ class PersonImport
         $isMilitary = $role == 'SINDICADO' && $row[55] !== null;
 
         $data = $role == 'VICTIMA' ? [
-            "ci" => $ci,
-            "name" => $name,
+            "ci" => $ci ? trim($ci) : null,
+            "name" => trim($name),
             "sex" => Person::normalizeSex($row[27]),
             "birthday" => $birthday,
             "nationality" => $row[31],
@@ -55,8 +56,8 @@ class PersonImport
             "is_anonymous" => $isAnonymous,
             "is_military" => false,
         ] : [
-            "ci" => $ci,
-            "name" => $name,
+            "ci" => $ci ? trim($ci) : null,
+            "name" => trim($name),
             "sex" => Person::normalizeSex($row[43]),
             "birthday" => $birthday,
             "nationality" => $row[50],

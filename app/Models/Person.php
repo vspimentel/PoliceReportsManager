@@ -30,7 +30,7 @@ class Person extends Model
     public static function validate(array $data, bool $update = false)
     {
         $rules = [
-            'ci' => 'required|string|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/|unique:people,ci' . ($update ? ",{$data['id']}" : ''),
+            'ci' => 'nullable|string|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/|unique:people,ci' . ($update ? ",{$data['id']}" : ''),
             'photo' => 'nullable|array',
             'name' => 'nullable|string|max:150',
             'sex' => 'nullable|in:HOMBRE,MUJER',
