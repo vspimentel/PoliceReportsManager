@@ -35,7 +35,7 @@ const PersonData = ({
         <>
             <div className="flex w-full gap-1">
                 <div className="border-primary-900 relative flex aspect-square w-52 items-center justify-center overflow-hidden rounded-xs border bg-gray-300">
-                    {snapshot && !snapshot.is_anonymous && (
+                    {person.pivot && !person.pivot.snapshot.is_anonymous && (
                         <div className="absolute top-3 left-1/2 z-20 w-30 -translate-x-1/2">
                             <ToggleButton type="FILTER" onChange={handleChange} defaultSelected={'true'}>
                                 <ToggleButton.Option text="Registro" value="true" />
@@ -49,10 +49,10 @@ const PersonData = ({
                         <Icon iconNode={User2Icon} className="h-35 w-35 text-gray-600" strokeWidth={1.5} />
                     )}
                 </div>
-                <div className="flex flex-1 flex-col gap-2">
+                <div className="flex flex-1 flex-col gap-2 min-w-0">
                     <Field>
                         <Field.Label className="w-1/4">Nombre</Field.Label>
-                        <Field.Value className={cn('w-3/4 uppercase', (snapshot ? snapshot.is_anonymous : person.is_anonymous) && 'text-gray-500')}>
+                        <Field.Value className={cn('w-3/4 truncate uppercase', (snapshot ? snapshot.is_anonymous : person.is_anonymous) && 'text-gray-500')}>
                             {(snapshot ? snapshot.is_anonymous : person.is_anonymous) ? '(ANÓNIMO)' : person.name}
                         </Field.Value>
                     </Field>
@@ -60,7 +60,7 @@ const PersonData = ({
                         <Field>
                             <Field.Label className="w-1/2">Cédula de identidad</Field.Label>
                             <Field.Value
-                                className={cn('w-1/2 uppercase', (snapshot ? snapshot.is_anonymous : person.is_anonymous) && 'text-gray-500')}
+                                className={cn('w-1/2 truncate uppercase', (snapshot ? snapshot.is_anonymous : person.is_anonymous) && 'text-gray-500')}
                             >
                                 {(snapshot ? snapshot.is_anonymous : person.is_anonymous) ? '(ANÓNIMO)' : person.ci}
                             </Field.Value>
@@ -127,7 +127,7 @@ const PersonData = ({
                         </div>
                         <Field>
                             <Field.Label className="w-1/4">Unidad</Field.Label>
-                            <Field.Value className="w-3/4 uppercase">{snapshot ? snapshot.military_unit : person.military_unit}</Field.Value>
+                            <Field.Value className="w-3/4 truncate uppercase">{snapshot ? snapshot.military_unit : person.military_unit}</Field.Value>
                         </Field>
                     </div>
                 </>
