@@ -10,13 +10,12 @@ class PersonImport
 {
     public static function createPerson(array $row, string $role, FELCVComplement $complement)
     {
-        $ci = $role == 'VICTIMA' ? $row[30] : $row[45];
+        $ci = $role == 'VICTIMA' ? trim($row[30]) : trim($row[45]);
+        $name = $role == 'VICTIMA' ? trim($row[26]) : trim($row[41]);
         $isAnonymous = false;
-        if ($role == 'VICTIMA' && $ci === 'RESERVA DE IDENTIDAD') {
+        if ($role == 'VICTIMA' && ($ci === 'RESERVA DE IDENTIDAD' || preg_match('/^([A-Z]\.)+$/', $name))) {
             $ci = null;
             $isAnonymous = true;
-        } else if (!$ci) {
-            return null;
         }
 
         $protectionGiven = $row[52] === 'SI' || $row[52] === 'SÍ';
@@ -43,7 +42,7 @@ class PersonImport
 
         $data = $role == 'VICTIMA' ? [
             "ci" => $ci,
-            "name" => $row[26],
+            "name" => $name,
             "sex" => Person::normalizeSex($row[27]),
             "birthday" => $birthday,
             "nationality" => $row[31],
@@ -56,7 +55,7 @@ class PersonImport
             "is_military" => false,
         ] : [
             "ci" => $ci,
-            "name" => $row[41],
+            "name" => $name,
             "sex" => Person::normalizeSex($row[43]),
             "birthday" => $birthday,
             "nationality" => $row[50],
@@ -72,7 +71,7 @@ class PersonImport
             "military_unit" => $isMilitary ? $row[57] : null,
         ];
 
-        $person = Person::updateOrCreate(['ci' => $ci], $data);
+        $person = $ci !== null ? Person::updateOrCreate(['ci' => $ci], $data) : Person::create($data);
         $complement->people()->attach($person->id, $pivot);
         $pivot = $complement->people()->wherePivot('person_id', $person->id)->first()->pivot;
         $pivot->snapshot()->create($data);

@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -37,10 +38,31 @@ return new class extends Migration
             $table->boolean("deleted")->default(false);
             $table->timestamps();
         });
+
+        DB::unprepared("
+            CREATE OR REPLACE FUNCTION delete_complement_function()
+            RETURNS TRIGGER AS $$
+            BEGIN
+                IF OLD.complement_type = 'App\\Models\\FELCCComplement' THEN
+                    DELETE FROM felcc_complements WHERE id = OLD.complement_id;
+                ELSIF OLD.complement_type = 'App\\Models\\FELCVComplement' THEN
+                    DELETE FROM felcv_complements WHERE id = OLD.complement_id;
+                END IF;
+                RETURN OLD;
+            END;
+            $$ LANGUAGE plpgsql;
+
+            CREATE TRIGGER delete_complement
+            AFTER DELETE ON reports
+            FOR EACH ROW
+            EXECUTE FUNCTION delete_complement_function();
+        ");
     }
 
     public function down(): void
     {
+        DB::unprepared("DROP TRIGGER IF EXISTS delete_complement ON reports");
+        DB::unprepared("DROP FUNCTION IF EXISTS delete_complement_function()");
         Schema::dropIfExists("reports");
     }
 };

@@ -11,7 +11,6 @@ class PersonImport
     public static function createPerson(array $row, string $role, FELCCComplement $complement)
     {
         $ci = $role == 'VICTIMA' ? $row[28] : $row[41];
-        if (!$ci) return null;
 
         $pivot = $role == 'VICTIMA' ? [
             'role' => 'VICTIMA',
@@ -33,7 +32,7 @@ class PersonImport
 
         $data = $role == 'VICTIMA' ? [
             "ci" => $ci,
-            "name" => $row[24],
+            "name" => trim($row[24]),
             "sex" => Person::normalizeSex($row[25]),
             "birthday" => $birthday,
             "nationality" => $row[29],
@@ -45,7 +44,7 @@ class PersonImport
             "is_military" => false,
         ] : [
             "ci" => $ci,
-            "name" => $row[35],
+            "name" => trim($row[35]),
             "sex" => Person::normalizeSex($row[38]),
             "birthday" => $birthday,
             "nationality" => $row[42],
@@ -60,7 +59,7 @@ class PersonImport
             "military_unit" => $isMilitary ? $row[51] : null,
         ];
 
-        $person = Person::updateOrCreate(['ci' => $ci], $data);
+        $person = $ci !== null ? Person::updateOrCreate(['ci' => $ci], $data) : Person::create($data);
         $complement->people()->attach($person->id, $pivot);
         $pivot = $complement->people()->wherePivot('person_id', $person->id)->first()->pivot;
         $pivot->snapshot()->create($data);

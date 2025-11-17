@@ -18,6 +18,11 @@ class FELCVReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
     private $people = [];
     private $logs = [];
 
+    public function __construct()
+    {
+        ini_set('max_execution_time', 0);
+    }
+
     public function chunkSize(): int
     {
         return 2000;
