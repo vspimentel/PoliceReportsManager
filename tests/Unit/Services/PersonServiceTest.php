@@ -112,6 +112,7 @@ class PersonServiceTest extends TestCase
 
         $data = collect([
             'id' => $person->id,
+            'ci' => $person->ci,
             'name' => 'Updated Name',
             'sex' => 'MUJER',
         ]);
@@ -135,6 +136,7 @@ class PersonServiceTest extends TestCase
 
         $data = collect([
             'id' => $person->id,
+            'ci' => $person->ci,
             'photo' => $photo,
         ]);
 

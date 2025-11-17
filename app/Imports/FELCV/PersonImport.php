@@ -11,6 +11,7 @@ class PersonImport
     public static function createPerson(array $row, string $role, FELCVComplement $complement)
     {
         $ci = $role == 'VICTIMA' ? trim($row[30]) : trim($row[45]);
+        if (!$ci) return null;
         $name = $role == 'VICTIMA' ? trim($row[26]) : trim($row[41]);
         $isAnonymous = false;
         if ($role == 'VICTIMA' && ($ci === 'RESERVA DE IDENTIDAD' || preg_match('/^([A-Z]\.)+$/', $name))) {

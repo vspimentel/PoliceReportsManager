@@ -11,6 +11,7 @@ class PersonImport
     public static function createPerson(array $row, string $role, FELCCComplement $complement)
     {
         $ci = $role == 'VICTIMA' ? $row[28] : $row[41];
+        if (!$ci) return null;
 
         $pivot = $role == 'VICTIMA' ? [
             'role' => 'VICTIMA',

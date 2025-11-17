@@ -113,15 +113,15 @@ class PersonTest extends TestCase
     #[Test]
     public function it_validates_sex_enum_values()
     {
-        $validData = ['sex' => 'HOMBRE'];
+        $validData = ['sex' => 'HOMBRE', 'ci' => '12345678'];
         $validated = Person::validate($validData);
         $this->assertEquals('HOMBRE', $validated['sex']);
 
-        $validData = ['sex' => 'MUJER'];
+        $validData = ['sex' => 'MUJER', 'ci' => '12345678'];
         $validated = Person::validate($validData);
         $this->assertEquals('MUJER', $validated['sex']);
 
-        $invalidData = ['sex' => 'INVALIDO'];
+        $invalidData = ['sex' => 'INVALIDO', 'ci' => '12345678'];
 
         $this->expectException(ValidationException::class);
         Person::validate($invalidData);
@@ -133,11 +133,11 @@ class PersonTest extends TestCase
         $validStatuses = ['SOLTERO', 'CASADO', 'VIUDO', 'DIVORCIADO'];
 
         foreach ($validStatuses as $status) {
-            $validated = Person::validate(['civil_status' => $status]);
+            $validated = Person::validate(['civil_status' => $status, 'ci' => '12345678']);
             $this->assertEquals($status, $validated['civil_status']);
         }
 
-        $invalidData = ['civil_status' => 'INVALIDO'];
+        $invalidData = ['civil_status' => 'INVALIDO', 'ci' => '12345678'];
 
         $this->expectException(ValidationException::class);
         Person::validate($invalidData);
@@ -154,12 +154,11 @@ class PersonTest extends TestCase
         ];
 
         foreach ($validBranches as $branch) {
-            $validated = Person::validate(['military_branch' => $branch]);
+            $validated = Person::validate(['military_branch' => $branch, 'ci' => '12345678']);
             $this->assertEquals($branch, $validated['military_branch']);
         }
 
-        $invalidData = ['military_branch' => 'INVALIDO'];
-
+        $invalidData = ['military_branch' => 'INVALIDO', 'ci' => '12345678'];
         $this->expectException(ValidationException::class);
         Person::validate($invalidData);
     }
@@ -180,12 +179,11 @@ class PersonTest extends TestCase
     #[Test]
     public function it_validates_birthday_is_a_date()
     {
-        $validData = ['birthday' => '1990-05-15'];
+        $validData = ['birthday' => '1990-05-15', 'ci' => '12345678'];
         $validated = Person::validate($validData);
         $this->assertEquals('1990-05-15', $validated['birthday']);
 
-        $invalidData = ['birthday' => 'not-a-date'];
-
+        $invalidData = ['birthday' => 'not-a-date', 'ci' => '12345678'];
         $this->expectException(ValidationException::class);
         Person::validate($invalidData);
     }
@@ -194,6 +192,7 @@ class PersonTest extends TestCase
     public function it_validates_boolean_fields()
     {
         $data = [
+            'ci' => '12345678',
             'is_disabled' => true,
             'is_anonymous' => false,
             'is_military' => true,
@@ -210,7 +209,7 @@ class PersonTest extends TestCase
     public function it_allows_nullable_fields()
     {
         $data = [
-            'ci' => null,
+            'ci' => '12345678',
             'photo' => null,
             'name' => null,
             'birthday' => null,
@@ -218,9 +217,9 @@ class PersonTest extends TestCase
 
         $validated = Person::validate($data);
 
-        $this->assertNull($validated['ci'] ?? null);
         $this->assertNull($validated['photo'] ?? null);
         $this->assertNull($validated['name'] ?? null);
+        $this->assertNull($validated['birthday'] ?? null);
     }
 
     #[Test]

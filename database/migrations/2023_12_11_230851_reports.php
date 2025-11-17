@@ -39,7 +39,8 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        DB::unprepared("
+        if (DB::getDriverName() === 'pgsql') {
+            DB::unprepared("
             CREATE OR REPLACE FUNCTION delete_complement_function()
             RETURNS TRIGGER AS $$
             BEGIN
@@ -57,12 +58,15 @@ return new class extends Migration
             FOR EACH ROW
             EXECUTE FUNCTION delete_complement_function();
         ");
+        }
     }
 
     public function down(): void
     {
-        DB::unprepared("DROP TRIGGER IF EXISTS delete_complement ON reports");
-        DB::unprepared("DROP FUNCTION IF EXISTS delete_complement_function()");
+        if (DB::getDriverName() === 'pgsql') {
+            DB::unprepared("DROP TRIGGER IF EXISTS delete_complement ON reports");
+            DB::unprepared("DROP FUNCTION IF EXISTS delete_complement_function()");
+        }
         Schema::dropIfExists("reports");
     }
 };
