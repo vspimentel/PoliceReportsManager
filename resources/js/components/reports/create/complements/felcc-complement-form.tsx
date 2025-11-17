@@ -5,14 +5,14 @@ import Section from '@/components/ui/section';
 import { useReportContext } from '@/lib/hooks/use-report-context';
 import { extractValueFromEvent } from '@/lib/utils/common';
 import { getFELCCPropertyForm } from '@/lib/utils/typing-additional';
-import { FELCCComplementForm } from '@/types/modules/reports/complements';
+import type { FELCCComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { SetDataAction, usePage } from '@inertiajs/react';
 import { PlusCircleIcon } from 'lucide-react';
 import { useCallback } from 'react';
 import PropertyFELCCForm from '../additional-forms/felcc-property-form';
 
-const ComplementFELCCForm = () => {
+const FELCCComplementForm = () => {
     const errors = usePage().props.errors as Record<string, string>;
 
     const { report, setReport } = useReportContext() as {
@@ -144,4 +144,4 @@ const ComplementFELCCForm = () => {
     );
 };
 
-export default ComplementFELCCForm;
+export default FELCCComplementForm;

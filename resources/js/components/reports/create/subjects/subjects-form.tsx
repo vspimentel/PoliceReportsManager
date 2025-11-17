@@ -1,6 +1,6 @@
 import { useReportContext } from '@/lib/hooks/use-report-context';
-import FELCCSubjectsForm from './felcc-subjects';
-import FELCVSubjectsForm from './felcv-subjects';
+import FELCCSubjectsForm from './felcc-subjects-form';
+import FELCVSubjectsForm from './felcv-subjects-form';
 
 const SubjectsForm = () => {
     const { report } = useReportContext();

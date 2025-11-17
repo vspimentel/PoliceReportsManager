@@ -1,13 +1,13 @@
 import { useReportContext } from '@/lib/hooks/use-report-context';
-import ComplementFELCCForm from './complement-felcc-form';
-import ComplementFELCVForm from './complement-felcv-form';
+import FELCVComplementForm from './felcv-complement-form';
+import FELCCComplementForm from './felcc-complement-form';
 
 const ComplementForm = () => {
     const { report } = useReportContext();
     return (
         <>
-            {report.report_unit === 'felcc' && <ComplementFELCCForm />}
-            {report.report_unit === 'felcv' && <ComplementFELCVForm />}
+            {report.report_unit === 'felcc' && <FELCCComplementForm />}
+            {report.report_unit === 'felcv' && <FELCVComplementForm />}
         </>
     );
 };

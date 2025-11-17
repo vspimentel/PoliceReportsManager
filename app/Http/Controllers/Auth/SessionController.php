@@ -6,7 +6,6 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Services\UserService;
 use App\Utils\User\UpdateUtils as UserUpdate;
 use Exception;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

@@ -1,8 +1,8 @@
 import Field from '@/components/ui/field';
 import { Person } from '@/types/modules/people/people';
-import { FELCVPivot } from '@/types/modules/people/pivots';
+import { FELCCPivot } from '@/types/modules/people/pivots';
 
-const PivotFELCVData = ({ person }: { person: Person<FELCVPivot> }) => {
+const FELCCPivotData = ({ person }: { person: Person<FELCCPivot> }) => {
     const snapshot = person.pivot.snapshot;
     return (
         <>
@@ -26,8 +26,8 @@ const PivotFELCVData = ({ person }: { person: Person<FELCVPivot> }) => {
                             </Field.Value>
                         </Field>
                         <Field>
-                            <Field.Label className="w-1/2">Días de impedimento</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{person.pivot.days_off} DÍAS</Field.Value>
+                            <Field.Label className="w-1/2">{''}</Field.Label>
+                            <Field.Value className="w-1/2 uppercase">{''}</Field.Value>
                         </Field>
                     </div>
                 </>
@@ -46,22 +46,12 @@ const PivotFELCVData = ({ person }: { person: Person<FELCVPivot> }) => {
                     </div>
                     <div className="grid grid-cols-2 gap-1">
                         <Field>
-                            <Field.Label className="w-1/2">Causa de la agresión</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{person.pivot.cause}</Field.Value>
+                            <Field.Label className="w-1/2">Alias</Field.Label>
+                            <Field.Value className="w-1/2 uppercase">{person.pivot.alias}</Field.Value>
                         </Field>
                         <Field>
-                            <Field.Label className="w-1/2">Instrumento usado</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{person.pivot.instrument}</Field.Value>
-                        </Field>
-                    </div>
-                    <div className="grid grid-cols-2 gap-1">
-                        <Field>
-                            <Field.Label className="w-1/2">Protección otorgada</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{person.pivot.protection_given ? 'SÍ' : 'NO'}</Field.Value>
-                        </Field>
-                        <Field>
-                            <Field.Label className="w-1/2">{''}</Field.Label>
-                            <Field.Value className="w-1/2 uppercase">{''}</Field.Value>
+                            <Field.Label className="w-1/2">Modus operandi</Field.Label>
+                            <Field.Value className="w-1/2 uppercase">{person.pivot.modus_operandi}</Field.Value>
                         </Field>
                     </div>
                 </>
@@ -70,4 +60,4 @@ const PivotFELCVData = ({ person }: { person: Person<FELCVPivot> }) => {
     );
 };
 
-export default PivotFELCVData;
+export default FELCCPivotData;

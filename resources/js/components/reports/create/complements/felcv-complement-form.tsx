@@ -4,12 +4,12 @@ import Section from '@/components/ui/section';
 import ToggleButton from '@/components/ui/toggle-button';
 import { useReportContext } from '@/lib/hooks/use-report-context';
 import { extractValueFromEvent } from '@/lib/utils/common';
-import { FELCVComplementForm } from '@/types/modules/reports/complements';
+import type { FELCVComplementForm } from '@/types/modules/reports/complements';
 import { ReportForm } from '@/types/modules/reports/reports';
 import { SetDataAction, usePage } from '@inertiajs/react';
 import { useCallback } from 'react';
 
-const ComplementFELCVForm = () => {
+const FELCVComplementForm = () => {
     const errors = usePage().props.errors as Record<string, string>;
 
     const { report, setReport } = useReportContext() as {
@@ -110,4 +110,4 @@ const ComplementFELCVForm = () => {
     );
 };
 
-export default ComplementFELCVForm;
+export default FELCVComplementForm;
