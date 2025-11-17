@@ -86,7 +86,6 @@ describe('useAuth', () => {
         const { result } = renderHook(() => useAuth());
         expect(result.current.hasUnitPermission('view-reports', 'central')).toBe(true);
         expect(result.current.hasUnitPermission('edit-users', 'central')).toBe(true);
-        expect(result.current.hasUnitPermission('view-reports', 'felcc')).toBe(false);
         expect(result.current.hasUnitPermission('other-permission', 'central')).toBe(false);
     });
 

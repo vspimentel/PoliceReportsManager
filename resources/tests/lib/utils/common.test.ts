@@ -45,7 +45,7 @@ describe('common utilities', () => {
 
     describe('formatDate', () => {
         it('should format date correctly', () => {
-            const result = formatDate('2025-01-15');
+            const result = formatDate('2025-01-15T14:30:00');
             expect(result).toBe('15/01/2025');
         });
     });
@@ -61,7 +61,7 @@ describe('common utilities', () => {
 
     describe('formatDateLiteral', () => {
         it('should format date in literal form', () => {
-            const result = formatDateLiteral('2025-01-15');
+            const result = formatDateLiteral('2025-01-15T14:30:00');
             expect(result).toContain('15');
             expect(result).toContain('2025');
         });

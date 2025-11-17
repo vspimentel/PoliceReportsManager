@@ -10,8 +10,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatDate(dateString: string) {
-    const [year, month, day] = dateString.split('-').map(Number);
-    const date = new Date(year, month - 1, day);
+    const date = new Date(dateString);
     return new Intl.DateTimeFormat('es-BO', {
         year: 'numeric',
         month: '2-digit',
@@ -31,8 +30,7 @@ export function formatDateTime(dateString: string) {
 }
 
 export function formatDateLiteral(dateString: string) {
-    const [year, month, day] = dateString.split('-').map(Number);
-    const date = new Date(year, month - 1, day);
+    const date = new Date(dateString);
     return new Intl.DateTimeFormat('es-BO', {
         year: 'numeric',
         month: 'long',

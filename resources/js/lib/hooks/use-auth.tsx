@@ -35,7 +35,7 @@ export function useAuth() {
 
     const hasUnitPermission = (permission: string, unit: string) => {
         if (!user) return false;
-
+        if (allPermissions().some((p) => p.name === permission && p.unit === 'central')) return true;
         return allPermissions().some((p) => p.name === permission && p.unit === unit);
     };
 
