@@ -35,7 +35,7 @@ const PersonData = ({
         <>
             <div className="flex w-full gap-1">
                 <div className="border-primary-900 relative flex aspect-square w-52 items-center justify-center overflow-hidden rounded-xs border bg-gray-300">
-                    {person.pivot && (
+                    {snapshot && !snapshot.is_anonymous && (
                         <div className="absolute top-3 left-1/2 z-20 w-30 -translate-x-1/2">
                             <ToggleButton type="FILTER" onChange={handleChange} defaultSelected={'true'}>
                                 <ToggleButton.Option text="Registro" value="true" />
