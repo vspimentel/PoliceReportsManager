@@ -64,7 +64,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '55' => 'nullable|string|max:100', // Instrument
 
             // Victim fields
-            '28' => 'nullable|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Victim CI
+            '28' => 'required|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Victim CI
             '24' => 'nullable|string|regex:/^[^,-]*(?!\s+[Yy]\s+)[^,-]*$/|max:150', // Victim name
             '25' => 'nullable|string|max:20', // Victim sex
             '27' => 'nullable|numeric|between:0,110', // Age of victim
@@ -76,7 +76,7 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '34' => 'nullable|string|max:50', // Victim relation with the syndicated
 
             // Syndicated fields
-            '41' => 'nullable|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Syndicated CI
+            '41' => 'required|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Syndicated CI
             '35' => 'nullable|string|regex:/^[^,-]*(?!\s+[Yy]\s+)[^,-]*$/|max:150', // Syndicated name
             '38' => 'nullable|string|max:20', // Syndicated sex
             '40' => 'nullable|numeric|between:0,110', // Age of syndicated

@@ -69,7 +69,7 @@ class FELCVReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '26' => 'nullable|string|regex:/^[^,-]*(?!\s+[Yy]\s+)[^,-]*$/|max:150', // Victim name
             '27' => 'nullable|string|max:20', // Victim sex
             '29' => 'nullable|numeric|between:0,110', // Age of victim
-            '30' => ['nullable', 'max:50', 'regex:/^(\d{7,8}(-[A-Z]{2})?|RESERVA DE IDENTIDAD)$/i'], // Victim CI
+            '30' => ['required', 'max:50', 'regex:/^(\d{7,8}(-[A-Z]{2})?|RESERVA DE IDENTIDAD)$/i'], // Victim CI
             '31' => 'nullable|string|max:50', // Victim nationality
             '32' => 'nullable|string|max:50', // Victim civil status
             '33' => 'nullable|string|max:50', // Victim occupation
@@ -83,7 +83,7 @@ class FELCVReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
             '41' => 'nullable|string|regex:/^[^,-]*(?!\s+[Yy]\s+)[^,-]*$/|max:150', // Syndicated name
             '43' => 'nullable|string|max:20', // Syndicated sex
             '42' => 'nullable|numeric|between:0,110', // Age of syndicated
-            '45' => 'nullable|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Syndicated CI
+            '45' => 'required|max:20|regex:/^\d{7,8}(-[A-Z]{2})?$/', // Syndicated CI
             '46' => 'nullable|string|max:50', // Syndicated civil status
             '47' => 'nullable|string|max:50', // Syndicated occupation
             '48' => 'nullable|string|max:50', // Syndicated education
