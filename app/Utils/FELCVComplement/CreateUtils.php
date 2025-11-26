@@ -35,7 +35,7 @@ class CreateUtils
                 ->where('person_id', $person->id)
                 ->where('felcv_complement_id', $complement->id)
                 ->first();
-            $pivot->snapshot()->create($person->toArray());
+            $pivot->snapshot()->create(['number' => $person->snapshots, ...$person->toArray()]);
         } catch (Exception $e) {
             throw $e;
         }

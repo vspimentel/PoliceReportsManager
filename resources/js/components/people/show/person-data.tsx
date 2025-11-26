@@ -20,12 +20,14 @@ const PersonData = ({
     showMilitaryData?: boolean;
     report?: Report<AnyComplement>;
 }) => {
-    const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleShowSnapshot = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const { value } = e.target;
         setShowSnapshot(value === 'true');
     }, []);
 
     const [showSnapshot, setShowSnapshot] = useState<boolean>(true);
+
+    const isLastRegister = person.pivot && person.snapshots === person.pivot.snapshot.number;
 
     const snapshot = useMemo(() => {
         return person.pivot && showSnapshot ? person.pivot.snapshot : null;
@@ -35,9 +37,9 @@ const PersonData = ({
         <>
             <div className="flex w-full gap-1">
                 <div className="border-primary-900 relative flex aspect-square w-52 items-center justify-center overflow-hidden rounded-xs border bg-gray-300">
-                    {person.pivot && !person.pivot.snapshot.is_anonymous && (
-                        <div className="absolute top-3 left-1/2 z-20 w-30 -translate-x-1/2">
-                            <ToggleButton type="FILTER" onChange={handleChange} defaultSelected={'true'}>
+                    {person.pivot && !isLastRegister && !person.pivot.snapshot.is_anonymous && (
+                        <div className="absolute top-3 left-1/2 z-10 w-30 -translate-x-1/2">
+                            <ToggleButton type="FILTER" onChange={handleShowSnapshot} defaultSelected={'true'}>
                                 <ToggleButton.Option text="Registro" value="true" />
                                 <ToggleButton.Option text="Actual" value="false" />
                             </ToggleButton>

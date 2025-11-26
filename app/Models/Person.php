@@ -25,6 +25,7 @@ class Person extends Model
         "grade",
         "military_branch",
         "military_unit",
+        "snapshots",
     ];
 
     public static function validate(array $data, bool $update = false)

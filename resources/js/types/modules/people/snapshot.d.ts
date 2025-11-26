@@ -1,4 +1,5 @@
 export type Snapshot = {
+    number: number;
     birthday: string;
     ci: string;
     name: string;

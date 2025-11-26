@@ -26,6 +26,7 @@ return new class extends Migration
             $table->string("grade", 100)->nullable();
             $table->enum("military_branch", ['EJÉRCITO', 'FUERZA AÉREA', 'ARMADA BOLIVIANA', 'POLICÍA BOLIVIANA'])->nullable();
             $table->string("military_unit", 100)->nullable();
+            $table->integer("snapshots")->default(0);
             $table->timestamps();
         });
     }

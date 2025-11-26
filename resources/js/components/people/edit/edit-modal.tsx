@@ -248,7 +248,13 @@ const EditModal = ({
                             </InputLabel>
                             <InputLabel>
                                 <InputLabel.Label htmlFor="occupation">Ocupación</InputLabel.Label>
-                                <InputAutocomplete route="people" name="occupation" error={!!errors[`occupation`]} value={person.occupation} />
+                                <InputAutocomplete
+                                    route="people"
+                                    name="occupation"
+                                    onChange={handleChange}
+                                    error={!!errors[`occupation`]}
+                                    value={person.occupation}
+                                />
                             </InputLabel>
                             <InputLabel>
                                 <InputLabel.Label htmlFor="is_military">Militar/Policía</InputLabel.Label>
@@ -270,7 +276,13 @@ const EditModal = ({
                     </InputLabel>
                     <InputLabel>
                         <InputLabel.Label htmlFor="disability">Discapacidad</InputLabel.Label>
-                        <InputAutocomplete route="people" name="disability" error={!!errors[`disability`]} value={person.disability} />
+                        <InputAutocomplete
+                            route="people"
+                            name="disability"
+                            onChange={handleChange}
+                            error={!!errors[`disability`]}
+                            value={person.disability}
+                        />
                     </InputLabel>
                     <InputLabel>
                         <InputLabel.Label htmlFor="is_anonymous">Anónimo</InputLabel.Label>

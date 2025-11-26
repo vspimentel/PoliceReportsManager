@@ -57,9 +57,6 @@ const ImportModal = ({ show, onClose, file, setFile, unit }: ImportModalProps) =
     const handleClose = () => {
         if (onSubmitFile.isPending) return;
         setFile(null);
-        setImportErrors([]);
-        setImported(-1);
-        setShowErrors(100);
         onClose();
     };
 

@@ -74,9 +74,10 @@ class PersonImport
         ];
 
         $person = $ci !== null ? Person::updateOrCreate(['ci' => $ci], $data) : Person::create($data);
+        $person->increment('snapshots');
         $complement->people()->attach($person->id, $pivot);
         $pivot = $complement->people()->wherePivot('person_id', $person->id)->first()->pivot;
-        $pivot->snapshot()->create($data);
+        $pivot->snapshot()->create(['number' => $person->snapshots, ...$data]);
         return $person;
     }
 }

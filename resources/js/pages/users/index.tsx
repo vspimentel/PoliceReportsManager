@@ -254,7 +254,7 @@ export default function Index({ users, filters }: { users: UsersResponse; filter
                     <Pagination data={users} />
                 </div>
             </AppLayout.Content>
-            <CreateModal show={showCreate} onClose={handleCloseCreate} errors={errors} />
+            {showCreate && <CreateModal show={showCreate} onClose={handleCloseCreate} errors={errors} />}
         </AppLayout>
     );
 }

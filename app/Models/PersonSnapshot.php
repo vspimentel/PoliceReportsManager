@@ -9,6 +9,7 @@ class PersonSnapshot extends Model
 {
     use HasFactory;
     protected $fillable = [
+        "number",
         "ci",
         "name",
         "sex",

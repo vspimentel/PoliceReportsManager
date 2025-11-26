@@ -91,6 +91,7 @@ class PersonService
         try {
             $data = Person::validate($data->all());
             $person = Person::create($data->except("photo")->toArray());
+            $person->increment('snapshots');
             $data->get('photo') && PersonCreate::savePhoto($person, $data->get("photo"));
             return $person;
         } catch (ValidationException $e) {
@@ -106,6 +107,7 @@ class PersonService
             $data = Person::validate($data->all(), true);
             $oldPhoto = $person->photo;
             $person->update($data->except("photo")->toArray());
+            $person->increment('snapshots');
             PersonUpdate::updatePhoto($person, $data->get("photo"), $oldPhoto);
             $person->touch();
             return $person;

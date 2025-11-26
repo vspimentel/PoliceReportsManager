@@ -274,8 +274,8 @@ export default function Show({ user }: { user: User }) {
                         </CanDo>
                     </div>
                 </AppLayout.Content>
-                <EditModal show={showEdit} onClose={handleCloseEdit} _user={user} errors={errors} />
-                <TemporaryPermissionModal show={showTempPermission} onClose={handleCloseTempPermission} user={user} />
+                {showEdit && <EditModal show={showEdit} onClose={handleCloseEdit} _user={user} errors={errors} />}
+                {showTempPermission && <TemporaryPermissionModal show={showTempPermission} onClose={handleCloseTempPermission} user={user} />}
             </AppLayout>
         </>
     );

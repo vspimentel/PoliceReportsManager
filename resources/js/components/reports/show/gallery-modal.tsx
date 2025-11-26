@@ -13,8 +13,12 @@ type GalleryModalProps = {
 };
 
 const GalleryModal = ({ show, onClose, images, currentImage, onImageChange }: GalleryModalProps) => {
+    const handleClose = () => {
+        onClose();
+    };
+
     return (
-        <Modal show={show} onClose={onClose} maxWidth="md">
+        <Modal show={show} onClose={handleClose} maxWidth="md">
             <DownloadButton
                 filepath={`${DB_IMAGE_PATH}/${images[currentImage].filename}`}
                 className="border-primary-700 text-primary-700 absolute top-3 left-4 z-20 border bg-white px-2 py-1"

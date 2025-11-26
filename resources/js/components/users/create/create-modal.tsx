@@ -143,18 +143,6 @@ const CreateModal = ({ show, onClose, errors }: { show: boolean; onClose: () => 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, noClick: true });
 
     const handleClose = () => {
-        setData({
-            name: '',
-            email: '',
-            photo: null,
-            phone: '',
-            ci: '',
-            rank: '',
-            unit: 'Central',
-            role: 'Operador',
-            permissions: [],
-        } as UserForm);
-        setPhotoPreview(null);
         onClose();
     };
 

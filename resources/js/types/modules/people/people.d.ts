@@ -22,10 +22,11 @@ export type Person<T> = {
     nationality: string;
     occupation: string;
     photo: string;
-    pivot: T;
     sex: string;
+    snapshots: number;
     created_at: string;
     updated_at: string;
+    pivot: T;
     reports: Report<AnyComplement>[];
     units: PersonUnit[];
 };

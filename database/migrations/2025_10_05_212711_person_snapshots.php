@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('person_snapshots', function (Blueprint $table) {
             $table->id();
             $table->morphs('complement_person');
+            $table->integer("number");
             $table->string("ci", 20)->nullable();
             $table->string("photo", 255)->nullable();
             $table->string("name", 150)->nullable();

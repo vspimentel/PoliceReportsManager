@@ -503,7 +503,7 @@ export default function Create({ unit }: { unit: string }) {
                         </div>
                     </ReportContextProvider>
                 </AppLayout.Content>
-                <ImportModal show={showImport} onClose={handleCloseImport} file={file} setFile={setFile} unit={unit} />
+                {showImport && <ImportModal show={showImport} onClose={handleCloseImport} file={file} setFile={setFile} unit={unit} />}
             </AppLayout>
         </>
     );

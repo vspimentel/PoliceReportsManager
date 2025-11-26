@@ -240,7 +240,7 @@ export default function Show({ person }: { person: Person<AnyPivot> }) {
                         )}
                     </div>
                 </AppLayout.Content>
-                <EditModal show={showEdit} onClose={handleCloseEdit} _person={person} errors={errors} />
+                {showEdit && <EditModal show={showEdit} onClose={handleCloseEdit} _person={person} errors={errors} />}
             </AppLayout>
         </>
     );

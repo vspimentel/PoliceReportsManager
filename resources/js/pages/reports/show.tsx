@@ -312,7 +312,7 @@ export default function Show({ report }: { report: Report<AnyComplement> }) {
                         </Section>
                     </div>
                 </AppLayout.Content>
-                {report.images.length > 0 && (
+                {report.images.length > 0 && showGallery && (
                     <GalleryModal
                         show={showGallery}
                         onClose={handleCloseGallery}
