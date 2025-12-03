@@ -2,6 +2,7 @@
 
 namespace App\Imports\FELCV;
 
+use DateTime;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\OnEachRow;
 use Maatwebsite\Excel\Concerns\SkipsOnFailure;
@@ -10,7 +11,7 @@ use Maatwebsite\Excel\Concerns\WithStartRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 use Maatwebsite\Excel\Row;
 use Maatwebsite\Excel\Validators\Failure;
-
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 
 class FELCVReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, WithValidation, WithChunkReading
 {
@@ -35,11 +36,14 @@ class FELCVReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
 
     public function rules(): array
     {
+        $today = Date::dateTimeToExcel(new DateTime('today'));
+
+
         return [
             // Report fields
             '2' => 'required|unique:reports,report_code', // Report code
-            '5' => 'required|numeric', // Report date
-            '6' => 'required|numeric', // Event date
+            '5' => 'required|numeric|before_or_equal:' . $today, // Report date
+            '6' => 'required|numeric|before_or_equal:' . $today, // Event date
             '7' => 'nullable|numeric', // Event time
             '8' => 'required|string|max:70', // Department
             '9' => 'required|string|max:70', // Province

@@ -2,6 +2,7 @@
 
 namespace App\Imports\FELCC;
 
+use DateTime;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\OnEachRow;
 use Maatwebsite\Excel\Concerns\SkipsOnFailure;
@@ -10,6 +11,7 @@ use Maatwebsite\Excel\Concerns\WithStartRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 use Maatwebsite\Excel\Row;
 use Maatwebsite\Excel\Validators\Failure;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Throwable;
 
 class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, WithValidation, WithChunkReading
@@ -34,11 +36,13 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
 
     public function rules(): array
     {
+        $today = Date::dateTimeToExcel(new DateTime('today'));
+
         return [
             // Report fields
             '2' => 'required|unique:reports,report_code', // Report code
-            '5' => 'required|numeric', // Report date
-            '6' => 'required|numeric', // Event date
+            '5' => 'required|numeric|max:' . $today, // Report date
+            '6' => 'required|numeric|max:' . $today, // Event date
             '7' => 'nullable|numeric', // Event time
             '8' => 'required|string|max:70', // Department
             '9' => 'required|string|max:70', // Province
@@ -104,6 +108,8 @@ class FELCCReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
     {
         return [
             '2.unique' => 'El código de denuncias ya fue registrado en el sistema.',
+            '5.max' => 'La fecha de denuncia no puede ser una fecha futura.',
+            '6.max' => 'La fecha del hecho no puede ser una fecha futura.',
             '15.regex' => 'Las coordenadas no se encuentran en el formato correcto (lng,lat).',
             '27.numeric' => 'La edad de la víctima debe estar entre 0 y 110 años.',
             '40.numeric' => 'La edad del sindicado debe estar entre 0 y 110 años.',

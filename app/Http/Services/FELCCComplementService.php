@@ -18,8 +18,12 @@ class FELCCComplementService
         $fields = $request->get('fields');
         $search = $request->get('search');
 
+        $fields = array_map(function ($field) {
+            return "TRIM($field) as $field";
+        }, $fields);
+
         $reports = FELCCComplement::query()
-            ->select($fields)
+            ->selectRaw(implode(', ', $fields))
             ->where(function ($query) use ($search, $prompt) {
                 foreach ($search as $field) {
                     $query->orWhereRaw("UPPER($field) LIKE ?", ["%{$prompt}%"]);

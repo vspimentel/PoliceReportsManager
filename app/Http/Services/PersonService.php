@@ -46,8 +46,12 @@ class PersonService
         $search = $request->get('search');
         $unit = $request->get('unit');
 
+        $fields = array_map(function ($field) {
+            return "TRIM($field) as $field";
+        }, $fields);
+
         $people = Person::query()
-            ->select($fields)
+            ->selectRaw(implode(', ', $fields))
             ->where(function ($query) use ($search, $prompt) {
                 foreach ($search as $field) {
                     $query->orWhereRaw("UPPER($field) LIKE ?", ["%{$prompt}%"]);
