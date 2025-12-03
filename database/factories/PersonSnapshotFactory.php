@@ -31,6 +31,7 @@ class PersonSnapshotFactory extends Factory
             'grade' => null,
             'military_branch' => null,
             'military_unit' => null,
+            'number' => 1,
         ];
     }
 }

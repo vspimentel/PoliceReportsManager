@@ -291,11 +291,11 @@ class ReportManagementTest extends TestCase
         $pivotSyndicated = FELCCComplementPerson::where('felcc_complement_id', $complement->id)
             ->where('person_id', $syndicated->id)
             ->first();
-        $pivotSyndicated->snapshot()->create($syndicated->toArray());
+        $pivotSyndicated->snapshot()->create([...$syndicated->toArray(), 'number' => 1]);
         $pivotVictim = FELCCComplementPerson::where('felcc_complement_id', $complement->id)
             ->where('person_id', $victim->id)
             ->first();
-        $pivotVictim->snapshot()->create($victim->toArray());
+        $pivotVictim->snapshot()->create([...$victim->toArray(), 'number' => 1]);
 
         $file = UploadedFile::fake()->image('new.jpg');
 
@@ -401,12 +401,17 @@ class ReportManagementTest extends TestCase
         $pivotSyndicated = FELCVComplementPerson::where('felcv_complement_id', $complement->id)
             ->where('person_id', $syndicated->id)
             ->first();
-        $pivotSyndicated->snapshot()->create($syndicated->toArray());
+        $pivotSyndicated->snapshot()->create([
+            ...$syndicated->toArray(),
+            'number' => 1
+        ]);
         $pivotVictim = FELCVComplementPerson::where('felcv_complement_id', $complement->id)
             ->where('person_id', $victim->id)
             ->first();
-        $pivotVictim->snapshot()->create($victim->toArray());
-
+        $pivotVictim->snapshot()->create([
+            ...$victim->toArray(),
+            'number' => 1
+        ]);
         $file = UploadedFile::fake()->image('new.jpg');
 
         $otherReport = Report::factory()->create(['report_code' => '99999']);

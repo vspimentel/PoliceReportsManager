@@ -39,8 +39,9 @@ class UpdateUtils
                 ->where('felcc_complement_id', $complement->id)
                 ->first();
             $oldPhoto = $pivot->snapshot?->photo;
+            $oldNumber = $pivot->snapshot?->number ?? 1;
             if ($pivot->snapshot()) $pivot->snapshot()->delete();
-            $snapshot = $pivot->snapshot()->create($data->except("photo")->toArray());
+            $snapshot = $pivot->snapshot()->create(['number' => $oldNumber, ...$data->except("photo")->toArray()]);
             PersonUpdate::updateSnapshotPhoto($snapshot, $data->get("photo"), $oldPhoto);
         } catch (Exception $e) {
             throw $e;

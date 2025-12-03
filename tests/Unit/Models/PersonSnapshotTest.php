@@ -22,7 +22,7 @@ class PersonSnapshotTest extends TestCase
             'sex' => 'HOMBRE'
         ]);
 
-        $snapshot = PersonSnapshot::factory()->create([
+        PersonSnapshot::factory()->create([
             'name' => $person->name,
             'ci' => $person->ci,
             'sex' => $person->sex,
