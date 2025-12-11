@@ -42,8 +42,8 @@ class FELCVReportImport implements OnEachRow, WithStartRow, SkipsOnFailure, With
         return [
             // Report fields
             '2' => 'required|unique:reports,report_code', // Report code
-            '5' => 'required|numeric|before_or_equal:' . $today, // Report date
-            '6' => 'required|numeric|before_or_equal:' . $today, // Event date
+            '5' => 'required|numeric|max:' . $today, // Report date
+            '6' => 'required|numeric|max:' . $today, // Event date
             '7' => 'nullable|numeric', // Event time
             '8' => 'required|string|max:70', // Department
             '9' => 'required|string|max:70', // Province
